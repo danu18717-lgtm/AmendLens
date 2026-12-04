@@ -124,3 +124,9 @@ The owner confirmed the 14 Colab numeric IDs. The export preserves the positions
 Five India Code references extend the public catalogue to all 14 proposed domains, with 13 Act references, one judgment reference and one legal aid reference. India Code shell retrieval still failed at DNS resolution. No newly verified archival editions or published statutory sections were added. Document status fields remain unassessed where commencement or lifecycle verification is pending.
 
 The First Amendment Act reference was added from indexed Legislative Department material, bringing original Act source references to 14 of 106. The existing local archive count remains one. Pytest passed all 42 backend tests using the sandbox event-loop adapter, with the existing Starlette warning. The amendment directory tests passed again after adding the reference. ESLint, TypeScript and the production build with the sandbox Vite override passed. All 14 domain filters returned catalogue results, and a copied SQLite database passed integrity and foreign key checks.
+
+### Bilingual scenario pilot and continued official sourcing
+
+Prepared 100 new bilingual groups with 200 pending-review records in data/training. The existing 79 bilingual seed groups remain unchanged. Automated validation found no structural errors or normalized exact duplicates. A lexical screen and manual seed-boundary audit are documented in the quality report. The remaining 1,642 records are pending pilot review. Model training and Phase 5 have not started.
+
+Added the Legislative Department source for the Eightieth Amendment Act, 2000 at the page where the enacted Act begins. The preceding cover and explanatory material refer to a different year. The directory now has 15 original Act references across 106 identities. The local archived Act count remains one because the shell could not resolve the official host for acquisition. All three discovery tests passed.
