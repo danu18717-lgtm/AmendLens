@@ -58,3 +58,11 @@ The following exact official endpoints were found through indexed India Code mat
 - [Motor Vehicles Act PDF](https://www.indiacode.nic.in/bitstream/123456789/1798/1/eng.pdf)
 - [Right to Information Act PDF](https://www.indiacode.nic.in/bitstream/123456789/2065/1/aA2005-22.pdf)
 - [Right of Children to Free and Compulsory Education Act PDF](https://www.indiacode.nic.in/bitstream/123456789/19958/1/rte2009_eng.pdf)
+
+### Additional official acquisition candidates
+
+- [Code of Civil Procedure PDF](https://www.indiacode.nic.in/bitstream/123456789/2191/1/aA1908-05.pdf)
+- [Industrial Relations Code PDF](https://www.indiacode.nic.in/bitstream/123456789/22040/1/A2020-35.pdf)
+- [Hindu Marriage Act PDF](https://www.indiacode.nic.in/bitstream/123456789/1560/1/A1955-25.pdf)
+- [Transfer of Property Act PDF](https://www.indiacode.nic.in/bitstream/123456789/2338/1/A1882-04.pdf)
+- [Banking Regulation Act PDF](https://www.indiacode.nic.in/bitstream/123456789/1885/1/A1949-10.pdf)

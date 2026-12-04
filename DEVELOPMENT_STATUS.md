@@ -116,3 +116,11 @@ The [taxonomy comparison](data/metadata/LEGAL_TAXONOMY_COMPATIBILITY.md) records
 Six indexed India Code references expand the catalogue to eight Acts, one judgment and one legal aid reference across nine domains. Direct PDF acquisition could not be completed in this session. The [acquisition queue](DATASET_PLAN.md) lists the official PDF locations checked in indexed material. No statutory sections or new verified archival editions were added to the public corpus.
 
 The legal section import command checks a linked archive's SHA-256 against the registered digest and review manifest, then indexes only operator-reviewed offsets from unflagged document pages. The fixture test confirmed cross-page extraction, idempotence and rejection of a modified archive. A copy of the workspace database reported SQLite integrity OK and no foreign key violations. Both existing archived Constitution PDFs matched their stored SHA-256 values. Phase 5 has not started.
+
+### Proposed taxonomy 0.2.0 and expanded reference coverage
+
+The owner confirmed the 14 Colab numeric IDs. The export preserves the positions and classification boundaries, records the two legacy key aliases, and adds bilingual annotation examples and machine-readable review states. Real out-of-scope records can use an all-zero vector. Pending clarification has no supervised target. The taxonomy remains proposed.
+
+Five India Code references extend the public catalogue to all 14 proposed domains, with 13 Act references, one judgment reference and one legal aid reference. India Code shell retrieval still failed at DNS resolution. No newly verified archival editions or published statutory sections were added. Document status fields remain unassessed where commencement or lifecycle verification is pending.
+
+The First Amendment Act reference was added from indexed Legislative Department material, bringing original Act source references to 14 of 106. The existing local archive count remains one. Pytest passed all 42 backend tests using the sandbox event-loop adapter, with the existing Starlette warning. The amendment directory tests passed again after adding the reference. ESLint, TypeScript and the production build with the sandbox Vite override passed. All 14 domain filters returned catalogue results, and a copied SQLite database passed integrity and foreign key checks.
