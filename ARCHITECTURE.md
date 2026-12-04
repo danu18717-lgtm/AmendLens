@@ -40,3 +40,7 @@ Mobile Explore links to the live Article Explorer, Amendment Explorer and timeli
 ## Reviewer workspace
 
 FastAPI serves a separate local reviewer page at /review and token-protected APIs at /api/review. The index records marker coordinates, confidence reason and rule version per footer. An append-only SQLite audit preserves editor, decision and note digest. Rebuilds replay matching decisions transactionally, and the citizen endpoints still read verified changes only.
+
+## Mobile discovery and Act provenance
+
+FastAPI exposes read-only Act directory, discovery, Part and provision endpoints layered over the indexed official edition and the separate reviewed Act source manifest. Identity queries never publish unreviewed provision relationships. The directory and the timeline share a list implementation and a single amendment detail route. The detail view separates the original Act, reviewed footnotes, and wording in the indexed edition. Bookmarks retain a source identifier and route in local storage. The review workspace remains separate.

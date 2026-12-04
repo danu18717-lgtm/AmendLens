@@ -4,20 +4,27 @@ import { loadKnowledge, submitScenario } from './api'
 import { knowledgeCopy, KnowledgePanel, type KnowledgeCatalog } from './knowledge'
 import { Composer } from './composer'
 import { ConstitutionExplorer } from './constitution'
-import { copy, examples, explorerIds, mobile, navigation, type Language } from './content'
+import { DirectoryPage, directoryPages, KnowledgeDirectory } from './discovery'
+import { copy, examples, mobile, navigation, type Language } from './content'
 import { Sheet } from './sheet'
 
 const explore = { id: 'explore', icon: Compass, en: mobile.en.explore, kn: mobile.kn.explore } as const
-const routes = [...navigation, explore]
-const explorerPages = explorerIds.map(id => navigation.find(item => item.id === id)!)
+const provision = { id: 'provision', icon: BookOpen, en: 'Constitutional provision', kn: 'ಸಂವಿಧಾನದ ನಿಬಂಧನೆ' } as const
+const routes = [...directoryPages, ...navigation, explore, provision]
 const tabs = [navigation[0], explore, navigation[2], navigation[9], navigation[10]]
 type Route = (typeof routes)[number]['id']
 type Turn = { text: string; language: Language; status: 'pending' | 'unavailable' | 'error' }
 type SheetKind = 'evidence' | 'attach' | 'voice'
 
 function activeRoute() {
-  const [id, detail] = location.hash.slice(1).split('/')
-  return { ...(routes.find(item => item.id === id) ?? navigation[0]), detail: /^[0-9]{1,3}[A-Z]{0,3}$/i.test(detail ?? '') ? detail : undefined }
+  const [path, query] = location.hash.slice(1).split('?')
+  const [id, detail] = path.split('/')
+  const back = new URLSearchParams(query).get('back')
+  let decoded: string | undefined
+  try { decoded = detail ? decodeURIComponent(detail) : undefined } catch { decoded = undefined }
+  const route = routes.find(item => item.id === id) ?? navigation[0]
+  return { ...route, detail: decoded && decoded.length <= 60 ? decoded : undefined,
+    returnTo: back === 'rights' || back === 'principles' ? back : undefined }
 }
 
 export function App() {
@@ -43,7 +50,7 @@ export function App() {
   const pending = turns.at(-1)?.status === 'pending'
   const isStart = route.id === 'home' || route.id === 'scenario'
   const isChat = route.id === 'ask'
-  const isExplorer = explorerPages.some(item => item.id === route.id)
+  const isExplorer = route.id === 'provision' || directoryPages.some(item => item.id === route.id)
 
   useEffect(() => {
     const change = () => setRoute(activeRoute())
@@ -221,30 +228,14 @@ export function App() {
               <div className="chat-dock">{composer}</div>
             </div>
           )}
-          {route.id === 'explore' && (
-            <section className="page module">
-              <h1>{m.explore}</h1><p>{m.exploreIntro}</p>
-              <button className="back-link" type="button" onClick={() => openSheet('evidence')}><ShieldCheck size={18} />{t.evidence}</button>
-              <div className="explorer-list">
-                {explorerPages.map(({ id, icon: Icon, ...name }) => (
-                  <a className="list-link" key={id} href={`#${id}`}>
-                    <span className="tile-icon"><Icon size={19} /></span>
-                    <strong>{name[language]}</strong><ChevronRight size={18} className="tile-arrow" />
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
-          {(route.id === 'articles' || route.id === 'amendments' || route.id === 'timeline') && (
-            <ConstitutionExplorer key={route.id} mode={route.id} language={language} articleNumber={route.detail} />
-          )}
-          {isExplorer && route.id !== 'articles' && route.id !== 'amendments' && route.id !== 'timeline' && (
-            <section className="page module">
-              <a className="back-link" href="#explore"><ArrowLeft size={17} />{m.explore}</a>
-              <h1>{route[language]}</h1><p>{t.planned}</p>
-              {route.id === 'documents' && <button className="primary module-action" type="button" onClick={() => openSheet('attach')}>{m.choose}<ArrowRight size={18} /></button>}
-            </section>
-          )}
+          {route.id === 'explore' && <KnowledgeDirectory language={language} openEvidence={() => openSheet('evidence')} />}
+          {route.id === 'articles' && <ConstitutionExplorer language={language} articleNumber={route.detail} returnTo={route.returnTo} />}
+          {isExplorer && route.id !== 'articles' && <DirectoryPage key={route.id} route={route.id} detail={route.detail} language={language} />}
+          {route.id === 'documents' && <section className="page module">
+            <a className="back-link" href="#ask"><ArrowLeft size={17} />{m.ask}</a>
+            <h1>{route[language]}</h1><p>{t.planned}</p>
+            <button className="primary module-action" type="button" onClick={() => openSheet('attach')}>{m.choose}</button>
+          </section>}
           {route.id === 'history' && <section className="page module">
             <h1>{route[language]}</h1><p>{m.history}</p>
             {turns.length > 0 && <a className="back-link" href="#ask">{mobile[language].ask}<ArrowRight size={17} /></a>}
@@ -269,10 +260,11 @@ export function App() {
         </main>
 
         <nav className="bottom-nav" aria-label={t.menu}>
+          <span className="nav-indicator" aria-hidden="true" style={{ translate: `${100 * Math.max(0, tabs.findIndex(tab => activeTab(tab.id)))}% 0` }} />
           {tabs.map(({ id, icon: Icon, ...name }) => (
-            <a className={id === 'ask' ? 'ask-tab' : undefined} key={id} href={`#${id}`} aria-current={activeTab(id) ? 'page' : undefined}>
+            <a key={id} href={`#${id}`} title={id === 'ask' ? m.ask : name[language]} aria-current={activeTab(id) ? 'page' : undefined}>
               <span className="nav-icon">{id === 'ask' ? <Sparkles size={21} /> : <Icon size={20} />}</span>
-              <span>{id === 'ask' ? m.ask : name[language]}</span>
+              <span className="sr-only">{id === 'ask' ? m.ask : name[language]}</span>
             </a>
           ))}
         </nav>

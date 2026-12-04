@@ -85,16 +85,17 @@ def constitution_router(database: Path) -> APIRouter:
 
     @api.get("/articles")
     def search_articles(q: str = Query("", max_length=200), limit: int = Query(30, ge=1, le=100),
-                        offset: int = Query(0, ge=0)):
+                        offset: int = Query(0, ge=0), part: str = Query("", max_length=20)):
         terms = " ".join(q.casefold().split())
         article_query = terms.removeprefix("article ").upper()
         with catalog() as (db, record):
             rows = db.execute(
                 f"""SELECT {UNITS} FROM constitution_units WHERE source_version_id=? AND kind='article'
+                   AND (?='' OR parent=? OR substr(parent,1,length(?)+3)=? || ' / ')
                    AND (reference=? OR instr(lower(title),?)>0 OR instr(normalized_text,?)>0)
                    ORDER BY (reference=?) DESC, (instr(lower(title),?)>0) DESC,
                    CAST(reference AS INTEGER),reference LIMIT ? OFFSET ?""",
-                (record["source_version_id"], article_query, terms, terms, article_query, terms, limit, offset),
+                (record["source_version_id"], part, part, part, part, article_query, terms, terms, article_query, terms, limit, offset),
             )
             return {"items": [dict(row) for row in rows], "source": summary(record), "limit": limit, "offset": offset}
 

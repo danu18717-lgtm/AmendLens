@@ -29,3 +29,7 @@ See the [mapping and extraction report](data/metadata/CONSTITUTION_MAPPING.md) f
 ## Phase 3.1 reference fixtures
 
 The curated development samples and reproducible metrics are in data/evaluation. Distinguish advisory candidates from manually reviewed links in any future exports. Carry source SHA-256, provision scope, PDF position, exact footer, verification status, and audit decision when creating retrieval chunks. The English edition remains the authorized retrieval corpus. The Kannada official PDF stays in its separate source entry.
+
+## Act identities and original Act sources
+
+The Act source manifest records authenticated original links separately from Act identities mentioned in footnotes. Use the pinned Constitution appendix for the local Hundredth Amendment Act. Record Act dates only with verified support and keep them separate from effective dates described in reviewed footnotes. The catalogue gaps and data validation process are documented in the [mobile directory report](data/metadata/PHASE_3_1_MOBILE.md).

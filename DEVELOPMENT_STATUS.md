@@ -62,3 +62,11 @@ Browser emulation passed at all five previously approved portrait sizes. Screens
 The index now has 57 visually reviewed links across 49 footnotes and 21 public amendment numbers. The legacy unresolved count fell from 40 to 32. A separate reviewer workspace provides database-backed metrics, rendered PDF markers and audited decisions. The advisory rule was measured against a 28-case development set. Independent validation is pending and automatic publication and batch approval remain disabled. See [the Phase 3.1 report](data/metadata/PHASE_3_1_REVIEW.md).
 
 Verification passed for 11 extraction and ingestion pytest cases and direct reviewer route checks. ESLint and TypeScript passed. A Vite production build passed with a temporary preserveSymlinks override required by the restricted workspace. Chrome verified dashboard rendering and note inspection against actual responses captured from the Python handlers. The full ASGI suite and real localhost connection could not be verified in the managed sandbox because local socket operations were restricted. Phase 4 has not started.
+
+## Phase 3.1 · Mobile knowledge directory
+
+The mobile redesign adds compact constitutional, Indian law and learning sections, floating capsule navigation and local bookmarks. The Act directory contains 106 verified enacted identities and 13 original source references. The index has 63 verified links across 52 footnotes and 23 amendment numbers. The original unresolved classification remains at 32.
+
+The original Act viewer and reviewed footnote sections preserve official source references. Unavailable law, judgment and historical corpora remain labelled. Phase 4 has not started. See the [mobile directory report](data/metadata/PHASE_3_1_MOBILE.md).
+
+Verification passed for 14 targeted Python tests, ESLint, TypeScript and the production bundle. Vite used the same temporary preserveSymlinks override needed by the managed workspace. Chrome tested 320 × 568, 360 × 800, 390 × 844, 412 × 915 and 430 × 932 with recorded responses from the actual backend handlers. The full live HTTP suite and remote PDF display remain unverified because the sandbox restricts sockets and network access. Browser captures are in screenshots/phase-3.1-mobile.

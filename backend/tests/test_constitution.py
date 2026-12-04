@@ -88,7 +88,7 @@ def test_retrieval_filters_relationships_and_audit(indexed):
     assert any(x["reference"] == "21A" for x in client.get("/api/constitution/articles", params={"q": "right to education"}).json()["items"])
     items = client.get("/api/constitution/amendments", params={"number": 106, "year": 2023, "operation": "insertion"}).json()["items"]
     assert [entry["number"] for entry in items] == [106]
-    assert {x["reference"] for x in client.get("/api/constitution/amendments/106/articles").json()["items"]} == {"330A", "332A", "334A"}
+    assert {x["reference"] for x in client.get("/api/constitution/amendments/106/articles").json()["items"]} == {"239AA", "330A", "332A", "334A"}
     assert any(x["reference"] == "243D" and x["scope"] == "containing_structure"
                for x in client.get("/api/constitution/amendments/73/articles").json()["items"])
     structure = client.get("/api/constitution/structure").json()["items"]

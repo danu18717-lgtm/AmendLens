@@ -3,8 +3,9 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { getConstitution } from './api'
 import { mobile, type Language } from './content'
 import { Sheet } from './sheet'
+import { SaveReference } from './saved'
 
-type Source = { version: string; edition_as_of: string; official_url: string }
+type Source = { version: string; edition_as_of: string; official_url: string; sha256?: string }
 type Unit = {
   reference: string; title: string; kind: string; first_page: number; last_page: number
   printed_page: string | null; omitted: number; original_text: string; display_text: string
@@ -16,8 +17,8 @@ type Change = {
   official_url: string; scope?: 'containing_structure' | 'article'
 }
 type Article = Unit & { source: Source; clauses: Unit[]; history: Change[]; verification: string }
-type Amendment = { number: number; name: string; year: number; changes: Change[] }
-type BrowseMode = 'articles' | 'amendments' | 'timeline'
+
+
 
 const words = {
   en: {
@@ -90,16 +91,19 @@ function ChangeCard({ change, language, onEvidence, linkArticle }: {
   </div>
 }
 
-function ArticleDetail({ number, language, onEvidence }: {
-  number: string; language: Language; onEvidence: (change: Change) => void
+function ArticleDetail({ number, language, onEvidence, returnTo }: {
+  number: string; language: Language; onEvidence: (change: Change) => void; returnTo?: string
 }) {
   const t = words[language]
   const resource = useResource<Article>(`articles/${encodeURIComponent(number)}`)
   if (!resource?.data) return <p role="status">{resource?.error ? t.error : t.loading}</p>
   const article = resource.data
   return <div className="constitution-detail">
-    <a className="back-link" href="#articles"><ArrowLeft size={17} />{t.back}</a>
-    <h1>{t.article} {article.reference}</h1><h2 lang="en">{article.title}</h2>
+    <a className="back-link" href={returnTo ? "#" + returnTo : "#articles"}><ArrowLeft size={17} />{t.back}</a>
+    <div className="detail-heading"><h1>{t.article} {article.reference}</h1><SaveReference language={language} item={{
+      href: '#articles/' + article.reference, title: article.reference + ' ' + article.title,
+      category: 'Articles', source: article.source.sha256 ?? article.source.edition_as_of,
+    }} /></div><h2 lang="en">{article.title}</h2>
     <p className="index-note">{article.verification === 'sample_reviewed' ? t.review : t.extracted}</p>
     {article.omitted === 1 && <p className="index-note">{t.omitted}</p>}
     <p className="index-note" lang="en">{article.source.version} · {article.source.edition_as_of}</p>
@@ -120,75 +124,47 @@ function ArticleDetail({ number, language, onEvidence }: {
   </div>
 }
 
-function AffectedArticles({ number, language }: { number: number; language: Language }) {
-  const t = words[language]
-  const [open, setOpen] = useState(false)
-  const result = useResource<{ items: Unit[] }>(open ? `amendments/${number}/articles` : '')
-  return <details className="affected-list" onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary>{t.affectedArticles}<ChevronDown size={16} /></summary>
-    {open && (!result?.data ? <p role="status" className="index-note">{result?.error ? t.error : t.loading}</p>
-      : result.data.items.length === 0 ? <p className="index-note">{t.empty}</p>
-      : result.data.items.map(article => <a className="list-link" key={article.reference} href={`#articles/${article.reference}`}>
-        <strong>{article.reference}</strong><span lang="en">{article.title}</span><ArrowUpRight size={16} className="tile-arrow" />
-      </a>))}
-  </details>
-}
-export function ConstitutionExplorer({ mode, language, articleNumber }: {
-  mode: BrowseMode; language: Language; articleNumber?: string
-}) {
+export function ConstitutionExplorer({ language, articleNumber, returnTo }: { language: Language; articleNumber?: string; returnTo?: string }) {
   const t = words[language]
   const [selected, setSelected] = useState<Change | null>(null)
   const [filters, setFilters] = useState('')
   const [offset, setOffset] = useState(0)
-  const isArticle = mode === 'articles'
-  const url = isArticle ? `articles?${filters}&limit=${pageSize}&offset=${offset}` : `amendments?${filters}`
-  const result = useResource<{ items: Unit[] | Amendment[] }>(url)
+  const result = useResource<{items: Unit[]}>(`articles?${filters}&limit=${pageSize}&offset=${offset}`)
+  const outline = useResource<{items: Unit[]}>('structure')
 
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const values = new URLSearchParams()
-    for (const [key, value] of new FormData(event.currentTarget)) {
-      if (typeof value === 'string' && value.trim()) values.set(key, value.trim())
-    }
+    const form = new FormData(event.currentTarget)
+    const query = new URLSearchParams()
+    for (const [key, value] of form) if (typeof value === 'string' && value.trim()) query.set(key,value.trim())
+    setFilters(query.toString())
     setOffset(0)
-    setFilters(values.toString())
   }
 
   return <section className="page module constitution-explorer">
     <a className="back-link" href="#explore"><ArrowLeft size={17} />{mobile[language].explore}</a>
-    {articleNumber && isArticle ? <ArticleDetail number={articleNumber} language={language} onEvidence={setSelected} />
-      : <>
-        <h1>{t[mode]}</h1>
-        <p>{isArticle ? t.english : t.subset}</p>
-        {mode !== 'timeline' && <form className="index-search" onSubmit={search}>
-          {isArticle ? <label>{t.articleQuery}<input type="search" name="q" maxLength={200} /></label>
-            : <>
-              <label>{t.number}<input type="number" name="number" min={1} inputMode="numeric" /></label>
-              <label>{t.year}<input type="number" name="year" min={1900} max={2100} inputMode="numeric" /></label>
-              <label>{t.type}<select name="operation"><option value="">{t.all}</option>
-                {operations.map((value, index) => <option key={value} value={value}>{t.types[index]}</option>)}
-              </select></label>
-            </>}
-          <button className="primary" type="submit"><Search size={17} />{t.search}</button>
-        </form>}
-        {!result?.data ? <p role="status">{result?.error ? t.error : t.loading}</p>
-          : result.data.items.length === 0 ? <p role="status">{t.empty}</p>
-          : isArticle ? <div className="index-results">
-            {(result.data.items as Unit[]).map(article => <a className="list-link" key={article.reference} href={`#articles/${article.reference}`}>
-              <strong>{article.reference}</strong><span lang="en">{article.title}</span><ArrowUpRight size={16} className="tile-arrow" />
-            </a>)}
-          </div> : <div className={mode === 'timeline' ? 'index-results timeline-list' : 'index-results'}>
-            {(result.data.items as Amendment[]).map(amendment => <details key={amendment.number}>
-              <summary><span><strong>{t.amendment} {amendment.number} · {amendment.year}</strong><small lang="en">{amendment.name}</small></span><ChevronDown size={16} /></summary>
-              {amendment.changes.map(change => <ChangeCard key={change.id} change={change} language={language} onEvidence={setSelected} linkArticle />)}
-              <AffectedArticles number={amendment.number} language={language} />
-            </details>)}
-          </div>}
-        {isArticle && <div className="index-pagination">
-          {offset > 0 && <button className="back-link" type="button" onClick={() => setOffset(offset - pageSize)}>{t.previous}</button>}
-          {result?.data?.items.length === pageSize && <button className="back-link" type="button" onClick={() => setOffset(offset + pageSize)}>{t.next}</button>}
-        </div>}
-      </>}
+    {articleNumber && /^[0-9]{1,3}[A-Z]{0,3}$/i.test(articleNumber) ?
+      <ArticleDetail number={articleNumber} language={language} onEvidence={setSelected} returnTo={returnTo} /> : <>
+      <h1>{t.articles}</h1><p>{t.english}</p>
+      <form className="index-search" onSubmit={search}>
+        <label>{t.articleQuery}<input type="search" name="q" maxLength={200} /></label>
+        <label>{language === 'en' ? 'Constitutional Part' : 'ಸಂವಿಧಾನದ ಭಾಗ'}
+          <select name="part"><option value="">{language === 'en' ? 'All Parts' : 'ಎಲ್ಲ ಭಾಗಗಳು'}</option>
+            {outline?.data?.items.filter(unit => unit.kind === 'part').map(unit => <option key={unit.reference} value={unit.reference}>{unit.title}</option>)}
+          </select>
+        </label>
+        <button className="primary" type="submit"><Search size={17} />{t.search}</button>
+      </form>
+      {!result?.data ? <p role="status">{result?.error ? t.error : t.loading}</p>
+        : result.data.items.length === 0 ? <p role="status">{t.empty}</p>
+        : <div className="index-results">{result.data.items.map(article => <a className="list-link" key={article.reference} href={`#articles/${article.reference}`}>
+          <strong>{article.reference}</strong><span lang="en">{article.title}</span><ArrowUpRight size={16} className="tile-arrow" />
+        </a>)}</div>}
+      <div className="index-pagination">
+        {offset > 0 && <button className="back-link" type="button" onClick={() => setOffset(offset - pageSize)}>{t.previous}</button>}
+        {result?.data?.items.length === pageSize && <button className="back-link" type="button" onClick={() => setOffset(offset + pageSize)}>{t.next}</button>}
+      </div>
+    </>}
     {selected && <Sheet title={t.evidence} closeLabel={mobile[language].close} close={() => setSelected(null)}>
       <p>{t.pdfPage} {selected.page}{selected.evidence_last_page > selected.page && `–${selected.evidence_last_page}`}{selected.printed_page && ` · ${t.printed} ${selected.printed_page}`}</p>
       <p className="legal-text" lang="en">{selected.original_text}</p>

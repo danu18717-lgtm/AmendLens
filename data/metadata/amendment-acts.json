@@ -1,0 +1,111 @@
+[
+  {
+    "number": 2,
+    "name": "The Constitution (Second Amendment) Act, 1952",
+    "year": 1952,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/38ef0247f825a631d62ae585a9bf529c.pdf",
+    "subject": "Representation in the House of the People",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 8,
+    "name": "The Constitution (Eighth Amendment) Act, 1959",
+    "year": 1959,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/0cf16c3f1479074a87011e066396733e.pdf",
+    "subject": "Duration of reservation and special representation",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 12,
+    "name": "The Constitution (Twelfth Amendment) Act, 1962",
+    "year": 1962,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/90f537a2f96e5304e088b723b665d426.pdf",
+    "subject": "Goa, Daman and Diu",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 37,
+    "name": "The Constitution (Thirty-seventh Amendment) Act, 1975",
+    "year": 1975,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/e758d6fb56d08150e4359287a75266c1.pdf",
+    "subject": "Legislature and Council of Ministers for Arunachal Pradesh",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 42,
+    "name": "The Constitution (Forty-second Amendment) Act, 1976",
+    "year": 1976,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/9f820a53b6e6840a459bde27eb5d24e5.pdf",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 44,
+    "name": "The Constitution (Forty-fourth Amendment) Act, 1978",
+    "year": 1978,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/376b37bf0ae18f1d9276ce226d0e67a1.pdf",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 48,
+    "name": "The Constitution (Forty-eighth Amendment) Act, 1984",
+    "year": 1984,
+    "act_url": "https://bombayhighcourt.gov.in/bhc/libweb/misc/coi/constitution/act/ACT/C048Act.pdf",
+    "subject": "Continuance of a proclamation for Punjab",
+    "assent_date": "1984-08-26",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 73,
+    "year": 1992,
+    "name": "The Constitution (Seventy-third Amendment) Act, 1992",
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/d6e04624ef8b6b869af003909507cfe6.pdf#page=2",
+    "subject": "Panchayats",
+    "assent_date": "1993-04-20",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 74,
+    "year": 1992,
+    "name": "The Constitution (Seventy-fourth Amendment) Act, 1992",
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/8e3828fa91baa94f3aaa74cdc4152cf2.pdf#page=3",
+    "subject": "Municipalities",
+    "assent_date": "1993-04-20",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 86,
+    "name": "The Constitution (Eighty-sixth Amendment) Act, 2002",
+    "year": 2002,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/16970eb1a68d4fe46ac40acd783a6c34.pdf",
+    "subject": "Right to education and related provisions",
+    "assent_date": "2002-12-12",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 93,
+    "year": 2005,
+    "name": "The Constitution (Ninety-third Amendment) Act, 2005",
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/aa777da5ac292230760bcc5778f5e0cc.pdf#page=1",
+    "subject": "Special provisions for admission to educational institutions",
+    "assent_date": "2006-01-20",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 100,
+    "name": "The Constitution (One Hundredth Amendment) Act, 2015",
+    "year": 2015,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf#page=382",
+    "subject": "India–Bangladesh land boundary",
+    "assent_date": "2015-05-28",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "number": 106,
+    "name": "The Constitution (One Hundred and Sixth Amendment) Act, 2023",
+    "year": 2023,
+    "act_url": "https://www.legislative.gov.in/static/uploads/2025/07/677f65dda7c606ba1d13b8430af70555.pdf",
+    "subject": "Reservation of seats for women in legislatures",
+    "assent_date": "2023-09-28",
+    "verified_on": "2026-12-04"
+  }
+]

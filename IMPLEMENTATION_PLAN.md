@@ -14,3 +14,7 @@
 12. Evaluation — independently reviewed scenarios and adversarial cases, measured results and demo.
 
 Phase 2 requires user approval after the foundation report. Future readiness is tracked in [development status](DEVELOPMENT_STATUS.md).
+
+## Phase 3.1 mobile directory checkpoint
+
+Completed the constitutional directory, global indexed search, source-linked amendment details, shared timeline and local bookmarks. Retain the Phase 4 approval gate. Pending work in the current corpus includes additional original Act copies, independent mapping review, and long Schedule layout verification.

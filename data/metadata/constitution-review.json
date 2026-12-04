@@ -444,6 +444,35 @@
         "368(2) proviso 1"
       ],
       "anchor": "368(2)(e)"
+    },
+    {
+      "page": 144,
+      "marker": "1",
+      "amendment": 69,
+      "targets": [
+        "239AA",
+        "239AB"
+      ],
+      "anchor": "239AA"
+    },
+    {
+      "page": 144,
+      "marker": "2",
+      "amendment": 106,
+      "targets": [
+        "239AA(2)(ba)",
+        "239AA(2)(bb)",
+        "239AA(2)(bc)"
+      ],
+      "anchor": "239AA(2)(ba)"
+    },
+    {
+      "page": 157,
+      "marker": "1",
+      "amendment": 83,
+      "targets": [
+        "243M(3A)"
+      ]
     }
   ]
 }
