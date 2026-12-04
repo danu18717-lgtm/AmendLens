@@ -1,0 +1,16 @@
+import type { Language } from './content'
+
+export async function submitScenario(text: string, language: Language): Promise<void> {
+  const response = await fetch(`${import.meta.env.VITE_API_URL ?? ''}/api/scenarios`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, language }),
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!response.ok) throw new Error('Scenario request failed')
+  const result = await response.json()
+  if (result.status !== 'unavailable' || result.reason !== 'knowledge_not_configured' ||
+      result.language !== language || !Array.isArray(result.evidence) || result.evidence.length !== 0) {
+    throw new Error('Unexpected scenario response')
+  }
+}
