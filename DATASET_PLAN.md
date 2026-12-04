@@ -33,3 +33,11 @@ The curated development samples and reproducible metrics are in data/evaluation.
 ## Act identities and original Act sources
 
 The Act source manifest records authenticated original links separately from Act identities mentioned in footnotes. Use the pinned Constitution appendix for the local Hundredth Amendment Act. Record Act dates only with verified support and keep them separate from effective dates described in reviewed footnotes. The catalogue gaps and data validation process are documented in the [mobile directory report](data/metadata/PHASE_3_1_MOBILE.md).
+
+## Phase 4 legal knowledge expansion
+
+The proposed classifier taxonomy is in `legal_domains.json`. Stable IDs 0–13 and machine-readable keys are intended for Colab annotation and interchange. The export is version 0.1.0 and awaits approval before use as a final label set. Apply labels independently when their inclusion criteria are satisfied. The overlap lists guide review without automatically adding labels.
+
+Legal references are curated in `data/metadata/legal-catalog.json`. A checked official URL is an official reference. A verified archival edition also requires original bytes, a pinned SHA-256, a retrieval date and review provenance. A verified provision additionally requires a manually reviewed text span and page bounds. Enactment, commencement and lifecycle assessments are recorded separately.
+
+To collect a PDF when direct downloads are unavailable, open its official catalogue entry, download the source PDF, compare it with the official index entry, and prepare a reviewed edition manifest using the existing ingestion format. Import it using the existing CLI. Link the reviewed archive to the legal catalogue using the command documented in README.md. The same workflow preserves original bytes for amendment and judgment collection. Act wording and judgment holdings are left to the official source until local extraction has been reviewed.

@@ -96,3 +96,15 @@ The Phase 3.2 directory returned 106 verified enacted identities and 13 original
 - The official consolidated PDF and its Appendix I reference, the 106th Act Gazette PDF and the 48th Act PDF in the Bombay High Court archive were checked. The live remote reachability of every Act URL was not verified.
 
 Independent mapping validation, schedule table extraction and Kannada Unicode extraction remain pending. English is the searchable legal text and the official Kannada edition is available as a PDF. Phase 4 has not started.
+
+## Phase 4 · Official legal catalogue checkpoint
+
+The proposed 14-domain taxonomy is exported as `legal_domains.json` at version 0.1.0, with stable numeric IDs, definitions and annotation rules. It awaits label approval. The external inference protocol has no registered implementation.
+
+The starter catalogue covers Constitutional and Fundamental Rights, Consumer Protection, and Legal Aid and Access to Justice. It contains two official Act references from India Code, one Supreme Court judgment reference, and one NALSA legal aid reference. The India Code references were confirmed from indexed official material. Direct retrieval could not be confirmed in this environment. Counts of newly archived verified Acts, indexed statutory sections, and newly archived verified judgments are all zero. The legal schema separates source references, archived editions, reviewed provisions, and reviewed relationships. There was no change to the preceding constitutional amendment collection coverage.
+
+Indian Laws, Court Judgments and Legal Aid show searchable official references, details and bookmarks. Explore search includes the catalogue. Legal Remedies links to indexed Articles 32 and 226. Constitutional History links to the existing timeline. The dictionary retains the official Article 366 definitions.
+
+All 40 backend tests were exercised. Thirty-nine passed on the first run. The redirect test passed when rerun with temporary files under the writable workspace after a Windows sandbox cleanup failure. The ASGI tests used a temporary event-loop adapter. TypeScript, ESLint and the production build with the workspace preserveSymlinks override passed. Chrome tested five portrait viewports using Phase 4 handler data and intercepted requests. The copied SQLite database passed integrity and foreign key checks. Phase 4 TCP startup and remote PDF viewing remain unverified. See `screenshots/phase-4-legal-detail.png`.
+
+The shell could not resolve India Code for direct PDF acquisition. The existing ingestion CLI supports browser-acquired PDFs with verified manifests, and its link command publishes compatible verified editions to the legal catalogue. Authentic source collection across the other domains, archival ingestion, section review, jurisdiction and commencement research, and original Amendment Act collection remain incomplete. Schedule work and independent footnote validation remain open. Automated promotion and batch approval remain disabled. Phase 5 has not started.

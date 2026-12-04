@@ -9,7 +9,7 @@ function read(): Reference[] {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? '[]')
     return Array.isArray(data) ? data.filter(item => item && typeof item.href === 'string' &&
-      /^#[a-z]+(?:\/[\w%()./' -]+)?$/.test(item.href) && typeof item.title === 'string' &&
+      /^#[a-z]+(?:\/[\w%~()./' -]+)?$/.test(item.href) && typeof item.title === 'string' &&
       typeof item.source === 'string' && typeof item.category === 'string') : []
   } catch { return [] }
 }

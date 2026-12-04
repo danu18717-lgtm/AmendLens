@@ -64,3 +64,15 @@ The API routes are documented at http://localhost:8000/docs. For counts and veri
 ## Local constitutional review
 
 See the [reviewer workflow](data/metadata/PHASE_3_1_REVIEW.md). Start FastAPI locally with AMENDLENS_REVIEW_TOKEN set in the server process and open http://localhost:8000/review. Use the reviewer page to inspect individual original PDF pages, record decisions and review statistics. Keep the reviewer server local.
+
+## Phase 4 official legal references
+
+Use Explore to search Indian Laws, Court Judgments and Legal Aid. Open the official source from a detail screen or save the reference for later. The proposed 14-label classifier taxonomy is available in legal_domains.json.
+
+The existing import command accepts a prepared and independently verified edition manifest. After importing a verified legal PDF, link it to a registered instrument. For example, after importing a reviewed edition with the corresponding document key and version:
+
+```powershell
+.\.venv\Scripts\python.exe -m backend.app.ingest link-legal-edition consumer-protection-act-2019 consumer-protection-act-2019 reviewed-edition
+```
+
+The version in this example is a placeholder for the edition version in your import manifest. The public catalogue distinguishes source references from archived editions. The direct official source remains available while section-level review is pending.

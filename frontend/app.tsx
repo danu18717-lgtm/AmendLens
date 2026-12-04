@@ -23,7 +23,8 @@ function activeRoute() {
   let decoded: string | undefined
   try { decoded = detail ? decodeURIComponent(detail) : undefined } catch { decoded = undefined }
   const route = routes.find(item => item.id === id) ?? navigation[0]
-  return { ...route, detail: decoded && decoded.length <= 60 ? decoded : undefined,
+  const detailLimit = ['laws', 'judgments', 'aid'].includes(route.id) ? 240 : 60
+  return { ...route, detail: decoded && decoded.length <= detailLimit ? decoded : undefined,
     returnTo: back === 'rights' || back === 'principles' ? back : undefined }
 }
 

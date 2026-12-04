@@ -44,3 +44,11 @@ FastAPI serves a separate local reviewer page at /review and token-protected API
 ## Mobile discovery and Act provenance
 
 FastAPI exposes read-only Act directory, discovery, Part and provision endpoints layered over the indexed official edition and the separate reviewed Act source manifest. Identity queries never publish unreviewed provision relationships. The directory and the timeline share a list implementation and a single amendment detail route. The detail view separates the original Act, reviewed footnotes, and wording in the indexed edition. Bookmarks retain a source identifier and route in local storage. The review workspace remains separate.
+
+## Phase 4 legal catalogue
+
+An additive SQLite extension provides legal instrument identity, official source editions, provisions with subsection ancestry and PDF page ranges, and evidence-backed relationships. Editions can point to the existing verified archival ingestion tables. Separate fields track lifecycle and operation. Existing SQLite schema version 3 remains the constitutional compatibility marker used by the Windows launcher.
+
+The public read-only legal API provides paginated title, instrument type and proposed domain filtering with edition-specific details. Search and legal detail screens preserve the English official titles within the bilingual interface. The browser stores bookmarks through the existing reference store.
+
+The future classifier boundary is a Python protocol accepting scenario text and language and returning scores keyed by numeric label ID with explicit taxonomy and model versions. No classifier is registered or invoked and scenario responses retain the existing unavailable contract.

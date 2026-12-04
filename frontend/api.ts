@@ -31,3 +31,11 @@ export async function getConstitution<T>(path: string, signal: AbortSignal): Pro
   if (!response.ok) throw new Error('Could not load the constitutional index')
   return response.json()
 }
+
+export async function getLegal<T>(path: string, signal: AbortSignal): Promise<T> {
+  const response = await fetch(`${apiBase}/api/legal/${path}`, {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+  })
+  if (!response.ok) throw new Error('Could not load official legal references')
+  return response.json()
+}

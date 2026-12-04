@@ -13,3 +13,7 @@ Phase 1 delivers bilingual scenario intake, a session-only conversation view of 
 ## Phase 3.2 citizen knowledge directory
 
 Explore organizes constitutional materials, Indian legal sources, and learning resources. Mobile navigation is a five-destination floating capsule. Amendment Act identity, original Act documents, and reviewed constitutional mappings have separate source records. The app keeps saved references on the current device.
+
+## Phase 4 legal knowledge
+
+Explore progressively adds verified Indian legal sources across the 14 proposed domains. Users can search the catalogue, open evidence from the original publisher and save references. The interface distinguishes verified publisher references, reviewed archival documents and individually reviewed text. The versioned taxonomy and external inference protocol support a future classifier integration. Corpus retrieval and legal guidance remain subject to separate phases.

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "consumer-protection-act-2019",
+    "kind": "act",
+    "title": "The Consumer Protection Act, 2019",
+    "domain_id": 3,
+    "jurisdiction": "India",
+    "enacted_on": "2019-08-09",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/15256?sam_handle=123456789%2F1362&view_type=browse",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "legal-services-authorities-act-1987",
+    "kind": "act",
+    "title": "The Legal Services Authorities Act, 1987",
+    "domain_id": 13,
+    "jurisdiction": "India",
+    "enacted_on": "1987-10-11",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1925?view_type=browse",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "kesavananda-bharati-1973",
+    "kind": "judgment",
+    "title": "His Holiness Kesavananda Bharati v State of Kerala [1973] Supp SCR 1",
+    "domain_id": 0,
+    "jurisdiction": "Supreme Court of India",
+    "source_id": "supreme-court",
+    "official_url": "https://www.sci.gov.in/document/his-holiness-kesavananda-bharati-v-state-of-kerala-1973-supp-scr-1/",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "nalsa-legal-services-faq",
+    "kind": "legal_aid",
+    "title": "National Legal Services Authority FAQs",
+    "domain_id": 13,
+    "jurisdiction": "India",
+    "source_id": "nalsa",
+    "official_url": "https://nalsa.gov.in/faqs/",
+    "verified_on": "2026-12-04"
+  }
+]

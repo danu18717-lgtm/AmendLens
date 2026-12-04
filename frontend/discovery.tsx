@@ -4,6 +4,7 @@ import { getConstitution } from './api'
 import { mobile, type Language } from './content'
 import { SaveReference, SavedReferences } from './saved'
 import { Sheet } from './sheet'
+import { LegalCatalogue, LegalResults } from './legal'
 
 const groups = [
   { en: 'Explore the Constitution', kn: 'ಸಂವಿಧಾನವನ್ನು ಅನ್ವೇಷಿಸಿ', items: [
@@ -132,7 +133,8 @@ export function KnowledgeDirectory({ language, openEvidence }: { language: Langu
         {result.data.amendments.map(item => <a className="list-link" key={item.number} href={`#amendments/${item.number}`}><span lang="en">{item.name}</span><ChevronRight className="tile-arrow" size={16} /></a>)}
       </div></section>}
       {result.data.units.length > 0 && <section><h2>{t.unit}</h2><UnitLinks entries={result.data.units} /></section>}
-      {!(result.data.articles.length + result.data.amendments.length + result.data.units.length) && <Notice t={t} empty />}
+      <LegalResults language={language} query={query.slice(0, 160)}
+        empty={!(result.data.articles.length + result.data.amendments.length + result.data.units.length)} />
     </> : groups.map(group => <section key={group.en} className="knowledge-group">
       <h2>{group[language]}</h2>
       <div className="compact-directory">
@@ -319,10 +321,10 @@ export function DirectoryPage({ route, detail, language }: { route: string; deta
       {route === 'preamble' && <UnitDetail reference="Preamble" language={language} />}
       {route === 'schedules' && <Schedules detail={detail} language={language} />}
       {route === 'dictionary' && <Dictionary language={language} />}
-      {route === 'aid' && <><p>{t.unavailable}</p><Link href="https://nalsa.gov.in/">National Legal Services Authority</Link><a className="back-link" href="#articles/39A">Article 39A<ChevronRight size={16} /></a></>}
-      {route === 'remedies' && <><p>{t.unavailable}</p><a className="back-link" href="#articles/32">Article 32<ChevronRight size={16} /></a></>}
-      {route === 'constitutionalhistory' && <><p>{t.unavailable}</p><a href="#timeline" className="back-link"><Clock3 size={16} />{directoryPages.find(page => page.id === 'timeline')?.[language]}</a></>}
-      {(route === 'laws' || route === 'judgments') && <><p>{t.unavailable}</p><Link href={route === 'laws' ? 'https://www.indiacode.nic.in/' : 'https://www.sci.gov.in/'}>{t.sources}</Link></>}
+      {route === 'aid' && <><LegalCatalogue kind="legal_aid" language={language} detail={detail} /><Link href="https://nalsa.gov.in/">National Legal Services Authority</Link><a className="back-link" href="#articles/39A">Article 39A<ChevronRight size={16} /></a></>}
+      {route === 'remedies' && <div className="index-results"><a className="list-link" href="#articles/32">Article 32<ChevronRight size={16} /></a><a className="list-link" href="#articles/226">Article 226<ChevronRight size={16} /></a></div>}
+      {route === 'constitutionalhistory' && <><a href="#timeline" className="back-link"><Clock3 size={16} />{directoryPages.find(page => page.id === 'timeline')?.[language]}</a></>}
+      {(route === 'laws' || route === 'judgments') && <><LegalCatalogue kind={route === 'laws' ? 'act' : 'judgment'} language={language} detail={detail} />{!detail && <Link href={route === 'laws' ? 'https://www.indiacode.nic.in/' : 'https://www.sci.gov.in/'}>{t.sources}</Link>}</>}
       {route === 'rights' && <p><Sparkles size={15} aria-hidden="true" /> {t.future}</p>}
     </>}
   </section>
