@@ -22,3 +22,9 @@ The Vite dev server proxies /api. A separate origin can be configured on both en
 ## Planned pipeline
 
 Detect language and extract information, classify issues, check sufficiency, and ask focused questions where required. Retrieve official evidence via multilingual embeddings, BM25 and structured relationships, rerank it and pass it to a configurable generator. Independently validate each claim against its cited passage, dates and status, then enforce legal guardrails. Fall back to verified retrieval when generation is unavailable. Keep unverified ingestion versions and user documents out of the authoritative context. Provide administrative review and rollback.
+
+## Phase 2 official document catalog
+
+The additive SQLite migration sets schema version 2 and preserves the Phase 1 scenario contract. GET /api/knowledge exposes verified publisher links, edition dates and names, and last verification date. GET /api/health distinguishes an empty catalog from ingested official documents. Analysis remains unavailable. The frontend shows the live catalog in the Official evidence sheet without receiving stored page content.
+
+On standard startup the backend seeds the bundled reviewed PDFs, with checksum verification and idempotent edition detection. The same ingestion service supports controlled manual imports and HTTPS downloads through registered hosts. Each successful edition transaction stores immutable source metadata, version lineage, PDF properties and page text and geometry. The schema keeps legal interpretation tables separate. Quality flags allow correction in later phases without making legal claims.

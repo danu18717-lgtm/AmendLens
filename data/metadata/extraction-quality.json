@@ -1,0 +1,1235 @@
+[
+  {
+    "document_key": "constitution-en",
+    "version": "Sixth pocket-size edition",
+    "page_count": 402,
+    "pages_with_text": 402,
+    "pages_with_superscript_candidates": 152,
+    "extractor_version": "1.28.2",
+    "flag_counts": {},
+    "flagged_pages": {}
+  },
+  {
+    "document_key": "constitution-en-kn",
+    "version": "Fourth English\u2013Kannada diglot edition",
+    "page_count": 799,
+    "pages_with_text": 795,
+    "pages_with_superscript_candidates": 542,
+    "extractor_version": "1.28.2",
+    "flag_counts": {
+      "image_only_or_sparse": 4,
+      "possible_legacy_kannada": 399
+    },
+    "flagged_pages": {
+      "1": [
+        "image_only_or_sparse"
+      ],
+      "2": [
+        "possible_legacy_kannada"
+      ],
+      "3": [
+        "possible_legacy_kannada"
+      ],
+      "4": [
+        "possible_legacy_kannada"
+      ],
+      "6": [
+        "possible_legacy_kannada"
+      ],
+      "8": [
+        "possible_legacy_kannada"
+      ],
+      "10": [
+        "possible_legacy_kannada"
+      ],
+      "12": [
+        "possible_legacy_kannada"
+      ],
+      "14": [
+        "possible_legacy_kannada"
+      ],
+      "16": [
+        "possible_legacy_kannada"
+      ],
+      "18": [
+        "possible_legacy_kannada"
+      ],
+      "20": [
+        "possible_legacy_kannada"
+      ],
+      "22": [
+        "possible_legacy_kannada"
+      ],
+      "24": [
+        "possible_legacy_kannada"
+      ],
+      "26": [
+        "possible_legacy_kannada"
+      ],
+      "28": [
+        "possible_legacy_kannada"
+      ],
+      "30": [
+        "possible_legacy_kannada"
+      ],
+      "32": [
+        "possible_legacy_kannada"
+      ],
+      "34": [
+        "possible_legacy_kannada"
+      ],
+      "36": [
+        "possible_legacy_kannada"
+      ],
+      "38": [
+        "possible_legacy_kannada"
+      ],
+      "40": [
+        "possible_legacy_kannada"
+      ],
+      "42": [
+        "possible_legacy_kannada"
+      ],
+      "44": [
+        "possible_legacy_kannada"
+      ],
+      "46": [
+        "possible_legacy_kannada"
+      ],
+      "48": [
+        "possible_legacy_kannada"
+      ],
+      "50": [
+        "possible_legacy_kannada"
+      ],
+      "52": [
+        "possible_legacy_kannada"
+      ],
+      "54": [
+        "possible_legacy_kannada"
+      ],
+      "56": [
+        "possible_legacy_kannada"
+      ],
+      "58": [
+        "possible_legacy_kannada"
+      ],
+      "59": [
+        "image_only_or_sparse"
+      ],
+      "60": [
+        "image_only_or_sparse"
+      ],
+      "62": [
+        "possible_legacy_kannada"
+      ],
+      "64": [
+        "possible_legacy_kannada"
+      ],
+      "66": [
+        "possible_legacy_kannada"
+      ],
+      "68": [
+        "possible_legacy_kannada"
+      ],
+      "70": [
+        "possible_legacy_kannada"
+      ],
+      "72": [
+        "possible_legacy_kannada"
+      ],
+      "74": [
+        "possible_legacy_kannada"
+      ],
+      "76": [
+        "possible_legacy_kannada"
+      ],
+      "78": [
+        "possible_legacy_kannada"
+      ],
+      "80": [
+        "possible_legacy_kannada"
+      ],
+      "82": [
+        "possible_legacy_kannada"
+      ],
+      "84": [
+        "possible_legacy_kannada"
+      ],
+      "86": [
+        "possible_legacy_kannada"
+      ],
+      "88": [
+        "possible_legacy_kannada"
+      ],
+      "90": [
+        "possible_legacy_kannada"
+      ],
+      "92": [
+        "possible_legacy_kannada"
+      ],
+      "94": [
+        "possible_legacy_kannada"
+      ],
+      "96": [
+        "possible_legacy_kannada"
+      ],
+      "98": [
+        "possible_legacy_kannada"
+      ],
+      "100": [
+        "possible_legacy_kannada"
+      ],
+      "102": [
+        "possible_legacy_kannada"
+      ],
+      "104": [
+        "possible_legacy_kannada"
+      ],
+      "106": [
+        "possible_legacy_kannada"
+      ],
+      "108": [
+        "possible_legacy_kannada"
+      ],
+      "110": [
+        "possible_legacy_kannada"
+      ],
+      "112": [
+        "possible_legacy_kannada"
+      ],
+      "114": [
+        "possible_legacy_kannada"
+      ],
+      "116": [
+        "possible_legacy_kannada"
+      ],
+      "118": [
+        "possible_legacy_kannada"
+      ],
+      "120": [
+        "possible_legacy_kannada"
+      ],
+      "122": [
+        "possible_legacy_kannada"
+      ],
+      "124": [
+        "possible_legacy_kannada"
+      ],
+      "126": [
+        "possible_legacy_kannada"
+      ],
+      "128": [
+        "possible_legacy_kannada"
+      ],
+      "130": [
+        "possible_legacy_kannada"
+      ],
+      "132": [
+        "possible_legacy_kannada"
+      ],
+      "134": [
+        "possible_legacy_kannada"
+      ],
+      "136": [
+        "possible_legacy_kannada"
+      ],
+      "138": [
+        "possible_legacy_kannada"
+      ],
+      "140": [
+        "possible_legacy_kannada"
+      ],
+      "142": [
+        "possible_legacy_kannada"
+      ],
+      "144": [
+        "possible_legacy_kannada"
+      ],
+      "146": [
+        "possible_legacy_kannada"
+      ],
+      "148": [
+        "possible_legacy_kannada"
+      ],
+      "150": [
+        "possible_legacy_kannada"
+      ],
+      "152": [
+        "possible_legacy_kannada"
+      ],
+      "154": [
+        "possible_legacy_kannada"
+      ],
+      "156": [
+        "possible_legacy_kannada"
+      ],
+      "158": [
+        "possible_legacy_kannada"
+      ],
+      "160": [
+        "possible_legacy_kannada"
+      ],
+      "162": [
+        "possible_legacy_kannada"
+      ],
+      "164": [
+        "possible_legacy_kannada"
+      ],
+      "166": [
+        "possible_legacy_kannada"
+      ],
+      "168": [
+        "possible_legacy_kannada"
+      ],
+      "170": [
+        "possible_legacy_kannada"
+      ],
+      "172": [
+        "possible_legacy_kannada"
+      ],
+      "174": [
+        "possible_legacy_kannada"
+      ],
+      "176": [
+        "possible_legacy_kannada"
+      ],
+      "178": [
+        "possible_legacy_kannada"
+      ],
+      "180": [
+        "possible_legacy_kannada"
+      ],
+      "182": [
+        "possible_legacy_kannada"
+      ],
+      "184": [
+        "possible_legacy_kannada"
+      ],
+      "186": [
+        "possible_legacy_kannada"
+      ],
+      "188": [
+        "possible_legacy_kannada"
+      ],
+      "190": [
+        "possible_legacy_kannada"
+      ],
+      "192": [
+        "possible_legacy_kannada"
+      ],
+      "194": [
+        "possible_legacy_kannada"
+      ],
+      "196": [
+        "possible_legacy_kannada"
+      ],
+      "198": [
+        "possible_legacy_kannada"
+      ],
+      "200": [
+        "possible_legacy_kannada"
+      ],
+      "202": [
+        "possible_legacy_kannada"
+      ],
+      "204": [
+        "possible_legacy_kannada"
+      ],
+      "206": [
+        "possible_legacy_kannada"
+      ],
+      "208": [
+        "possible_legacy_kannada"
+      ],
+      "210": [
+        "possible_legacy_kannada"
+      ],
+      "212": [
+        "possible_legacy_kannada"
+      ],
+      "214": [
+        "possible_legacy_kannada"
+      ],
+      "216": [
+        "possible_legacy_kannada"
+      ],
+      "218": [
+        "possible_legacy_kannada"
+      ],
+      "220": [
+        "possible_legacy_kannada"
+      ],
+      "222": [
+        "possible_legacy_kannada"
+      ],
+      "224": [
+        "possible_legacy_kannada"
+      ],
+      "226": [
+        "possible_legacy_kannada"
+      ],
+      "228": [
+        "possible_legacy_kannada"
+      ],
+      "230": [
+        "possible_legacy_kannada"
+      ],
+      "232": [
+        "possible_legacy_kannada"
+      ],
+      "234": [
+        "possible_legacy_kannada"
+      ],
+      "236": [
+        "possible_legacy_kannada"
+      ],
+      "238": [
+        "possible_legacy_kannada"
+      ],
+      "240": [
+        "possible_legacy_kannada"
+      ],
+      "242": [
+        "possible_legacy_kannada"
+      ],
+      "244": [
+        "possible_legacy_kannada"
+      ],
+      "246": [
+        "possible_legacy_kannada"
+      ],
+      "248": [
+        "possible_legacy_kannada"
+      ],
+      "250": [
+        "possible_legacy_kannada"
+      ],
+      "252": [
+        "possible_legacy_kannada"
+      ],
+      "254": [
+        "possible_legacy_kannada"
+      ],
+      "256": [
+        "possible_legacy_kannada"
+      ],
+      "258": [
+        "possible_legacy_kannada"
+      ],
+      "260": [
+        "possible_legacy_kannada"
+      ],
+      "262": [
+        "possible_legacy_kannada"
+      ],
+      "264": [
+        "possible_legacy_kannada"
+      ],
+      "266": [
+        "possible_legacy_kannada"
+      ],
+      "268": [
+        "possible_legacy_kannada"
+      ],
+      "270": [
+        "possible_legacy_kannada"
+      ],
+      "272": [
+        "possible_legacy_kannada"
+      ],
+      "274": [
+        "possible_legacy_kannada"
+      ],
+      "276": [
+        "possible_legacy_kannada"
+      ],
+      "278": [
+        "possible_legacy_kannada"
+      ],
+      "280": [
+        "possible_legacy_kannada"
+      ],
+      "282": [
+        "possible_legacy_kannada"
+      ],
+      "284": [
+        "possible_legacy_kannada"
+      ],
+      "286": [
+        "possible_legacy_kannada"
+      ],
+      "288": [
+        "possible_legacy_kannada"
+      ],
+      "290": [
+        "possible_legacy_kannada"
+      ],
+      "292": [
+        "possible_legacy_kannada"
+      ],
+      "294": [
+        "possible_legacy_kannada"
+      ],
+      "296": [
+        "possible_legacy_kannada"
+      ],
+      "298": [
+        "possible_legacy_kannada"
+      ],
+      "300": [
+        "possible_legacy_kannada"
+      ],
+      "302": [
+        "possible_legacy_kannada"
+      ],
+      "304": [
+        "possible_legacy_kannada"
+      ],
+      "306": [
+        "possible_legacy_kannada"
+      ],
+      "308": [
+        "possible_legacy_kannada"
+      ],
+      "310": [
+        "possible_legacy_kannada"
+      ],
+      "312": [
+        "possible_legacy_kannada"
+      ],
+      "314": [
+        "possible_legacy_kannada"
+      ],
+      "316": [
+        "possible_legacy_kannada"
+      ],
+      "318": [
+        "possible_legacy_kannada"
+      ],
+      "320": [
+        "possible_legacy_kannada"
+      ],
+      "322": [
+        "possible_legacy_kannada"
+      ],
+      "324": [
+        "possible_legacy_kannada"
+      ],
+      "326": [
+        "possible_legacy_kannada"
+      ],
+      "328": [
+        "possible_legacy_kannada"
+      ],
+      "330": [
+        "possible_legacy_kannada"
+      ],
+      "332": [
+        "possible_legacy_kannada"
+      ],
+      "334": [
+        "possible_legacy_kannada"
+      ],
+      "336": [
+        "possible_legacy_kannada"
+      ],
+      "338": [
+        "possible_legacy_kannada"
+      ],
+      "340": [
+        "possible_legacy_kannada"
+      ],
+      "342": [
+        "possible_legacy_kannada"
+      ],
+      "344": [
+        "possible_legacy_kannada"
+      ],
+      "346": [
+        "possible_legacy_kannada"
+      ],
+      "348": [
+        "possible_legacy_kannada"
+      ],
+      "350": [
+        "possible_legacy_kannada"
+      ],
+      "352": [
+        "possible_legacy_kannada"
+      ],
+      "354": [
+        "possible_legacy_kannada"
+      ],
+      "356": [
+        "possible_legacy_kannada"
+      ],
+      "358": [
+        "possible_legacy_kannada"
+      ],
+      "360": [
+        "possible_legacy_kannada"
+      ],
+      "362": [
+        "possible_legacy_kannada"
+      ],
+      "364": [
+        "possible_legacy_kannada"
+      ],
+      "366": [
+        "possible_legacy_kannada"
+      ],
+      "368": [
+        "possible_legacy_kannada"
+      ],
+      "370": [
+        "possible_legacy_kannada"
+      ],
+      "372": [
+        "possible_legacy_kannada"
+      ],
+      "374": [
+        "possible_legacy_kannada"
+      ],
+      "376": [
+        "possible_legacy_kannada"
+      ],
+      "378": [
+        "possible_legacy_kannada"
+      ],
+      "380": [
+        "possible_legacy_kannada"
+      ],
+      "382": [
+        "possible_legacy_kannada"
+      ],
+      "384": [
+        "possible_legacy_kannada"
+      ],
+      "386": [
+        "possible_legacy_kannada"
+      ],
+      "388": [
+        "possible_legacy_kannada"
+      ],
+      "390": [
+        "possible_legacy_kannada"
+      ],
+      "392": [
+        "possible_legacy_kannada"
+      ],
+      "394": [
+        "possible_legacy_kannada"
+      ],
+      "396": [
+        "possible_legacy_kannada"
+      ],
+      "398": [
+        "possible_legacy_kannada"
+      ],
+      "400": [
+        "possible_legacy_kannada"
+      ],
+      "402": [
+        "possible_legacy_kannada"
+      ],
+      "404": [
+        "possible_legacy_kannada"
+      ],
+      "406": [
+        "possible_legacy_kannada"
+      ],
+      "408": [
+        "possible_legacy_kannada"
+      ],
+      "410": [
+        "possible_legacy_kannada"
+      ],
+      "412": [
+        "possible_legacy_kannada"
+      ],
+      "414": [
+        "possible_legacy_kannada"
+      ],
+      "416": [
+        "possible_legacy_kannada"
+      ],
+      "418": [
+        "possible_legacy_kannada"
+      ],
+      "420": [
+        "possible_legacy_kannada"
+      ],
+      "422": [
+        "possible_legacy_kannada"
+      ],
+      "424": [
+        "possible_legacy_kannada"
+      ],
+      "426": [
+        "possible_legacy_kannada"
+      ],
+      "428": [
+        "possible_legacy_kannada"
+      ],
+      "430": [
+        "possible_legacy_kannada"
+      ],
+      "432": [
+        "possible_legacy_kannada"
+      ],
+      "434": [
+        "possible_legacy_kannada"
+      ],
+      "436": [
+        "possible_legacy_kannada"
+      ],
+      "438": [
+        "possible_legacy_kannada"
+      ],
+      "440": [
+        "possible_legacy_kannada"
+      ],
+      "442": [
+        "possible_legacy_kannada"
+      ],
+      "444": [
+        "possible_legacy_kannada"
+      ],
+      "446": [
+        "possible_legacy_kannada"
+      ],
+      "448": [
+        "possible_legacy_kannada"
+      ],
+      "450": [
+        "possible_legacy_kannada"
+      ],
+      "452": [
+        "possible_legacy_kannada"
+      ],
+      "454": [
+        "possible_legacy_kannada"
+      ],
+      "456": [
+        "possible_legacy_kannada"
+      ],
+      "458": [
+        "possible_legacy_kannada"
+      ],
+      "460": [
+        "possible_legacy_kannada"
+      ],
+      "462": [
+        "possible_legacy_kannada"
+      ],
+      "464": [
+        "possible_legacy_kannada"
+      ],
+      "466": [
+        "possible_legacy_kannada"
+      ],
+      "468": [
+        "possible_legacy_kannada"
+      ],
+      "470": [
+        "possible_legacy_kannada"
+      ],
+      "472": [
+        "possible_legacy_kannada"
+      ],
+      "474": [
+        "possible_legacy_kannada"
+      ],
+      "476": [
+        "possible_legacy_kannada"
+      ],
+      "478": [
+        "possible_legacy_kannada"
+      ],
+      "480": [
+        "possible_legacy_kannada"
+      ],
+      "482": [
+        "possible_legacy_kannada"
+      ],
+      "484": [
+        "possible_legacy_kannada"
+      ],
+      "486": [
+        "possible_legacy_kannada"
+      ],
+      "488": [
+        "possible_legacy_kannada"
+      ],
+      "490": [
+        "possible_legacy_kannada"
+      ],
+      "492": [
+        "possible_legacy_kannada"
+      ],
+      "494": [
+        "possible_legacy_kannada"
+      ],
+      "496": [
+        "possible_legacy_kannada"
+      ],
+      "498": [
+        "possible_legacy_kannada"
+      ],
+      "500": [
+        "possible_legacy_kannada"
+      ],
+      "502": [
+        "possible_legacy_kannada"
+      ],
+      "504": [
+        "possible_legacy_kannada"
+      ],
+      "506": [
+        "possible_legacy_kannada"
+      ],
+      "508": [
+        "possible_legacy_kannada"
+      ],
+      "510": [
+        "possible_legacy_kannada"
+      ],
+      "512": [
+        "possible_legacy_kannada"
+      ],
+      "514": [
+        "possible_legacy_kannada"
+      ],
+      "516": [
+        "possible_legacy_kannada"
+      ],
+      "518": [
+        "possible_legacy_kannada"
+      ],
+      "520": [
+        "possible_legacy_kannada"
+      ],
+      "522": [
+        "possible_legacy_kannada"
+      ],
+      "524": [
+        "possible_legacy_kannada"
+      ],
+      "526": [
+        "possible_legacy_kannada"
+      ],
+      "528": [
+        "possible_legacy_kannada"
+      ],
+      "530": [
+        "possible_legacy_kannada"
+      ],
+      "532": [
+        "possible_legacy_kannada"
+      ],
+      "534": [
+        "possible_legacy_kannada"
+      ],
+      "536": [
+        "possible_legacy_kannada"
+      ],
+      "538": [
+        "possible_legacy_kannada"
+      ],
+      "540": [
+        "possible_legacy_kannada"
+      ],
+      "542": [
+        "possible_legacy_kannada"
+      ],
+      "544": [
+        "possible_legacy_kannada"
+      ],
+      "546": [
+        "possible_legacy_kannada"
+      ],
+      "548": [
+        "possible_legacy_kannada"
+      ],
+      "550": [
+        "possible_legacy_kannada"
+      ],
+      "552": [
+        "possible_legacy_kannada"
+      ],
+      "554": [
+        "possible_legacy_kannada"
+      ],
+      "556": [
+        "possible_legacy_kannada"
+      ],
+      "558": [
+        "possible_legacy_kannada"
+      ],
+      "560": [
+        "possible_legacy_kannada"
+      ],
+      "562": [
+        "possible_legacy_kannada"
+      ],
+      "564": [
+        "possible_legacy_kannada"
+      ],
+      "566": [
+        "possible_legacy_kannada"
+      ],
+      "568": [
+        "possible_legacy_kannada"
+      ],
+      "570": [
+        "possible_legacy_kannada"
+      ],
+      "572": [
+        "possible_legacy_kannada"
+      ],
+      "574": [
+        "possible_legacy_kannada"
+      ],
+      "576": [
+        "possible_legacy_kannada"
+      ],
+      "578": [
+        "possible_legacy_kannada"
+      ],
+      "580": [
+        "possible_legacy_kannada"
+      ],
+      "582": [
+        "possible_legacy_kannada"
+      ],
+      "584": [
+        "possible_legacy_kannada"
+      ],
+      "586": [
+        "possible_legacy_kannada"
+      ],
+      "588": [
+        "possible_legacy_kannada"
+      ],
+      "590": [
+        "possible_legacy_kannada"
+      ],
+      "592": [
+        "possible_legacy_kannada"
+      ],
+      "594": [
+        "possible_legacy_kannada"
+      ],
+      "596": [
+        "possible_legacy_kannada"
+      ],
+      "598": [
+        "possible_legacy_kannada"
+      ],
+      "600": [
+        "possible_legacy_kannada"
+      ],
+      "602": [
+        "possible_legacy_kannada"
+      ],
+      "604": [
+        "possible_legacy_kannada"
+      ],
+      "606": [
+        "possible_legacy_kannada"
+      ],
+      "608": [
+        "possible_legacy_kannada"
+      ],
+      "610": [
+        "possible_legacy_kannada"
+      ],
+      "612": [
+        "possible_legacy_kannada"
+      ],
+      "614": [
+        "possible_legacy_kannada"
+      ],
+      "616": [
+        "possible_legacy_kannada"
+      ],
+      "618": [
+        "possible_legacy_kannada"
+      ],
+      "620": [
+        "possible_legacy_kannada"
+      ],
+      "622": [
+        "possible_legacy_kannada"
+      ],
+      "624": [
+        "possible_legacy_kannada"
+      ],
+      "626": [
+        "possible_legacy_kannada"
+      ],
+      "628": [
+        "possible_legacy_kannada"
+      ],
+      "630": [
+        "possible_legacy_kannada"
+      ],
+      "632": [
+        "possible_legacy_kannada"
+      ],
+      "634": [
+        "possible_legacy_kannada"
+      ],
+      "636": [
+        "possible_legacy_kannada"
+      ],
+      "638": [
+        "possible_legacy_kannada"
+      ],
+      "640": [
+        "possible_legacy_kannada"
+      ],
+      "642": [
+        "possible_legacy_kannada"
+      ],
+      "644": [
+        "possible_legacy_kannada"
+      ],
+      "646": [
+        "possible_legacy_kannada"
+      ],
+      "648": [
+        "possible_legacy_kannada"
+      ],
+      "650": [
+        "possible_legacy_kannada"
+      ],
+      "652": [
+        "possible_legacy_kannada"
+      ],
+      "654": [
+        "possible_legacy_kannada"
+      ],
+      "656": [
+        "possible_legacy_kannada"
+      ],
+      "658": [
+        "possible_legacy_kannada"
+      ],
+      "660": [
+        "possible_legacy_kannada"
+      ],
+      "662": [
+        "possible_legacy_kannada"
+      ],
+      "664": [
+        "possible_legacy_kannada"
+      ],
+      "666": [
+        "possible_legacy_kannada"
+      ],
+      "668": [
+        "possible_legacy_kannada"
+      ],
+      "670": [
+        "possible_legacy_kannada"
+      ],
+      "672": [
+        "possible_legacy_kannada"
+      ],
+      "674": [
+        "possible_legacy_kannada"
+      ],
+      "676": [
+        "possible_legacy_kannada"
+      ],
+      "678": [
+        "possible_legacy_kannada"
+      ],
+      "680": [
+        "possible_legacy_kannada"
+      ],
+      "682": [
+        "possible_legacy_kannada"
+      ],
+      "684": [
+        "possible_legacy_kannada"
+      ],
+      "686": [
+        "possible_legacy_kannada"
+      ],
+      "688": [
+        "possible_legacy_kannada"
+      ],
+      "690": [
+        "possible_legacy_kannada"
+      ],
+      "692": [
+        "possible_legacy_kannada"
+      ],
+      "694": [
+        "possible_legacy_kannada"
+      ],
+      "696": [
+        "possible_legacy_kannada"
+      ],
+      "698": [
+        "possible_legacy_kannada"
+      ],
+      "700": [
+        "possible_legacy_kannada"
+      ],
+      "702": [
+        "possible_legacy_kannada"
+      ],
+      "704": [
+        "possible_legacy_kannada"
+      ],
+      "706": [
+        "possible_legacy_kannada"
+      ],
+      "708": [
+        "possible_legacy_kannada"
+      ],
+      "710": [
+        "possible_legacy_kannada"
+      ],
+      "712": [
+        "possible_legacy_kannada"
+      ],
+      "714": [
+        "possible_legacy_kannada"
+      ],
+      "716": [
+        "possible_legacy_kannada"
+      ],
+      "718": [
+        "possible_legacy_kannada"
+      ],
+      "720": [
+        "possible_legacy_kannada"
+      ],
+      "722": [
+        "possible_legacy_kannada"
+      ],
+      "724": [
+        "possible_legacy_kannada"
+      ],
+      "726": [
+        "possible_legacy_kannada"
+      ],
+      "728": [
+        "possible_legacy_kannada"
+      ],
+      "730": [
+        "possible_legacy_kannada"
+      ],
+      "732": [
+        "possible_legacy_kannada"
+      ],
+      "734": [
+        "possible_legacy_kannada"
+      ],
+      "736": [
+        "possible_legacy_kannada"
+      ],
+      "738": [
+        "possible_legacy_kannada"
+      ],
+      "740": [
+        "possible_legacy_kannada"
+      ],
+      "742": [
+        "possible_legacy_kannada"
+      ],
+      "744": [
+        "possible_legacy_kannada"
+      ],
+      "746": [
+        "possible_legacy_kannada"
+      ],
+      "748": [
+        "possible_legacy_kannada"
+      ],
+      "750": [
+        "possible_legacy_kannada"
+      ],
+      "752": [
+        "possible_legacy_kannada"
+      ],
+      "754": [
+        "possible_legacy_kannada"
+      ],
+      "756": [
+        "possible_legacy_kannada"
+      ],
+      "758": [
+        "possible_legacy_kannada"
+      ],
+      "760": [
+        "possible_legacy_kannada"
+      ],
+      "762": [
+        "possible_legacy_kannada"
+      ],
+      "764": [
+        "possible_legacy_kannada"
+      ],
+      "766": [
+        "possible_legacy_kannada"
+      ],
+      "768": [
+        "possible_legacy_kannada"
+      ],
+      "770": [
+        "possible_legacy_kannada"
+      ],
+      "772": [
+        "possible_legacy_kannada"
+      ],
+      "774": [
+        "possible_legacy_kannada"
+      ],
+      "776": [
+        "possible_legacy_kannada"
+      ],
+      "778": [
+        "possible_legacy_kannada"
+      ],
+      "780": [
+        "possible_legacy_kannada"
+      ],
+      "782": [
+        "possible_legacy_kannada"
+      ],
+      "784": [
+        "possible_legacy_kannada"
+      ],
+      "786": [
+        "possible_legacy_kannada"
+      ],
+      "788": [
+        "possible_legacy_kannada"
+      ],
+      "790": [
+        "possible_legacy_kannada"
+      ],
+      "792": [
+        "possible_legacy_kannada"
+      ],
+      "794": [
+        "possible_legacy_kannada"
+      ],
+      "796": [
+        "possible_legacy_kannada"
+      ],
+      "798": [
+        "possible_legacy_kannada"
+      ],
+      "799": [
+        "image_only_or_sparse"
+      ]
+    }
+  }
+]

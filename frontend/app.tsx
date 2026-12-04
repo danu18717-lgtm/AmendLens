@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, Compass, Landmark, Languages, Moon, ShieldCheck, Smartphone, Sparkles, Sun } from 'lucide-react'
-import { submitScenario } from './api'
+import { loadKnowledge, submitScenario } from './api'
+import { knowledgeCopy, KnowledgePanel, type KnowledgeCatalog } from './knowledge'
 import { Composer } from './composer'
 import { copy, examples, explorerIds, mobile, navigation, type Language } from './content'
 import { Sheet } from './sheet'
@@ -26,6 +27,9 @@ export function App() {
   const [turns, setTurns] = useState<Turn[]>([])
   const [sheet, setSheet] = useState<SheetKind | null>(null)
   const [fileName, setFileName] = useState('')
+  const [catalog, setCatalog] = useState<KnowledgeCatalog | null>(null)
+  const [knowledgeError, setKnowledgeError] = useState(false)
+  const [knowledgeRequest, setKnowledgeRequest] = useState(0)
   const main = useRef<HTMLElement>(null)
   const field = useRef<HTMLTextAreaElement>(null)
   const thread = useRef<HTMLDivElement>(null)
@@ -33,6 +37,7 @@ export function App() {
   const fileInput = useRef<HTMLInputElement>(null)
   const t = copy[language]
   const m = mobile[language]
+  const registryText = knowledgeCopy[language]
   const pending = turns.at(-1)?.status === 'pending'
   const isStart = route.id === 'home' || route.id === 'scenario'
   const isChat = route.id === 'ask'
@@ -77,6 +82,19 @@ export function App() {
       document.documentElement.style.removeProperty('--visible-height')
     }
   }, [])
+
+  useEffect(() => {
+    const request = new AbortController()
+    loadKnowledge(request.signal).then(setCatalog).catch(() => {
+      if (!request.signal.aborted) setKnowledgeError(true)
+    })
+    return () => request.abort()
+  }, [knowledgeRequest])
+
+  function retryKnowledge() {
+    setKnowledgeError(false)
+    setKnowledgeRequest(request => request + 1)
+  }
 
   async function analyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -170,7 +188,7 @@ export function App() {
                 </section>
                 <button className="list-link evidence-link" type="button" onClick={() => openSheet('evidence')}>
                   <span className="tile-icon"><ShieldCheck size={20} /></span>
-                  <span><strong>{t.evidence}</strong><small>{t.neutrality}</small></span><ChevronRight size={18} className="tile-arrow" />
+                  <span><strong>{t.evidence}</strong><small>{catalog?.documents.length ? `${registryText.count(catalog.documents.length)} · ` : null}{t.neutrality}</small></span><ChevronRight size={18} className="tile-arrow" />
                 </button>
                 <footer>{t.education}</footer>
               </div>
@@ -204,6 +222,7 @@ export function App() {
           {route.id === 'explore' && (
             <section className="page module">
               <h1>{m.explore}</h1><p>{m.exploreIntro}</p>
+              <button className="back-link" type="button" onClick={() => openSheet('evidence')}><ShieldCheck size={18} />{t.evidence}</button>
               <div className="explorer-list">
                 {explorerPages.map(({ id, icon: Icon, ...name }) => (
                   <a className="list-link" key={id} href={`#${id}`}>
@@ -269,7 +288,7 @@ export function App() {
             </div>}
           </>}
           {sheet === 'evidence' && <>
-            <p>{t.evidenceText}</p>
+            <KnowledgePanel language={language} catalog={catalog} error={knowledgeError} retry={retryKnowledge} />
             <div className="evidence-kinds">
               {m.evidenceKinds.map(kind => <details key={kind}>
                 <summary>{kind}<ChevronDown size={17} /></summary>

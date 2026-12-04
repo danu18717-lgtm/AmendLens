@@ -244,3 +244,17 @@ footer { color: var(--muted); font-size: 12px; padding-inline: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
 }
+
+.knowledge-catalog { display: grid; gap: 8px; }
+.knowledge-catalog .knowledge-date { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--accent-ink); }
+.knowledge-catalog time { font-weight: 650; }
+.knowledge-card, .knowledge-sources { border: 1px solid var(--border); border-radius: 10px; padding: 0 10px 8px; }
+.knowledge-card a, .knowledge-sources a, .knowledge-sources summary { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.knowledge-card a { justify-content: space-between; overflow-wrap: anywhere; }
+.knowledge-card p { margin: 0 0 3px; font-size: 13px; }
+.knowledge-card dl { margin-top: 6px; font-size: 12px; }
+.knowledge-card dl div { display: flex; flex-wrap: wrap; gap: 3px 8px; justify-content: space-between; }
+.knowledge-card dt { color: var(--muted); }
+.knowledge-card dd { font-weight: 600; }
+.knowledge-sources summary { font-size: 14px; font-weight: 600; }
+.knowledge-sources a { justify-content: space-between; font-size: 13px; }

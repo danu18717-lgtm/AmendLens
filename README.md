@@ -33,3 +33,18 @@ npm.cmd run build
 ```
 
 [Specification](PROJECT_SPEC.md) · [Architecture](ARCHITECTURE.md) · [Plan](IMPLEMENTATION_PLAN.md) · [Dataset plan](DATASET_PLAN.md) · [Status](DEVELOPMENT_STATUS.md)
+
+## Official corpus and ingestion
+
+Install current backend requirements before running the Windows launcher. In **Official evidence**, inspect the live document catalog and links. Startup populates the database from the pinned, bundled originals. The [edition manifest](data/metadata/constitution.json) and [structure assessment](data/metadata/CONSTITUTION_STRUCTURE.md) document the source and version checks.
+
+From the repository root, with the project Python environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m backend.app.ingest seed
+.\.venv\Scripts\python.exe -m backend.app.ingest report
+.\.venv\Scripts\python.exe -m backend.app.ingest download data/metadata/constitution.json constitution-en "Sixth pocket-size edition"
+.\.venv\Scripts\python.exe -m backend.app.ingest import data/metadata/constitution.json constitution-en "Sixth pocket-size edition" "C:\path\to\official-file.pdf"
+```
+
+Use the import form when you obtained the official file in a browser. The checksum must match the verified manifest. The CLI's --db and --dataset options can point to a separate database and dataset directory when placed before the subcommand. For a new unreviewed document, use a separate manifest entry with pending status. Apply reviewed manifests to newly ingested editions. A duplicate import does not change an existing edition's verification. The public catalog contains only verified editions.

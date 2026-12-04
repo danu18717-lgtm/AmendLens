@@ -7,21 +7,22 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .contracts import HealthResponse, ScenarioRequest, ScenarioResponse
-from .database import initialize, schema_version
+from .contracts import HealthResponse, KnowledgeResponse, ScenarioRequest, ScenarioResponse
+from .database import default_database, initialize, schema_version
+from .knowledge import knowledge_catalog, seed_knowledge
 
 
 def create_app(database_path: Path | None = None) -> FastAPI:
-    path = database_path or Path(
-        os.getenv("AMENDLENS_DB_PATH", str(Path(__file__).resolve().parents[1] / "data" / "amendlens.sqlite3"))
-    )
+    path = database_path if database_path is not None else default_database()
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         initialize(path)
+        if database_path is None:
+            seed_knowledge(path)
         yield
 
-    app = FastAPI(title="AmendLens", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="AmendLens", version="0.2.0", lifespan=lifespan)
     origins = [origin.strip() for origin in os.getenv("AMENDLENS_CORS_ORIGINS", "").split(",") if origin.strip()]
     if origins:
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],
@@ -35,7 +36,12 @@ def create_app(database_path: Path | None = None) -> FastAPI:
 
     @app.get("/api/health")
     def health() -> HealthResponse:
-        return HealthResponse(schema_version=schema_version(path))
+        status = knowledge_catalog(path)["status"]
+        return HealthResponse(schema_version=schema_version(path), knowledge_status=status)
+
+    @app.get("/api/knowledge")
+    def knowledge() -> KnowledgeResponse:
+        return KnowledgeResponse.model_validate(knowledge_catalog(path))
 
     @app.post("/api/scenarios")
     def submit_scenario(request: ScenarioRequest) -> ScenarioResponse:

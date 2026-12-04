@@ -1,12 +1,20 @@
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
 
 SCHEMA = Path(__file__).with_name("schema.sql")
+KNOWLEDGE_SCHEMA = Path(__file__).with_name("knowledge_schema.sql")
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+
+
+def default_database() -> Path:
+    return Path(os.getenv("AMENDLENS_DB_PATH", str(ROOT / "backend" / "data" / "amendlens.sqlite3")))
 
 
 def connect(path: Path) -> sqlite3.Connection:
-    connection = sqlite3.connect(path)
+    connection = sqlite3.connect(path, timeout=20)
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
@@ -14,7 +22,8 @@ def connect(path: Path) -> sqlite3.Connection:
 def initialize(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect(path)) as connection:
-        connection.executescript(SCHEMA.read_text(encoding="utf-8"))
+        statements = [SCHEMA.read_text(encoding="utf-8"), KNOWLEDGE_SCHEMA.read_text(encoding="utf-8")]
+        connection.executescript("BEGIN IMMEDIATE;\n" + "\n".join(statements) + "\nCOMMIT;")
 
 
 def schema_version(path: Path) -> int:

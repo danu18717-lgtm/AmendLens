@@ -1,0 +1,57 @@
+[
+  {
+    "id": "legislative-department",
+    "name": "Legislative Department, Ministry of Law and Justice",
+    "url": "https://www.legislative.gov.in/",
+    "hosts": [
+      "www.legislative.gov.in",
+      "legislative.gov.in"
+    ],
+    "verification": "verified",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "id": "india-code",
+    "name": "India Code",
+    "url": "https://www.indiacode.nic.in/",
+    "hosts": [
+      "www.indiacode.nic.in",
+      "indiacode.nic.in"
+    ],
+    "verification": "verified",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "id": "supreme-court",
+    "name": "Supreme Court of India",
+    "url": "https://www.sci.gov.in/",
+    "hosts": [
+      "www.sci.gov.in",
+      "sci.gov.in"
+    ],
+    "verification": "verified",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "id": "gazette-of-india",
+    "name": "Gazette of India",
+    "url": "https://egazette.gov.in/",
+    "hosts": [
+      "egazette.gov.in",
+      "www.egazette.gov.in"
+    ],
+    "verification": "verified",
+    "checked_on": "2026-12-04"
+  },
+  {
+    "id": "nalsa",
+    "name": "National Legal Services Authority",
+    "url": "https://nalsa.gov.in/",
+    "hosts": [
+      "nalsa.gov.in",
+      "www.nalsa.gov.in"
+    ],
+    "verification": "verified",
+    "checked_on": "2026-12-04"
+  }
+]

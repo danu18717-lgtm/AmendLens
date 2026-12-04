@@ -1,8 +1,10 @@
+from datetime import date
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 Language = Literal["en", "kn"]
+KnowledgeStatus = Literal["not_configured", "official_documents_available"]
 
 
 class ScenarioRequest(BaseModel):
@@ -22,4 +24,39 @@ class ScenarioResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
     schema_version: int
-    knowledge_status: Literal["not_configured"] = "not_configured"
+    knowledge_status: KnowledgeStatus = "not_configured"
+
+
+class OfficialSource(BaseModel):
+    id: str
+    name: str
+    url: str
+    checked_on: date | None
+
+
+class OfficialDocument(BaseModel):
+    id: int
+    document_key: str
+    source_id: str
+    title: str
+    publisher: str
+    official_url: str
+    version: str
+    edition_as_of: date | None
+    publication_date: date | None
+    publication_year: int | None
+    retrieved_at: date
+    sha256: str
+    languages: list[str]
+    amendments_through: int | None
+    verified_on: date | None
+    page_count: int
+    review_page_count: int
+
+
+class KnowledgeResponse(BaseModel):
+    status: KnowledgeStatus
+    analysis_available: Literal[False]
+    last_verified_update: date | None
+    sources: list[OfficialSource]
+    documents: list[OfficialDocument]

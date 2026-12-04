@@ -1,4 +1,5 @@
 import type { Language } from './content'
+import type { KnowledgeCatalog } from './knowledge'
 
 const apiBase = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
 
@@ -15,4 +16,10 @@ export async function submitScenario(text: string, language: Language): Promise<
       result.language !== language || !Array.isArray(result.evidence) || result.evidence.length !== 0) {
     throw new Error('Unexpected scenario response')
   }
+}
+
+export async function loadKnowledge(signal: AbortSignal): Promise<KnowledgeCatalog> {
+  const response = await fetch(`${apiBase}/api/knowledge`, { signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]) })
+  if (!response.ok) throw new Error('Knowledge registry request failed')
+  return response.json()
 }

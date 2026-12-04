@@ -11,3 +11,11 @@ Seed coverage incrementally across fundamental rights, education, labour, proper
 ## ML and evaluation data
 
 Maintain scenario ID, text, en/kn language, labels, provenance, review status and scenario group. Keep paraphrases and translations together across splits. Validate labels, deduplicate and audit class and language balance. Keep synthetic examples separate from legal evidence. Measure precision, recall, micro and macro F1, per-class results, Hamming loss and latency, including language breakdowns. Measure Recall@K, Precision@K, MRR, evidence coverage, citation correctness and latency against keyword and semantic baselines. Use independently reviewed direct questions, scenarios and adversarial inputs.
+
+## Phase 2 corpus snapshot
+
+The [registry](data/metadata/sources.json) verifies official endpoints for the Legislative Department, India Code, Supreme Court of India, Gazette of India and NALSA. A verified organization may have zero ingested files. The [edition manifest](data/metadata/constitution.json) pins the two Constitution PDFs by SHA-256 and records their title-page edition dates, publication years, source URLs, retrieval and verification dates, and scope. Unknown publication days remain null. The [constitution structure assessment](data/metadata/CONSTITUTION_STRUCTURE.md) records the currency check and layout observations.
+
+Store original files under data/raw by document category. The pipeline records physical PDF pages, original extraction-order text and positioned text spans in SQLite, with page-specific quality flags. Scans and legacy glyph layers enter review. The machine-readable quality output and [quality report](data/metadata/EXTRACTION_QUALITY.md) are versioned in data/metadata. Data-derived SQLite files can be rebuilt and are excluded from Git.
+
+Manual import and direct download share one manifest-based ingestion path. Review the official URL, edition and publisher, then pin the exact file digest before marking it verified. Use a distinct version and supersedes_version for a revised edition. Do not reuse the same edition label for changed bytes. Pending editions stay outside the public catalog. Archive PDFs and public metadata separately from later training and evaluation material.
