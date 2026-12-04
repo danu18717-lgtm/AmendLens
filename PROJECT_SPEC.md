@@ -10,6 +10,6 @@ AmendLens is a portrait-first application with a 390 × 844 px reference and sup
 
 Phase 1 delivers bilingual scenario intake, a session-only conversation view of submitted messages and actual service status, accessible bottom navigation, evidence sheets and a typed API backed by an empty legal schema. The mobile composer supports local document selection without uploading files. Real contextual follow-ups, voice, document analysis and official evidence require later phases. Legal output requires verified evidence, retrieval and validation in later phases. See [implementation plan](IMPLEMENTATION_PLAN.md) and [dataset plan](DATASET_PLAN.md).
 
-## Phase 3.1 citizen knowledge directory
+## Phase 3.2 citizen knowledge directory
 
 Explore organizes constitutional materials, Indian legal sources, and learning resources. Mobile navigation is a five-destination floating capsule. Amendment Act identity, original Act documents, and reviewed constitutional mappings have separate source records. The app keeps saved references on the current device.

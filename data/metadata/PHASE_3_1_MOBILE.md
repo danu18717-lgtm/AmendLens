@@ -1,4 +1,4 @@
-# Phase 3.1 mobile directory and Act sources
+# Phase 3.2 mobile directory and Act sources
 
 ## Act identities and documents
 

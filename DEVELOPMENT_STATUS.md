@@ -63,10 +63,36 @@ The index now has 57 visually reviewed links across 49 footnotes and 21 public a
 
 Verification passed for 11 extraction and ingestion pytest cases and direct reviewer route checks. ESLint and TypeScript passed. A Vite production build passed with a temporary preserveSymlinks override required by the restricted workspace. Chrome verified dashboard rendering and note inspection against actual responses captured from the Python handlers. The full ASGI suite and real localhost connection could not be verified in the managed sandbox because local socket operations were restricted. Phase 4 has not started.
 
-## Phase 3.1 · Mobile knowledge directory
+## Phase 3.2 · Mobile knowledge directory
 
 The mobile redesign adds compact constitutional, Indian law and learning sections, floating capsule navigation and local bookmarks. The Act directory contains 106 verified enacted identities and 13 original source references. The index has 63 verified links across 52 footnotes and 23 amendment numbers. The original unresolved classification remains at 32.
 
 The original Act viewer and reviewed footnote sections preserve official source references. Unavailable law, judgment and historical corpora remain labelled. Phase 4 has not started. See the [mobile directory report](data/metadata/PHASE_3_1_MOBILE.md).
 
 Verification passed for 14 targeted Python tests, ESLint, TypeScript and the production bundle. Vite used the same temporary preserveSymlinks override needed by the managed workspace. Chrome tested 320 × 568, 360 × 800, 390 × 844, 412 × 915 and 430 × 932 with recorded responses from the actual backend handlers. The full live HTTP suite and remote PDF display remain unverified because the sandbox restricts sockets and network access. Browser captures are in screenshots/phase-3.1-mobile.
+
+### Final verification and desktop synchronization
+
+The application implementation is commit `41c9ec7`, with Phase 3.1 commit `b2995e1` and Phase 3.0 commit `0a7a591` in its ancestry. The documentation closeout follows as a separate commit. The incremental bundle verified against the desktop repository. The desktop `main` remains at `0a7a591` because the managed session denied writes. All 76 tracked files matched the index and there were no staged changes.
+
+| Database measure | Desktop before synchronization | Phase 3.2 index |
+| --- | ---: | ---: |
+| Article records | 502 | 502 |
+| Detected footnotes | 704 | 704 |
+| Explicit references | 480 | 480 |
+| Amendment numbers in explicit references | 101 | 101 |
+| Amendments with reviewed provision links | 11 | 23 |
+| Verified provision links | 24 | 63 |
+| Reviewed footnotes | 21 | 52 |
+| Unresolved footnotes under the extraction classification | 40 | 32 |
+
+The Phase 3.2 directory returned 106 verified enacted identities and 13 original Act references, including the 100th Act in the local official archive. The remaining 93 references are pending collection. The public directory distinguishes enacted identities, linked original Acts, and reviewed constitutional relationships. Candidates and unresolved relationships remain in the reviewer workflow. The review audit table exists in Phase 3.2 and contained zero local decisions in the verification database. Automated promotion and batch approval remain disabled pending independent validation.
+
+- SQLite integrity and foreign key checks passed on both repository databases. Both archived Constitution PDFs matched their registered SHA-256 digests. A SQLite backup of the desktop database upgraded via the actual startup initialization, ingestion and indexing steps to 63 links across 52 footnotes and 23 amendments, with both PDFs recognized as duplicates. Integrity and foreign keys passed again.
+- All 38 backend pytest cases passed with one Starlette dependency deprecation warning. The ASGI tests ran in process with a temporary event-loop adapter for the sandbox's socket restriction. They exercised the administrative review and audit flow using test data.
+- ESLint and TypeScript passed. The plain Vite production build encountered a managed-filesystem realpath permission error. The production build passed using a temporary preserveSymlinks configuration. There is no standalone frontend test command.
+- Chrome passed the browser smoke checks at all five requested portrait sizes with captured responses from the Phase 3.2 backend handlers. Checks covered the five-tab pill, all Explore categories, global search, Act directory and detail, footnote evidence, Rights, Duties, Directive Principles, Articles, Schedules, Preamble, timeline, bookmark persistence, Kannada, dark theme and scenario submission.
+- The browser loaded the running desktop timeline and received live responses through Vite for health and constitution statistics. They returned schema 3 and the older 24-link index. A fresh desktop launch, Phase 3.2 live HTTP, browser administration and embedded remote PDF rendering remain unverified in this session.
+- The official consolidated PDF and its Appendix I reference, the 106th Act Gazette PDF and the 48th Act PDF in the Bombay High Court archive were checked. The live remote reachability of every Act URL was not verified.
+
+Independent mapping validation, schedule table extraction and Kannada Unicode extraction remain pending. English is the searchable legal text and the official Kannada edition is available as a PDF. Phase 4 has not started.
