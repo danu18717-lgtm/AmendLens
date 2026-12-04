@@ -50,3 +50,40 @@ export const copy = {
     voiceNotice: 'ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ. ಈಗ ನಿಮ್ಮ ಸನ್ನಿವೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ.', uploadNotice: 'ದಾಖಲೆ ಸಂಸ್ಕರಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ. ಸದ್ಯಕ್ಕೆ ಟೈಪ್ ಮಾಡಿದ ಸನ್ನಿವೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.',
   },
 }
+
+export const explorerIds = ['articles', 'amendments', 'timeline', 'laws', 'judgments', 'documents'] as const
+
+export const mobile = {
+  en: {
+    explore: 'Explore', ask: 'Ask AI', back: 'Back', close: 'Close',
+    preview: 'Mobile preview', exitPreview: 'Exit mobile preview',
+    heroFirst: 'Understand your situation.', heroSecond: 'Discover your constitutional rights.',
+    heroIntro: 'Start with your own words. Explore the Indian Constitution and its amendments.',
+    askIntro: 'Describe a situation or ask a question about the Constitution.',
+    question: 'Your message', messagePlaceholder: 'Ask about your situation…',
+    you: 'You', service: 'AmendLens status', nextMessage: 'Send message',
+    scope: 'Each message is submitted separately in this phase. Contextual follow-up is planned.',
+    history: 'Submitted messages stay in this tab. Saved history is planned.',
+    privacy: 'Conversation stays in this tab. Scenario text is sent for each submission.',
+    browse: 'Browse constitutional resources', exploreIntro: 'Find constitutional provisions, amendments, laws and judgments.',
+    choose: 'Choose a document', selected: 'Selected on this device', clear: 'Clear selection',
+    localFile: 'Select a PDF, DOCX or photo on this device. Uploads and document analysis are planned.',
+    evidenceKinds: ['Constitutional articles', 'Amendment history', 'Applicable laws', 'Relevant judgments', 'Practical guidance', 'Official citations'],
+  },
+  kn: {
+    explore: 'ಅನ್ವೇಷಿಸಿ', ask: 'AI ಕೇಳಿ', back: 'ಹಿಂದಕ್ಕೆ', close: 'ಮುಚ್ಚಿ',
+    preview: 'ಮೊಬೈಲ್ ಮುನ್ನೋಟ', exitPreview: 'ಮುನ್ನೋಟ ಮುಚ್ಚಿ',
+    heroFirst: 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.', heroSecond: 'ನಿಮ್ಮ ಸಂವಿಧಾನಿಕ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ.',
+    heroIntro: 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಆರಂಭಿಸಿ. ಭಾರತದ ಸಂವಿಧಾನ ಮತ್ತು ಅದರ ತಿದ್ದುಪಡಿಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.',
+    askIntro: 'ಒಂದು ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ ಅಥವಾ ಸಂವಿಧಾನದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಕೇಳಿ.',
+    question: 'ನಿಮ್ಮ ಸಂದೇಶ', messagePlaceholder: 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯ ಬಗ್ಗೆ ಕೇಳಿ…',
+    you: 'ನೀವು', service: 'AmendLens ಸ್ಥಿತಿ', nextMessage: 'ಸಂದೇಶ ಕಳುಹಿಸಿ',
+    scope: 'ಈ ಹಂತದಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಸಂದೇಶವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಸಲ್ಲಿಸಲಾಗುತ್ತದೆ. ಸಂದರ್ಭಾಧಾರಿತ ಮುಂದುವರಿಕೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ.',
+    history: 'ಸಲ್ಲಿಸಿದ ಸಂದೇಶಗಳು ಈ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಉಳಿಸಿದ ಇತಿಹಾಸ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ.',
+    privacy: 'ಸಂಭಾಷಣೆ ಈ ಟ್ಯಾಬ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ. ಪ್ರತಿ ಸಲ್ಲಿಕೆಯಲ್ಲೂ ಸನ್ನಿವೇಶದ ಪಠ್ಯವನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ.',
+    browse: 'ಸಂವಿಧಾನಿಕ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಅನ್ವೇಷಿಸಿ', exploreIntro: 'ಸಂವಿಧಾನದ ನಿಬಂಧನೆಗಳು, ತಿದ್ದುಪಡಿಗಳು, ಕಾನೂನುಗಳು ಮತ್ತು ತೀರ್ಪುಗಳನ್ನು ಹುಡುಕಿ.',
+    choose: 'ದಾಖಲೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ', selected: 'ಈ ಸಾಧನದಲ್ಲಿ ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ', clear: 'ಆಯ್ಕೆ ತೆರವುಗೊಳಿಸಿ',
+    localFile: 'ಈ ಸಾಧನದಲ್ಲಿ PDF, DOCX ಅಥವಾ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ. ಅಪ್‌ಲೋಡ್ ಮತ್ತು ದಾಖಲೆ ವಿಶ್ಲೇಷಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿವೆ.',
+    evidenceKinds: ['ಸಂವಿಧಾನದ ಅನುಚ್ಛೇದಗಳು', 'ತಿದ್ದುಪಡಿ ಇತಿಹಾಸ', 'ಅನ್ವಯಿಸುವ ಕಾನೂನುಗಳು', 'ಸಂಬಂಧಿತ ತೀರ್ಪುಗಳು', 'ಪ್ರಾಯೋಗಿಕ ಮಾರ್ಗದರ್ಶನ', 'ಅಧಿಕೃತ ಉಲ್ಲೇಖಗಳು'],
+  },
+}

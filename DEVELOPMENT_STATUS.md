@@ -20,3 +20,18 @@ Phase 1 is implemented and checked. The workspace began empty. The development m
 Official ingestion, extraction and verification, ML and retrieval, generated legal guidance, explorer data, conversation history, administration, document processing and voice are later-phase work. No legal citations or analysis are returned at this checkpoint. See the README for local setup and demonstration.
 
 The next step is Phase 2, beginning with verification and registration of official Constitution editions and a reviewable ingestion workflow. Phase 2 requires user approval.
+
+### Windows startup verification
+
+Directly opening index.html produced an empty React root in Edge. The file URL resolved the Vite entry point to file:///C:/frontend/main.tsx, and Edge blocked the module request from origin null. The HTML now shows startup guidance until React mounts. START_AMENDLENS.bat starts both services and checks the API directly and through Vite before opening localhost. A favicon removes the separate missing-resource console error.
+
+The launcher passed a cold start and a repeat run. Edge confirmed a clean console on localhost, all 11 navigation destinations, both language submissions, the evidence panel, feature notices, persisted theme and 360 px layout. Lint, TypeScript, production build and 9 backend tests passed. The existing Starlette test client dependency warning remains.
+
+
+### Phase 1 mobile-first redesign
+
+The current frontend uses five bottom navigation destinations, a grouped Explore index, an inline conversation with a viewport-aware composer, native evidence and attachment sheets, and local English and Kannada typography and theme preferences. Desktop includes an optional 390 × 844 preview. The starter and file-open instructions still apply. The API contract and database schema are unchanged.
+
+Voice recognition, upload and parsing, contextual follow-ups, saved conversation history and real evidence require later phases. The evidence sheet shows the status of each category and the document picker keeps only a filename while open. The Vite build supports relative assets and a configurable API origin for future Capacitor integration. Phase 2 and APK packaging have not started.
+
+Verification passed in Edge at 320 × 568, 360 × 800, 390 × 844, 412 × 915 and 430 × 932. Checks covered 44 px touch targets, navigation and sheet controls, scrolling, width containment, bundled Kannada rendering, theme persistence, local selection, live submissions in both languages and reduced-height composer visibility. Extra checks covered the 390 × 844 desktop frame, a 480 px viewport, a separately hosted FastAPI endpoint using VITE_API_URL and CORS, visible loading, transport errors, draft restoration, retry and dialog keyboard focus. Lint, TypeScript, production build and all 9 backend tests passed. Browser emulation was used for phone dimensions and resizing. Physical-device iOS and Android keyboards and WebViews await testing. Screenshots are in screenshots/mobile-first.

@@ -2,7 +2,11 @@
 
 ## Phase 1
 
-The Vite React client sends ephemeral scenario text to FastAPI. The endpoint validates input and returns a typed unavailable status with no evidence. The client shows the actual status and leaves the input editable. SQLite stores schema metadata and reserved legal records. It has no scenario table. Theme and language preferences are local to the browser.
+The React client presents five hash-based destinations in a portrait-first shell. The header, scrollable content and bottom navigation occupy separate grid rows. The conversation uses a scrollable message area and a separate composer row. Safe-area padding and resize handling through VisualViewport help keep controls visible when a software keyboard reduces the viewport. Native dialog sheets provide evidence status and local attachment selection. Only the selected filename is kept during that sheet session. Kannada fonts are bundled with the frontend.
+
+FastAPI receives the current message and language over the existing scenario endpoint. Each message is independent. The client displays submitted text and the actual available service status in memory for the current tab. The endpoint validates input and returns an unavailable status with no evidence. SQLite stores schema metadata and reserved legal records. It has no scenario table. Only theme and language preferences use browser storage.
+
+For future Capacitor integration, Vite builds relative asset URLs into the dist directory, the app uses hash routes, and the backend remains a separate HTTP service. Supply an absolute API origin as VITE_API_URL at build time for a packaged client. Configure AMENDLENS_CORS_ORIGINS for the actual client origin and serve the API over HTTPS. No native shell or APK is included at this stage.
 
 ### API
 

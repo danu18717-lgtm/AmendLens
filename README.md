@@ -15,6 +15,10 @@ py -3 -m venv .venv
 
 In a second terminal run `npm.cmd run dev` and open http://localhost:5173. The backend API reference is at http://localhost:8000/docs. See [.env.example](.env.example) for optional process variables. Keep the development server local.
 
+After installing the dependencies, double-click [START_AMENDLENS.bat](START_AMENDLENS.bat) from File Explorer. It starts Vite and FastAPI in separate windows, waits for the API to respond through Vite, and opens http://localhost:5173/ in the default browser. Keep both server windows open while using the app.
+
+Open the localhost URL for development. Opening index.html as a file shows startup instructions because the browser needs Vite to serve and transform the React and TypeScript modules.
+
 ## Demonstrate
 
 Choose a suggested scenario, edit it and submit. The interface reports the backend's knowledge status without generating legal guidance. Switch the UI to ಕನ್ನಡ, try the dark theme and open an explorer to see its rollout status. Scenario text is kept in memory for the current view and is excluded from the database.

@@ -1,7 +1,9 @@
 import type { Language } from './content'
 
+const apiBase = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
+
 export async function submitScenario(text: string, language: Language): Promise<void> {
-  const response = await fetch(`${import.meta.env.VITE_API_URL ?? ''}/api/scenarios`, {
+  const response = await fetch(`${apiBase}/api/scenarios`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text, language }),

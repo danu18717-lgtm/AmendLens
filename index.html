@@ -2,12 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#142521" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#13283f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313283f'/%3E%3Cpath d='M7 13l9-5 9 5H7zm3 3v6m6-6v6m6-6v6M7 25h18' fill='none' stroke='%23e5cc93' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <title>AmendLens · Constitutional Amendment Explorer</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="font: 1rem/1.55 system-ui, sans-serif; max-width: 38rem; margin: 12vh auto; padding: 1rem; color: #22302b;">
+        <h1>Open AmendLens through its development server</h1>
+        <p>On Windows, run <strong>START_AMENDLENS.bat</strong> from the project folder. Once both servers are running, open <a href="http://localhost:5173/">AmendLens on localhost</a>.</p>
+      </main>
+    </div>
     <script type="module" src="/frontend/main.tsx"></script>
   </body>
 </html>
