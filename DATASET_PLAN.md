@@ -41,3 +41,20 @@ The proposed classifier taxonomy is in `legal_domains.json`. Stable IDs 0–13 a
 Legal references are curated in `data/metadata/legal-catalog.json`. A checked official URL is an official reference. A verified archival edition also requires original bytes, a pinned SHA-256, a retrieval date and review provenance. A verified provision additionally requires a manually reviewed text span and page bounds. Enactment, commencement and lifecycle assessments are recorded separately.
 
 To collect a PDF when direct downloads are unavailable, open its official catalogue entry, download the source PDF, compare it with the official index entry, and prepare a reviewed edition manifest using the existing ingestion format. Import it using the existing CLI. Link the reviewed archive to the legal catalogue using the command documented in README.md. The same workflow preserves original bytes for amendment and judgment collection. Act wording and judgment holdings are left to the official source until local extraction has been reviewed.
+
+### Reviewed statutory section indexing
+
+Archive an independently verified PDF via the existing import command, then link its edition to the catalogue. Open the PDF beside the extractor's stored `document_pages.text` and review the exact section boundaries, including any footnotes within the selected span. Record the archive SHA-256, review date and a provisions array. Each provision uses `reference`, optional `parent_reference` and `heading`, one-based `first_page` and `last_page`, and zero-based Python character offsets `start_offset` and `end_offset`. The end offset is exclusive and is relative to the last page. List parents before children.
+
+Run `python -m backend.app.ingest index-legal-sections <instrument-id> <edition> <review-manifest.json>`. The indexer requires a verified linked edition and checks the original file against its registered hash. It slices the preserved page text, rejects extraction-flagged pages, retains page references and commits the reviewed batch transactionally. Multi-page text is joined with a newline. Compare each slice against the visible official PDF before signing off. To correct a published span, use a reviewed edition or a deliberate review migration.
+
+### Acquisition queue
+
+The following exact official endpoints were found through indexed India Code material. Direct local acquisition remains pending. Use the archive import process once the original bytes can be obtained and independently verified.
+
+- [Consumer Protection Act PDF](https://www.indiacode.nic.in/bitstream/123456789/15256/1/eng201935.pdf)
+- [Legal Services Authorities Act PDF](https://www.indiacode.nic.in/bitstream/123456789/19731/1/book_for_upload.pdf)
+- [Bharatiya Nyaya Sanhita PDF](https://www.indiacode.nic.in/bitstream/123456789/20062/1/a202345.pdf)
+- [Motor Vehicles Act PDF](https://www.indiacode.nic.in/bitstream/123456789/1798/1/eng.pdf)
+- [Right to Information Act PDF](https://www.indiacode.nic.in/bitstream/123456789/2065/1/aA2005-22.pdf)
+- [Right of Children to Free and Compulsory Education Act PDF](https://www.indiacode.nic.in/bitstream/123456789/19958/1/rte2009_eng.pdf)

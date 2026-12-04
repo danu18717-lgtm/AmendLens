@@ -40,5 +40,65 @@
     "source_id": "nalsa",
     "official_url": "https://nalsa.gov.in/faqs/",
     "verified_on": "2026-12-04"
+  },
+  {
+    "id": "bharatiya-nyaya-sanhita-2023",
+    "kind": "act",
+    "title": "The Bharatiya Nyaya Sanhita, 2023",
+    "domain_id": 1,
+    "jurisdiction": "India",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/20062?col=123456789%2F1362&view_type=search",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "information-technology-act-2000",
+    "kind": "act",
+    "title": "The Information Technology Act, 2000",
+    "domain_id": 7,
+    "jurisdiction": "India",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999?locale=en",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "right-to-education-act-2009",
+    "kind": "act",
+    "title": "The Right of Children to Free and Compulsory Education Act, 2009",
+    "domain_id": 8,
+    "jurisdiction": "India",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/2086?view_type=browse",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "environment-protection-act-1986",
+    "kind": "act",
+    "title": "The Environment (Protection) Act, 1986",
+    "domain_id": 9,
+    "jurisdiction": "India",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1876?view_type=browse",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "motor-vehicles-act-1988",
+    "kind": "act",
+    "title": "The Motor Vehicles Act, 1988",
+    "domain_id": 11,
+    "jurisdiction": "India",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1798?col=123456789%2F1362&view_type=search",
+    "verified_on": "2026-12-04"
+  },
+  {
+    "id": "right-to-information-act-2005",
+    "kind": "act",
+    "title": "The Right to Information Act, 2005",
+    "domain_id": 12,
+    "jurisdiction": "India",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/17520?col=123456789%2F2510&view_type=search",
+    "verified_on": "2026-12-04"
   }
 ]

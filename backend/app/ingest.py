@@ -7,6 +7,7 @@ import httpx
 import pymupdf
 
 from .database import DATA, default_database, initialize
+from .legal_sections import index_reviewed_provisions
 from .legal_catalogue import link_verified_edition, seed_legal_catalogue
 from .knowledge import download_pdf, ingest_pdf, load_registry, quality_report, read_specs, seed_knowledge
 
@@ -29,6 +30,10 @@ def main() -> None:
         action.add_argument("version")
         if command == "import":
             action.add_argument("pdf", type=Path)
+    index = commands.add_parser("index-legal-sections", help="Index reviewed slices of a verified legal PDF")
+    index.add_argument("instrument_id")
+    index.add_argument("version")
+    index.add_argument("manifest", type=Path)
     args = parser.parse_args()
     try:
         initialize(args.db)
@@ -40,6 +45,8 @@ def main() -> None:
             seed_legal_catalogue(args.db)
             link_verified_edition(args.db, args.instrument_id, args.document_key, args.version)
             result = "linked"
+        elif args.command == "index-legal-sections":
+            result = index_reviewed_provisions(args.db, args.dataset, args.instrument_id, args.version, args.manifest)
         else:
             spec = next((item for item in read_specs(args.manifest)
                          if item.document_key == args.document_key and item.version == args.version), None)
