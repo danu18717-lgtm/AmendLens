@@ -1,0 +1,244 @@
+{
+  "version": "0.1.0",
+  "status": "proposed",
+  "label_ids": "Zero-based, append-only numeric IDs. Never recycle or reorder IDs.",
+  "overlap_rule": "Apply each label only when its inclusion criteria independently fit. Suggested overlaps are non-exhaustive and never automatically added. Label the underlying issue and a distinct remedy, right, procedure or access issue where present. Leave unsupported labels unset.",
+  "domains": [
+    {
+      "id": 0,
+      "key": "constitutional_rights",
+      "name": "Constitutional and Fundamental Rights",
+      "definition": "Constitutional structure, powers and protected rights.",
+      "inclusion_criteria": [
+        "Equality, liberty, constitutional duties, writs and constitutional interpretation."
+      ],
+      "exclusion_criteria": [
+        "Routine disputes without a constitutional issue."
+      ],
+      "overlapping_domains": [
+        "administrative_law",
+        "criminal_law",
+        "education_law"
+      ]
+    },
+    {
+      "id": 1,
+      "key": "criminal_law",
+      "name": "Criminal Law",
+      "definition": "Offences, criminal procedure and criminal evidence.",
+      "inclusion_criteria": [
+        "Complaints, investigation, bail, trials and sentencing."
+      ],
+      "exclusion_criteria": [
+        "Pure civil disputes without an alleged offence."
+      ],
+      "overlapping_domains": [
+        "cybercrime_privacy",
+        "legal_aid"
+      ]
+    },
+    {
+      "id": 2,
+      "key": "civil_law",
+      "name": "Civil Law",
+      "definition": "General private-law obligations and civil procedure.",
+      "inclusion_criteria": [
+        "Contracts, torts, injunctions, civil suits and execution."
+      ],
+      "exclusion_criteria": [
+        "Specialized disputes without a separate general civil issue."
+      ],
+      "overlapping_domains": [
+        "consumer_protection",
+        "property_land",
+        "family_marriage"
+      ]
+    },
+    {
+      "id": 3,
+      "key": "consumer_protection",
+      "name": "Consumer Protection",
+      "definition": "Consumer transactions, product and service complaints.",
+      "inclusion_criteria": [
+        "Defective goods, deficient services, unfair practices and consumer fora."
+      ],
+      "exclusion_criteria": [
+        "Commercial or private disputes without a consumer issue."
+      ],
+      "overlapping_domains": [
+        "banking_finance",
+        "cybercrime_privacy",
+        "civil_law"
+      ]
+    },
+    {
+      "id": 4,
+      "key": "employment_labour",
+      "name": "Employment and Labour Law",
+      "definition": "Employment relationships, workplace rights and labour regulation.",
+      "inclusion_criteria": [
+        "Wages, dismissal, workplace safety, benefits and industrial relations."
+      ],
+      "exclusion_criteria": [
+        "Public service issues involving only administrative procedure."
+      ],
+      "overlapping_domains": [
+        "administrative_law",
+        "constitutional_rights"
+      ]
+    },
+    {
+      "id": 5,
+      "key": "family_marriage",
+      "name": "Family and Marriage Law",
+      "definition": "Family status and legal obligations among family members.",
+      "inclusion_criteria": [
+        "Marriage, divorce, maintenance, custody, adoption and personal-law succession."
+      ],
+      "exclusion_criteria": [
+        "Unrelated title or commercial disputes."
+      ],
+      "overlapping_domains": [
+        "property_land",
+        "criminal_law",
+        "civil_law"
+      ]
+    },
+    {
+      "id": 6,
+      "key": "property_land",
+      "name": "Property and Land Law",
+      "definition": "Real property interests, land administration and transfers.",
+      "inclusion_criteria": [
+        "Title, tenancy, acquisition, registration and possession."
+      ],
+      "exclusion_criteria": [
+        "Personal property disputes without a land issue."
+      ],
+      "overlapping_domains": [
+        "family_marriage",
+        "environmental_law",
+        "administrative_law"
+      ]
+    },
+    {
+      "id": 7,
+      "key": "cybercrime_privacy",
+      "name": "Cybercrime and Digital Privacy",
+      "definition": "Digital offences, electronic activity and personal-data protection.",
+      "inclusion_criteria": [
+        "Unauthorized access, online fraud, digital harassment and data processing."
+      ],
+      "exclusion_criteria": [
+        "Offline disputes where digital material is merely evidence."
+      ],
+      "overlapping_domains": [
+        "criminal_law",
+        "banking_finance",
+        "consumer_protection"
+      ]
+    },
+    {
+      "id": 8,
+      "key": "education_law",
+      "name": "Education Law",
+      "definition": "Education rights, participation and institutional regulation.",
+      "inclusion_criteria": [
+        "Access, admissions, school obligations and educational regulators."
+      ],
+      "exclusion_criteria": [
+        "Workplace issues at schools without an education-law issue."
+      ],
+      "overlapping_domains": [
+        "constitutional_rights",
+        "administrative_law",
+        "employment_labour"
+      ]
+    },
+    {
+      "id": 9,
+      "key": "environmental_law",
+      "name": "Environmental Law",
+      "definition": "Environmental protection and natural-resource regulation.",
+      "inclusion_criteria": [
+        "Pollution, clearances, forests, wildlife and environmental proceedings."
+      ],
+      "exclusion_criteria": [
+        "Land disputes without an environmental issue."
+      ],
+      "overlapping_domains": [
+        "property_land",
+        "administrative_law",
+        "constitutional_rights"
+      ]
+    },
+    {
+      "id": 10,
+      "key": "banking_finance",
+      "name": "Banking and Financial Law",
+      "definition": "Banking, payments, lending and financial-sector regulation.",
+      "inclusion_criteria": [
+        "Deposits, digital payments, loans, recovery and financial complaints."
+      ],
+      "exclusion_criteria": [
+        "Contracts without a financial-sector issue."
+      ],
+      "overlapping_domains": [
+        "consumer_protection",
+        "cybercrime_privacy",
+        "civil_law"
+      ]
+    },
+    {
+      "id": 11,
+      "key": "motor_vehicles_traffic",
+      "name": "Motor Vehicles and Traffic Law",
+      "definition": "Road use, motor vehicle regulation and accident compensation.",
+      "inclusion_criteria": [
+        "Licensing, registration, traffic enforcement and motor accident claims."
+      ],
+      "exclusion_criteria": [
+        "Transport disputes without a road or motor vehicle issue."
+      ],
+      "overlapping_domains": [
+        "criminal_law",
+        "civil_law",
+        "consumer_protection"
+      ]
+    },
+    {
+      "id": 12,
+      "key": "administrative_law",
+      "name": "Government Services and Administrative Law",
+      "definition": "Public administration, agency procedure and government services.",
+      "inclusion_criteria": [
+        "Licences, government benefits, public service decisions and administrative review."
+      ],
+      "exclusion_criteria": [
+        "Private decisions without an exercise of public authority."
+      ],
+      "overlapping_domains": [
+        "constitutional_rights",
+        "employment_labour",
+        "education_law"
+      ]
+    },
+    {
+      "id": 13,
+      "key": "legal_aid",
+      "name": "Legal Aid and Access to Justice",
+      "definition": "Access to legal assistance and justice services.",
+      "inclusion_criteria": [
+        "Legal service eligibility, assistance, Lok Adalats and access barriers."
+      ],
+      "exclusion_criteria": [
+        "Substantive disputes with no legal assistance or access issue."
+      ],
+      "overlapping_domains": [
+        "criminal_law",
+        "civil_law",
+        "family_marriage"
+      ]
+    }
+  ]
+}
