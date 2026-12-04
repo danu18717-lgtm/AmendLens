@@ -1,0 +1,196 @@
+{
+  "sha256": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+  "review_scope": "Visual comparison of selected rendered pages against extraction. See CONSTITUTION_MAPPING.md.",
+  "articles": [
+    "19",
+    "21",
+    "21A",
+    "31",
+    "243D",
+    "243T",
+    "300A",
+    "330A",
+    "332A",
+    "334A",
+    "368"
+  ],
+  "mappings": [
+    {
+      "page": 40,
+      "marker": "2",
+      "amendment": 97,
+      "targets": [
+        "19(1)(c)"
+      ]
+    },
+    {
+      "page": 41,
+      "marker": "1",
+      "amendment": 44,
+      "targets": [
+        "19(1)"
+      ],
+      "anchor": "19(1)(e)"
+    },
+    {
+      "page": 41,
+      "marker": "2",
+      "amendment": 44,
+      "targets": [
+        "19(1)(f)"
+      ],
+      "ibid_marker": "1"
+    },
+    {
+      "page": 41,
+      "marker": "3",
+      "amendment": 1,
+      "targets": [
+        "19(2)"
+      ]
+    },
+    {
+      "page": 41,
+      "marker": "4",
+      "amendment": 16,
+      "targets": [
+        "19(2)",
+        "19(3)",
+        "19(4)"
+      ]
+    },
+    {
+      "page": 41,
+      "marker": "5",
+      "amendment": 44,
+      "targets": [
+        "19(5)"
+      ]
+    },
+    {
+      "page": 42,
+      "marker": "1",
+      "amendment": 1,
+      "targets": [
+        "19(6)"
+      ]
+    },
+    {
+      "page": 42,
+      "marker": "2",
+      "amendment": 86,
+      "targets": [
+        "21A"
+      ]
+    },
+    {
+      "page": 150,
+      "marker": "1",
+      "amendment": 73,
+      "targets": [
+        "Part IX"
+      ]
+    },
+    {
+      "page": 158,
+      "marker": "1",
+      "amendment": 74,
+      "targets": [
+        "Part IXA"
+      ]
+    },
+    {
+      "page": 201,
+      "marker": "3",
+      "amendment": 44,
+      "targets": [
+        "Part XII / Chapter IV"
+      ]
+    },
+    {
+      "page": 221,
+      "marker": "1",
+      "amendment": 106,
+      "targets": [
+        "330A"
+      ]
+    },
+    {
+      "page": 223,
+      "marker": "1",
+      "amendment": 106,
+      "targets": [
+        "332A"
+      ]
+    },
+    {
+      "page": 224,
+      "marker": "2",
+      "amendment": 106,
+      "targets": [
+        "334A"
+      ]
+    },
+    {
+      "page": 259,
+      "marker": "1",
+      "amendment": 24,
+      "targets": [
+        "368"
+      ]
+    },
+    {
+      "page": 259,
+      "marker": "2",
+      "amendment": 24,
+      "targets": [
+        "368(1)"
+      ],
+      "ibid_marker": "1"
+    },
+    {
+      "page": 259,
+      "marker": "3",
+      "amendment": 24,
+      "targets": [
+        "368(2)"
+      ],
+      "ibid_marker": "1"
+    },
+    {
+      "page": 259,
+      "marker": "4",
+      "amendment": 24,
+      "targets": [
+        "368(2)"
+      ],
+      "ibid_marker": "1"
+    },
+    {
+      "page": 259,
+      "marker": "5",
+      "amendment": 101,
+      "targets": [
+        "368(2)(a)"
+      ]
+    },
+    {
+      "page": 260,
+      "marker": "2",
+      "amendment": 24,
+      "targets": [
+        "368(3)"
+      ]
+    },
+    {
+      "page": 260,
+      "marker": "3",
+      "amendment": 42,
+      "targets": [
+        "368(4)",
+        "368(5)"
+      ],
+      "anchor": "368(4)"
+    }
+  ]
+}

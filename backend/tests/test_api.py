@@ -15,7 +15,7 @@ def client(tmp_path):
 
 def test_health(client):
     assert client.get("/api/health").json() == {
-        "status": "ok", "schema_version": 2, "knowledge_status": "not_configured"
+        "status": "ok", "schema_version": 3, "knowledge_status": "not_configured"
     }
 
 
@@ -50,6 +50,6 @@ def test_database_initialization_is_idempotent(tmp_path):
     initialize(path)
     initialize(path)
     with closing(connect(path)) as connection:
-        assert connection.execute("SELECT version FROM schema_metadata ORDER BY version").fetchall() == [(1,), (2,)]
+        assert connection.execute("SELECT version FROM schema_metadata ORDER BY version").fetchall() == [(1,), (2,), (3,)]
         assert connection.execute("SELECT COUNT(*) FROM source_versions").fetchone() == (0,)
         assert connection.execute("PRAGMA foreign_keys").fetchone() == (1,)

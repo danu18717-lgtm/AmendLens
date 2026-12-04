@@ -28,3 +28,11 @@ Detect language and extract information, classify issues, check sufficiency, and
 The additive SQLite migration sets schema version 2 and preserves the Phase 1 scenario contract. GET /api/knowledge exposes verified publisher links, edition dates and names, and last verification date. GET /api/health distinguishes an empty catalog from ingested official documents. Analysis remains unavailable. The frontend shows the live catalog in the Official evidence sheet without receiving stored page content.
 
 On standard startup the backend seeds the bundled reviewed PDFs, with checksum verification and idempotent edition detection. The same ingestion service supports controlled manual imports and HTTPS downloads through registered hosts. Each successful edition transaction stores immutable source metadata, version lineage, PDF properties and page text and geometry. The schema keeps legal interpretation tables separate. Quality flags allow correction in later phases without making legal claims.
+
+## Phase 3 constitutional index
+
+Schema version 3 adds edition-scoped units, original and searchable text, display superscripts, footnotes, extracted amendment mentions, and reviewed scoped links. FastAPI seeds the Phase 2 originals before building the index. A hash of the layout profile, schema and review manifest keys the transactional rebuild. New editions need a verified layout profile.
+
+The extraction reads the stored positioned text spans and original PDF drawing geometry. It separates footers, reconciles overpainted date text, follows article and clause continuity, and retains uncertain footnotes for review. The English source hash and the visible marker candidates constrain the curated review manifest. Public amendment histories are derived from verified change records. The retrieval routes live under /api/constitution and include articles, footnotes, amendment histories, amendments, affected Articles, individual evidence records, Parts and Schedules, and statistics.
+
+Mobile Explore links to the live Article Explorer, Amendment Explorer and timeline. Evidence sheets link directly to official PDF pages. Dates describe the footnotes' recorded effective dates. The current status of provisions and any later legal changes require separate verification. The constitutional index uses English. The official Kannada diglot stays in the source catalog.

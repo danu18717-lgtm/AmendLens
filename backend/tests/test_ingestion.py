@@ -175,7 +175,7 @@ def test_migration_preserves_phase_one_records(tmp_path):
         db.execute("INSERT INTO amendments (number, act_name, year) VALUES (1, 'Test', 1951)")
     initialize(database)
     with closing(connect(database)) as db:
-        assert db.execute("SELECT MAX(version) FROM schema_metadata").fetchone() == (2,)
+        assert db.execute("SELECT MAX(version) FROM schema_metadata").fetchone() == (3,)
         assert db.execute("SELECT act_name FROM amendments").fetchone() == ("Test",)
 
 

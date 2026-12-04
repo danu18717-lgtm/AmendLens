@@ -19,3 +19,9 @@ The [registry](data/metadata/sources.json) verifies official endpoints for the L
 Store original files under data/raw by document category. The pipeline records physical PDF pages, original extraction-order text and positioned text spans in SQLite, with page-specific quality flags. Scans and legacy glyph layers enter review. The machine-readable quality output and [quality report](data/metadata/EXTRACTION_QUALITY.md) are versioned in data/metadata. Data-derived SQLite files can be rebuilt and are excluded from Git.
 
 Manual import and direct download share one manifest-based ingestion path. Review the official URL, edition and publisher, then pin the exact file digest before marking it verified. Use a distinct version and supersedes_version for a revised edition. Do not reuse the same edition label for changed bytes. Pending editions stay outside the public catalog. Archive PDFs and public metadata separately from later training and evaluation material.
+
+## Phase 3 constitutional extraction
+
+The constitutional structure profile uses the archived English edition's page geometry for PDF pages 32–381. Preserve the Phase 2 page records and PDF bytes. Keep original text, normalized search text, and display superscripts separate. Store position-scoped marker candidates and original footnotes even when association is unresolved. Promotion into public history requires a visual check documented in the [review manifest](data/metadata/constitution-review.json).
+
+See the [mapping and extraction report](data/metadata/CONSTITUTION_MAPPING.md) for counts and the targeted review, and the [Kannada remediation report](data/metadata/KANNADA_REMEDIATION.md) for the font audit.

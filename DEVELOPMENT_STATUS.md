@@ -46,3 +46,13 @@ Collected, verified and ingested two unmodified Legislative Department-hosted Co
 - Verification passed for 20 backend tests, lint, TypeScript and the production build. Browser smoke checks covered live metadata, official links, bilingual submissions, dark Kannada and responsive navigation at the five Phase 1 portrait sizes, plus desktop preview and direct-file guidance. The existing Starlette test-client deprecation warning remains.
 
 Phase 3 awaits approval. It will address extraction order, scoped footnote identifiers, Kannada decoding or OCR evaluation, and human-reviewed Article-to-footnote relationships. Phase 2 created no Article-to-footnote mappings and ran no training, RAG or generative AI.
+
+## Phase 3 · Constitutional intelligence checkpoint
+
+Implemented the English structure and amendment extractor, transactional schema version 3, reviewed marker-to-provision mappings, constitutional retrieval APIs, and the mobile Article Explorer, Amendment Explorer and timeline. The public history is the reviewed subset. Scenario analysis remains unavailable.
+
+The extractor indexed 502 Article records, 876 clauses, 541 subclauses and 704 footer records. It extracted 480 explicit amendment references across 101 unique numbers. Visual checks on the specified Articles and Article 21 yielded 24 approved target links across 21 footnotes and 11 amendments. The index retains 643 unreviewed candidates, 40 unresolved footnotes and no duplicate provision keys.
+
+The official English–Kannada PDF is preserved unchanged. Its Kannada text layer uses legacy encoding, confirmed by the embedded Nudi fonts and the Latin destinations in a ToUnicode map. The Kannada extraction remains under review. Source links and UI translations remain available, while the authoritative searchable text comes from English. See the [mapping report](data/metadata/CONSTITUTION_MAPPING.md) and [Kannada report](data/metadata/KANNADA_REMEDIATION.md).
+
+Browser emulation passed at all five previously approved portrait sizes. Screenshots are in screenshots/phase-3. All 34 backend tests, TypeScript, lint and the production build passed. The existing Starlette test-client deprecation warning remains. Phase 4 has not started. Corpus-wide review and Kannada Unicode remediation remain open.

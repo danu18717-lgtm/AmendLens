@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronRigh
 import { loadKnowledge, submitScenario } from './api'
 import { knowledgeCopy, KnowledgePanel, type KnowledgeCatalog } from './knowledge'
 import { Composer } from './composer'
+import { ConstitutionExplorer } from './constitution'
 import { copy, examples, explorerIds, mobile, navigation, type Language } from './content'
 import { Sheet } from './sheet'
 
@@ -15,7 +16,8 @@ type Turn = { text: string; language: Language; status: 'pending' | 'unavailable
 type SheetKind = 'evidence' | 'attach' | 'voice'
 
 function activeRoute() {
-  return routes.find(item => item.id === location.hash.slice(1)) ?? navigation[0]
+  const [id, detail] = location.hash.slice(1).split('/')
+  return { ...(routes.find(item => item.id === id) ?? navigation[0]), detail: /^[0-9]{1,3}[A-Z]{0,3}$/i.test(detail ?? '') ? detail : undefined }
 }
 
 export function App() {
@@ -52,7 +54,7 @@ export function App() {
   useEffect(() => {
     main.current?.scrollTo(0, 0)
     if (location.hash) main.current?.focus({ preventScroll: true })
-  }, [route.id])
+  }, [route.id, route.detail])
 
   useEffect(() => {
     if (thread.current) thread.current.scrollTop = thread.current.scrollHeight
@@ -233,7 +235,10 @@ export function App() {
               </div>
             </section>
           )}
-          {isExplorer && (
+          {(route.id === 'articles' || route.id === 'amendments' || route.id === 'timeline') && (
+            <ConstitutionExplorer key={route.id} mode={route.id} language={language} articleNumber={route.detail} />
+          )}
+          {isExplorer && route.id !== 'articles' && route.id !== 'amendments' && route.id !== 'timeline' && (
             <section className="page module">
               <a className="back-link" href="#explore"><ArrowLeft size={17} />{m.explore}</a>
               <h1>{route[language]}</h1><p>{t.planned}</p>

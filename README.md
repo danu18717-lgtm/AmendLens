@@ -48,3 +48,15 @@ From the repository root, with the project Python environment:
 ```
 
 Use the import form when you obtained the official file in a browser. The checksum must match the verified manifest. The CLI's --db and --dataset options can point to a separate database and dataset directory when placed before the subcommand. For a new unreviewed document, use a separate manifest entry with pending status. Apply reviewed manifests to newly ingested editions. A duplicate import does not change an existing edition's verification. The public catalog contains only verified editions.
+
+## Constitutional explorers
+
+Open Explore to search Articles, filter reviewed amendments and browse the timeline. Use the in-app footnote sheets to open the official PDF at the matching page. The application shows the reviewed subset of amendment mappings and keeps pending candidates internal to public histories.
+
+The launcher normally builds the English constitutional index after loading the source PDFs. To rebuild or inspect the index statistics from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m backend.app.constitution_index
+```
+
+The API routes are documented at http://localhost:8000/docs. For counts and verification scope, see [constitutional mapping](data/metadata/CONSTITUTION_MAPPING.md).

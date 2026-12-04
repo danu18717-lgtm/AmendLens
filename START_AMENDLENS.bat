@@ -19,7 +19,7 @@ call :check_frontend
 if errorlevel 1 start "AmendLens frontend" "%ComSpec%" /d /k "node_modules\.bin\vite.cmd --host localhost --port 5173 --strictPort"
 
 echo Waiting for AmendLens...
-powershell.exe -NoProfile -Command "$deadline = [DateTime]::UtcNow.AddSeconds(30); do { try { $client = Invoke-WebRequest -UseBasicParsing ($env:AMENDLENS_URL + '@vite/client') -TimeoutSec 2; $direct = Invoke-RestMethod $env:AMENDLENS_API -TimeoutSec 2; $proxy = Invoke-RestMethod ($env:AMENDLENS_URL + 'api/health') -TimeoutSec 2; $catalog = Invoke-RestMethod ($env:AMENDLENS_URL + 'api/knowledge') -TimeoutSec 2; if ($client.Content -match 'createHotContext' -and $direct.schema_version -eq 2 -and $direct.status -eq 'ok' -and $proxy.schema_version -eq 2 -and $proxy.status -eq 'ok' -and $catalog.analysis_available -eq $false) { exit 0 } } catch {}; Start-Sleep -Milliseconds 500 } while ([DateTime]::UtcNow -lt $deadline); exit 1"
+powershell.exe -NoProfile -Command "$deadline = [DateTime]::UtcNow.AddSeconds(30); do { try { $client = Invoke-WebRequest -UseBasicParsing ($env:AMENDLENS_URL + '@vite/client') -TimeoutSec 2; $direct = Invoke-RestMethod $env:AMENDLENS_API -TimeoutSec 2; $proxy = Invoke-RestMethod ($env:AMENDLENS_URL + 'api/health') -TimeoutSec 2; $catalog = Invoke-RestMethod ($env:AMENDLENS_URL + 'api/knowledge') -TimeoutSec 2; if ($client.Content -match 'createHotContext' -and $direct.schema_version -eq 3 -and $direct.status -eq 'ok' -and $proxy.schema_version -eq 3 -and $proxy.status -eq 'ok' -and $catalog.analysis_available -eq $false) { exit 0 } } catch {}; Start-Sleep -Milliseconds 500 } while ([DateTime]::UtcNow -lt $deadline); exit 1"
 if errorlevel 1 goto failed
 
 echo Opening %AMENDLENS_URL%
@@ -29,7 +29,7 @@ popd
 exit /b 0
 
 :check_health
-powershell.exe -NoProfile -Command "try { $r = Invoke-RestMethod $env:AMENDLENS_API -TimeoutSec 2; if ($r.status -eq 'ok' -and $r.schema_version -eq 2) { exit 0 } } catch {}; exit 1"
+powershell.exe -NoProfile -Command "try { $r = Invoke-RestMethod $env:AMENDLENS_API -TimeoutSec 2; if ($r.status -eq 'ok' -and $r.schema_version -eq 3) { exit 0 } } catch {}; exit 1"
 exit /b %errorlevel%
 
 :check_frontend

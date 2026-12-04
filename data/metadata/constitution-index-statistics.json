@@ -1,0 +1,44 @@
+{
+  "source_version_id": 1,
+  "language": "en",
+  "kannada_status": "text_layer_requires_remediation",
+  "unit_counts": {
+    "article": 502,
+    "chapter": 22,
+    "clause": 876,
+    "explanation": 38,
+    "part": 25,
+    "preamble": 1,
+    "proviso": 179,
+    "schedule": 12,
+    "subclause": 541,
+    "subheading": 30
+  },
+  "page_range": [
+    32,
+    381
+  ],
+  "footnotes_detected": 704,
+  "amendment_references_extracted": 480,
+  "unique_amendment_numbers_extracted": 101,
+  "verified_amendment_numbers": 11,
+  "verified_mappings": 24,
+  "reviewed_footnotes": 21,
+  "unreviewed_single_target_candidates": 643,
+  "unresolved_footnotes": 40,
+  "duplicate_structure_candidates": 11,
+  "persisted_duplicate_provision_keys": 0,
+  "visually_reviewed_articles": [
+    "19",
+    "21",
+    "21A",
+    "31",
+    "243D",
+    "243T",
+    "300A",
+    "330A",
+    "332A",
+    "334A",
+    "368"
+  ]
+}

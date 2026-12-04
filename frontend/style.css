@@ -258,3 +258,34 @@ footer { color: var(--muted); font-size: 12px; padding-inline: 2px; }
 .knowledge-card dd { font-weight: 600; }
 .knowledge-sources summary { font-size: 14px; font-weight: 600; }
 .knowledge-sources a { justify-content: space-between; font-size: 13px; }
+
+.constitution-explorer { padding-top: 10px; }
+.constitution-explorer h2 { margin-block: 6px; }
+.index-search, .index-results, .constitution-detail { display: grid; gap: 9px; margin-top: 10px; }
+.index-search { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px; }
+.index-search label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.index-search input, .index-search select {
+  min-width: 0; width: 100%; min-height: 44px; padding: 7px 9px; color: var(--ink);
+  background: var(--canvas); border: 1px solid var(--border); border-radius: 9px; font-size: 16px;
+}
+.index-search input:focus-visible { outline: 2px solid #a67936; outline-offset: 2px; }
+.index-results .list-link strong { flex: 0 0 42px; color: var(--accent-ink); }
+.index-results .list-link span { min-width: 0; overflow-wrap: anywhere; }
+.constitution-detail details, .index-results details {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px; min-width: 0;
+}
+.constitution-detail summary, .index-results summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 10px; min-height: 44px; font-weight: 650;
+}
+.index-results summary small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.constitution-detail details > .legal-text, .index-note { padding: 0 10px 10px; }
+.legal-text { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.constitution-detail > .index-note { padding: 0; }
+.index-note, .change-card p { font-size: 13px; color: var(--muted); }
+.clause-list { display: grid; gap: 5px; padding: 5px 8px 10px; }
+.change-card { margin: 0 8px 8px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; }
+.change-card .back-link + .back-link { margin-inline-start: 10px; }
+.index-pagination { display: flex; gap: 12px; }
+.timeline-list { border-inline-start: 2px solid var(--border); padding-inline-start: 10px; }
+.affected-list { margin: 8px; }

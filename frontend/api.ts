@@ -23,3 +23,11 @@ export async function loadKnowledge(signal: AbortSignal): Promise<KnowledgeCatal
   if (!response.ok) throw new Error('Knowledge registry request failed')
   return response.json()
 }
+
+export async function getConstitution<T>(path: string, signal: AbortSignal): Promise<T> {
+  const response = await fetch(`${apiBase}/api/constitution/${path}`, {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+  })
+  if (!response.ok) throw new Error('Could not load the constitutional index')
+  return response.json()
+}
