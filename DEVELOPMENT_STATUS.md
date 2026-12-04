@@ -56,3 +56,9 @@ The extractor indexed 502 Article records, 876 clauses, 541 subclauses and 704 f
 The official English–Kannada PDF is preserved unchanged. Its Kannada text layer uses legacy encoding, confirmed by the embedded Nudi fonts and the Latin destinations in a ToUnicode map. The Kannada extraction remains under review. Source links and UI translations remain available, while the authoritative searchable text comes from English. See the [mapping report](data/metadata/CONSTITUTION_MAPPING.md) and [Kannada report](data/metadata/KANNADA_REMEDIATION.md).
 
 Browser emulation passed at all five previously approved portrait sizes. Screenshots are in screenshots/phase-3. All 34 backend tests, TypeScript, lint and the production build passed. The existing Starlette test-client deprecation warning remains. Phase 4 has not started. Corpus-wide review and Kannada Unicode remediation remain open.
+
+## Phase 3.1 · Constitutional knowledge refinement
+
+The index now has 57 visually reviewed links across 49 footnotes and 21 public amendment numbers. The legacy unresolved count fell from 40 to 32. A separate reviewer workspace provides database-backed metrics, rendered PDF markers and audited decisions. The advisory rule was measured against a 28-case development set. Independent validation is pending and automatic publication and batch approval remain disabled. See [the Phase 3.1 report](data/metadata/PHASE_3_1_REVIEW.md).
+
+Verification passed for 11 extraction and ingestion pytest cases and direct reviewer route checks. ESLint and TypeScript passed. A Vite production build passed with a temporary preserveSymlinks override required by the restricted workspace. Chrome verified dashboard rendering and note inspection against actual responses captured from the Python handlers. The full ASGI suite and real localhost connection could not be verified in the managed sandbox because local socket operations were restricted. Phase 4 has not started.

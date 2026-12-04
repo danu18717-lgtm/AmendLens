@@ -72,8 +72,16 @@ def constitution_router(database: Path) -> APIRouter:
 
     @api.get("/statistics")
     def statistics():
-        with catalog() as (_, record):
-            return json.loads(record["statistics"]) | {"source": summary(record)}
+        with catalog() as (db, record):
+            verified, numbers, footnotes = db.execute(
+                """SELECT COUNT(*),COUNT(DISTINCT c.amendment_number),COUNT(DISTINCT c.note_id)
+                   FROM constitution_changes c JOIN constitution_notes n ON n.id=c.note_id
+                   WHERE n.source_version_id=? AND c.status='verified'""", (record["source_version_id"],),
+            ).fetchone()
+            return json.loads(record["statistics"]) | {
+                "source": summary(record), "verified_mappings": verified,
+                "verified_amendment_numbers": numbers, "reviewed_footnotes": footnotes,
+            }
 
     @api.get("/articles")
     def search_articles(q: str = Query("", max_length=200), limit: int = Query(30, ge=1, le=100),

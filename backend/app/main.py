@@ -11,6 +11,7 @@ from .constitution_api import constitution_router
 from .constitution_index import build_constitution_index
 from .contracts import HealthResponse, KnowledgeResponse, ScenarioRequest, ScenarioResponse
 from .database import default_database, initialize, schema_version
+from .review_admin import admin_router
 from .knowledge import knowledge_catalog, seed_knowledge
 
 
@@ -27,6 +28,7 @@ def create_app(database_path: Path | None = None) -> FastAPI:
 
     app = FastAPI(title="AmendLens", version="0.3.0", lifespan=lifespan)
     app.include_router(constitution_router(path))
+    app.include_router(admin_router(path))
     origins = [origin.strip() for origin in os.getenv("AMENDLENS_CORS_ORIGINS", "").split(",") if origin.strip()]
     if origins:
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],

@@ -191,6 +191,259 @@
         "368(5)"
       ],
       "anchor": "368(4)"
+    },
+    {
+      "page": 32,
+      "marker": "1",
+      "amendment": 42,
+      "targets": [
+        "Preamble"
+      ]
+    },
+    {
+      "page": 32,
+      "marker": "2",
+      "amendment": 42,
+      "targets": [
+        "Preamble"
+      ],
+      "ibid_marker": "1"
+    },
+    {
+      "page": 38,
+      "marker": "1",
+      "amendment": 1,
+      "targets": [
+        "15(4)"
+      ]
+    },
+    {
+      "page": 38,
+      "marker": "2",
+      "amendment": 93,
+      "targets": [
+        "15(5)"
+      ]
+    },
+    {
+      "page": 38,
+      "marker": "3",
+      "amendment": 103,
+      "targets": [
+        "15(6)"
+      ]
+    },
+    {
+      "page": 39,
+      "marker": "1",
+      "amendment": 7,
+      "targets": [
+        "16(3)"
+      ]
+    },
+    {
+      "page": 39,
+      "marker": "2",
+      "amendment": 77,
+      "targets": [
+        "16(4A)"
+      ]
+    },
+    {
+      "page": 39,
+      "marker": "3",
+      "amendment": 85,
+      "targets": [
+        "16(4A)"
+      ]
+    },
+    {
+      "page": 39,
+      "marker": "4",
+      "amendment": 81,
+      "targets": [
+        "16(4B)"
+      ]
+    },
+    {
+      "page": 40,
+      "marker": "1",
+      "amendment": 103,
+      "targets": [
+        "16(6)"
+      ]
+    },
+    {
+      "page": 54,
+      "marker": "2",
+      "amendment": 86,
+      "targets": [
+        "45"
+      ]
+    },
+    {
+      "page": 54,
+      "marker": "3",
+      "amendment": 42,
+      "targets": [
+        "48A"
+      ]
+    },
+    {
+      "page": 56,
+      "marker": "1",
+      "amendment": 42,
+      "targets": [
+        "Part IVA"
+      ]
+    },
+    {
+      "page": 56,
+      "marker": "2",
+      "amendment": 86,
+      "targets": [
+        "51A(k)"
+      ]
+    },
+    {
+      "page": 70,
+      "marker": "1",
+      "amendment": 87,
+      "targets": [
+        "82(ii)"
+      ]
+    },
+    {
+      "page": 70,
+      "marker": "2",
+      "amendment": 42,
+      "targets": [
+        "83(2)"
+      ]
+    },
+    {
+      "page": 70,
+      "marker": "2",
+      "amendment": 44,
+      "targets": [
+        "83(2)"
+      ]
+    },
+    {
+      "page": 70,
+      "marker": "3",
+      "amendment": 16,
+      "targets": [
+        "84(a)"
+      ]
+    },
+    {
+      "page": 245,
+      "marker": "1",
+      "amendment": 38,
+      "targets": [
+        "356(5)"
+      ]
+    },
+    {
+      "page": 245,
+      "marker": "1",
+      "amendment": 44,
+      "targets": [
+        "356(5)"
+      ]
+    },
+    {
+      "page": 246,
+      "marker": "2",
+      "amendment": 44,
+      "targets": [
+        "358(1)"
+      ]
+    },
+    {
+      "page": 248,
+      "marker": "3",
+      "amendment": 59,
+      "targets": [
+        "359A"
+      ]
+    },
+    {
+      "page": 260,
+      "marker": "1",
+      "amendment": 7,
+      "targets": [
+        "368(2) proviso 1"
+      ],
+      "anchor": "368(2)(e)"
+    },
+    {
+      "page": 304,
+      "marker": "1",
+      "amendment": 7,
+      "targets": [
+        "Fourth Schedule"
+      ]
+    },
+    {
+      "page": 376,
+      "marker": "1",
+      "amendment": 52,
+      "targets": [
+        "Tenth Schedule"
+      ]
+    },
+    {
+      "page": 380,
+      "marker": "1",
+      "amendment": 73,
+      "targets": [
+        "Eleventh Schedule"
+      ]
+    },
+    {
+      "page": 381,
+      "marker": "1",
+      "amendment": 74,
+      "targets": [
+        "Twelfth Schedule"
+      ]
+    },
+    {
+      "page": 67,
+      "marker": "3",
+      "amendment": 7,
+      "targets": [
+        "80(1)(b)",
+        "80(2)"
+      ]
+    },
+    {
+      "page": 183,
+      "marker": "1",
+      "amendment": 7,
+      "targets": [
+        "264"
+      ]
+    },
+    {
+      "page": 247,
+      "marker": "1",
+      "amendment": 44,
+      "targets": [
+        "359(1)",
+        "359(1A)"
+      ]
+    },
+    {
+      "page": 260,
+      "marker": "1",
+      "amendment": 7,
+      "targets": [
+        "368(2) proviso 1"
+      ],
+      "anchor": "368(2)(e)"
     }
   ]
 }

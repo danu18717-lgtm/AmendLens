@@ -14,7 +14,7 @@ ARTICLE = re.compile(r"^(\d{1,3}[A-Z]{0,3})\.\s*(.*)")
 NUMBERED = re.compile(r"^\((\d+[A-Z]{0,2}|[a-z]{1,5})\)")
 HEADING = re.compile(r"^(PART [IVXLCDM]+[A-Z]?|CHAPTER [IVXLCDM]+[A-Z]?)(?=\s|[.\]—–-]|$)")
 SCHEDULE = re.compile(r"^((?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH) SCHEDULE)\b")
-FOOTNOTE = re.compile(r"^(\d{1,2})\.\s*|^([*\uf02a]+)\s*")
+FOOTNOTE = re.compile(r"^(\d{1,2})(?:\.\s*|\s+(?=(?:Ins|Subs|Added|Omitted|Repealed)\b))|^([*\uf02a]+)\s*")
 ACT = re.compile(r"\bConstitution\s*\(([A-Za-z\s\-–]+ Amendment)\)\s*Act\s*,?\s*(\d{4})", re.I)
 OPS = {
     "ins": "insertion", "inserted": "insertion", "added": "insertion",
@@ -128,13 +128,12 @@ def visible_spans(page, spans: list[dict]) -> list[dict]:
             (*map(lambda point: round(point, 1), span["origin"]), span["text"][0]) not in hidden]
 
 def rule_boundary(page) -> float | None:
-    for drawing in page.get_drawings():
-        rect = drawing["rect"]
-        if (rect.height <= 1 and abs(rect.x0 - 79.7) <= 2 and
-                .69 * page.rect.width <= rect.width <= .74 * page.rect.width and rect.y0 > 250):
-            return rect.y0
-    return None
-
+    lines = [drawing["rect"] for drawing in page.get_drawings()]
+    candidates = [rect for rect in lines if rect.height <= 1 and abs(rect.x0 - 79.7) <= 2
+                  and .69 * page.rect.width <= rect.width <= .74 * page.rect.width and rect.y0 > 250]
+    if not candidates:
+        return None
+    return min(candidates, key=lambda rect: (abs(rect.width - 434.2), -rect.y0)).y0
 
 def heading_text(line: Line) -> str:
     text = line.text
@@ -268,9 +267,10 @@ def extract_structure(document, page_spans):
                     key = article.reference + numbered[0]
                     clause = added = Unit(key, "clause", numbered[0], article.reference, page_number, page_number, printed)
                     child = None
-                elif numbered and clause and line.x >= 115:
-                    key = clause.reference + numbered[0]
-                    child = added = Unit(key, "subclause", numbered[0], clause.reference, page_number, page_number, printed)
+                elif numbered and line.x >= 115:
+                    parent = clause or article
+                    key = parent.reference + numbered[0]
+                    child = added = Unit(key, "subclause", numbered[0], parent.reference, page_number, page_number, printed)
                 elif re.match(r"^(?:Provided(?: further| also)? that|Explanation\b)", cleaned, re.I):
                     parent = clause or article
                     kind = "proviso" if cleaned.lower().startswith("provided") else "explanation"

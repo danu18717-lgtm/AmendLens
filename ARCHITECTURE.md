@@ -36,3 +36,7 @@ Schema version 3 adds edition-scoped units, original and searchable text, displa
 The extraction reads the stored positioned text spans and original PDF drawing geometry. It separates footers, reconciles overpainted date text, follows article and clause continuity, and retains uncertain footnotes for review. The English source hash and the visible marker candidates constrain the curated review manifest. Public amendment histories are derived from verified change records. The retrieval routes live under /api/constitution and include articles, footnotes, amendment histories, amendments, affected Articles, individual evidence records, Parts and Schedules, and statistics.
 
 Mobile Explore links to the live Article Explorer, Amendment Explorer and timeline. Evidence sheets link directly to official PDF pages. Dates describe the footnotes' recorded effective dates. The current status of provisions and any later legal changes require separate verification. The constitutional index uses English. The official Kannada diglot stays in the source catalog.
+
+## Reviewer workspace
+
+FastAPI serves a separate local reviewer page at /review and token-protected APIs at /api/review. The index records marker coordinates, confidence reason and rule version per footer. An append-only SQLite audit preserves editor, decision and note digest. Rebuilds replay matching decisions transactionally, and the citizen endpoints still read verified changes only.

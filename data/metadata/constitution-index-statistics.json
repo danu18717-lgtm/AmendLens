@@ -11,7 +11,7 @@
     "preamble": 1,
     "proviso": 179,
     "schedule": 12,
-    "subclause": 541,
+    "subclause": 745,
     "subheading": 30
   },
   "page_range": [
@@ -21,12 +21,12 @@
   "footnotes_detected": 704,
   "amendment_references_extracted": 480,
   "unique_amendment_numbers_extracted": 101,
-  "verified_amendment_numbers": 11,
-  "verified_mappings": 24,
-  "reviewed_footnotes": 21,
-  "unreviewed_single_target_candidates": 643,
-  "unresolved_footnotes": 40,
-  "duplicate_structure_candidates": 11,
+  "verified_amendment_numbers": 21,
+  "verified_mappings": 57,
+  "reviewed_footnotes": 49,
+  "unreviewed_single_target_candidates": 623,
+  "unresolved_footnotes": 32,
+  "duplicate_structure_candidates": 12,
   "persisted_duplicate_provision_keys": 0,
   "visually_reviewed_articles": [
     "19",

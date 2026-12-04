@@ -1,0 +1,224 @@
+[
+  {
+    "page": 32,
+    "marker": "1",
+    "targets": [
+      "Preamble"
+    ],
+    "reason": "Preamble marker"
+  },
+  {
+    "page": 38,
+    "marker": "2",
+    "targets": [
+      "15(5)"
+    ],
+    "reason": "Education and equality"
+  },
+  {
+    "page": 39,
+    "marker": "2",
+    "targets": [
+      "16(4A)"
+    ],
+    "reason": "Substitution and insertion in same clause"
+  },
+  {
+    "page": 40,
+    "marker": "2",
+    "targets": [
+      "19(1)(c)"
+    ],
+    "reason": "Word-level marker"
+  },
+  {
+    "page": 41,
+    "marker": "4",
+    "targets": [
+      "19(2)",
+      "19(3)",
+      "19(4)"
+    ],
+    "reason": "Same marker in three clauses"
+  },
+  {
+    "page": 42,
+    "marker": "1",
+    "targets": [
+      "19(6)"
+    ],
+    "reason": "Article continues from another page"
+  },
+  {
+    "page": 42,
+    "marker": "2",
+    "targets": [
+      "21A"
+    ],
+    "reason": "Same printed marker used on page 40, different scoped note"
+  },
+  {
+    "page": 47,
+    "marker": "3",
+    "targets": [
+      "Subheading 47:330"
+    ],
+    "reason": "Adjacent to omitted Article 31, belongs to heading"
+  },
+  {
+    "page": 47,
+    "marker": "inline-31",
+    "targets": [],
+    "reason": "Inline omission is not a footnote"
+  },
+  {
+    "page": 54,
+    "marker": "2",
+    "targets": [
+      "45"
+    ],
+    "reason": "Education substitution"
+  },
+  {
+    "page": 56,
+    "marker": "2",
+    "targets": [
+      "51A(k)"
+    ],
+    "reason": "Unnumbered lettered subclause"
+  },
+  {
+    "page": 67,
+    "marker": "3",
+    "targets": [
+      "80(1)(b)",
+      "80(2)"
+    ],
+    "reason": "Repeated body marker in two places"
+  },
+  {
+    "page": 70,
+    "marker": "2",
+    "targets": [
+      "83(2)"
+    ],
+    "reason": "Two amendments in one footer note"
+  },
+  {
+    "page": 150,
+    "marker": "1",
+    "targets": [
+      "Part IX"
+    ],
+    "reason": "Part heading"
+  },
+  {
+    "page": 158,
+    "marker": "1",
+    "targets": [
+      "Part IXA"
+    ],
+    "reason": "Part heading"
+  },
+  {
+    "page": 183,
+    "marker": "1",
+    "targets": [
+      "264"
+    ],
+    "reason": "No period after footer number"
+  },
+  {
+    "page": 201,
+    "marker": "3",
+    "targets": [
+      "Part XII / Chapter IV"
+    ],
+    "reason": "Chapter heading, not Article 300A directly"
+  },
+  {
+    "page": 221,
+    "marker": "1",
+    "targets": [
+      "330A"
+    ],
+    "reason": "Overpainted date corrected"
+  },
+  {
+    "page": 223,
+    "marker": "1",
+    "targets": [
+      "332A"
+    ],
+    "reason": "Overpainted date corrected"
+  },
+  {
+    "page": 224,
+    "marker": "2",
+    "targets": [
+      "334A"
+    ],
+    "reason": "Overpainted date corrected"
+  },
+  {
+    "page": 247,
+    "marker": "1",
+    "targets": [
+      "359(1)",
+      "359(1A)"
+    ],
+    "reason": "Emergency provision with repeated marker"
+  },
+  {
+    "page": 260,
+    "marker": "1",
+    "targets": [
+      "368(2) proviso 1"
+    ],
+    "reason": "Continuation after last enumerated proviso item"
+  },
+  {
+    "page": 291,
+    "marker": "inline-delhi",
+    "targets": [],
+    "reason": "Schedule table row is not a footnote"
+  },
+  {
+    "page": 304,
+    "marker": "1",
+    "targets": [
+      "Fourth Schedule"
+    ],
+    "reason": "Schedule heading"
+  },
+  {
+    "page": 376,
+    "marker": "1",
+    "targets": [
+      "Tenth Schedule"
+    ],
+    "reason": "Schedule-wide insertion"
+  },
+  {
+    "page": 376,
+    "marker": "2",
+    "targets": [],
+    "reason": "Specific paragraph words; exact indexed target unavailable"
+  },
+  {
+    "page": 380,
+    "marker": "1",
+    "targets": [
+      "Eleventh Schedule"
+    ],
+    "reason": "Schedule insertion"
+  },
+  {
+    "page": 381,
+    "marker": "1",
+    "targets": [
+      "Twelfth Schedule"
+    ],
+    "reason": "Schedule insertion"
+  }
+]

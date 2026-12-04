@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmendLens · Constitutional review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#13283f;font:16px/1.5 system-ui,sans-serif}header{background:#13283f;color:#fff6dd;padding:20px max(18px,calc((100% - 1260px)/2))}header h1{margin:0;font:32px Georgia,serif}main{max-width:1260px;margin:auto;padding:18px}section{background:#fffefa;border:1px solid #ddd8c9;border-radius:12px;padding:14px;margin-bottom:14px}.grid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(320px,1.5fr);gap:14px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.metric{padding:9px;background:#f3ecd9;border-radius:8px}.metric strong{display:block;font-size:23px}h2{margin:4px 0 10px;font-size:19px}button,input,textarea,select{min-height:44px;padding:8px;font:inherit;border:1px solid #bbb8ab;border-radius:7px}button{background:#173351;color:white;cursor:pointer}label{display:block;margin:7px 0}input,textarea,select{max-width:100%}textarea{width:100%;resize:vertical}.queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin-top:10px}.queue button{background:#f3ecd9;color:#13283f;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}img{width:100%;height:auto;border:1px solid #ddd8c9}a{color:#154474}small{color:#465b6f}output{display:block}details{padding:6px 0}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9a641f;outline-offset:2px}@media(max-width:760px){.grid{grid-template-columns:1fr}header h1{font-size:27px}}
+</style>
+<header><h1>AmendLens · Constitutional review</h1></header>
+<main>
+<section><form id="access"><label>Reviewer token <input id="token" type="password" autocomplete="off" required></label><button>Open review dashboard</button></form><p id="state" role="status"></p></section>
+<div id="workspace" hidden>
+<section><h2>Knowledge quality</h2><div id="metrics" class="metrics"></div><p id="versions"></p><small>Automated confidence is advisory. Decisions are recorded individually.</small></section>
+<section><h2>Footnote queue</h2><form id="find"><label>PDF page <input name="page" type="number" min="1"></label><label>Confidence <select name="confidence"><option value="">All categories</option><option value="manually_verified">Manually verified</option><option value="high_confidence_automated">High-confidence automated</option><option value="requires_manual_review">Requires manual review</option><option value="unresolved">Unresolved</option></select></label><button>Find notes</button></form><div id="queue" class="queue"></div><button id="more" type="button">Next page of notes</button></section>
+<div id="inspection" class="grid" hidden style="display:none">
+<section>
+<h2 id="heading"></h2><p id="confidence"></p><p id="alternatives"></p><a id="pdf" target="_blank" rel="noreferrer">Open original PDF page</a>
+<pre id="note"></pre><details open><summary>Extracted amendment information</summary><pre id="amendments"></pre></details>
+<form id="decision"><label>Decision <select name="action"><option>approve</option><option>correct</option><option>reject</option><option>unresolved</option></select></label>
+<label>Indexed target, Article, Part or Schedule <input name="target" list="targets"></label><datalist id="targets"></datalist>
+<label>Amendment number <select name="amendment"></select></label>
+<label>Evidence and rationale <textarea name="justification" required minlength="12" maxlength="1600"></textarea></label>
+<p><small>Approve adds one link. Correct replaces links for the selected amendment on this note. Reject and unresolved withdraw every public link for the note.</small></p>
+<button>Record decision</button></form><p id="decision-status" role="status"></p>
+<details><summary>Audit trail</summary><pre id="audit"></pre></details>
+</section>
+<section><h2>Original page with marker outlines</h2><img id="image" alt="Original constitutional PDF page with candidate markers outlined in orange"></section>
+</div></div></main>
+<script>
+const byId = id => document.getElementById(id)
+let token = '', pageFilter = '', confidenceFilter = '', offset = 0, selected, imageUrl
+async function request(path, options = {}) {
+  const response = await fetch('/api/review/' + path, {
+    ...options, headers: {...options.headers, Authorization: 'Bearer ' + token}, cache: 'no-store'
+  })
+  if (!response.ok) {
+    const error = await response.json()
+    throw new Error(typeof error.detail === 'string' ? error.detail : 'Check the selected fields and try again.')
+  }
+  return response
+}
+function write(id, value) { byId(id).textContent = value }
+function add(parent, tag, value) {
+  const node = document.createElement(tag)
+  node.textContent = value
+  parent.append(node)
+  return node
+}
+const label = key => key.replaceAll('_', ' ')
+async function summary() {
+  const data = await (await request('summary')).json()
+  const panel = byId('metrics')
+  panel.replaceChildren()
+  const {categories, sources, ...counts} = data
+  for (const [key, value] of Object.entries({...counts, ...categories})) {
+    const card = add(panel, 'div', label(key))
+    card.className = 'metric'
+    add(card, 'strong', String(value))
+  }
+  write('versions', sources.map(source => source.version + ' · SHA-256 ' + source.sha256.slice(0, 12)).join(' / '))
+}
+async function queue() {
+  const query = new URLSearchParams({offset: String(offset)})
+  if (pageFilter) query.set('page', pageFilter)
+  if (confidenceFilter) query.set('confidence', confidenceFilter)
+  const results = await (await request('notes?' + query)).json()
+  const panel = byId('queue')
+  panel.replaceChildren()
+  for (const item of results) {
+    const button = add(panel,'button','Page ' + item.page + ' · note ' + (item.marker ?? '?'))
+    add(button,'br','')
+    add(button,'small',label(item.confidence))
+    button.onclick = () => run(() => inspect(item.id))
+  }
+  if (!results.length) add(panel,'p','No notes found.')
+  byId('more').hidden = results.length < 30
+}
+async function inspect(id) {
+  const current = await (await request('notes/' + id)).json()
+  const png = await (await request('notes/' + id + '/page.png')).blob()
+  if (imageUrl) URL.revokeObjectURL(imageUrl)
+  imageUrl = URL.createObjectURL(png)
+  byId('image').src = imageUrl
+  selected = current
+  byId('inspection').hidden = false
+  byId('inspection').style.display = 'grid'
+  write('heading', 'PDF page ' + current.page + ' · Note ' + (current.marker ?? '?'))
+  write('confidence', label(current.confidence) + ' · ' + current.reason)
+  write('alternatives', 'Candidate associations: ' + (current.candidates.join(', ') || 'none'))
+  byId('pdf').href = current.official_url + '#page=' + current.page
+  write('note', current.original_text)
+  write('amendments', current.amendments.map(entry => [
+    entry.act_name, entry.operation, entry.section && 'section ' + entry.section, entry.effective_date, entry.target,
+    entry.status
+  ].filter(Boolean).join(' · ')).join('\n'))
+  write('audit', current.audit.map(entry => Object.values(entry).filter(Boolean).join(' · ')).join('\n') || 'No local decisions yet.')
+  const form = byId('decision')
+  form.reset()
+  form.elements.target.value = current.candidates.length === 1 ? current.candidates[0] : ''
+  byId('targets').replaceChildren()
+  for (const candidate of current.candidates) {
+    const option = document.createElement('option')
+    option.value = candidate
+    byId('targets').append(option)
+  }
+  const picker = form.elements.amendment
+  picker.replaceChildren()
+  const numbers = new Map(current.amendments.filter(x => x.status === 'extracted' && x.operation).map(x => [x.amendment_number, x]))
+  if (!numbers.size) add(picker, 'option', 'No explicit amendment with an operation').value = ''
+  for (const [number, entry] of numbers) add(picker,'option',entry.act_name).value = number
+}
+async function run(action, status = 'state') {
+  write(status,'')
+  try { await action() } catch (error) { write(status,error.message) }
+}
+byId('access').onsubmit = event => {
+  event.preventDefault()
+  token = byId('token').value
+  byId('token').value = ''
+  run(async () => { await summary(); await queue(); byId('workspace').hidden = false })
+}
+byId('find').onsubmit = event => {
+  event.preventDefault()
+  const filters = new FormData(event.currentTarget)
+  pageFilter = filters.get('page')
+  confidenceFilter = filters.get('confidence')
+  offset = 0
+  run(queue)
+}
+byId('more').onclick = () => { offset += 30; run(queue) }
+byId('decision').onsubmit = event => {
+  event.preventDefault()
+  const form = new FormData(event.currentTarget)
+  const id = selected.id
+  run(async () => {
+    await request('notes/' + id + '/decision', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
+        action:form.get('action'), target:form.get('target') || null,
+        amendment:Number(form.get('amendment')) || null, justification:form.get('justification'),
+        note_hash:selected.note_hash, last_decision:selected.last_decision,
+      })
+    })
+    await inspect(id)
+    await summary()
+    await queue()
+    write('decision-status','Decision recorded.')
+  }, 'decision-status')
+}
+</script></html>

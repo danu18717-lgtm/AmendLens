@@ -135,9 +135,12 @@ def archive(source: Path, target: Path, digest: str) -> None:
                 raise ValueError("Input changed during ingestion")
             temporary.write(data)
             temporary.close()
-            # A hard link makes publication atomic and never overwrites an existing version.
+            # Publish atomically without replacing existing bytes. Windows rename refuses overwrites.
             try:
-                os.link(staging, target)
+                if os.name == "nt":
+                    os.rename(staging, target)
+                else:
+                    os.link(staging, target)
             except FileExistsError:
                 if sha256(target) != digest:
                     raise ValueError("Concurrent raw import has different bytes") from None

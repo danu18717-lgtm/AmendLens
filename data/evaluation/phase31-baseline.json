@@ -1,0 +1,330 @@
+{
+  "true_positive": 18,
+  "false_positive": 1,
+  "false_negative": 11,
+  "predicted_notes": 19,
+  "positive_notes": 25,
+  "sample_notes": 28,
+  "precision": 0.9473684210526315,
+  "recall": 0.6206896551724138,
+  "coverage": 0.6785714285714286,
+  "independent_validation": false,
+  "cases": [
+    {
+      "page": 32,
+      "marker": "1",
+      "targets": [
+        "Preamble"
+      ],
+      "reason": "Preamble marker",
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "page": 38,
+      "marker": "2",
+      "targets": [
+        "15(5)"
+      ],
+      "reason": "Education and equality",
+      "predicted": [
+        "15(5)"
+      ],
+      "exact": true
+    },
+    {
+      "page": 39,
+      "marker": "2",
+      "targets": [
+        "16(4A)"
+      ],
+      "reason": "Substitution and insertion in same clause",
+      "predicted": [
+        "16(4A)"
+      ],
+      "exact": true
+    },
+    {
+      "page": 40,
+      "marker": "2",
+      "targets": [
+        "19(1)(c)"
+      ],
+      "reason": "Word-level marker",
+      "predicted": [
+        "19(1)(c)"
+      ],
+      "exact": true
+    },
+    {
+      "page": 41,
+      "marker": "4",
+      "targets": [
+        "19(2)",
+        "19(3)",
+        "19(4)"
+      ],
+      "reason": "Same marker in three clauses",
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "page": 42,
+      "marker": "1",
+      "targets": [
+        "19(6)"
+      ],
+      "reason": "Article continues from another page",
+      "predicted": [
+        "19(6)"
+      ],
+      "exact": true
+    },
+    {
+      "page": 42,
+      "marker": "2",
+      "targets": [
+        "21A"
+      ],
+      "reason": "Same printed marker used on page 40, different scoped note",
+      "predicted": [
+        "21A"
+      ],
+      "exact": true
+    },
+    {
+      "page": 47,
+      "marker": "3",
+      "targets": [
+        "Subheading 47:330"
+      ],
+      "reason": "Adjacent to omitted Article 31, belongs to heading",
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "page": 47,
+      "marker": "inline-31",
+      "targets": [],
+      "reason": "Inline omission is not a footnote",
+      "predicted": [],
+      "exact": true
+    },
+    {
+      "page": 54,
+      "marker": "2",
+      "targets": [
+        "45"
+      ],
+      "reason": "Education substitution",
+      "predicted": [
+        "45"
+      ],
+      "exact": true
+    },
+    {
+      "page": 56,
+      "marker": "2",
+      "targets": [
+        "51A(k)"
+      ],
+      "reason": "Unnumbered lettered subclause",
+      "predicted": [
+        "51A(k)"
+      ],
+      "exact": true
+    },
+    {
+      "page": 67,
+      "marker": "3",
+      "targets": [
+        "80(1)(b)",
+        "80(2)"
+      ],
+      "reason": "Repeated body marker in two places",
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "page": 70,
+      "marker": "2",
+      "targets": [
+        "83(2)"
+      ],
+      "reason": "Two amendments in one footer note",
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "page": 150,
+      "marker": "1",
+      "targets": [
+        "Part IX"
+      ],
+      "reason": "Part heading",
+      "predicted": [
+        "Part IX"
+      ],
+      "exact": true
+    },
+    {
+      "page": 158,
+      "marker": "1",
+      "targets": [
+        "Part IXA"
+      ],
+      "reason": "Part heading",
+      "predicted": [
+        "Part IXA"
+      ],
+      "exact": true
+    },
+    {
+      "page": 183,
+      "marker": "1",
+      "targets": [
+        "264"
+      ],
+      "reason": "No period after footer number",
+      "predicted": [
+        "264"
+      ],
+      "exact": true
+    },
+    {
+      "page": 201,
+      "marker": "3",
+      "targets": [
+        "Part XII / Chapter IV"
+      ],
+      "reason": "Chapter heading, not Article 300A directly",
+      "predicted": [
+        "Part XII / Chapter IV"
+      ],
+      "exact": true
+    },
+    {
+      "page": 221,
+      "marker": "1",
+      "targets": [
+        "330A"
+      ],
+      "reason": "Overpainted date corrected",
+      "predicted": [
+        "330A"
+      ],
+      "exact": true
+    },
+    {
+      "page": 223,
+      "marker": "1",
+      "targets": [
+        "332A"
+      ],
+      "reason": "Overpainted date corrected",
+      "predicted": [
+        "332A"
+      ],
+      "exact": true
+    },
+    {
+      "page": 224,
+      "marker": "2",
+      "targets": [
+        "334A"
+      ],
+      "reason": "Overpainted date corrected",
+      "predicted": [
+        "334A"
+      ],
+      "exact": true
+    },
+    {
+      "page": 247,
+      "marker": "1",
+      "targets": [
+        "359(1)",
+        "359(1A)"
+      ],
+      "reason": "Emergency provision with repeated marker",
+      "predicted": [],
+      "exact": false
+    },
+    {
+      "page": 260,
+      "marker": "1",
+      "targets": [
+        "368(2) proviso 1"
+      ],
+      "reason": "Continuation after last enumerated proviso item",
+      "predicted": [
+        "368(2)(e)"
+      ],
+      "exact": false
+    },
+    {
+      "page": 291,
+      "marker": "inline-delhi",
+      "targets": [],
+      "reason": "Schedule table row is not a footnote",
+      "predicted": [],
+      "exact": true
+    },
+    {
+      "page": 304,
+      "marker": "1",
+      "targets": [
+        "Fourth Schedule"
+      ],
+      "reason": "Schedule heading",
+      "predicted": [
+        "Fourth Schedule"
+      ],
+      "exact": true
+    },
+    {
+      "page": 376,
+      "marker": "1",
+      "targets": [
+        "Tenth Schedule"
+      ],
+      "reason": "Schedule-wide insertion",
+      "predicted": [
+        "Tenth Schedule"
+      ],
+      "exact": true
+    },
+    {
+      "page": 376,
+      "marker": "2",
+      "targets": [],
+      "reason": "Specific paragraph words; exact indexed target unavailable",
+      "predicted": [],
+      "exact": true
+    },
+    {
+      "page": 380,
+      "marker": "1",
+      "targets": [
+        "Eleventh Schedule"
+      ],
+      "reason": "Schedule insertion",
+      "predicted": [
+        "Eleventh Schedule"
+      ],
+      "exact": true
+    },
+    {
+      "page": 381,
+      "marker": "1",
+      "targets": [
+        "Twelfth Schedule"
+      ],
+      "reason": "Schedule insertion",
+      "predicted": [
+        "Twelfth Schedule"
+      ],
+      "exact": true
+    }
+  ]
+}

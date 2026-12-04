@@ -25,3 +25,7 @@ Manual import and direct download share one manifest-based ingestion path. Revie
 The constitutional structure profile uses the archived English edition's page geometry for PDF pages 32–381. Preserve the Phase 2 page records and PDF bytes. Keep original text, normalized search text, and display superscripts separate. Store position-scoped marker candidates and original footnotes even when association is unresolved. Promotion into public history requires a visual check documented in the [review manifest](data/metadata/constitution-review.json).
 
 See the [mapping and extraction report](data/metadata/CONSTITUTION_MAPPING.md) for counts and the targeted review, and the [Kannada remediation report](data/metadata/KANNADA_REMEDIATION.md) for the font audit.
+
+## Phase 3.1 reference fixtures
+
+The curated development samples and reproducible metrics are in data/evaluation. Distinguish advisory candidates from manually reviewed links in any future exports. Carry source SHA-256, provision scope, PDF position, exact footer, verification status, and audit decision when creating retrieval chunks. The English edition remains the authorized retrieval corpus. The Kannada official PDF stays in its separate source entry.

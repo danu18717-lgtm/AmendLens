@@ -11,6 +11,8 @@ from .constitution_extract import FIRST_PAGE, LAST_PAGE, amendment_references, e
 from .database import DATA, connect, default_database, initialize
 from .knowledge import sha256
 
+from .review_workflow import assess_index, replay_audit
+
 PROFILE_SHA256 = "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
 
 
@@ -41,7 +43,7 @@ def build_constitution_index(database: Path, root: Path = DATA) -> dict | None:
     if review["sha256"] != PROFILE_SHA256:
         raise ValueError("Reviewed mappings do not match the extraction profile")
     digest = hashlib.sha256(manifest)
-    for file in ("constitution_extract.py", "constitution_index.py", "constitution_schema.sql"):
+    for file in ("constitution_extract.py", "constitution_index.py", "constitution_schema.sql", "review_workflow.py", "review_schema.sql"):
         digest.update(Path(__file__).with_name(file).read_bytes())
     revision = digest.hexdigest()
     with closing(connect(database)) as db, db:
@@ -71,14 +73,14 @@ def build_constitution_index(database: Path, root: Path = DATA) -> dict | None:
         by_marker = defaultdict(list)
         for note in notes:
             by_marker[(note.page, note.marker)].append(note)
-        approvals = {}
+        approvals = defaultdict(list)
         for item in review["mappings"]:
             note, = by_marker[(item["page"], item["marker"])]
             anchors = {item["anchor"]} if "anchor" in item else set(item["targets"])
             if not anchors <= note.candidates or not set(item["targets"]) <= units.keys():
                 raise ValueError(f"Reviewed target no longer matches the page layout: {item}")
             metadata = reviewed_metadata(note, item, by_marker)
-            approvals[(note.page, note.ordinal)] = (metadata, item["targets"])
+            approvals[(note.page, note.ordinal)].append((metadata, item["targets"]))
 
         db.execute("DELETE FROM constitution_index WHERE source_version_id=?", (source_id,))
         db.execute("INSERT INTO constitution_index VALUES (?, ?, '{}')", (source_id, revision))
@@ -115,17 +117,19 @@ def build_constitution_index(database: Path, root: Path = DATA) -> dict | None:
             ).lastrowid
             for change in refs:
                 save_change(db, note_id, change, None, "extracted")
-            if approval:
-                change, targets = approval
+            for change, targets in approval or []:
                 for target in targets:
                     save_change(db, note_id, change, target, "verified")
                     approved_changes += 1
+        with pymupdf.open(path) as document:
+            assess_index(db, source_id, document)
+        replay_audit(db, source_id)
         stats = {
             "source_version_id": source_id, "language": "en", "kannada_status": "text_layer_requires_remediation",
             "unit_counts": dict(sorted(Counter(unit.kind for unit in units.values()).items())),
             "page_range": [FIRST_PAGE, LAST_PAGE], "footnotes_detected": len(notes),
             "amendment_references_extracted": len(all_references), "unique_amendment_numbers_extracted": len(set(all_references)),
-            "verified_amendment_numbers": len({change["number"] for change, _ in approvals.values()}),
+            "verified_amendment_numbers": len({change["number"] for group in approvals.values() for change, _ in group}),
             "verified_mappings": approved_changes, "reviewed_footnotes": note_statuses["reviewed"],
             "unreviewed_single_target_candidates": note_statuses["candidate"],
             "unresolved_footnotes": note_statuses["unresolved"], "duplicate_structure_candidates": duplicate_count,

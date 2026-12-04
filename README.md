@@ -60,3 +60,7 @@ The launcher normally builds the English constitutional index after loading the 
 ```
 
 The API routes are documented at http://localhost:8000/docs. For counts and verification scope, see [constitutional mapping](data/metadata/CONSTITUTION_MAPPING.md).
+
+## Local constitutional review
+
+See the [reviewer workflow](data/metadata/PHASE_3_1_REVIEW.md). Start FastAPI locally with AMENDLENS_REVIEW_TOKEN set in the server process and open http://localhost:8000/review. Use the reviewer page to inspect individual original PDF pages, record decisions and review statistics. Keep the reviewer server local.
