@@ -1,5 +1,5 @@
 {
-  "checkpoint": "33",
+  "checkpoint": "34",
   "status": "pending",
   "items": [
     {
@@ -717,6 +717,17 @@
         "batch18-012"
       ],
       "reason": "Closely related facts and label sets. Keep families together and assess how much value each variation adds before training.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch34-024",
+        "batch24-011",
+        "batch34-029",
+        "batch29-010"
+      ],
+      "reason": "Check closely related equality/guardianship and speech/impersonation examples before any split.",
       "status": "pending"
     }
   ]
