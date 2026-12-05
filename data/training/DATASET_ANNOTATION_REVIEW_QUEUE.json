@@ -1,5 +1,5 @@
 {
-  "checkpoint": "02",
+  "checkpoint": "03",
   "status": "pending",
   "items": [
     {
@@ -87,6 +87,34 @@
         "batch02-024"
       ],
       "reason": "Check conversational/code-mixed Kannada and the distinctions between settlement, credit and withholding.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch03-010",
+        "batch02-012"
+      ],
+      "reason": "Both address midcourse academic policy changes. Keep grouped provisionally.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch03-014",
+        "batch01-004"
+      ],
+      "reason": "Both involve a transport inspection or test record and a separately refused official record. Review whether these need one conservative family.",
+      "status": "pending"
+    },
+    {
+      "type": "translation",
+      "group_ids": [
+        "batch03-004",
+        "batch03-018",
+        "batch03-019"
+      ],
+      "reason": "Review colloquial equivalents for scheduled rest, payment-provider disputes, and explicit free legal help.",
       "status": "pending"
     }
   ]
