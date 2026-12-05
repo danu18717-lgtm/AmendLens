@@ -507,6 +507,21 @@
     "batch26-013": "family-employment-and-independent-contract",
     "batch26-014": "family-property-environment-conflict",
     "batch26-015": "family-batch26-015",
+    "batch27-001": "family-batch27-001",
+    "batch27-002": "family-batch08-003",
+    "batch27-003": "family-pilot-009",
+    "batch27-004": "family-batch04-007",
+    "batch27-005": "family-seed-domain-5-1",
+    "batch27-006": "family-academic-recognition",
+    "batch27-007": "family-water-pollution-discharge",
+    "batch27-008": "family-seed-domain-10-3",
+    "batch27-009": "family-constitutional-public-speech",
+    "batch27-010": "family-criminal-inquiry-academic-result",
+    "batch27-011": "family-civil-enforcement",
+    "batch27-012": "family-pilot-068",
+    "batch27-013": "family-property-environment-conflict",
+    "batch27-014": "family-batch27-014",
+    "batch27-015": "family-batch27-015",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -717,6 +732,7 @@
       "batch18-006",
       "batch23-008",
       "batch25-009",
+      "batch27-006",
       "pilot-035",
       "pilot-036",
       "seed-domain-8-4"
@@ -779,11 +795,16 @@
       "batch17-008",
       "batch23-005",
       "batch25-003",
-      "batch26-004"
+      "batch26-004",
+      "batch27-004"
     ],
     "family-batch05-003": [
       "batch05-003",
       "batch15-005"
+    ],
+    "family-batch08-003": [
+      "batch26-002",
+      "batch27-002"
     ],
     "family-batch08-005": [
       "batch08-005",
@@ -826,6 +847,7 @@
       "batch03-019",
       "batch05-001",
       "batch16-009",
+      "batch27-011",
       "pilot-011",
       "pilot-066",
       "seed-domain-2-4"
@@ -856,6 +878,7 @@
       "batch22-007",
       "batch25-007",
       "batch26-008",
+      "batch27-009",
       "pilot-003",
       "pilot-058",
       "seed-domain-0-3"
@@ -894,6 +917,10 @@
     "family-criminal-allegation-wage-withholding": [
       "batch20-009",
       "batch21-014"
+    ],
+    "family-criminal-inquiry-academic-result": [
+      "batch21-002",
+      "batch27-010"
     ],
     "family-cyber-account-access": [
       "batch14-008",
@@ -1072,6 +1099,7 @@
       "batch14-003",
       "batch19-003",
       "batch23-003",
+      "batch27-003",
       "pilot-009"
     ],
     "family-pilot-013": [
@@ -1120,6 +1148,7 @@
       "batch16-010",
       "batch17-014",
       "batch26-010",
+      "batch27-012",
       "pilot-068"
     ],
     "family-pollution-and-public-records": [
@@ -1156,6 +1185,7 @@
       "batch19-008",
       "batch23-012",
       "batch26-014",
+      "batch27-013",
       "pilot-075",
       "pilot-090"
     ],
@@ -1233,6 +1263,7 @@
       "batch15-011",
       "batch17-006",
       "batch22-006",
+      "batch27-008",
       "seed-domain-10-3"
     ],
     "family-seed-domain-10-5": [
@@ -1267,6 +1298,7 @@
       "batch25-004",
       "batch26-005",
       "batch26-011",
+      "batch27-005",
       "seed-domain-5-1"
     ],
     "family-student-records-transfer": [
@@ -1333,6 +1365,7 @@
       "batch24-010",
       "batch25-006",
       "batch26-007",
+      "batch27-007",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"

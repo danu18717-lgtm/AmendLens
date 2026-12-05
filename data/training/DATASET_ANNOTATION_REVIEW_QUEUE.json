@@ -1,5 +1,5 @@
 {
-  "checkpoint": "26",
+  "checkpoint": "27",
   "status": "pending",
   "items": [
     {
@@ -605,6 +605,24 @@
         "batch26-014"
       ],
       "reason": "Check independent digital disclosure and the property/traffic distinction.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch27-012",
+        "batch27-013"
+      ],
+      "reason": "Verify independent paid-trip and bank charges in 012 and distinct disclosure denial beyond the environmental and title issues in 013.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch27-003",
+        "batch27-011"
+      ],
+      "reason": "Review concise conversational Kannada for temporary equipment trial and request for aid.",
       "status": "pending"
     }
   ]
