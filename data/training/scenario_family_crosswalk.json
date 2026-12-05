@@ -492,6 +492,21 @@
     "batch25-014": "family-care-and-separate-loan",
     "batch25-015": "family-batch25-015",
     "batch25-016": "family-batch25-016",
+    "batch26-001": "family-batch26-001",
+    "batch26-002": "family-batch08-003",
+    "batch26-003": "family-consumer-unperformed-service",
+    "batch26-004": "family-batch04-007",
+    "batch26-005": "family-seed-domain-5-1",
+    "batch26-006": "family-academic-exam-access",
+    "batch26-007": "family-water-pollution-discharge",
+    "batch26-008": "family-constitutional-public-speech",
+    "batch26-009": "family-false-delivery-signature",
+    "batch26-010": "family-pilot-068",
+    "batch26-011": "family-seed-domain-5-1",
+    "batch26-012": "family-pollution-portal-data-disclosure",
+    "batch26-013": "family-employment-and-independent-contract",
+    "batch26-014": "family-property-environment-conflict",
+    "batch26-015": "family-batch26-015",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -687,6 +702,7 @@
       "batch20-005",
       "batch22-004",
       "batch25-005",
+      "batch26-006",
       "pilot-034",
       "seed-domain-8-5"
     ],
@@ -762,7 +778,8 @@
       "batch13-005",
       "batch17-008",
       "batch23-005",
-      "batch25-003"
+      "batch25-003",
+      "batch26-004"
     ],
     "family-batch05-003": [
       "batch05-003",
@@ -838,6 +855,7 @@
       "batch20-014",
       "batch22-007",
       "batch25-007",
+      "batch26-008",
       "pilot-003",
       "pilot-058",
       "seed-domain-0-3"
@@ -868,6 +886,7 @@
       "batch13-004",
       "batch14-004",
       "batch15-004",
+      "batch26-003",
       "pilot-016",
       "pilot-069",
       "seed-domain-3-4"
@@ -912,7 +931,8 @@
     ],
     "family-employment-and-independent-contract": [
       "batch18-003",
-      "batch21-004"
+      "batch21-004",
+      "batch26-013"
     ],
     "family-environmental-project-clearance": [
       "pilot-039",
@@ -1099,6 +1119,7 @@
       "batch09-016",
       "batch16-010",
       "batch17-014",
+      "batch26-010",
       "pilot-068"
     ],
     "family-pollution-and-public-records": [
@@ -1134,6 +1155,7 @@
       "batch18-012",
       "batch19-008",
       "batch23-012",
+      "batch26-014",
       "pilot-075",
       "pilot-090"
     ],
@@ -1243,6 +1265,8 @@
       "batch23-006",
       "batch24-005",
       "batch25-004",
+      "batch26-005",
+      "batch26-011",
       "seed-domain-5-1"
     ],
     "family-student-records-transfer": [
@@ -1308,6 +1332,7 @@
       "batch23-009",
       "batch24-010",
       "batch25-006",
+      "batch26-007",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"

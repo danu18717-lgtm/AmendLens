@@ -1,5 +1,5 @@
 {
-  "checkpoint": "25",
+  "checkpoint": "26",
   "status": "pending",
   "items": [
     {
@@ -587,6 +587,24 @@
         "batch25-010"
       ],
       "reason": "Review colloquial Kannada for alleged withdrawal slip and reserved land access.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch26-010",
+        "pilot-068"
+      ],
+      "reason": "Keep same refund-tracing family. Review marginal novelty.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch26-012",
+        "batch26-014"
+      ],
+      "reason": "Check independent digital disclosure and the property/traffic distinction.",
       "status": "pending"
     }
   ]
