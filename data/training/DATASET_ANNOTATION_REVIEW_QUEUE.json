@@ -1,5 +1,5 @@
 {
-  "checkpoint": "18",
+  "checkpoint": "19",
   "status": "pending",
   "items": [
     {
@@ -461,6 +461,24 @@
         "batch18-011"
       ],
       "reason": "Review bilingual rendering of searchable disclosure and digital account compromise.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch19-003",
+        "batch19-011"
+      ],
+      "reason": "Check independent police investigation and civil agreement in 003, and unrelated lender and pollution issues in 011.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch19-008",
+        "batch18-012"
+      ],
+      "reason": "Land and environmental scenarios share a broad family; confirm variation in marsh filling versus quarry runoff.",
       "status": "pending"
     }
   ]

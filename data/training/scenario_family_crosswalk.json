@@ -380,6 +380,22 @@
     "batch18-013": "family-batch18-013",
     "batch18-014": "family-batch18-014",
     "batch18-015": "family-batch18-015",
+    "batch19-001": "family-batch19-001",
+    "batch19-002": "family-batch17-001",
+    "batch19-003": "family-pilot-009",
+    "batch19-004": "family-property-title-civil-process",
+    "batch19-005": "family-seed-domain-5-1",
+    "batch19-006": "family-employment-waste-handling",
+    "batch19-007": "family-unapproved-app-disclosure",
+    "batch19-008": "family-property-environment-conflict",
+    "batch19-009": "family-phishing-bank-dispute",
+    "batch19-010": "family-academic-exam-access",
+    "batch19-011": "family-batch19-011",
+    "batch19-012": "family-constitutional-public-speech",
+    "batch19-013": "family-consumer-disclosure-bank-debit",
+    "batch19-014": "family-succession-and-land-title",
+    "batch19-015": "family-batch19-015",
+    "batch19-016": "family-batch19-016",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -571,6 +587,7 @@
       "batch09-007",
       "batch12-009",
       "batch16-005",
+      "batch19-010",
       "pilot-034",
       "seed-domain-8-5"
     ],
@@ -652,6 +669,10 @@
       "batch08-013",
       "batch14-010"
     ],
+    "family-batch17-001": [
+      "batch17-001",
+      "batch19-002"
+    ],
     "family-benefit-selection-procedure": [
       "batch03-015",
       "batch06-013",
@@ -692,6 +713,7 @@
       "batch13-001",
       "batch13-015",
       "batch16-002",
+      "batch19-012",
       "pilot-003",
       "pilot-058",
       "seed-domain-0-3"
@@ -699,6 +721,10 @@
     "family-constitutional-religious-equality": [
       "pilot-001",
       "seed-domain-0-2"
+    ],
+    "family-consumer-disclosure-bank-debit": [
+      "batch10-016",
+      "batch19-013"
     ],
     "family-consumer-product-failure": [
       "batch03-001",
@@ -867,6 +893,7 @@
       "batch05-023",
       "batch14-015",
       "batch18-011",
+      "batch19-009",
       "pilot-077",
       "pilot-083",
       "pilot-091",
@@ -881,6 +908,7 @@
       "batch10-003",
       "batch11-003",
       "batch14-003",
+      "batch19-003",
       "pilot-009"
     ],
     "family-pilot-013": [
@@ -958,6 +986,7 @@
       "batch10-018",
       "batch14-017",
       "batch18-012",
+      "batch19-008",
       "pilot-075",
       "pilot-090"
     ],
@@ -966,6 +995,7 @@
       "batch12-015",
       "batch16-004",
       "batch18-009",
+      "batch19-004",
       "pilot-064",
       "pilot-085"
     ],
@@ -1046,6 +1076,7 @@
       "batch15-006",
       "batch17-003",
       "batch18-004",
+      "batch19-005",
       "seed-domain-5-1"
     ],
     "family-student-records-transfer": [
@@ -1060,6 +1091,7 @@
       "batch01-035",
       "batch03-017",
       "batch09-018",
+      "batch19-014",
       "pilot-073",
       "pilot-089",
       "seed-domain-5-5",
@@ -1084,6 +1116,7 @@
       "batch13-008",
       "batch15-008",
       "batch18-008",
+      "batch19-007",
       "pilot-030",
       "pilot-067",
       "pilot-086",
