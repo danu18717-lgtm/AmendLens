@@ -1,5 +1,5 @@
 {
-  "checkpoint": "04",
+  "checkpoint": "05",
   "status": "pending",
   "items": [
     {
@@ -142,6 +142,32 @@
         "batch04-027"
       ],
       "reason": "Check distinct work and study roles, and the colloquial phrasing of uncertain money loss.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch05-023"
+      ],
+      "reason": "Review that the seller replacement issue remains separate from the fake support incident and bank dispute.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch05-021",
+        "batch01-023"
+      ],
+      "reason": "Campus event speech and denied records overlap strongly. Confirm shared family before any split.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch05-003",
+        "batch05-024"
+      ],
+      "reason": "Review naturalness of wage phrasing and kitchen vocabulary.",
       "status": "pending"
     }
   ]
