@@ -1,5 +1,5 @@
 {
-  "checkpoint": "07",
+  "checkpoint": "08",
   "status": "pending",
   "items": [
     {
@@ -213,6 +213,32 @@
         "batch07-015"
       ],
       "reason": "Check conversational Kannada treatment of app delivery and ambiguous counterparty.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch08-021"
+      ],
+      "reason": "School bus work is setting only; the requested issues are wages and education records.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch08-014",
+        "pilot-043"
+      ],
+      "reason": "Review shared post-death bank-account procedures before stratification.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch08-003",
+        "batch08-017"
+      ],
+      "reason": "Check the Kannada equivalents for line-up identification and the office's return note.",
       "status": "pending"
     }
   ]
