@@ -1,5 +1,5 @@
 {
-  "checkpoint": "27",
+  "checkpoint": "28",
   "status": "pending",
   "items": [
     {
@@ -623,6 +623,24 @@
         "batch27-011"
       ],
       "reason": "Review concise conversational Kannada for temporary equipment trial and request for aid.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch28-011",
+        "batch28-012"
+      ],
+      "reason": "Four domains are grounded separately; review realism and distinguish bank payment dispute from paid service.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch28-013",
+        "batch04-024"
+      ],
+      "reason": "Both are toy-bus or toy-truck hard negatives, grouped conservatively.",
       "status": "pending"
     }
   ]
