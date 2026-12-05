@@ -1,0 +1,1703 @@
+{
+  "version": "0.2.0",
+  "status": "proposed",
+  "label_ids": "Zero-based, append-only numeric IDs. Never recycle or reorder IDs.",
+  "overlap_rule": "Apply each label only when its inclusion criteria independently fit. Suggested overlaps are non-exhaustive and never automatically added. Label the underlying issue and a distinct remedy, right, procedure or access issue where present. Leave unsupported labels unset.",
+  "domains": [
+    {
+      "id": 0,
+      "key": "constitutional_rights",
+      "name": "Constitutional and Fundamental Rights",
+      "definition": "Constitutional structure, powers and protected rights.",
+      "inclusion_criteria": [
+        "Equality, liberty, constitutional duties, writs and constitutional interpretation."
+      ],
+      "exclusion_criteria": [
+        "Routine disputes without a constitutional issue."
+      ],
+      "overlapping_domains": [
+        "administrative_law",
+        "criminal_law",
+        "education_law"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-0-1",
+          "scenario": {
+            "en": "The police banned our peaceful march and I want to challenge the restriction on assembly.",
+            "kn": "ಪೊಲೀಸರು ನಮ್ಮ ಶಾಂತಿಯುತ ಮೆರವಣಿಗೆಯನ್ನು ನಿಷೇಧಿಸಿದ್ದಾರೆ. ಸಭೆ ಸೇರುವ ಹಕ್ಕಿನ ಮೇಲಿನ ನಿರ್ಬಂಧವನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            0
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-0-2",
+          "scenario": {
+            "en": "A government order treats citizens differently based only on religion. I want to raise an equality challenge.",
+            "kn": "ಸರ್ಕಾರದ ಆದೇಶವು ಧರ್ಮದ ಆಧಾರದ ಮೇಲಷ್ಟೇ ನಾಗರಿಕರನ್ನು ಬೇರೆಬೇರೆಯಾಗಿ ನಡೆಸಿಕೊಳ್ಳುತ್ತದೆ. ಸಮಾನತೆಯ ಹಕ್ಕಿನ ಆಧಾರದಲ್ಲಿ ಅದನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            0
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-0-3",
+          "scenario": {
+            "en": "I want to challenge a law that restricts what I can publish about public issues.",
+            "kn": "ಸಾರ್ವಜನಿಕ ವಿಷಯಗಳ ಬಗ್ಗೆ ನಾನು ಏನು ಪ್ರಕಟಿಸಬಹುದು ಎಂಬುದನ್ನು ನಿರ್ಬಂಧಿಸುವ ಕಾನೂನನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            0
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-0-4",
+          "scenario": {
+            "en": "I want to understand how the Constitution divides lawmaking powers between the Union and the states.",
+            "kn": "ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯಗಳ ನಡುವೆ ಸಂವಿಧಾನವು ಶಾಸನ ರಚನೆಯ ಅಧಿಕಾರವನ್ನು ಹೇಗೆ ಹಂಚುತ್ತದೆ ಎಂಬುದನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            0
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-0-5",
+          "scenario": {
+            "en": "Our residents' group wants to understand the constitutional duty to protect public property.",
+            "kn": "ಸಾರ್ವಜನಿಕ ಆಸ್ತಿಯನ್ನು ಕಾಪಾಡುವ ಸಂವಿಧಾನಾತ್ಮಕ ಕರ್ತವ್ಯವನ್ನು ನಮ್ಮ ನಿವಾಸಿಗಳ ಸಂಘ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಬಯಸುತ್ತದೆ."
+          },
+          "expected_label_ids": [
+            0
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-3-1",
+          "expected_label_ids": [
+            3
+          ],
+          "excluded_label_id": 0,
+          "rationale": "A private warranty claim gives no independent constitutional issue."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "key": "criminal_law",
+      "name": "Criminal Law",
+      "definition": "Offences, criminal procedure and criminal evidence.",
+      "inclusion_criteria": [
+        "Complaints, investigation, bail, trials and sentencing."
+      ],
+      "exclusion_criteria": [
+        "Pure civil disputes without an alleged offence."
+      ],
+      "overlapping_domains": [
+        "cybercrime_privacy",
+        "legal_aid"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-1-1",
+          "scenario": {
+            "en": "My bicycle was stolen and I want to report the theft.",
+            "kn": "ನನ್ನ ಸೈಕಲ್ ಕಳವಾಗಿದೆ. ಕಳ್ಳತನದ ಬಗ್ಗೆ ದೂರು ನೀಡಬೇಕು."
+          },
+          "expected_label_ids": [
+            1
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-1-2",
+          "scenario": {
+            "en": "I received a summons to testify in a criminal trial and want to understand the procedure.",
+            "kn": "ಕ್ರಿಮಿನಲ್ ವಿಚಾರಣೆಯಲ್ಲಿ ಸಾಕ್ಷಿ ನೀಡಲು ನನಗೆ ಸಮನ್ಸ್ ಬಂದಿದೆ. ಪ್ರಕ್ರಿಯೆಯನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            1
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-1-3",
+          "scenario": {
+            "en": "My brother was arrested after an alleged assault and wants to apply for bail.",
+            "kn": "ಹಲ್ಲೆ ಆರೋಪದ ಬಳಿಕ ನನ್ನ ಸಹೋದರನನ್ನು ಬಂಧಿಸಲಾಗಿದೆ. ಅವನು ಜಾಮೀನಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಬಯಸುತ್ತಾನೆ."
+          },
+          "expected_label_ids": [
+            1
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-1-4",
+          "scenario": {
+            "en": "The police have asked me for a witness statement about a robbery.",
+            "kn": "ದರೋಡೆ ಕುರಿತು ಸಾಕ್ಷಿಯ ಹೇಳಿಕೆ ನೀಡುವಂತೆ ಪೊಲೀಸರು ನನ್ನನ್ನು ಕೇಳಿದ್ದಾರೆ."
+          },
+          "expected_label_ids": [
+            1
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-1-5",
+          "scenario": {
+            "en": "Someone forged my signature on a receipt and I want the police to investigate.",
+            "kn": "ರಸೀದಿಯ ಮೇಲೆ ಯಾರೋ ನನ್ನ ಸಹಿಯನ್ನು ನಕಲಿ ಮಾಡಿದ್ದಾರೆ. ಪೊಲೀಸರು ತನಿಖೆ ನಡೆಸಬೇಕೆಂದು ಬಯಸುತ್ತೇನೆ."
+          },
+          "expected_label_ids": [
+            1
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-2-1",
+          "expected_label_ids": [
+            2
+          ],
+          "excluded_label_id": 1,
+          "rationale": "Nonpayment of private debt alone gives no alleged offence or criminal process."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "key": "civil_law",
+      "name": "Civil Law",
+      "definition": "General private-law obligations and civil procedure.",
+      "inclusion_criteria": [
+        "Contracts, torts, injunctions, civil suits and execution."
+      ],
+      "exclusion_criteria": [
+        "Specialized disputes without a separate general civil issue."
+      ],
+      "overlapping_domains": [
+        "consumer_protection",
+        "property_land",
+        "family_marriage"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-2-1",
+          "scenario": {
+            "en": "A friend has not repaid a private loan and I want to bring a civil claim.",
+            "kn": "ಸ್ನೇಹಿತರೊಬ್ಬರು ನನ್ನಿಂದ ಪಡೆದ ಖಾಸಗಿ ಸಾಲವನ್ನು ಮರುಪಾವತಿ ಮಾಡಿಲ್ಲ. ಸಿವಿಲ್ ದಾವೆ ಹೂಡಬೇಕು."
+          },
+          "expected_label_ids": [
+            2
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-2-2",
+          "scenario": {
+            "en": "Two freelancers disagree about payment under a contract and want to enforce it.",
+            "kn": "ಒಪ್ಪಂದದ ಪಾವತಿ ಬಗ್ಗೆ ಇಬ್ಬರು ಸ್ವತಂತ್ರ ವೃತ್ತಿಪರರ ನಡುವೆ ವಿವಾದವಿದೆ. ಒಪ್ಪಂದವನ್ನು ಜಾರಿಗೊಳಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            2
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-2-3",
+          "scenario": {
+            "en": "My neighbour damaged my bicycle through careless handling and I want repair costs.",
+            "kn": "ನೆರೆಮನೆಯವರು ಅಜಾಗರೂಕತೆಯಿಂದ ನನ್ನ ಸೈಕಲಿಗೆ ಹಾನಿ ಮಾಡಿದ್ದಾರೆ. ದುರಸ್ತಿ ವೆಚ್ಚವನ್ನು ಕೇಳಬೇಕು."
+          },
+          "expected_label_ids": [
+            2
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-2-4",
+          "scenario": {
+            "en": "I won a civil money decree and want to know how to enforce it.",
+            "kn": "ಹಣ ಪಾವತಿಗೆ ಸಂಬಂಧಿಸಿದ ಸಿವಿಲ್ ಡಿಕ್ರಿ ನನಗೆ ದೊರೆತಿದೆ. ಅದನ್ನು ಹೇಗೆ ಜಾರಿಗೊಳಿಸಬೇಕು ಎಂಬುದನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            2
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-2-5",
+          "scenario": {
+            "en": "I need to reply to a civil court summons in an oral contract dispute.",
+            "kn": "ಮೌಖಿಕ ಒಪ್ಪಂದದ ವಿವಾದದಲ್ಲಿ ಸಿವಿಲ್ ನ್ಯಾಯಾಲಯದ ಸಮನ್ಸ್‌ಗೆ ಉತ್ತರ ನೀಡಬೇಕು."
+          },
+          "expected_label_ids": [
+            2
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-3-1",
+          "expected_label_ids": [
+            3
+          ],
+          "excluded_label_id": 2,
+          "rationale": "A warranty complaint does not independently raise general civil obligations or procedure."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "key": "consumer_protection",
+      "name": "Consumer Protection",
+      "definition": "Consumer transactions, product and service complaints.",
+      "inclusion_criteria": [
+        "Defective goods, deficient services, unfair practices and consumer fora."
+      ],
+      "exclusion_criteria": [
+        "Commercial or private disputes without a consumer issue."
+      ],
+      "overlapping_domains": [
+        "banking_finance",
+        "cybercrime_privacy",
+        "civil_law"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-3-1",
+          "scenario": {
+            "en": "My new refrigerator stopped working and the seller refuses to honour its warranty.",
+            "kn": "ಹೊಸ ಫ್ರಿಜ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. ಮಾರಾಟಗಾರರು ವಾರಂಟಿಯನ್ನು ಪಾಲಿಸಲು ನಿರಾಕರಿಸುತ್ತಿದ್ದಾರೆ."
+          },
+          "expected_label_ids": [
+            3
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-3-2",
+          "scenario": {
+            "en": "A shop advertised a discount but charged me the undiscounted price.",
+            "kn": "ಅಂಗಡಿಯವರು ರಿಯಾಯಿತಿ ಪ್ರಚಾರ ಮಾಡಿದ್ದರು. ಆದರೆ ನನ್ನಿಂದ ರಿಯಾಯಿತಿ ಇಲ್ಲದ ಬೆಲೆ ಪಡೆದರು."
+          },
+          "expected_label_ids": [
+            3
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-3-3",
+          "scenario": {
+            "en": "The washing machine I bought arrived damaged and the seller denied replacement.",
+            "kn": "ನಾನು ಖರೀದಿಸಿದ ವಾಷಿಂಗ್ ಮೆಷಿನ್ ಹಾನಿಗೊಂಡ ಸ್ಥಿತಿಯಲ್ಲಿ ಬಂತು. ಮಾರಾಟಗಾರರು ಅದನ್ನು ಬದಲಿಸಲು ನಿರಾಕರಿಸಿದರು."
+          },
+          "expected_label_ids": [
+            3
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-3-4",
+          "scenario": {
+            "en": "I paid for home appliance repair, but the repair provider never performed the service.",
+            "kn": "ಗೃಹೋಪಕರಣದ ದುರಸ್ತಿಗೆ ಹಣ ಕೊಟ್ಟಿದ್ದೇನೆ. ಆದರೆ ಸೇವಾದಾರರು ದುರಸ್ತಿ ಮಾಡಲೇ ಇಲ್ಲ."
+          },
+          "expected_label_ids": [
+            3
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-3-5",
+          "scenario": {
+            "en": "A packaged household product appears unsafe and I want to raise a consumer complaint.",
+            "kn": "ಪ್ಯಾಕ್ ಮಾಡಿದ ಗೃಹಬಳಕೆಯ ಉತ್ಪನ್ನ ಸುರಕ್ಷಿತವಾಗಿಲ್ಲವೆಂದು ತೋರುತ್ತದೆ. ಗ್ರಾಹಕ ದೂರು ನೀಡಬೇಕು."
+          },
+          "expected_label_ids": [
+            3
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-2-1",
+          "expected_label_ids": [
+            2
+          ],
+          "excluded_label_id": 3,
+          "rationale": "A private loan from a friend does not establish a consumer transaction."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "key": "employment_labour",
+      "name": "Employment and Labour Law",
+      "definition": "Employment relationships, workplace rights and labour regulation.",
+      "inclusion_criteria": [
+        "Wages, dismissal, workplace safety, benefits and industrial relations."
+      ],
+      "exclusion_criteria": [
+        "Public service issues involving only administrative procedure."
+      ],
+      "overlapping_domains": [
+        "administrative_law",
+        "constitutional_rights"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-4-1",
+          "scenario": {
+            "en": "My employer did not pay my overtime wages.",
+            "kn": "ನನ್ನ ಉದ್ಯೋಗದಾತರು ಹೆಚ್ಚುವರಿ ಕೆಲಸದ ವೇತನ ನೀಡಿಲ್ಲ."
+          },
+          "expected_label_ids": [
+            4
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-4-2",
+          "scenario": {
+            "en": "My factory provides no protective equipment for hazardous work.",
+            "kn": "ನನ್ನ ಕಾರ್ಖಾನೆಯಲ್ಲಿ ಅಪಾಯಕಾರಿ ಕೆಲಸಕ್ಕೆ ರಕ್ಷಣಾ ಸಾಧನಗಳನ್ನು ನೀಡುವುದಿಲ್ಲ."
+          },
+          "expected_label_ids": [
+            4
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-4-3",
+          "scenario": {
+            "en": "I was dismissed from my private job and want to challenge the dismissal.",
+            "kn": "ಖಾಸಗಿ ಉದ್ಯೋಗದಿಂದ ನನ್ನನ್ನು ವಜಾ ಮಾಡಿದ್ದಾರೆ. ವಜಾವನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            4
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-4-4",
+          "scenario": {
+            "en": "My employer deducted retirement contributions but I cannot see them credited.",
+            "kn": "ನನ್ನ ಉದ್ಯೋಗದಾತರು ನಿವೃತ್ತಿ ನಿಧಿಯ ಕೊಡುಗೆಯನ್ನು ಕಡಿತ ಮಾಡಿದ್ದಾರೆ. ಆದರೆ ಅದು ಜಮೆಯಾಗಿರುವುದು ಕಾಣುತ್ತಿಲ್ಲ."
+          },
+          "expected_label_ids": [
+            4
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-4-5",
+          "scenario": {
+            "en": "Our union and employer disagree about a shift change.",
+            "kn": "ಕೆಲಸದ ಪಾಳಿ ಬದಲಾವಣೆ ಬಗ್ಗೆ ನಮ್ಮ ಕಾರ್ಮಿಕ ಸಂಘ ಮತ್ತು ಉದ್ಯೋಗದಾತರ ನಡುವೆ ಭಿನ್ನಾಭಿಪ್ರಾಯವಿದೆ."
+          },
+          "expected_label_ids": [
+            4
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-8-1",
+          "expected_label_ids": [
+            8
+          ],
+          "excluded_label_id": 4,
+          "rationale": "A school admissions dispute does not establish an employment issue."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "key": "family_marriage",
+      "name": "Family and Marriage Law",
+      "definition": "Family status and legal obligations among family members.",
+      "inclusion_criteria": [
+        "Marriage, divorce, maintenance, custody, adoption and personal-law succession."
+      ],
+      "exclusion_criteria": [
+        "Unrelated title or commercial disputes."
+      ],
+      "overlapping_domains": [
+        "property_land",
+        "criminal_law",
+        "civil_law"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-5-1",
+          "scenario": {
+            "en": "My spouse and I are separating and disagree about child custody.",
+            "kn": "ನಾನು ಮತ್ತು ನನ್ನ ಸಂಗಾತಿ ಬೇರ್ಪಡುತ್ತಿದ್ದೇವೆ. ಮಗುವಿನ ಪಾಲನೆಯ ಬಗ್ಗೆ ನಮ್ಮ ನಡುವೆ ಭಿನ್ನಾಭಿಪ್ರಾಯವಿದೆ."
+          },
+          "expected_label_ids": [
+            5
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-5-2",
+          "scenario": {
+            "en": "I want to know how to register my marriage.",
+            "kn": "ನನ್ನ ವಿವಾಹವನ್ನು ಹೇಗೆ ನೋಂದಾಯಿಸಬೇಕು ಎಂಬುದನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            5
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-5-3",
+          "scenario": {
+            "en": "My former spouse stopped paying agreed maintenance.",
+            "kn": "ನನ್ನ ಮಾಜಿ ಸಂಗಾತಿ ಒಪ್ಪಿಕೊಂಡ ಜೀವನಾಂಶವನ್ನು ನೀಡುವುದನ್ನು ನಿಲ್ಲಿಸಿದ್ದಾರೆ."
+          },
+          "expected_label_ids": [
+            5
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-5-4",
+          "scenario": {
+            "en": "We want to understand the legal process to adopt a child.",
+            "kn": "ಮಗುವನ್ನು ದತ್ತು ಪಡೆಯುವ ಕಾನೂನು ಪ್ರಕ್ರಿಯೆಯನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            5
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-5-5",
+          "scenario": {
+            "en": "My relatives dispute who inherits under our family's personal law.",
+            "kn": "ನಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ಅನ್ವಯಿಸುವ ವೈಯಕ್ತಿಕ ಕಾನೂನಿನಡಿ ಯಾರು ವಾರಸುದಾರರು ಎಂಬ ಬಗ್ಗೆ ಸಂಬಂಧಿಕರಲ್ಲಿ ವಿವಾದವಿದೆ."
+          },
+          "expected_label_ids": [
+            5
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-6-1",
+          "expected_label_ids": [
+            6
+          ],
+          "excluded_label_id": 5,
+          "rationale": "Land sale registration does not establish a family-law issue."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "key": "property_land",
+      "name": "Property and Land Law",
+      "definition": "Real property interests, land administration and transfers.",
+      "inclusion_criteria": [
+        "Title, tenancy, acquisition, registration and possession."
+      ],
+      "exclusion_criteria": [
+        "Personal property disputes without a land issue."
+      ],
+      "overlapping_domains": [
+        "family_marriage",
+        "environmental_law",
+        "administrative_law"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-6-1",
+          "scenario": {
+            "en": "A seller and I disagree about the registration of a land sale.",
+            "kn": "ಜಮೀನು ಮಾರಾಟದ ನೋಂದಣಿ ಕುರಿತು ನನಗೂ ಮಾರಾಟಗಾರರಿಗೂ ವಿವಾದವಿದೆ."
+          },
+          "expected_label_ids": [
+            6
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-6-2",
+          "scenario": {
+            "en": "My landlord seeks possession and I dispute the grounds under my tenancy.",
+            "kn": "ಮಾಲೀಕರು ಬಾಡಿಗೆ ಆಸ್ತಿಯ ಸ್ವಾಧೀನವನ್ನು ಕೇಳುತ್ತಿದ್ದಾರೆ. ನನ್ನ ಬಾಡಿಗೆ ಒಪ್ಪಂದದ ಆಧಾರದಲ್ಲಿ ಅವರ ಕಾರಣಗಳನ್ನು ಪ್ರಶ್ನಿಸುತ್ತೇನೆ."
+          },
+          "expected_label_ids": [
+            6
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-6-3",
+          "scenario": {
+            "en": "A new survey shows a different boundary for my plot.",
+            "kn": "ಹೊಸ ಸರ್ವೆಯಲ್ಲಿ ನನ್ನ ನಿವೇಶನದ ಗಡಿ ಬೇರೆ ರೀತಿಯಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ."
+          },
+          "expected_label_ids": [
+            6
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-6-4",
+          "scenario": {
+            "en": "Two deeds appear to cover the same plot and I want to resolve ownership.",
+            "kn": "ಎರಡು ಹಕ್ಕುಪತ್ರಗಳು ಒಂದೇ ನಿವೇಶನಕ್ಕೆ ಸಂಬಂಧಿಸಿದಂತೆ ಕಾಣುತ್ತವೆ. ಮಾಲೀಕತ್ವದ ವಿವಾದವನ್ನು ಪರಿಹರಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            6
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-6-5",
+          "scenario": {
+            "en": "The state plans to acquire my land and I want to understand the acquisition process.",
+            "kn": "ರಾಜ್ಯ ಸರ್ಕಾರ ನನ್ನ ಜಮೀನನ್ನು ಸ್ವಾಧೀನಪಡಿಸಿಕೊಳ್ಳಲು ಯೋಜಿಸಿದೆ. ಭೂಸ್ವಾಧೀನ ಪ್ರಕ್ರಿಯೆಯನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            6
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-2-1",
+          "expected_label_ids": [
+            2
+          ],
+          "excluded_label_id": 6,
+          "rationale": "A dispute over a private loan does not concern an interest in land."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "key": "cybercrime_privacy",
+      "name": "Cybercrime and Digital Privacy",
+      "definition": "Digital offences, electronic activity and personal-data protection.",
+      "inclusion_criteria": [
+        "Unauthorized access, online fraud, digital harassment and data processing."
+      ],
+      "exclusion_criteria": [
+        "Offline disputes where digital material is merely evidence."
+      ],
+      "overlapping_domains": [
+        "criminal_law",
+        "banking_finance",
+        "consumer_protection"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-7-1",
+          "scenario": {
+            "en": "Someone accessed my email account without permission.",
+            "kn": "ಯಾರೋ ನನ್ನ ಇಮೇಲ್ ಖಾತೆಗೆ ಅನುಮತಿಯಿಲ್ಲದೆ ಪ್ರವೇಶಿಸಿದ್ದಾರೆ."
+          },
+          "expected_label_ids": [
+            7
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-7-2",
+          "scenario": {
+            "en": "An app shared my personal data without asking me.",
+            "kn": "ನನ್ನ ಅನುಮತಿ ಕೇಳದೆ ಒಂದು ಆ್ಯಪ್ ನನ್ನ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಹಂಚಿದೆ."
+          },
+          "expected_label_ids": [
+            7
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-7-3",
+          "scenario": {
+            "en": "A stranger is impersonating me on a social media account.",
+            "kn": "ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಖಾತೆಯಲ್ಲಿ ಅಪರಿಚಿತರೊಬ್ಬರು ನನ್ನಂತೆ ನಟಿಸುತ್ತಿದ್ದಾರೆ."
+          },
+          "expected_label_ids": [
+            7
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-7-4",
+          "scenario": {
+            "en": "Someone is repeatedly sending me threatening messages through an app.",
+            "kn": "ಯಾರೋ ಆ್ಯಪ್ ಮೂಲಕ ಪದೇ ಪದೇ ಬೆದರಿಕೆ ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸುತ್ತಿದ್ದಾರೆ."
+          },
+          "expected_label_ids": [
+            7
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-7-5",
+          "scenario": {
+            "en": "A fake website tricked me into giving away my email password.",
+            "kn": "ನಕಲಿ ವೆಬ್‌ಸೈಟ್ ನನ್ನನ್ನು ಮೋಸಗೊಳಿಸಿ ಇಮೇಲ್ ಪಾಸ್‌ವರ್ಡ್ ಪಡೆದಿದೆ."
+          },
+          "expected_label_ids": [
+            7
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-1-1",
+          "expected_label_ids": [
+            1
+          ],
+          "excluded_label_id": 7,
+          "rationale": "Physical bicycle theft supplies no digital offence or privacy issue."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "key": "education_law",
+      "name": "Education Law",
+      "definition": "Education rights, participation and institutional regulation.",
+      "inclusion_criteria": [
+        "Access, admissions, school obligations and educational regulators."
+      ],
+      "exclusion_criteria": [
+        "Workplace issues at schools without an education-law issue."
+      ],
+      "overlapping_domains": [
+        "constitutional_rights",
+        "administrative_law",
+        "employment_labour"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-8-1",
+          "scenario": {
+            "en": "A school refused admission and I want to understand its admission obligations.",
+            "kn": "ಶಾಲೆಯು ಪ್ರವೇಶ ನೀಡಲು ನಿರಾಕರಿಸಿದೆ. ಪ್ರವೇಶ ನೀಡುವ ಬಗ್ಗೆ ಶಾಲೆಯ ಕರ್ತವ್ಯಗಳನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            8
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-8-2",
+          "scenario": {
+            "en": "My child's school may be closing and I want to understand the transfer rules.",
+            "kn": "ನನ್ನ ಮಗುವಿನ ಶಾಲೆ ಮುಚ್ಚಬಹುದು. ಬೇರೆ ಶಾಲೆಗೆ ವರ್ಗಾವಣೆಯ ನಿಯಮಗಳನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            8
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-8-3",
+          "scenario": {
+            "en": "A college will not release my academic records and I want to know its obligations.",
+            "kn": "ಕಾಲೇಜು ನನ್ನ ಶೈಕ್ಷಣಿಕ ದಾಖಲೆಗಳನ್ನು ನೀಡುತ್ತಿಲ್ಲ. ಕಾಲೇಜಿನ ಕರ್ತವ್ಯಗಳನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            8
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-8-4",
+          "scenario": {
+            "en": "Our parents' group wants to understand school recognition requirements.",
+            "kn": "ಶಾಲೆಯ ಮಾನ್ಯತೆಗೆ ಇರುವ ಷರತ್ತುಗಳನ್ನು ನಮ್ಮ ಪೋಷಕರ ಸಂಘ ತಿಳಿಯಲು ಬಯಸುತ್ತದೆ."
+          },
+          "expected_label_ids": [
+            8
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-8-5",
+          "scenario": {
+            "en": "I want to challenge how a university applied its examination regulations.",
+            "kn": "ವಿಶ್ವವಿದ್ಯಾಲಯವು ಪರೀಕ್ಷಾ ನಿಯಮಗಳನ್ನು ಅನ್ವಯಿಸಿದ ರೀತಿಯನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            8
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-4-1",
+          "expected_label_ids": [
+            4
+          ],
+          "excluded_label_id": 8,
+          "rationale": "An overtime dispute supplies no question about education or student rights."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "key": "environmental_law",
+      "name": "Environmental Law",
+      "definition": "Environmental protection and natural-resource regulation.",
+      "inclusion_criteria": [
+        "Pollution, clearances, forests, wildlife and environmental proceedings."
+      ],
+      "exclusion_criteria": [
+        "Land disputes without an environmental issue."
+      ],
+      "overlapping_domains": [
+        "property_land",
+        "administrative_law",
+        "constitutional_rights"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-9-1",
+          "scenario": {
+            "en": "A factory is discharging waste into the stream beside our village.",
+            "kn": "ನಮ್ಮ ಹಳ್ಳಿಯ ಪಕ್ಕದ ಹೊಳೆಗೆ ಕಾರ್ಖಾನೆಯೊಂದು ತ್ಯಾಜ್ಯವನ್ನು ಬಿಡುತ್ತಿದೆ."
+          },
+          "expected_label_ids": [
+            9
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-9-2",
+          "scenario": {
+            "en": "A development project may lack the environmental clearance it needs.",
+            "kn": "ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗೆ ಅಗತ್ಯವಾದ ಪರಿಸರ ಅನುಮತಿ ಇಲ್ಲದಿರಬಹುದು."
+          },
+          "expected_label_ids": [
+            9
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-9-3",
+          "scenario": {
+            "en": "Our neighbourhood wants to complain about persistent industrial air pollution.",
+            "kn": "ನಿರಂತರ ಕೈಗಾರಿಕಾ ವಾಯುಮಾಲಿನ್ಯದ ಬಗ್ಗೆ ನಮ್ಮ ಬಡಾವಣೆಯವರು ದೂರು ನೀಡಲು ಬಯಸುತ್ತಾರೆ."
+          },
+          "expected_label_ids": [
+            9
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-9-4",
+          "scenario": {
+            "en": "Trees are being cleared in a protected forest and I want to report it.",
+            "kn": "ಸಂರಕ್ಷಿತ ಅರಣ್ಯದಲ್ಲಿ ಮರಗಳನ್ನು ಕಡಿಯುತ್ತಿದ್ದಾರೆ. ಈ ಬಗ್ಗೆ ದೂರು ನೀಡಬೇಕು."
+          },
+          "expected_label_ids": [
+            9
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-9-5",
+          "scenario": {
+            "en": "I want to report dumping that is damaging a wetland.",
+            "kn": "ಜೌಗು ಪ್ರದೇಶಕ್ಕೆ ಹಾನಿ ಮಾಡುತ್ತಿರುವ ತ್ಯಾಜ್ಯ ಸುರಿಯುವಿಕೆ ಬಗ್ಗೆ ದೂರು ನೀಡಬೇಕು."
+          },
+          "expected_label_ids": [
+            9
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-6-1",
+          "expected_label_ids": [
+            6
+          ],
+          "excluded_label_id": 9,
+          "rationale": "A land sale registration dispute contains no environmental issue."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "key": "banking_finance",
+      "name": "Banking and Financial Law",
+      "definition": "Banking, payments, lending and financial-sector regulation.",
+      "inclusion_criteria": [
+        "Deposits, digital payments, loans, recovery and financial complaints."
+      ],
+      "exclusion_criteria": [
+        "Contracts without a financial-sector issue."
+      ],
+      "overlapping_domains": [
+        "consumer_protection",
+        "cybercrime_privacy",
+        "civil_law"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-10-1",
+          "scenario": {
+            "en": "My bank debited the same loan instalment twice.",
+            "kn": "ನನ್ನ ಬ್ಯಾಂಕ್ ಒಂದೇ ಸಾಲದ ಕಂತನ್ನು ಎರಡು ಬಾರಿ ಕಡಿತ ಮಾಡಿದೆ."
+          },
+          "expected_label_ids": [
+            10
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-10-2",
+          "scenario": {
+            "en": "A bank transfer failed, but the amount was taken from my account.",
+            "kn": "ಬ್ಯಾಂಕ್ ಹಣ ವರ್ಗಾವಣೆ ವಿಫಲವಾಗಿದೆ. ಆದರೆ ನನ್ನ ಖಾತೆಯಿಂದ ಹಣ ಕಡಿತವಾಗಿದೆ."
+          },
+          "expected_label_ids": [
+            10
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-10-3",
+          "scenario": {
+            "en": "I disagree with the bank's handling of my fixed deposit at maturity.",
+            "kn": "ಠೇವಣಿಯ ಅವಧಿ ಮುಗಿದಾಗ ಬ್ಯಾಂಕ್ ನನ್ನ ನಿಶ್ಚಿತ ಠೇವಣಿಯನ್ನು ನಿರ್ವಹಿಸಿದ ರೀತಿಯ ಬಗ್ಗೆ ನನಗೆ ಆಕ್ಷೇಪವಿದೆ."
+          },
+          "expected_label_ids": [
+            10
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-10-4",
+          "scenario": {
+            "en": "A regulated lender sent me a recovery notice and I want to review the loan charges.",
+            "kn": "ನಿಯಂತ್ರಿತ ಸಾಲ ಸಂಸ್ಥೆ ನನಗೆ ವಸೂಲಾತಿ ನೋಟಿಸ್ ಕಳುಹಿಸಿದೆ. ಸಾಲದ ಶುಲ್ಕಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            10
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-10-5",
+          "scenario": {
+            "en": "My card issuer has applied a fee I do not recognise and I want to dispute it.",
+            "kn": "ನನ್ನ ಕಾರ್ಡ್ ನೀಡಿದ ಸಂಸ್ಥೆ ನನಗೆ ತಿಳಿಯದ ಶುಲ್ಕ ವಿಧಿಸಿದೆ. ಅದನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            10
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-2-1",
+          "expected_label_ids": [
+            2
+          ],
+          "excluded_label_id": 10,
+          "rationale": "A private loan between friends does not establish a banking or regulated financial service issue."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "key": "motor_vehicles_traffic",
+      "name": "Motor Vehicles and Traffic Law",
+      "definition": "Road use, motor vehicle regulation and accident compensation.",
+      "inclusion_criteria": [
+        "Licensing, registration, traffic enforcement and motor accident claims."
+      ],
+      "exclusion_criteria": [
+        "Transport disputes without a road or motor vehicle issue."
+      ],
+      "overlapping_domains": [
+        "criminal_law",
+        "civil_law",
+        "consumer_protection"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-11-1",
+          "scenario": {
+            "en": "I received a traffic fine for a vehicle I had already sold.",
+            "kn": "ನಾನು ಈಗಾಗಲೇ ಮಾರಿದ್ದ ವಾಹನಕ್ಕೆ ಸಂಚಾರ ದಂಡ ಬಂದಿದೆ."
+          },
+          "expected_label_ids": [
+            11
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-11-2",
+          "scenario": {
+            "en": "My driving licence renewal was refused and I want to understand the process.",
+            "kn": "ನನ್ನ ಚಾಲನಾ ಪರವಾನಗಿ ನವೀಕರಣವನ್ನು ನಿರಾಕರಿಸಲಾಗಿದೆ. ಪ್ರಕ್ರಿಯೆಯನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            11
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-11-3",
+          "scenario": {
+            "en": "I want to transfer the registration after buying a used car.",
+            "kn": "ಬಳಸಿದ ಕಾರು ಖರೀದಿಸಿದ ಬಳಿಕ ನೋಂದಣಿಯನ್ನು ನನ್ನ ಹೆಸರಿಗೆ ವರ್ಗಾಯಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            11
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-11-4",
+          "scenario": {
+            "en": "I was injured in a road crash and want to understand motor accident compensation.",
+            "kn": "ರಸ್ತೆ ಅಪಘಾತದಲ್ಲಿ ನನಗೆ ಗಾಯವಾಗಿದೆ. ಮೋಟಾರು ವಾಹನ ಅಪಘಾತದ ಪರಿಹಾರವನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            11
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-11-5",
+          "scenario": {
+            "en": "I want to challenge a penalty for parking in a restricted zone.",
+            "kn": "ನಿಷೇಧಿತ ಜಾಗದಲ್ಲಿ ವಾಹನ ನಿಲ್ಲಿಸಿದ್ದಕ್ಕಾಗಿ ವಿಧಿಸಿದ ದಂಡವನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            11
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-6-1",
+          "expected_label_ids": [
+            6
+          ],
+          "excluded_label_id": 11,
+          "rationale": "Land sale registration gives no traffic, road-use or motor vehicle issue."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "key": "administrative_law",
+      "name": "Government Services and Administrative Law",
+      "definition": "Public administration, agency procedure and government services.",
+      "inclusion_criteria": [
+        "Licences, government benefits, public service decisions and administrative review."
+      ],
+      "exclusion_criteria": [
+        "Private decisions without an exercise of public authority."
+      ],
+      "overlapping_domains": [
+        "constitutional_rights",
+        "employment_labour",
+        "education_law"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-12-1",
+          "scenario": {
+            "en": "The district office rejected my government pension application without a reason.",
+            "kn": "ಜಿಲ್ಲಾ ಕಚೇರಿಯು ಕಾರಣ ನೀಡದೆ ನನ್ನ ಸರ್ಕಾರಿ ಪಿಂಚಣಿ ಅರ್ಜಿಯನ್ನು ತಿರಸ್ಕರಿಸಿದೆ."
+          },
+          "expected_label_ids": [
+            12
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-12-2",
+          "scenario": {
+            "en": "The municipality refused my trade licence and I want an administrative review.",
+            "kn": "ಪುರಸಭೆ ನನ್ನ ವ್ಯಾಪಾರ ಪರವಾನಗಿಯನ್ನು ನಿರಾಕರಿಸಿದೆ. ಆಡಳಿತಾತ್ಮಕ ಪರಿಶೀಲನೆ ಬೇಕು."
+          },
+          "expected_label_ids": [
+            12
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-12-3",
+          "scenario": {
+            "en": "The public office failed to respond to my information request.",
+            "kn": "ಸಾರ್ವಜನಿಕ ಕಚೇರಿಯು ನನ್ನ ಮಾಹಿತಿ ಕೋರಿಕೆಗೆ ಉತ್ತರ ನೀಡಿಲ್ಲ."
+          },
+          "expected_label_ids": [
+            12
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-12-4",
+          "scenario": {
+            "en": "My name was removed from a government benefits list and I want to challenge it.",
+            "kn": "ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳ ಪಟ್ಟಿಯಿಂದ ನನ್ನ ಹೆಸರನ್ನು ತೆಗೆದಿದ್ದಾರೆ. ಅದನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            12
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-12-5",
+          "scenario": {
+            "en": "I want to challenge whether an agency followed its procedure for selecting subsidy recipients.",
+            "kn": "ಸಹಾಯಧನ ಪಡೆಯುವವರನ್ನು ಆಯ್ಕೆ ಮಾಡುವಾಗ ಸರ್ಕಾರಿ ಸಂಸ್ಥೆ ತನ್ನ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಪಾಲಿಸಿದೆಯೇ ಎಂಬುದನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            12
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-3-1",
+          "expected_label_ids": [
+            3
+          ],
+          "excluded_label_id": 12,
+          "rationale": "A private retailer’s warranty refusal is not a public-authority decision."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "key": "legal_aid",
+      "name": "Legal Aid and Access to Justice",
+      "definition": "Access to legal assistance and justice services.",
+      "inclusion_criteria": [
+        "Legal service eligibility, assistance, Lok Adalats and access barriers."
+      ],
+      "exclusion_criteria": [
+        "Substantive disputes with no legal assistance or access issue."
+      ],
+      "overlapping_domains": [
+        "criminal_law",
+        "civil_law",
+        "family_marriage"
+      ],
+      "positive_examples": [
+        {
+          "id": "domain-13-1",
+          "scenario": {
+            "en": "I cannot afford a lawyer and want to apply for free legal aid.",
+            "kn": "ವಕೀಲರ ಶುಲ್ಕ ಭರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಉಚಿತ ಕಾನೂನು ನೆರವಿಗಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು."
+          },
+          "expected_label_ids": [
+            13
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-13-2",
+          "scenario": {
+            "en": "I want to find the local office that accepts legal aid applications.",
+            "kn": "ಕಾನೂನು ನೆರವಿನ ಅರ್ಜಿಗಳನ್ನು ಸ್ವೀಕರಿಸುವ ಸ್ಥಳೀಯ ಕಚೇರಿಯನ್ನು ಹುಡುಕಬೇಕು."
+          },
+          "expected_label_ids": [
+            13
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-13-3",
+          "scenario": {
+            "en": "I want to learn how to submit a dispute to a Lok Adalat.",
+            "kn": "ವಿವಾದವನ್ನು ಲೋಕ ಅದಾಲತ್‌ಗೆ ಹೇಗೆ ಸಲ್ಲಿಸಬೇಕು ಎಂಬುದನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            13
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-13-4",
+          "scenario": {
+            "en": "My application for legal assistance was rejected and I want to understand the review process.",
+            "kn": "ಕಾನೂನು ನೆರವಿನ ನನ್ನ ಅರ್ಜಿಯನ್ನು ತಿರಸ್ಕರಿಸಿದ್ದಾರೆ. ಮರುಪರಿಶೀಲನೆಯ ಪ್ರಕ್ರಿಯೆಯನ್ನು ತಿಳಿಯಬೇಕು."
+          },
+          "expected_label_ids": [
+            13
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          "id": "domain-13-5",
+          "scenario": {
+            "en": "I need help in Kannada to apply for legal aid.",
+            "kn": "ಕಾನೂನು ನೆರವಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಕನ್ನಡದಲ್ಲಿ ಸಹಾಯ ಬೇಕು."
+          },
+          "expected_label_ids": [
+            13
+          ],
+          "status": "in_scope",
+          "clarification_required": false,
+          "out_of_scope": false,
+          "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ],
+      "negative_examples": [
+        {
+          "scenario_id": "domain-1-1",
+          "expected_label_ids": [
+            1
+          ],
+          "excluded_label_id": 13,
+          "rationale": "Describing a theft and wanting to report it does not raise access to legal aid."
+        }
+      ]
+    }
+  ],
+  "overlap_examples": [
+    {
+      "id": "overlap-1",
+      "scenario": {
+        "en": "A fake website took my payment details and my bank refuses to reverse the unauthorised debit.",
+        "kn": "ನಕಲಿ ಜಾಲತಾಣ ನನ್ನ ಪಾವತಿ ವಿವರಗಳನ್ನು ಪಡೆದುಕೊಂಡಿದೆ. ಅನುಮತಿಯಿಲ್ಲದೆ ಕಡಿತವಾದ ಹಣವನ್ನು ಹಿಂತಿರುಗಿಸಲು ಬ್ಯಾಂಕ್ ನಿರಾಕರಿಸಿದೆ."
+      },
+      "expected_label_ids": [
+        7,
+        10
+      ],
+      "rationale": "The fake site and contested bank reversal are independent issues. No criminal procedure is requested.",
+      "status": "in_scope",
+      "clarification_required": false,
+      "out_of_scope": false,
+      "label_vector": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "id": "overlap-2",
+      "scenario": {
+        "en": "My email was hacked and I want to know how the police will investigate my complaint.",
+        "kn": "ನನ್ನ ಇಮೇಲ್ ಖಾತೆಗೆ ಅಕ್ರಮವಾಗಿ ಪ್ರವೇಶಿಸಲಾಗಿದೆ. ನನ್ನ ದೂರನ್ನು ಪೊಲೀಸರು ಹೇಗೆ ತನಿಖೆ ಮಾಡುತ್ತಾರೆ ಎಂಬುದನ್ನು ತಿಳಿಯಬೇಕು."
+      },
+      "expected_label_ids": [
+        1,
+        7
+      ],
+      "rationale": "Digital access and a distinct criminal investigation request each support a label.",
+      "status": "in_scope",
+      "clarification_required": false,
+      "out_of_scope": false,
+      "label_vector": [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+      "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "id": "overlap-3",
+      "scenario": {
+        "en": "We dispute who inherits under our personal law and whether my late father's deed covers the plot.",
+        "kn": "ನಮ್ಮ ವೈಯಕ್ತಿಕ ಕಾನೂನಿನಡಿ ಯಾರು ವಾರಸುದಾರರು ಮತ್ತು ನನ್ನ ಮೃತ ತಂದೆಯ ಹಕ್ಕುಪತ್ರದಲ್ಲಿ ಈ ಜಮೀನು ಸೇರಿತ್ತೇ ಎಂಬ ಬಗ್ಗೆ ವಿವಾದವಿದೆ."
+      },
+      "expected_label_ids": [
+        5,
+        6
+      ],
+      "rationale": "Family succession and the scope of real-property title are separate.",
+      "status": "in_scope",
+      "clarification_required": false,
+      "out_of_scope": false,
+      "label_vector": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+      "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "id": "overlap-4",
+      "scenario": {
+        "en": "The district office denied a permit for our peaceful rally. I want to challenge unequal treatment and the failure to follow the office appeal procedure.",
+        "kn": "ಜಿಲ್ಲಾ ಕಚೇರಿಯು ನಮ್ಮ ಶಾಂತಿಯುತ ರ‍್ಯಾಲಿಗೆ ಅನುಮತಿ ನಿರಾಕರಿಸಿದೆ. ಅಸಮಾನ ವರ್ತನೆ ಮತ್ತು ಮೇಲ್ಮನವಿ ಪ್ರಕ್ರಿಯೆ ಪಾಲಿಸದಿರುವುದನ್ನು ಪ್ರಶ್ನಿಸಬೇಕು."
+      },
+      "expected_label_ids": [
+        0,
+        12
+      ],
+      "rationale": "The equality challenge and agency procedure are independently stated.",
+      "status": "in_scope",
+      "clarification_required": false,
+      "out_of_scope": false,
+      "label_vector": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "id": "overlap-5",
+      "scenario": {
+        "en": "My employer withheld wages and I cannot afford a lawyer. I want to apply for legal aid.",
+        "kn": "ನನ್ನ ಉದ್ಯೋಗದಾತರು ವೇತನ ತಡೆಹಿಡಿದಿದ್ದಾರೆ. ವಕೀಲರ ಶುಲ್ಕ ಭರಿಸಲು ಆಗುವುದಿಲ್ಲ. ಉಚಿತ ಕಾನೂನು ನೆರವಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಬೇಕು."
+      },
+      "expected_label_ids": [
+        4,
+        13
+      ],
+      "rationale": "The wage claim and access to assistance are both relevant.",
+      "status": "in_scope",
+      "clarification_required": false,
+      "out_of_scope": false,
+      "label_vector": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "id": "overlap-6",
+      "scenario": {
+        "en": "A school denied my child's admission and has also refused to pay me overtime as an employee.",
+        "kn": "ಶಾಲೆಯು ನನ್ನ ಮಗುವಿಗೆ ಪ್ರವೇಶ ನಿರಾಕರಿಸಿದೆ. ಅದೇ ಶಾಲೆಯಲ್ಲಿ ಉದ್ಯೋಗಿಯಾಗಿರುವ ನನಗೆ ಹೆಚ್ಚುವರಿ ಕೆಲಸದ ವೇತನ ನೀಡಲು ನಿರಾಕರಿಸಿದೆ."
+      },
+      "expected_label_ids": [
+        4,
+        8
+      ],
+      "rationale": "The admissions and employment issues each support a label.",
+      "status": "in_scope",
+      "clarification_required": false,
+      "out_of_scope": false,
+      "label_vector": [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    }
+  ],
+  "disposition_examples": [
+    {
+      "id": "scope-1",
+      "scenario": {
+        "en": "How do I make cardamom tea?",
+        "kn": "ಏಲಕ್ಕಿ ಚಹಾ ಮಾಡುವುದು ಹೇಗೆ?"
+      },
+      "expected_label_ids": [],
+      "rationale": "There is no legal issue.",
+      "status": "out_of_scope",
+      "clarification_required": false,
+      "out_of_scope": true,
+      "label_vector": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "supervision_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "id": "clarify-1",
+      "status": "clarification_required",
+      "clarification_required": true,
+      "out_of_scope": false,
+      "scenario": {
+        "en": "They took my money. What can I do?",
+        "kn": "ಅವರು ನನ್ನ ಹಣ ತೆಗೆದುಕೊಂಡರು. ನಾನು ಏನು ಮಾಡಬಹುದು?"
+      },
+      "expected_label_ids": [],
+      "considered_label_ids": [],
+      "label_vector": null,
+      "supervision_mask": null,
+      "clarification_question": {
+        "en": "Who took your money and how was it taken?",
+        "kn": "ಯಾರು ನಿಮ್ಮ ಹಣವನ್ನು ತೆಗೆದುಕೊಂಡರು? ಅದನ್ನು ಹೇಗೆ ತೆಗೆದುಕೊಂಡರು?"
+      },
+      "rationale": "The record lacks the facts needed to select an in-scope domain."
+    },
+    {
+      "id": "clarify-2",
+      "status": "clarification_required",
+      "clarification_required": true,
+      "out_of_scope": false,
+      "scenario": {
+        "en": "My bank debited my account. I think someone may have used my phone.",
+        "kn": "ಬ್ಯಾಂಕ್ ನನ್ನ ಖಾತೆಯಿಂದ ಹಣ ಕಡಿತ ಮಾಡಿದೆ. ಯಾರೋ ನನ್ನ ಫೋನ್ ಬಳಸಿರಬಹುದು ಎಂದು ಅನುಮಾನವಿದೆ."
+      },
+      "expected_label_ids": [
+        10
+      ],
+      "considered_label_ids": [
+        7
+      ],
+      "label_vector": null,
+      "supervision_mask": null,
+      "clarification_question": {
+        "en": "Was there unauthorised access or deception?",
+        "kn": "ಅನುಮತಿಯಿಲ್ಲದೆ ಪ್ರವೇಶ ನಡೆದಿದೆಯೇ ಅಥವಾ ಮೋಸ ನಡೆದಿದೆಯೇ?"
+      },
+      "rationale": "The bank debit is stated. An independent digital offence has not been established."
+    }
+  ],
+  "language_codes": [
+    "en",
+    "kn"
+  ],
+  "compatibility": {
+    "output_count": 14,
+    "vector_index": "numeric domain ID",
+    "key_aliases": {
+      "banking_financial": "banking_finance",
+      "government_administrative": "administrative_law"
+    },
+    "alias_policy": "Resolve legacy keys on import. Emit canonical keys. Reject unknown keys and mismatched ID/key pairs. Aliases do not occupy output positions.",
+    "colab_verification": "The project owner confirmed compatibility of all 14 numeric IDs."
+  },
+  "version_history": [
+    {
+      "version": "0.1.0",
+      "status": "proposed",
+      "change": "Initial fourteen-domain export."
+    },
+    {
+      "version": "0.2.0",
+      "status": "proposed",
+      "change": "Preserves repository IDs, canonical keys and boundaries. Documents two Colab key aliases and adds annotation guidance and structured examples."
+    }
+  ],
+  "annotation_guidelines": {
+    "workflow": [
+      "Identify each legal issue and requested action. Record a supporting phrase and rationale for each positive ID.",
+      "Apply inclusion and exclusion criteria independently. Assign each accepted ID once, sorted by numeric position.",
+      "Add a second label only if it captures a distinct supported right, procedure, remedy, regulated transaction or access issue that would change evidence retrieval.",
+      "Review whether any additional label is based solely on a keyword, the identity of an actor, the use of a device or a listed overlap. Remove unsupported labels.",
+      "If material facts are missing or multiple plausible outcomes remain, record supported and considered IDs separately. Ask the shortest question that separates the plausible interpretations.",
+      "Review equivalent language versions for meaning and additional facts. Keep both texts under the same scenario ID and in the same split. Resolve language disagreement before export."
+    ],
+    "unsupported_label_rules": [
+      "Do not infer an offence, legal conclusion, jurisdiction, liability, remedy or relationship not stated in the scenario.",
+      "Do not add Civil, Criminal, Constitutional or Administrative Law merely because a specialised issue could have a general legal dimension.",
+      "A government actor does not independently establish a constitutional issue. A school employer does not independently establish an education issue.",
+      "A digital communication or evidence channel alone does not establish a digital offence or privacy issue.",
+      "A court, lawyer or underlying dispute does not establish Legal Aid without a distinct question about access or assistance."
+    ],
+    "mixed_scope": "Label an independently supported in-scope issue and note excluded material separately. Use clarification-required when a material missing fact prevents adjudication.",
+    "jurisdiction": "Explicitly foreign-only legal questions are out of scope. Do not infer jurisdiction from language or a person’s name. Ask when jurisdiction is material and unresolved.",
+    "dispositions": {
+      "in_scope": {
+        "clarification_required": false,
+        "out_of_scope": false,
+        "supervised_export": true,
+        "vector_rule": "nonzero_14_bit_vector"
+      },
+      "out_of_scope": {
+        "clarification_required": false,
+        "out_of_scope": true,
+        "supervised_export": true,
+        "vector_rule": "all_zero_14_bit_vector"
+      },
+      "clarification_required": {
+        "clarification_required": true,
+        "out_of_scope": false,
+        "supervised_export": false,
+        "vector_rule": "null"
+      }
+    }
+  },
+  "example_contract": {
+    "language_fields": [
+      "en",
+      "kn"
+    ],
+    "label_vector_length": 14,
+    "positive_value": 1,
+    "negative_value": 0,
+    "negative_examples_are_references": true,
+    "unknown_vector": null,
+    "fully_annotated_mask": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "unknown_mask": null,
+    "example_purpose": "Illustrative annotation guidance only"
+  }
+}

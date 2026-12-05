@@ -1,0 +1,2992 @@
+[
+  {
+    "scenario_id": "seed-domain-5-3-en",
+    "group_id": "seed-domain-5-3",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "seed-domain-5-3-kn",
+    "group_id": "seed-domain-5-3",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "seed-domain-10-3-en",
+    "group_id": "seed-domain-10-3",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "seed-domain-10-3-kn",
+    "group_id": "seed-domain-10-3",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "seed-domain-13-1-en",
+    "group_id": "seed-domain-13-1",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "seed-domain-13-1-kn",
+    "group_id": "seed-domain-13-1",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "seed-domain-13-2-en",
+    "group_id": "seed-domain-13-2",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "seed-domain-13-2-kn",
+    "group_id": "seed-domain-13-2",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-023-en",
+    "group_id": "pilot-023",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-023-kn",
+    "group_id": "pilot-023",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-053-en",
+    "group_id": "pilot-053",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-053-kn",
+    "group_id": "pilot-053",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-064-en",
+    "group_id": "pilot-064",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-064-kn",
+    "group_id": "pilot-064",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-074-en",
+    "group_id": "pilot-074",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-074-kn",
+    "group_id": "pilot-074",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-075-en",
+    "group_id": "pilot-075",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-075-kn",
+    "group_id": "pilot-075",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-085-en",
+    "group_id": "pilot-085",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-085-kn",
+    "group_id": "pilot-085",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-090-en",
+    "group_id": "pilot-090",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "pilot-090-kn",
+    "group_id": "pilot-090",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch01-001-en",
+    "group_id": "batch01-001",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch01-001",
+        "after": "family-pilot-047"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch01-001-kn",
+    "group_id": "batch01-001",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch01-001",
+        "after": "family-pilot-047"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch01-022-en",
+    "group_id": "batch01-022",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch01-022-kn",
+    "group_id": "batch01-022",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch02-024-kn",
+    "group_id": "batch02-024",
+    "reasons": [
+      "Bilingual wording correction; queue item 10"
+    ],
+    "changes": {
+      "text": {
+        "before": "ಈ ತಿಂಗಳು ಏನೋ ತಡೆಹಿಡಿಯುತ್ತೇವೆ ಅಂತ ನಮ್ಮ ಕೆಲಸದವರು ಹೇಳ್ತಿದ್ದಾರೆ. ಹಾಗೆ ಮಾಡಬಹುದಾ?",
+        "after": "ಈ ತಿಂಗಳು ಏನೋ ತಡೆಹಿಡಿಯುತ್ತೇವೆ ಅಂತ ಉದ್ಯೋಗದಾತರು ಹೇಳ್ತಿದ್ದಾರೆ. ಹಾಗೆ ಮಾಡಬಹುದಾ?"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch03-006-en",
+    "group_id": "batch03-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch03-006-kn",
+    "group_id": "batch03-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch03-012-en",
+    "group_id": "batch03-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch03-012-kn",
+    "group_id": "batch03-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch03-016-en",
+    "group_id": "batch03-016",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch03-016-kn",
+    "group_id": "batch03-016",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch03-019-kn",
+    "group_id": "batch03-019",
+    "reasons": [
+      "Bilingual wording correction; queue item 13"
+    ],
+    "changes": {
+      "text": {
+        "before": "ಜಂಟಿ ಉಪಕರಣಗಳನ್ನು ಹಿಂತಿರುಗಿಸಬೇಕು ಎಂದು ನನ್ನ ಹಿಂದಿನ ವ್ಯಾಪಾರ ಪಾಲುದಾರರಿಗೆ ಸಿವಿಲ್ ಕೋರ್ಟ್ ಆದೇಶ ಕೊಟ್ಟಿದೆ. ಅದನ್ನು ಜಾರಿಗೊಳಿಸುವುದು ಹೇಗೆ ಎಂದು ಕೇಳಬೇಕು. ವಕೀಲರಿಗೆ ಕೊಡಲು ಹಣ ಇಲ್ಲ; ಉಚಿತ ನೆರವು ಬೇಕು.",
+        "after": "ಜಂಟಿ ಉಪಕರಣಗಳನ್ನು ಹಿಂತಿರುಗಿಸಬೇಕು ಎಂದು ನನ್ನ ಹಿಂದಿನ ವ್ಯಾಪಾರ ಪಾಲುದಾರರಿಗೆ ಸಿವಿಲ್ ಕೋರ್ಟ್ ಆದೇಶ ಕೊಟ್ಟಿದೆ. ಅದನ್ನು ಹೇಗೆ ಜಾರಿಗೊಳಿಸಬೇಕು ಅಂತ ಕೇಳಬೇಕು. ವಕೀಲರಿಗೆ ಕೊಡಲು ಹಣ ಇಲ್ಲ. ಉಚಿತ ಕಾನೂನು ನೆರವಿಗೆ ಎಲ್ಲಿ ಅರ್ಜಿ ಹಾಕಲಿ?"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch04-016-en",
+    "group_id": "batch04-016",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch04-016-kn",
+    "group_id": "batch04-016",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-009-en",
+    "group_id": "batch05-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-009-kn",
+    "group_id": "batch05-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-012-en",
+    "group_id": "batch05-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-012-kn",
+    "group_id": "batch05-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-017-en",
+    "group_id": "batch05-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-017-kn",
+    "group_id": "batch05-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-022-en",
+    "group_id": "batch05-022",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch05-022-kn",
+    "group_id": "batch05-022",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch06-014-en",
+    "group_id": "batch06-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch06-014-kn",
+    "group_id": "batch06-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch06-017-en",
+    "group_id": "batch06-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch06-017-kn",
+    "group_id": "batch06-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch06-019-en",
+    "group_id": "batch06-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch06-019",
+        "after": "family-batch04-024"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch06-019-kn",
+    "group_id": "batch06-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch06-019",
+        "after": "family-batch04-024"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch07-006-en",
+    "group_id": "batch07-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch07-006-kn",
+    "group_id": "batch07-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch07-009-en",
+    "group_id": "batch07-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch07-009-kn",
+    "group_id": "batch07-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch07-013-en",
+    "group_id": "batch07-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch07-013-kn",
+    "group_id": "batch07-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch08-003-kn",
+    "group_id": "batch08-003",
+    "reasons": [
+      "Bilingual wording correction; queue item 27"
+    ],
+    "changes": {
+      "text": {
+        "before": "ಗುರುತು ಪತ್ತೆ ಸಾಲಿನಲ್ಲಿ ಅಪರಿಚಿತರೊಬ್ಬರು ನನ್ನನ್ನು ಗುರುತಿಸಿದ್ದಾರೆ ಎಂದು ಪ್ರಕರಣದ ಕಡತದಲ್ಲಿ ಓದಿದೆ. ನನ್ನ ಕ್ರಿಮಿನಲ್ ಪ್ರಕರಣದಲ್ಲಿ ಆ ಪ್ರಕ್ರಿಯೆ ದಾಖಲಿಸಿದ್ದಾರೆಯೇ ಎಂದು ವಕೀಲರು ಹೇಗೆ ಕೇಳಬಹುದು?",
+        "after": "ಗುರುತು ಹಿಡಿಯುವ ಪರೇಡ್‌ನಲ್ಲಿ ಅಪರಿಚಿತರೊಬ್ಬರು ನನ್ನನ್ನು ಗುರುತಿಸಿದ್ದಾರೆ ಎಂದು ಪ್ರಕರಣದ ಕಡತದಲ್ಲಿ ಓದಿದೆ. ನನ್ನ ಕ್ರಿಮಿನಲ್ ಪ್ರಕರಣದಲ್ಲಿ ಆ ಪ್ರಕ್ರಿಯೆ ದಾಖಲಾಗಿದೆಯೇ ಎಂದು ವಕೀಲರು ಹೇಗೆ ಕೇಳಬಹುದು?"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch08-014-en",
+    "group_id": "batch08-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch08-014-kn",
+    "group_id": "batch08-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch08-017-en",
+    "group_id": "batch08-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch08-017-kn",
+    "group_id": "batch08-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch08-019-en",
+    "group_id": "batch08-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch08-019",
+        "after": "family-batch22-011"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch08-019-kn",
+    "group_id": "batch08-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch08-019",
+        "after": "family-batch22-011"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch09-012-en",
+    "group_id": "batch09-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch09-012-kn",
+    "group_id": "batch09-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch10-011-en",
+    "group_id": "batch10-011",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch10-011-kn",
+    "group_id": "batch10-011",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch10-014-en",
+    "group_id": "batch10-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch10-014-kn",
+    "group_id": "batch10-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch10-018-en",
+    "group_id": "batch10-018",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch10-018-kn",
+    "group_id": "batch10-018",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch11-014-en",
+    "group_id": "batch11-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch11-014-kn",
+    "group_id": "batch11-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch11-019-en",
+    "group_id": "batch11-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch11-019-kn",
+    "group_id": "batch11-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch12-007-en",
+    "group_id": "batch12-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch12-007",
+        "after": "family-batch06-007"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch12-007-kn",
+    "group_id": "batch12-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-batch12-007",
+        "after": "family-batch06-007"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch12-014-en",
+    "group_id": "batch12-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch12-014-kn",
+    "group_id": "batch12-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch12-015-en",
+    "group_id": "batch12-015",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch12-015-kn",
+    "group_id": "batch12-015",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch13-014-en",
+    "group_id": "batch13-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch13-014-kn",
+    "group_id": "batch13-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch14-011-en",
+    "group_id": "batch14-011",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch14-011-kn",
+    "group_id": "batch14-011",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch14-014-en",
+    "group_id": "batch14-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch14-014-kn",
+    "group_id": "batch14-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch14-017-en",
+    "group_id": "batch14-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch14-017-kn",
+    "group_id": "batch14-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch15-011-en",
+    "group_id": "batch15-011",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch15-011-kn",
+    "group_id": "batch15-011",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch15-014-en",
+    "group_id": "batch15-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch15-014-kn",
+    "group_id": "batch15-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch16-004-en",
+    "group_id": "batch16-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch16-004-kn",
+    "group_id": "batch16-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch17-006-en",
+    "group_id": "batch17-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch17-006-kn",
+    "group_id": "batch17-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch18-005-en",
+    "group_id": "batch18-005",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch18-005-kn",
+    "group_id": "batch18-005",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch18-009-en",
+    "group_id": "batch18-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch18-009-kn",
+    "group_id": "batch18-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch18-011-en",
+    "group_id": "batch18-011",
+    "reasons": [
+      "Bilingual wording correction; queue item 52"
+    ],
+    "changes": {
+      "text": {
+        "before": "The repair shop signed that it received my music player but now denies the paid service and will not return it. A fake service portal then was used to log in to my account. I want a service complaint, a police report of the login compromise, and to dispute an unauthorised payment with the bank.",
+        "after": "The repair shop signed that it received my music player but now denies the paid service and will not return it. Someone then used a fake service portal to log in to my account. I want to make a service complaint, report the login compromise to police, and dispute an unauthorised payment with the bank."
+      }
+    }
+  },
+  {
+    "scenario_id": "batch18-012-en",
+    "group_id": "batch18-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch18-012-kn",
+    "group_id": "batch18-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch19-004-en",
+    "group_id": "batch19-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch19-004-kn",
+    "group_id": "batch19-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch19-008-en",
+    "group_id": "batch19-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch19-008-kn",
+    "group_id": "batch19-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch20-004-en",
+    "group_id": "batch20-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch20-004-kn",
+    "group_id": "batch20-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch21-007-en",
+    "group_id": "batch21-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch21-007-kn",
+    "group_id": "batch21-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch22-006-en",
+    "group_id": "batch22-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch22-006-kn",
+    "group_id": "batch22-006",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch22-014-en",
+    "group_id": "batch22-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch22-014-kn",
+    "group_id": "batch22-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch23-012-en",
+    "group_id": "batch23-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch23-012-kn",
+    "group_id": "batch23-012",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch24-008-en",
+    "group_id": "batch24-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch24-008-kn",
+    "group_id": "batch24-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch26-014-en",
+    "group_id": "batch26-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch26-014-kn",
+    "group_id": "batch26-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch27-008-en",
+    "group_id": "batch27-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch27-008-kn",
+    "group_id": "batch27-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch27-013-en",
+    "group_id": "batch27-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch27-013-kn",
+    "group_id": "batch27-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch30-007-en",
+    "group_id": "batch30-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch30-007-kn",
+    "group_id": "batch30-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-003-en",
+    "group_id": "batch31-003",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-003-kn",
+    "group_id": "batch31-003",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-004-en",
+    "group_id": "batch31-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-004-kn",
+    "group_id": "batch31-004",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-005-en",
+    "group_id": "batch31-005",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-005-kn",
+    "group_id": "batch31-005",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-017-en",
+    "group_id": "batch31-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-017-kn",
+    "group_id": "batch31-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-026-en",
+    "group_id": "batch31-026",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-026-kn",
+    "group_id": "batch31-026",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-027-en",
+    "group_id": "batch31-027",
+    "reasons": [
+      "Licence type is unspecified. Preserve 7 and mask 11 pending clarification."
+    ],
+    "changes": {
+      "labels": {
+        "before": [
+          7,
+          11
+        ],
+        "after": [
+          7
+        ]
+      },
+      "label_vector": {
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "supervision_mask": {
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "category": {
+        "before": "two-domain",
+        "after": "single-domain"
+      },
+      "rationale": {
+        "before": "Credential theft and separate driving licence record.",
+        "after": "Licence type is unspecified. Preserve 7 and mask 11 pending clarification."
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-027-kn",
+    "group_id": "batch31-027",
+    "reasons": [
+      "Licence type is unspecified. Preserve 7 and mask 11 pending clarification."
+    ],
+    "changes": {
+      "labels": {
+        "before": [
+          7,
+          11
+        ],
+        "after": [
+          7
+        ]
+      },
+      "label_vector": {
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "supervision_mask": {
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "category": {
+        "before": "two-domain",
+        "after": "single-domain"
+      },
+      "rationale": {
+        "before": "Credential theft and separate driving licence record.",
+        "after": "Licence type is unspecified. Preserve 7 and mask 11 pending clarification."
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-029-en",
+    "group_id": "batch31-029",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch31-029-kn",
+    "group_id": "batch31-029",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch32-027-en",
+    "group_id": "batch32-027",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch32-027-kn",
+    "group_id": "batch32-027",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch32-028-en",
+    "group_id": "batch32-028",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch32-028-kn",
+    "group_id": "batch32-028",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch33-013-en",
+    "group_id": "batch33-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch33-013-kn",
+    "group_id": "batch33-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch33-029-en",
+    "group_id": "batch33-029",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch33-029-kn",
+    "group_id": "batch33-029",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch33-030-en",
+    "group_id": "batch33-030",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch33-030-kn",
+    "group_id": "batch33-030",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-008-en",
+    "group_id": "batch34-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-008-kn",
+    "group_id": "batch34-008",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-009-en",
+    "group_id": "batch34-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-009-kn",
+    "group_id": "batch34-009",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-017-en",
+    "group_id": "batch34-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-017-kn",
+    "group_id": "batch34-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-020-en",
+    "group_id": "batch34-020",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch34-020-kn",
+    "group_id": "batch34-020",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-014-en",
+    "group_id": "batch35-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-014-kn",
+    "group_id": "batch35-014",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-019-en",
+    "group_id": "batch35-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-019-kn",
+    "group_id": "batch35-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-020-en",
+    "group_id": "batch35-020",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-020-kn",
+    "group_id": "batch35-020",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-027-en",
+    "group_id": "batch35-027",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-027-kn",
+    "group_id": "batch35-027",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-029-en",
+    "group_id": "batch35-029",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch35-029-kn",
+    "group_id": "batch35-029",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-007-en",
+    "group_id": "batch36-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-007-kn",
+    "group_id": "batch36-007",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-family-maintenance-separation",
+        "after": "family-seed-domain-5-1"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-013-en",
+    "group_id": "batch36-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-013-kn",
+    "group_id": "batch36-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-016-en",
+    "group_id": "batch36-016",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-016-kn",
+    "group_id": "batch36-016",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-022-en",
+    "group_id": "batch36-022",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-022-kn",
+    "group_id": "batch36-022",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-031-en",
+    "group_id": "batch36-031",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch36-031-kn",
+    "group_id": "batch36-031",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-013-en",
+    "group_id": "batch37-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-013-kn",
+    "group_id": "batch37-013",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-017-en",
+    "group_id": "batch37-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-017-kn",
+    "group_id": "batch37-017",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-018-en",
+    "group_id": "batch37-018",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-018-kn",
+    "group_id": "batch37-018",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-021-en",
+    "group_id": "batch37-021",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-021-kn",
+    "group_id": "batch37-021",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-title-civil-process",
+        "after": "family-pilot-027"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-035-en",
+    "group_id": "batch37-035",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch37-035-kn",
+    "group_id": "batch37-035",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-015-en",
+    "group_id": "batch38-015",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-015-kn",
+    "group_id": "batch38-015",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-seed-domain-10-3",
+        "after": "family-pilot-043"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-019-en",
+    "group_id": "batch38-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-019-kn",
+    "group_id": "batch38-019",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-020-en",
+    "group_id": "batch38-020",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-020-kn",
+    "group_id": "batch38-020",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-021-en",
+    "group_id": "batch38-021",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-021-kn",
+    "group_id": "batch38-021",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-legal-aid-local-entry",
+        "after": "family-employment-aid"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-028-en",
+    "group_id": "batch38-028",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-028-kn",
+    "group_id": "batch38-028",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-033-en",
+    "group_id": "batch38-033",
+    "reasons": [
+      "Conservative family reconciliation",
+      "The office could belong to the private factory; no independent public review is stated. Mask 12 pending confirmation."
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      },
+      "labels": {
+        "before": [
+          6,
+          9,
+          12
+        ],
+        "after": [
+          6,
+          9
+        ]
+      },
+      "label_vector": {
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "supervision_mask": {
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "category": {
+        "before": "three-domain",
+        "after": "two-domain"
+      },
+      "rationale": {
+        "before": "Property title, pollution and independent records access.",
+        "after": "The office could belong to the private factory; no independent public review is stated. Mask 12 pending confirmation."
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-033-kn",
+    "group_id": "batch38-033",
+    "reasons": [
+      "Conservative family reconciliation",
+      "The office could belong to the private factory; no independent public review is stated. Mask 12 pending confirmation."
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      },
+      "labels": {
+        "before": [
+          6,
+          9,
+          12
+        ],
+        "after": [
+          6,
+          9
+        ]
+      },
+      "label_vector": {
+        "before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "supervision_mask": {
+        "before": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "category": {
+        "before": "three-domain",
+        "after": "two-domain"
+      },
+      "rationale": {
+        "before": "Property title, pollution and independent records access.",
+        "after": "The office could belong to the private factory; no independent public review is stated. Mask 12 pending confirmation."
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-036-en",
+    "group_id": "batch38-036",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  },
+  {
+    "scenario_id": "batch38-036-kn",
+    "group_id": "batch38-036",
+    "reasons": [
+      "Conservative family reconciliation"
+    ],
+    "changes": {
+      "scenario_family_id": {
+        "before": "family-property-environment-conflict",
+        "after": "family-pollution-and-public-records"
+      }
+    }
+  }
+]

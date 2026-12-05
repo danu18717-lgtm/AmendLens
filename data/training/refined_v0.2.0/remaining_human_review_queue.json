@@ -1,0 +1,6101 @@
+[
+  {
+    "queue_item": 1,
+    "type": "family_overlap",
+    "identified_issue": "Very similar driving test record appeal. Keep in one family and consider keeping only one.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch01-004-en",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch01-004-kn",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch01-028-en",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch01-028-kn",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      }
+    ],
+    "proposed_correction": "Keep both in driving-test-records; flag one for replacement",
+    "taxonomy_v0.2.0_justification": "Both contest driving-test evidence through a separate public-record route.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 2,
+    "type": "family_overlap",
+    "identified_issue": "Both ask about vehicle permits. Review whether enough context differs.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch01-002-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-minibus-permit",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-minibus-permit"
+      },
+      {
+        "scenario_id": "batch01-002-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-minibus-permit",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-minibus-permit"
+      },
+      {
+        "scenario_id": "batch01-040-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-minibus-permit",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-minibus-permit"
+      },
+      {
+        "scenario_id": "batch01-040-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-minibus-permit",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-minibus-permit"
+      }
+    ],
+    "proposed_correction": "Keep both in minibus-permit; review near redundancy",
+    "taxonomy_v0.2.0_justification": "One asks route geography and the other checks class of vehicle, but both target permit scope.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 3,
+    "type": "family_overlap",
+    "identified_issue": "Both ask to correct a vehicle registration field. Reconcile family assignment before a split.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch01-001-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch01-001",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      },
+      {
+        "scenario_id": "batch01-001-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch01-001",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      },
+      {
+        "scenario_id": "pilot-047-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      },
+      {
+        "scenario_id": "pilot-047-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      }
+    ],
+    "proposed_correction": "Merge registration-correction families",
+    "taxonomy_v0.2.0_justification": "Chassis and fuel entries are distinct records with the same correction pathway.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 4,
+    "type": "label_boundary",
+    "identified_issue": "Confirm that the real traffic notice enquiry independently merits the traffic label alongside cybercrime and reporting.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch01-007-en",
+        "original_labels": [
+          1,
+          7,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch01-007",
+        "refined_labels": [
+          1,
+          7,
+          11
+        ],
+        "refined_family": "family-batch01-007"
+      },
+      {
+        "scenario_id": "batch01-007-kn",
+        "original_labels": [
+          1,
+          7,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch01-007",
+        "refined_labels": [
+          1,
+          7,
+          11
+        ],
+        "refined_family": "family-batch01-007"
+      }
+    ],
+    "proposed_correction": "Retain 1,7,11",
+    "taxonomy_v0.2.0_justification": "Explicit police report, compromised account and independent real traffic notice verification.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 5,
+    "type": "label_boundary",
+    "identified_issue": "Verify that timing of independent wage arrears is sufficiently clear across both languages.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch01-008-en",
+        "original_labels": [
+          4,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          4,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch01-008-kn",
+        "original_labels": [
+          4,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          4,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      }
+    ],
+    "proposed_correction": "Retain 4,11",
+    "taxonomy_v0.2.0_justification": "Both versions put wage arrears before the crash; these are independent of the motor claim.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 6,
+    "type": "translation",
+    "identified_issue": "Check code-mixed permit language and the meaning of the unspecified paper and roadside stop.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch01-002-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-minibus-permit",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-minibus-permit"
+      },
+      {
+        "scenario_id": "batch01-002-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-minibus-permit",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-minibus-permit"
+      },
+      {
+        "scenario_id": "batch01-026-en",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch01-026",
+        "refined_labels": null,
+        "refined_family": "family-batch01-026"
+      },
+      {
+        "scenario_id": "batch01-026-kn",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch01-026",
+        "refined_labels": null,
+        "refined_family": "family-batch01-026"
+      }
+    ],
+    "proposed_correction": "Retain 11 and null respectively",
+    "taxonomy_v0.2.0_justification": "Permit/route code-mixing is intelligible; the paper at the stop remains unidentified.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 7,
+    "type": "quality_review",
+    "identified_issue": "Check that each procedure is independent and the compound narratives reflect realistic citizen questions.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch01-022-en",
+        "original_labels": [
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch01-022-kn",
+        "original_labels": [
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch01-023-en",
+        "original_labels": [
+          0,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          8,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch01-023-kn",
+        "original_labels": [
+          0,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          8,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      }
+    ],
+    "proposed_correction": "Retain pending realism review",
+    "taxonomy_v0.2.0_justification": "The access/pollution and campus requests each name separate procedures rather than merely related nouns.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 8,
+    "type": "label_boundary",
+    "identified_issue": "Confirm the road-readiness inspection is independently intended beyond civil delivery of the van.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch02-003-en",
+        "original_labels": [
+          2,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-003",
+        "refined_labels": [
+          2,
+          11
+        ],
+        "refined_family": "family-batch02-003"
+      },
+      {
+        "scenario_id": "batch02-003-kn",
+        "original_labels": [
+          2,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-003",
+        "refined_labels": [
+          2,
+          11
+        ],
+        "refined_family": "family-batch02-003"
+      }
+    ],
+    "proposed_correction": "Retain 2,11",
+    "taxonomy_v0.2.0_justification": "Civil return order and explicit on-road fitness inspection are separate.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 9,
+    "type": "family_overlap",
+    "identified_issue": "Both turn on a disputed card refund for an unsatisfactory purchase. Keep together.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch02-018-en",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "batch02-018-kn",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "pilot-068-en",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "pilot-068-kn",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      }
+    ],
+    "proposed_correction": "Keep the refund family",
+    "taxonomy_v0.2.0_justification": "Same transaction trace, with different evidence for merchant and bank responsibilities.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 10,
+    "type": "translation",
+    "identified_issue": "Check conversational/code-mixed Kannada and the distinctions between settlement, credit and withholding.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch02-014-en",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-014",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-batch02-014"
+      },
+      {
+        "scenario_id": "batch02-014-kn",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-014",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-batch02-014"
+      },
+      {
+        "scenario_id": "batch02-024-en",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch02-024",
+        "refined_labels": null,
+        "refined_family": "family-batch02-024"
+      },
+      {
+        "scenario_id": "batch02-024-kn",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch02-024",
+        "refined_labels": null,
+        "refined_family": "family-batch02-024"
+      }
+    ],
+    "proposed_correction": "Retain 10 and null; clarify employer wording",
+    "taxonomy_v0.2.0_justification": "UPI settlement is financial; what the employer will withhold remains unknown.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 11,
+    "type": "family_overlap",
+    "identified_issue": "Both address midcourse academic policy changes. Keep grouped provisionally.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch03-010-en",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-012",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-batch02-012"
+      },
+      {
+        "scenario_id": "batch03-010-kn",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-012",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-batch02-012"
+      },
+      {
+        "scenario_id": "batch02-012-en",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-012",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-batch02-012"
+      },
+      {
+        "scenario_id": "batch02-012-kn",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch02-012",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-batch02-012"
+      }
+    ],
+    "proposed_correction": "Retain academic-change family",
+    "taxonomy_v0.2.0_justification": "Hours and language of instruction differ but both concern a midcourse academic requirement.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 12,
+    "type": "family_overlap",
+    "identified_issue": "Both involve a transport inspection or test record and a separately refused official record. Review whether these need one conservative family.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch03-014-en",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch03-014-kn",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch01-004-en",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch01-004-kn",
+        "original_labels": [
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          11,
+          12
+        ],
+        "refined_family": "family-driving-test-records"
+      }
+    ],
+    "proposed_correction": "Keep shared transport records family",
+    "taxonomy_v0.2.0_justification": "Inspection and test mechanisms differ; separately denied public records are explicit in both.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 13,
+    "type": "translation",
+    "identified_issue": "Review colloquial equivalents for scheduled rest, payment-provider disputes, and explicit free legal help.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch03-004-en",
+        "original_labels": [
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-019",
+        "refined_labels": [
+          4
+        ],
+        "refined_family": "family-pilot-019"
+      },
+      {
+        "scenario_id": "batch03-004-kn",
+        "original_labels": [
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-019",
+        "refined_labels": [
+          4
+        ],
+        "refined_family": "family-pilot-019"
+      },
+      {
+        "scenario_id": "batch03-018-en",
+        "original_labels": [
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch03-018-kn",
+        "original_labels": [
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch03-019-en",
+        "original_labels": [
+          2,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-civil-enforcement",
+        "refined_labels": [
+          2,
+          13
+        ],
+        "refined_family": "family-civil-enforcement"
+      },
+      {
+        "scenario_id": "batch03-019-kn",
+        "original_labels": [
+          2,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-civil-enforcement",
+        "refined_labels": [
+          2,
+          13
+        ],
+        "refined_family": "family-civil-enforcement"
+      }
+    ],
+    "proposed_correction": "Restore the missing aid question in 019; retain labels",
+    "taxonomy_v0.2.0_justification": "Free legal aid is expressly requested in English. Rest-day and wallet facts remain intact.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 14,
+    "type": "label_boundary",
+    "identified_issue": "Check that workshop involvement is incidental to the requested registration check.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch04-014-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      },
+      {
+        "scenario_id": "batch04-014-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      }
+    ],
+    "proposed_correction": "Retain 11 only",
+    "taxonomy_v0.2.0_justification": "The requested official registration check survives even without a service dispute against the repairer.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 15,
+    "type": "family_overlap",
+    "identified_issue": "Land access motif with different added claims. Review conservatively in one family.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch04-021-en",
+        "original_labels": [
+          6,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          6,
+          11
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch04-021-kn",
+        "original_labels": [
+          6,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          6,
+          11
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch04-023-en",
+        "original_labels": [
+          2,
+          6,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          2,
+          6,
+          13
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch04-023-kn",
+        "original_labels": [
+          2,
+          6,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          2,
+          6,
+          13
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "pilot-027-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "pilot-027-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-pilot-027"
+      }
+    ],
+    "proposed_correction": "Keep the common land-access family",
+    "taxonomy_v0.2.0_justification": "Compensation and decree enforcement are meaningful distinct extensions.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 16,
+    "type": "language_review",
+    "identified_issue": "Check distinct work and study roles, and the colloquial phrasing of uncertain money loss.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch04-020-en",
+        "original_labels": [
+          4,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          4,
+          8
+        ],
+        "refined_family": "family-school-staff-and-student"
+      },
+      {
+        "scenario_id": "batch04-020-kn",
+        "original_labels": [
+          4,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          4,
+          8
+        ],
+        "refined_family": "family-school-staff-and-student"
+      },
+      {
+        "scenario_id": "batch04-027-en",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch04-027",
+        "refined_labels": null,
+        "refined_family": "family-batch04-027"
+      },
+      {
+        "scenario_id": "batch04-027-kn",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch04-027",
+        "refined_labels": null,
+        "refined_family": "family-batch04-027"
+      }
+    ],
+    "proposed_correction": "Retain labels and null target",
+    "taxonomy_v0.2.0_justification": "Work and study roles are separate. Cause and nature of missing money are not established.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 17,
+    "type": "label_boundary",
+    "identified_issue": "Review that the seller replacement issue remains separate from the fake support incident and bank dispute.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch05-023-en",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch05-023-kn",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      }
+    ],
+    "proposed_correction": "Retain 1,3,7,10 subject to realism review",
+    "taxonomy_v0.2.0_justification": "Replacement, account compromise, police report and bank dispute stated independently.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 18,
+    "type": "family_overlap",
+    "identified_issue": "Campus event speech and denied records overlap strongly. Confirm shared family before any split.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch05-021-en",
+        "original_labels": [
+          0,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          8,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch05-021-kn",
+        "original_labels": [
+          0,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          8,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch01-023-en",
+        "original_labels": [
+          0,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          8,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch01-023-kn",
+        "original_labels": [
+          0,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          8,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      }
+    ],
+    "proposed_correction": "Merge campus-expression families",
+    "taxonomy_v0.2.0_justification": "Both contest expression limits alongside campus-event procedure and refused records.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 19,
+    "type": "language_review",
+    "identified_issue": "Review naturalness of wage phrasing and kitchen vocabulary.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch05-003-en",
+        "original_labels": [
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch05-003",
+        "refined_labels": [
+          4
+        ],
+        "refined_family": "family-batch05-003"
+      },
+      {
+        "scenario_id": "batch05-003-kn",
+        "original_labels": [
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch05-003",
+        "refined_labels": [
+          4
+        ],
+        "refined_family": "family-batch05-003"
+      },
+      {
+        "scenario_id": "batch05-024-en",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch05-024",
+        "refined_labels": [],
+        "refined_family": "family-batch05-024"
+      },
+      {
+        "scenario_id": "batch05-024-kn",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch05-024",
+        "refined_labels": [],
+        "refined_family": "family-batch05-024"
+      }
+    ],
+    "proposed_correction": "Retain 4 and empty target respectively",
+    "taxonomy_v0.2.0_justification": "Unpaid training is a wage dispute; the hot plate is a kitchen safety question only.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 20,
+    "type": "label_boundary",
+    "identified_issue": "Review the deliberate omission of Property and inclusion of Motor Vehicles on their explicitly stated issue boundaries.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch06-003-en",
+        "original_labels": [
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-003",
+        "refined_labels": [
+          2
+        ],
+        "refined_family": "family-batch06-003"
+      },
+      {
+        "scenario_id": "batch06-003-kn",
+        "original_labels": [
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-003",
+        "refined_labels": [
+          2
+        ],
+        "refined_family": "family-batch06-003"
+      },
+      {
+        "scenario_id": "batch06-016-en",
+        "original_labels": [
+          3,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          3,
+          11
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch06-016-kn",
+        "original_labels": [
+          3,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          3,
+          11
+        ],
+        "refined_family": "family-driving-test-records"
+      }
+    ],
+    "proposed_correction": "Retain 2 and 3,11 respectively",
+    "taxonomy_v0.2.0_justification": "Survey is only context for cost reimbursement; licensing test is separately requested from paid tuition service.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 21,
+    "type": "family_overlap",
+    "identified_issue": "Both are out-of-scope toy vehicle painting questions. Reconcile family or replace one before final split.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch06-019-en",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch06-019",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      },
+      {
+        "scenario_id": "batch06-019-kn",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch06-019",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      },
+      {
+        "scenario_id": "batch04-024-en",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch04-024",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      },
+      {
+        "scenario_id": "batch04-024-kn",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch04-024",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      }
+    ],
+    "proposed_correction": "Merge toy-vehicle painting cluster",
+    "taxonomy_v0.2.0_justification": "Both are craft hard negatives using the same misleading vehicle cue.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 22,
+    "type": "language_review",
+    "identified_issue": "Check natural use of spoken Kannada for wage records and legal aid accessibility.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch06-005-en",
+        "original_labels": [
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-005",
+        "refined_labels": [
+          4
+        ],
+        "refined_family": "family-batch06-005"
+      },
+      {
+        "scenario_id": "batch06-005-kn",
+        "original_labels": [
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-005",
+        "refined_labels": [
+          4
+        ],
+        "refined_family": "family-batch06-005"
+      },
+      {
+        "scenario_id": "batch06-014-en",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "batch06-014-kn",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      }
+    ],
+    "proposed_correction": "Retain labels; native phrasing review",
+    "taxonomy_v0.2.0_justification": "Employer scheduling and legal-aid access are separate from Government Services.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 23,
+    "type": "family_overlap",
+    "identified_issue": "Both involve disputed loan debits or bookkeeping; check whether prior overlap should share an even broader family.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch07-003-en",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-bank-loan-debit",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-bank-loan-debit"
+      },
+      {
+        "scenario_id": "batch07-003-kn",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-bank-loan-debit",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-bank-loan-debit"
+      },
+      {
+        "scenario_id": "pilot-041-en",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-bank-loan-debit",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-bank-loan-debit"
+      },
+      {
+        "scenario_id": "pilot-041-kn",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-bank-loan-debit",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-bank-loan-debit"
+      }
+    ],
+    "proposed_correction": "Keep loan-accounting family",
+    "taxonomy_v0.2.0_justification": "Wrong allocation and post-closure deduction are different bank ledger facts.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 24,
+    "type": "language_review",
+    "identified_issue": "Check conversational Kannada treatment of app delivery and ambiguous counterparty.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch07-008-en",
+        "original_labels": [
+          3
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch05-015",
+        "refined_labels": [
+          3
+        ],
+        "refined_family": "family-batch05-015"
+      },
+      {
+        "scenario_id": "batch07-008-kn",
+        "original_labels": [
+          3
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch05-015",
+        "refined_labels": [
+          3
+        ],
+        "refined_family": "family-batch05-015"
+      },
+      {
+        "scenario_id": "batch07-015-en",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch07-015",
+        "refined_labels": null,
+        "refined_family": "family-batch07-015"
+      },
+      {
+        "scenario_id": "batch07-015-kn",
+        "original_labels": null,
+        "original_status": "clarification_required",
+        "original_family": "family-batch07-015",
+        "refined_labels": null,
+        "refined_family": "family-batch07-015"
+      }
+    ],
+    "proposed_correction": "Retain 3 and null respectively",
+    "taxonomy_v0.2.0_justification": "Wrong-flat delivery supports consumer refund; office and requested decision are unknown in the latter.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 25,
+    "type": "label_boundary",
+    "identified_issue": "School bus work is setting only; the requested issues are wages and education records.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch08-021-en",
+        "original_labels": [
+          4,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          4,
+          8
+        ],
+        "refined_family": "family-school-staff-and-student"
+      },
+      {
+        "scenario_id": "batch08-021-kn",
+        "original_labels": [
+          4,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          4,
+          8
+        ],
+        "refined_family": "family-school-staff-and-student"
+      }
+    ],
+    "proposed_correction": "Retain 4,8 without 11",
+    "taxonomy_v0.2.0_justification": "School bus identifies the job, not a motor-vehicle claim.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 26,
+    "type": "family_overlap",
+    "identified_issue": "Review shared post-death bank-account procedures before stratification.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch08-014-en",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-seed-domain-10-3",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-pilot-043"
+      },
+      {
+        "scenario_id": "batch08-014-kn",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-seed-domain-10-3",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-pilot-043"
+      },
+      {
+        "scenario_id": "pilot-043-en",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-043",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-pilot-043"
+      },
+      {
+        "scenario_id": "pilot-043-kn",
+        "original_labels": [
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-043",
+        "refined_labels": [
+          10
+        ],
+        "refined_family": "family-pilot-043"
+      }
+    ],
+    "proposed_correction": "Merge post-death bank access variants",
+    "taxonomy_v0.2.0_justification": "Bank procedure after a death is the common problem; no succession dispute is asked.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 27,
+    "type": "language_review",
+    "identified_issue": "Check the Kannada equivalents for line-up identification and the office's return note.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch08-003-en",
+        "original_labels": [
+          1
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch01-006",
+        "refined_labels": [
+          1
+        ],
+        "refined_family": "family-batch01-006"
+      },
+      {
+        "scenario_id": "batch08-003-kn",
+        "original_labels": [
+          1
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch01-006",
+        "refined_labels": [
+          1
+        ],
+        "refined_family": "family-batch01-006"
+      },
+      {
+        "scenario_id": "batch08-017-en",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "batch08-017-kn",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      }
+    ],
+    "proposed_correction": "Clarify line-up Kannada; preserve labels",
+    "taxonomy_v0.2.0_justification": "Criminal identification and the aid-return note concern distinct processes; literal line-up wording is unnatural.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 28,
+    "type": "family_overlap",
+    "identified_issue": "Adjacent property document stories concern overlapping space but distinct tenure. Review shared family.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch09-005-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-007",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-batch06-007"
+      },
+      {
+        "scenario_id": "batch09-005-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-007",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-batch06-007"
+      },
+      {
+        "scenario_id": "batch06-007-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-residential-tenancy-possession",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-residential-tenancy-possession"
+      },
+      {
+        "scenario_id": "batch06-007-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-residential-tenancy-possession",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-residential-tenancy-possession"
+      }
+    ],
+    "proposed_correction": "Keep tenure and common-area families separate",
+    "taxonomy_v0.2.0_justification": "A disputed leased room contrasts with title over common property.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 29,
+    "type": "label_boundary",
+    "identified_issue": "Interpreter request is legal aid access. Tanker scenario separately describes compensation, pollution, and an appealed refusal.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch09-012-en",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "batch09-012-kn",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "batch09-019-en",
+        "original_labels": [
+          9,
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          9,
+          11,
+          12
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch09-019-kn",
+        "original_labels": [
+          9,
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          9,
+          11,
+          12
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      }
+    ],
+    "proposed_correction": "Retain 13 and 9,11,12",
+    "taxonomy_v0.2.0_justification": "Access to an interpreter at aid is not an administrative appeal. Tanker injury, spill and appealed refusal are explicit.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 30,
+    "type": "language_review",
+    "identified_issue": "Check spoken Kannada for missing attendance record and formal inspection-file request.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch09-007-en",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-academic-exam-access",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-academic-exam-access"
+      },
+      {
+        "scenario_id": "batch09-007-kn",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-academic-exam-access",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-academic-exam-access"
+      },
+      {
+        "scenario_id": "batch09-017-en",
+        "original_labels": [
+          4,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch05-016",
+        "refined_labels": [
+          4,
+          9,
+          12
+        ],
+        "refined_family": "family-batch05-016"
+      },
+      {
+        "scenario_id": "batch09-017-kn",
+        "original_labels": [
+          4,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch05-016",
+        "refined_labels": [
+          4,
+          9,
+          12
+        ],
+        "refined_family": "family-batch05-016"
+      }
+    ],
+    "proposed_correction": "Retain labels with native review",
+    "taxonomy_v0.2.0_justification": "Repeat lab attendance and challenged inspection-file refusal retain their separate facts.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 31,
+    "type": "family_overlap",
+    "identified_issue": "Closely related road injury and aid examples. Retain shared family and review whether both add useful variation.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch10-015-en",
+        "original_labels": [
+          1,
+          11,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          11,
+          13
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch10-015-kn",
+        "original_labels": [
+          1,
+          11,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          11,
+          13
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "pilot-084-en",
+        "original_labels": [
+          1,
+          11,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          11,
+          13
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "pilot-084-kn",
+        "original_labels": [
+          1,
+          11,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          11,
+          13
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      }
+    ],
+    "proposed_correction": "Keep motor-accident family; suggest replacing one near paraphrase",
+    "taxonomy_v0.2.0_justification": "Police reporting and access to aid are common, and minor treatment differences add little.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 32,
+    "type": "label_boundary",
+    "identified_issue": "Review whether each request adds an independent issue. The stated rejected information requests justify candidates for Administrative Law.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch10-017-en",
+        "original_labels": [
+          4,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          4,
+          8,
+          12
+        ],
+        "refined_family": "family-school-staff-and-student"
+      },
+      {
+        "scenario_id": "batch10-017-kn",
+        "original_labels": [
+          4,
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          4,
+          8,
+          12
+        ],
+        "refined_family": "family-school-staff-and-student"
+      },
+      {
+        "scenario_id": "batch10-018-en",
+        "original_labels": [
+          2,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          2,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch10-018-kn",
+        "original_labels": [
+          2,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          2,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Retain 4,8,12 and 2,6,9,12",
+    "taxonomy_v0.2.0_justification": "Information requests are distinct from wages, academic record, settlement enforcement or environmental discharge.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 33,
+    "type": "language_review",
+    "identified_issue": "Review Kannada register choices for field placement and an oral legal aid request.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch10-009-en",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-academic-recognition",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-academic-recognition"
+      },
+      {
+        "scenario_id": "batch10-009-kn",
+        "original_labels": [
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-academic-recognition",
+        "refined_labels": [
+          8
+        ],
+        "refined_family": "family-academic-recognition"
+      },
+      {
+        "scenario_id": "batch10-014-en",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "batch10-014-kn",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      }
+    ],
+    "proposed_correction": "Retain labels with native review",
+    "taxonomy_v0.2.0_justification": "Fieldwork is academic; oral intake is access to legal aid.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 34,
+    "type": "family_overlap",
+    "identified_issue": "Both enforce access pathways with related third issues. Consider consolidating access-decree families without altering preserved checkpoint records.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch11-019-en",
+        "original_labels": [
+          2,
+          6,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-title-civil-process",
+        "refined_labels": [
+          2,
+          6,
+          12
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch11-019-kn",
+        "original_labels": [
+          2,
+          6,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-title-civil-process",
+        "refined_labels": [
+          2,
+          6,
+          12
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch04-023-en",
+        "original_labels": [
+          2,
+          6,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          2,
+          6,
+          13
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch04-023-kn",
+        "original_labels": [
+          2,
+          6,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          2,
+          6,
+          13
+        ],
+        "refined_family": "family-pilot-027"
+      }
+    ],
+    "proposed_correction": "Merge access-decree and field-path families",
+    "taxonomy_v0.2.0_justification": "Same title/access and enforcement mechanism, with different aid or disclosure.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 35,
+    "type": "label_boundary",
+    "identified_issue": "Check that school is context and does not itself imply an education label. Independently stated issues are parenting, disclosure and legal aid.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch11-018-en",
+        "original_labels": [
+          5,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-seed-domain-5-1",
+        "refined_labels": [
+          5,
+          7,
+          13
+        ],
+        "refined_family": "family-seed-domain-5-1"
+      },
+      {
+        "scenario_id": "batch11-018-kn",
+        "original_labels": [
+          5,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-seed-domain-5-1",
+        "refined_labels": [
+          5,
+          7,
+          13
+        ],
+        "refined_family": "family-seed-domain-5-1"
+      }
+    ],
+    "proposed_correction": "Retain 5,7,13; omit 8",
+    "taxonomy_v0.2.0_justification": "The school is a setting, not an educational decision under challenge.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 36,
+    "type": "language_review",
+    "identified_issue": "Review Kannada for easement/access concepts and colloquial alarm question.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch11-007-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch11-007-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch11-020-en",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch11-020",
+        "refined_labels": [],
+        "refined_family": "family-batch11-020"
+      },
+      {
+        "scenario_id": "batch11-020-kn",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch11-020",
+        "refined_labels": [],
+        "refined_family": "family-batch11-020"
+      }
+    ],
+    "proposed_correction": "Retain status and labels",
+    "taxonomy_v0.2.0_justification": "Recorded shared access needs term review; alarm settings are out of scope.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 37,
+    "type": "family_overlap",
+    "identified_issue": "Parking and roof allocations have different facts but related common-space deed disputes. Review family placement.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch12-007-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch12-007",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-batch06-007"
+      },
+      {
+        "scenario_id": "batch12-007-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch12-007",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-batch06-007"
+      },
+      {
+        "scenario_id": "batch09-005-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-007",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-batch06-007"
+      },
+      {
+        "scenario_id": "batch09-005-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch06-007",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-batch06-007"
+      }
+    ],
+    "proposed_correction": "Merge common-area title subgroup conservatively",
+    "taxonomy_v0.2.0_justification": "Read the parking and roof disagreements with the common-space deed cases; distinguish tenancy room scope.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 38,
+    "type": "label_boundary",
+    "identified_issue": "Check that the stated question is guardianship rather than succession merely because someone died.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch12-006-en",
+        "original_labels": [
+          5
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-adoption-formalities",
+        "refined_labels": [
+          5
+        ],
+        "refined_family": "family-adoption-formalities"
+      },
+      {
+        "scenario_id": "batch12-006-kn",
+        "original_labels": [
+          5
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-adoption-formalities",
+        "refined_labels": [
+          5
+        ],
+        "refined_family": "family-adoption-formalities"
+      }
+    ],
+    "proposed_correction": "Retain 5",
+    "taxonomy_v0.2.0_justification": "The live question is who can care for the child; no inheritance issue is raised.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 39,
+    "type": "language_review",
+    "identified_issue": "Review wording for arson questioning and scrap-related registration cancellation.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch12-002-en",
+        "original_labels": [
+          1
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch12-002",
+        "refined_labels": [
+          1
+        ],
+        "refined_family": "family-batch12-002"
+      },
+      {
+        "scenario_id": "batch12-002-kn",
+        "original_labels": [
+          1
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch12-002",
+        "refined_labels": [
+          1
+        ],
+        "refined_family": "family-batch12-002"
+      },
+      {
+        "scenario_id": "batch12-012-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      },
+      {
+        "scenario_id": "batch12-012-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      }
+    ],
+    "proposed_correction": "Retain 1 and 11",
+    "taxonomy_v0.2.0_justification": "Arson interview is criminal procedure. Vehicle scrappage changes registration, not a separate administrative appeal.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 40,
+    "type": "label_boundary",
+    "identified_issue": "Speech order is expressly challenged; keep separate from investigation and account compromise. Review whether the repeated speech family is conservative enough.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch13-015-en",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch13-015-kn",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      }
+    ],
+    "proposed_correction": "Retain 0,1,7 in shared speech family",
+    "taxonomy_v0.2.0_justification": "Explicit challenge to future speech ban differs from criminal inquiry and account compromise.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 41,
+    "type": "language_review",
+    "identified_issue": "Check conversational equivalents for a dry cleaning complaint and local tank overflow vocabulary.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch13-004-en",
+        "original_labels": [
+          3
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-consumer-unperformed-service",
+        "refined_labels": [
+          3
+        ],
+        "refined_family": "family-consumer-unperformed-service"
+      },
+      {
+        "scenario_id": "batch13-004-kn",
+        "original_labels": [
+          3
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-consumer-unperformed-service",
+        "refined_labels": [
+          3
+        ],
+        "refined_family": "family-consumer-unperformed-service"
+      },
+      {
+        "scenario_id": "batch13-010-en",
+        "original_labels": [
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-water-pollution-discharge",
+        "refined_labels": [
+          9
+        ],
+        "refined_family": "family-water-pollution-discharge"
+      },
+      {
+        "scenario_id": "batch13-010-kn",
+        "original_labels": [
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-water-pollution-discharge",
+        "refined_labels": [
+          9
+        ],
+        "refined_family": "family-water-pollution-discharge"
+      }
+    ],
+    "proposed_correction": "Retain 3 and 9; native terminology review",
+    "taxonomy_v0.2.0_justification": "Paid cleaner and discharge change are supported; do not add health or ownership claims.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 42,
+    "type": "label_boundary",
+    "identified_issue": "Verify separately stated bank dispute and police action in 015, and the distinct employee and business contracts in 016.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch14-015-en",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch14-015-kn",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch14-016-en",
+        "original_labels": [
+          2,
+          4,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch14-016",
+        "refined_labels": [
+          2,
+          4,
+          13
+        ],
+        "refined_family": "family-batch14-016"
+      },
+      {
+        "scenario_id": "batch14-016-kn",
+        "original_labels": [
+          2,
+          4,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch14-016",
+        "refined_labels": [
+          2,
+          4,
+          13
+        ],
+        "refined_family": "family-batch14-016"
+      }
+    ],
+    "proposed_correction": "Retain both existing label sets",
+    "taxonomy_v0.2.0_justification": "Police and payment disputes are independent in 015; employment and a separate supply arrangement are distinct in 016.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 43,
+    "type": "family_overlap",
+    "identified_issue": "Shared device or recorded personal-data exposure can use distinct families if reviewers confirm different mechanisms.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch14-008-en",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-account-access",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-cyber-account-access"
+      },
+      {
+        "scenario_id": "batch14-008-kn",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-account-access",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-cyber-account-access"
+      },
+      {
+        "scenario_id": "batch06-008-en",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-unapproved-app-disclosure",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-unapproved-app-disclosure"
+      },
+      {
+        "scenario_id": "batch06-008-kn",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-unapproved-app-disclosure",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-unapproved-app-disclosure"
+      }
+    ],
+    "proposed_correction": "Keep device access and public disclosure apart",
+    "taxonomy_v0.2.0_justification": "One describes access remaining on a borrowed device, the other exposed call recordings from a platform.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 44,
+    "type": "language_review",
+    "identified_issue": "Check terminology for state bill procedures and property schedule boundaries.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch14-001-en",
+        "original_labels": [
+          0
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch14-001",
+        "refined_labels": [
+          0
+        ],
+        "refined_family": "family-batch14-001"
+      },
+      {
+        "scenario_id": "batch14-001-kn",
+        "original_labels": [
+          0
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch14-001",
+        "refined_labels": [
+          0
+        ],
+        "refined_family": "family-batch14-001"
+      },
+      {
+        "scenario_id": "batch14-007-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-boundary-title",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-property-boundary-title"
+      },
+      {
+        "scenario_id": "batch14-007-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-boundary-title",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-property-boundary-title"
+      }
+    ],
+    "proposed_correction": "Retain 0 and 6 with legal terminology review",
+    "taxonomy_v0.2.0_justification": "State bill roles and property schedules should be checked by a reviewer familiar with Kannada legal usage.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 45,
+    "type": "family_overlap",
+    "identified_issue": "Both involve assault allegations at a family handover. Preserve family grouping, and consider deduplication based on the role of legal aid.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch15-015-en",
+        "original_labels": [
+          1,
+          5,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-partner-assault-custody",
+        "refined_labels": [
+          1,
+          5,
+          13
+        ],
+        "refined_family": "family-partner-assault-custody"
+      },
+      {
+        "scenario_id": "batch15-015-kn",
+        "original_labels": [
+          1,
+          5,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-partner-assault-custody",
+        "refined_labels": [
+          1,
+          5,
+          13
+        ],
+        "refined_family": "family-partner-assault-custody"
+      },
+      {
+        "scenario_id": "pilot-060-en",
+        "original_labels": [
+          1,
+          5
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-partner-assault-custody",
+        "refined_labels": [
+          1,
+          5
+        ],
+        "refined_family": "family-partner-assault-custody"
+      },
+      {
+        "scenario_id": "pilot-060-kn",
+        "original_labels": [
+          1,
+          5
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-partner-assault-custody",
+        "refined_labels": [
+          1,
+          5
+        ],
+        "refined_family": "family-partner-assault-custody"
+      }
+    ],
+    "proposed_correction": "Keep family and review marginal variation",
+    "taxonomy_v0.2.0_justification": "The same handover assault motif recurs; legal aid request is a meaningful added issue.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 46,
+    "type": "language_review",
+    "identified_issue": "Check naturalness of the official deadline and proof-on-phone wording.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch15-013-en",
+        "original_labels": [
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-benefit-selection-procedure",
+        "refined_labels": [
+          12
+        ],
+        "refined_family": "family-benefit-selection-procedure"
+      },
+      {
+        "scenario_id": "batch15-013-kn",
+        "original_labels": [
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-benefit-selection-procedure",
+        "refined_labels": [
+          12
+        ],
+        "refined_family": "family-benefit-selection-procedure"
+      },
+      {
+        "scenario_id": "batch15-014-en",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "batch15-014-kn",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      }
+    ],
+    "proposed_correction": "Retain 12 and 13",
+    "taxonomy_v0.2.0_justification": "Different official dates support administrative appeal; proof-by-phone concerns aid access only.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 47,
+    "type": "family_overlap",
+    "identified_issue": "Both combine accident injuries and water contamination. Keep in a shared motor accident family and review marginal diversity.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch16-008-en",
+        "original_labels": [
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch16-008-kn",
+        "original_labels": [
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch09-019-en",
+        "original_labels": [
+          9,
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          9,
+          11,
+          12
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch09-019-kn",
+        "original_labels": [
+          9,
+          11,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          9,
+          11,
+          12
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      }
+    ],
+    "proposed_correction": "Keep motor accident family and compare wording",
+    "taxonomy_v0.2.0_justification": "Spill and injury are common; canal debris and tanker fuel are distinct physical facts.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 48,
+    "type": "label_boundary",
+    "identified_issue": "Distinct records refusal and criminal investigation are explicit. Check specialized and general label boundaries during adjudication.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch16-006-en",
+        "original_labels": [
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-academic-recognition",
+        "refined_labels": [
+          8,
+          12
+        ],
+        "refined_family": "family-academic-recognition"
+      },
+      {
+        "scenario_id": "batch16-006-kn",
+        "original_labels": [
+          8,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-academic-recognition",
+        "refined_labels": [
+          8,
+          12
+        ],
+        "refined_family": "family-academic-recognition"
+      },
+      {
+        "scenario_id": "batch16-009-en",
+        "original_labels": [
+          1,
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-civil-enforcement",
+        "refined_labels": [
+          1,
+          2
+        ],
+        "refined_family": "family-civil-enforcement"
+      },
+      {
+        "scenario_id": "batch16-009-kn",
+        "original_labels": [
+          1,
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-civil-enforcement",
+        "refined_labels": [
+          1,
+          2
+        ],
+        "refined_family": "family-civil-enforcement"
+      }
+    ],
+    "proposed_correction": "Retain current labels",
+    "taxonomy_v0.2.0_justification": "Records refusal adds 12 in 006. Police and civil payment evidence are separately explicit in 009.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 49,
+    "type": "label_boundary",
+    "identified_issue": "Review whether two separately supported transactions proportionately represent a realistic query and each domain belongs independently.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch17-011-en",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch17-011",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-batch17-011"
+      },
+      {
+        "scenario_id": "batch17-011-kn",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch17-011",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-batch17-011"
+      },
+      {
+        "scenario_id": "batch17-014-en",
+        "original_labels": [
+          2,
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          2,
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "batch17-014-kn",
+        "original_labels": [
+          2,
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          2,
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      }
+    ],
+    "proposed_correction": "Retain labels but flag composite realism",
+    "taxonomy_v0.2.0_justification": "Household goods and business banking are distinct in 011; 014 has merchant, private agreement and card issues.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 50,
+    "type": "language_review",
+    "identified_issue": "Check Kannada terms for presiding during removal and for reed-bed habitat.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch17-001-en",
+        "original_labels": [
+          0
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch17-001",
+        "refined_labels": [
+          0
+        ],
+        "refined_family": "family-batch17-001"
+      },
+      {
+        "scenario_id": "batch17-001-kn",
+        "original_labels": [
+          0
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch17-001",
+        "refined_labels": [
+          0
+        ],
+        "refined_family": "family-batch17-001"
+      },
+      {
+        "scenario_id": "batch17-007-en",
+        "original_labels": [
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch17-007",
+        "refined_labels": [
+          9
+        ],
+        "refined_family": "family-batch17-007"
+      },
+      {
+        "scenario_id": "batch17-007-kn",
+        "original_labels": [
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch17-007",
+        "refined_labels": [
+          9
+        ],
+        "refined_family": "family-batch17-007"
+      }
+    ],
+    "proposed_correction": "Retain labels, request terminology review",
+    "taxonomy_v0.2.0_justification": "Presiding during removal and pond reed habitat need careful Kannada wording.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 51,
+    "type": "family_overlap",
+    "identified_issue": "Related quarry wage and land-dispute motif; review whether the environmental disclosure requests are sufficiently distinct.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch18-012-en",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch18-012-kn",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "pilot-092-en",
+        "original_labels": [
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pollution-and-public-records",
+        "refined_labels": [
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "pilot-092-kn",
+        "original_labels": [
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pollution-and-public-records",
+        "refined_labels": [
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Retain family; prioritize redundancy review",
+    "taxonomy_v0.2.0_justification": "Two quarry cases share a drainage and inspection motif. Wage/title content only supports labels when expressly present.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 52,
+    "type": "language_review",
+    "identified_issue": "Review bilingual rendering of searchable disclosure and digital account compromise.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch18-008-en",
+        "original_labels": [
+          7,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-unapproved-app-disclosure",
+        "refined_labels": [
+          7,
+          8
+        ],
+        "refined_family": "family-unapproved-app-disclosure"
+      },
+      {
+        "scenario_id": "batch18-008-kn",
+        "original_labels": [
+          7,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-unapproved-app-disclosure",
+        "refined_labels": [
+          7,
+          8
+        ],
+        "refined_family": "family-unapproved-app-disclosure"
+      },
+      {
+        "scenario_id": "batch18-011-en",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch18-011-kn",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      }
+    ],
+    "proposed_correction": "Retain labels; tighten English wording of 011",
+    "taxonomy_v0.2.0_justification": "A public searchable list differs from login compromise. Preserve the separate police and bank matters.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 53,
+    "type": "label_boundary",
+    "identified_issue": "Check independent police investigation and civil agreement in 003, and unrelated lender and pollution issues in 011.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch19-003-en",
+        "original_labels": [
+          1,
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-009",
+        "refined_labels": [
+          1,
+          2
+        ],
+        "refined_family": "family-pilot-009"
+      },
+      {
+        "scenario_id": "batch19-003-kn",
+        "original_labels": [
+          1,
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-009",
+        "refined_labels": [
+          1,
+          2
+        ],
+        "refined_family": "family-pilot-009"
+      },
+      {
+        "scenario_id": "batch19-011-en",
+        "original_labels": [
+          9,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-011",
+        "refined_labels": [
+          9,
+          10
+        ],
+        "refined_family": "family-batch19-011"
+      },
+      {
+        "scenario_id": "batch19-011-kn",
+        "original_labels": [
+          9,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-011",
+        "refined_labels": [
+          9,
+          10
+        ],
+        "refined_family": "family-batch19-011"
+      }
+    ],
+    "proposed_correction": "Retain 1,2; hold 9,10 for realism review",
+    "taxonomy_v0.2.0_justification": "Police and contract are explicit in 003; 011 connects its two problems only weakly.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 54,
+    "type": "family_overlap",
+    "identified_issue": "Land and environmental scenarios share a broad family; confirm variation in marsh filling versus quarry runoff.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch19-008-en",
+        "original_labels": [
+          6,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch19-008-kn",
+        "original_labels": [
+          6,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch18-012-en",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch18-012-kn",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Keep shared land/environment family",
+    "taxonomy_v0.2.0_justification": "Marsh filling differs factually from quarry discharge, but grouping prevents leakage.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 55,
+    "type": "family_overlap",
+    "identified_issue": "Both describe impersonation, investigation and a later speech restriction. Review whether retaining both adds sufficient variation.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch20-014-en",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch20-014-kn",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch13-015-en",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch13-015-kn",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      }
+    ],
+    "proposed_correction": "Retain speech/investigation family; propose one replacement",
+    "taxonomy_v0.2.0_justification": "Account impersonation, inquiry and later speech restriction are essentially the same chain.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 56,
+    "type": "label_boundary",
+    "identified_issue": "Check independent factual support for criminal inquiry, deeded title and distinct administrative grievance.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch20-009-en",
+        "original_labels": [
+          1,
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-allegation-wage-withholding",
+        "refined_labels": [
+          1,
+          4
+        ],
+        "refined_family": "family-criminal-allegation-wage-withholding"
+      },
+      {
+        "scenario_id": "batch20-009-kn",
+        "original_labels": [
+          1,
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-allegation-wage-withholding",
+        "refined_labels": [
+          1,
+          4
+        ],
+        "refined_family": "family-criminal-allegation-wage-withholding"
+      },
+      {
+        "scenario_id": "batch20-010-en",
+        "original_labels": [
+          3,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-developer-sale-and-extent",
+        "refined_labels": [
+          3,
+          6
+        ],
+        "refined_family": "family-developer-sale-and-extent"
+      },
+      {
+        "scenario_id": "batch20-010-kn",
+        "original_labels": [
+          3,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-developer-sale-and-extent",
+        "refined_labels": [
+          3,
+          6
+        ],
+        "refined_family": "family-developer-sale-and-extent"
+      },
+      {
+        "scenario_id": "batch20-013-en",
+        "original_labels": [
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          7,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      },
+      {
+        "scenario_id": "batch20-013-kn",
+        "original_labels": [
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          7,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      }
+    ],
+    "proposed_correction": "Retain existing labels",
+    "taxonomy_v0.2.0_justification": "Police asks about alleged theft; deed separately differs from paid service; refusal to log a grievance is independently stated.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 57,
+    "type": "family_overlap",
+    "identified_issue": "Same alleged theft and wage-withholding core; retain same family and review separate bank dispute and aid request.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch21-014-en",
+        "original_labels": [
+          1,
+          4,
+          10,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-allegation-wage-withholding",
+        "refined_labels": [
+          1,
+          4,
+          10,
+          13
+        ],
+        "refined_family": "family-criminal-allegation-wage-withholding"
+      },
+      {
+        "scenario_id": "batch21-014-kn",
+        "original_labels": [
+          1,
+          4,
+          10,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-allegation-wage-withholding",
+        "refined_labels": [
+          1,
+          4,
+          10,
+          13
+        ],
+        "refined_family": "family-criminal-allegation-wage-withholding"
+      },
+      {
+        "scenario_id": "batch20-009-en",
+        "original_labels": [
+          1,
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-allegation-wage-withholding",
+        "refined_labels": [
+          1,
+          4
+        ],
+        "refined_family": "family-criminal-allegation-wage-withholding"
+      },
+      {
+        "scenario_id": "batch20-009-kn",
+        "original_labels": [
+          1,
+          4
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-allegation-wage-withholding",
+        "refined_labels": [
+          1,
+          4
+        ],
+        "refined_family": "family-criminal-allegation-wage-withholding"
+      }
+    ],
+    "proposed_correction": "Keep same wage/crime family",
+    "taxonomy_v0.2.0_justification": "Bank reversal and legal aid requests distinguish the second scenario.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 58,
+    "type": "label_boundary",
+    "identified_issue": "Confirm the trip facts support a distinct paid-service dispute in addition to accident and fuel spill.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch21-013-en",
+        "original_labels": [
+          3,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          3,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch21-013-kn",
+        "original_labels": [
+          3,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          3,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      }
+    ],
+    "proposed_correction": "Retain 3,9,11 provisionally",
+    "taxonomy_v0.2.0_justification": "Incomplete paid journey is expressly disputed separately from claim and spill; review causal realism.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 59,
+    "type": "family_overlap",
+    "identified_issue": "Paid collection and environmental dumping are closely related; exact wording differs but the family is shared.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch22-011-en",
+        "original_labels": [
+          3,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-007",
+        "refined_labels": [
+          3,
+          9
+        ],
+        "refined_family": "family-batch18-007"
+      },
+      {
+        "scenario_id": "batch22-011-kn",
+        "original_labels": [
+          3,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-007",
+        "refined_labels": [
+          3,
+          9
+        ],
+        "refined_family": "family-batch18-007"
+      },
+      {
+        "scenario_id": "batch18-007-en",
+        "original_labels": [
+          3,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-water-pollution-discharge",
+        "refined_labels": [
+          3,
+          9
+        ],
+        "refined_family": "family-water-pollution-discharge"
+      },
+      {
+        "scenario_id": "batch18-007-kn",
+        "original_labels": [
+          3,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-water-pollution-discharge",
+        "refined_labels": [
+          3,
+          9
+        ],
+        "refined_family": "family-water-pollution-discharge"
+      }
+    ],
+    "proposed_correction": "Keep waste-collection family",
+    "taxonomy_v0.2.0_justification": "Collection charge and dumping have the same structure, with slight factual changes.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 60,
+    "type": "label_boundary",
+    "identified_issue": "Check explicit student admission, reported trespass, and the independently paid video service.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch22-008-en",
+        "original_labels": [
+          0,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-religious-discrimination-school",
+        "refined_labels": [
+          0,
+          8
+        ],
+        "refined_family": "family-religious-discrimination-school"
+      },
+      {
+        "scenario_id": "batch22-008-kn",
+        "original_labels": [
+          0,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-religious-discrimination-school",
+        "refined_labels": [
+          0,
+          8
+        ],
+        "refined_family": "family-religious-discrimination-school"
+      },
+      {
+        "scenario_id": "batch22-009-en",
+        "original_labels": [
+          1,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-boundary-title",
+        "refined_labels": [
+          1,
+          6
+        ],
+        "refined_family": "family-property-boundary-title"
+      },
+      {
+        "scenario_id": "batch22-009-kn",
+        "original_labels": [
+          1,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-boundary-title",
+        "refined_labels": [
+          1,
+          6
+        ],
+        "refined_family": "family-property-boundary-title"
+      },
+      {
+        "scenario_id": "batch22-013-en",
+        "original_labels": [
+          3,
+          5,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-007",
+        "refined_labels": [
+          3,
+          5,
+          7
+        ],
+        "refined_family": "family-batch19-007"
+      },
+      {
+        "scenario_id": "batch22-013-kn",
+        "original_labels": [
+          3,
+          5,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-007",
+        "refined_labels": [
+          3,
+          5,
+          7
+        ],
+        "refined_family": "family-batch19-007"
+      }
+    ],
+    "proposed_correction": "Retain all listed labels provisionally",
+    "taxonomy_v0.2.0_justification": "Admissions are independently asked about, trespass is reported, and the video slot is a separate paid service.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 61,
+    "type": "label_boundary",
+    "identified_issue": "Review separate equipment-loan undertaking, defective product and publication issue.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch23-013-en",
+        "original_labels": [
+          2,
+          3,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-paid-photo-privacy-and-loaned-equipment",
+        "refined_labels": [
+          2,
+          3,
+          7
+        ],
+        "refined_family": "family-paid-photo-privacy-and-loaned-equipment"
+      },
+      {
+        "scenario_id": "batch23-013-kn",
+        "original_labels": [
+          2,
+          3,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-paid-photo-privacy-and-loaned-equipment",
+        "refined_labels": [
+          2,
+          3,
+          7
+        ],
+        "refined_family": "family-paid-photo-privacy-and-loaned-equipment"
+      }
+    ],
+    "proposed_correction": "Retain 2,3,7",
+    "taxonomy_v0.2.0_justification": "Loaned display equipment, damaged prints and publication are distinct obligations.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 62,
+    "type": "language_review",
+    "identified_issue": "Check colloquial language in bail records and downloadable metadata.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch23-002-en",
+        "original_labels": [
+          1
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-bail-record-discrepancy",
+        "refined_labels": [
+          1
+        ],
+        "refined_family": "family-criminal-bail-record-discrepancy"
+      },
+      {
+        "scenario_id": "batch23-002-kn",
+        "original_labels": [
+          1
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-criminal-bail-record-discrepancy",
+        "refined_labels": [
+          1
+        ],
+        "refined_family": "family-criminal-bail-record-discrepancy"
+      },
+      {
+        "scenario_id": "batch23-007-en",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-unapproved-app-disclosure",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-unapproved-app-disclosure"
+      },
+      {
+        "scenario_id": "batch23-007-kn",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-unapproved-app-disclosure",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-unapproved-app-disclosure"
+      }
+    ],
+    "proposed_correction": "Retain 1 and 7 with native terminology check",
+    "taxonomy_v0.2.0_justification": "Bail condition and metadata disclosure do not require extra labels.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 63,
+    "type": "label_boundary",
+    "identified_issue": "Review whether the guardianship decision is distinct from programme access and whether the bank debit is sufficiently independent of the theft.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch24-011-en",
+        "original_labels": [
+          0,
+          5,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-004",
+        "refined_labels": [
+          0,
+          5,
+          12
+        ],
+        "refined_family": "family-batch18-004"
+      },
+      {
+        "scenario_id": "batch24-011-kn",
+        "original_labels": [
+          0,
+          5,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-004",
+        "refined_labels": [
+          0,
+          5,
+          12
+        ],
+        "refined_family": "family-batch18-004"
+      },
+      {
+        "scenario_id": "batch24-013-en",
+        "original_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-003",
+        "refined_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-003"
+      },
+      {
+        "scenario_id": "batch24-013-kn",
+        "original_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-003",
+        "refined_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-003"
+      }
+    ],
+    "proposed_correction": "Retain current sets provisionally",
+    "taxonomy_v0.2.0_justification": "Programme equality and an independently stated guardianship issue qualify only if both requests remain explicit; the bank dispute in 013 is separate.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 64,
+    "type": "family_overlap",
+    "identified_issue": "Threats and explicit police reporting can overlap digital identity abuse; keep the existing shared family where appropriate.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch24-003-en",
+        "original_labels": [
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-impersonation",
+        "refined_labels": [
+          1,
+          7
+        ],
+        "refined_family": "family-cyber-impersonation"
+      },
+      {
+        "scenario_id": "batch24-003-kn",
+        "original_labels": [
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-impersonation",
+        "refined_labels": [
+          1,
+          7
+        ],
+        "refined_family": "family-cyber-impersonation"
+      },
+      {
+        "scenario_id": "batch09-014-en",
+        "original_labels": [
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-impersonation",
+        "refined_labels": [
+          1,
+          7
+        ],
+        "refined_family": "family-cyber-impersonation"
+      },
+      {
+        "scenario_id": "batch09-014-kn",
+        "original_labels": [
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-impersonation",
+        "refined_labels": [
+          1,
+          7
+        ],
+        "refined_family": "family-cyber-impersonation"
+      }
+    ],
+    "proposed_correction": "Keep cyber-impersonation family",
+    "taxonomy_v0.2.0_justification": "Police evidence adds 1 to the digital issue where independently sought.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 65,
+    "type": "label_boundary",
+    "identified_issue": "Verify independently stated education versus vehicle testing and independently purchased fair service versus equality appeal.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch25-012-en",
+        "original_labels": [
+          8,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          8,
+          11
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch25-012-kn",
+        "original_labels": [
+          8,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-driving-test-records",
+        "refined_labels": [
+          8,
+          11
+        ],
+        "refined_family": "family-driving-test-records"
+      },
+      {
+        "scenario_id": "batch25-013-en",
+        "original_labels": [
+          0,
+          3,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-religious-equality",
+        "refined_labels": [
+          0,
+          3,
+          12
+        ],
+        "refined_family": "family-constitutional-religious-equality"
+      },
+      {
+        "scenario_id": "batch25-013-kn",
+        "original_labels": [
+          0,
+          3,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-religious-equality",
+        "refined_labels": [
+          0,
+          3,
+          12
+        ],
+        "refined_family": "family-constitutional-religious-equality"
+      }
+    ],
+    "proposed_correction": "Retain 8,11 and 0,3,12",
+    "taxonomy_v0.2.0_justification": "Trade marks and licence test are separate; the independently purchased ride supports consumer alongside equality appeal.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 66,
+    "type": "language_review",
+    "identified_issue": "Review colloquial Kannada for alleged withdrawal slip and reserved land access.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch25-008-en",
+        "original_labels": [
+          1,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch16-009",
+        "refined_labels": [
+          1,
+          10
+        ],
+        "refined_family": "family-batch16-009"
+      },
+      {
+        "scenario_id": "batch25-008-kn",
+        "original_labels": [
+          1,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch16-009",
+        "refined_labels": [
+          1,
+          10
+        ],
+        "refined_family": "family-batch16-009"
+      },
+      {
+        "scenario_id": "batch25-010-en",
+        "original_labels": [
+          4,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          4,
+          6
+        ],
+        "refined_family": "family-pilot-027"
+      },
+      {
+        "scenario_id": "batch25-010-kn",
+        "original_labels": [
+          4,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-027",
+        "refined_labels": [
+          4,
+          6
+        ],
+        "refined_family": "family-pilot-027"
+      }
+    ],
+    "proposed_correction": "Retain labels; native terminology check",
+    "taxonomy_v0.2.0_justification": "Suspected forged cash slip and reserved access right must stay qualified.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 67,
+    "type": "family_overlap",
+    "identified_issue": "Keep same refund-tracing family. Review marginal novelty.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch26-010-en",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "batch26-010-kn",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "pilot-068-en",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "pilot-068-kn",
+        "original_labels": [
+          3,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      }
+    ],
+    "proposed_correction": "Keep refund-tracing family and review repetition",
+    "taxonomy_v0.2.0_justification": "The changed product does not by itself make a different claim pattern.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 68,
+    "type": "label_boundary",
+    "identified_issue": "Check independent digital disclosure and the property/traffic distinction.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch26-012-en",
+        "original_labels": [
+          7,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pollution-portal-data-disclosure",
+        "refined_labels": [
+          7,
+          9
+        ],
+        "refined_family": "family-pollution-portal-data-disclosure"
+      },
+      {
+        "scenario_id": "batch26-012-kn",
+        "original_labels": [
+          7,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pollution-portal-data-disclosure",
+        "refined_labels": [
+          7,
+          9
+        ],
+        "refined_family": "family-pollution-portal-data-disclosure"
+      },
+      {
+        "scenario_id": "batch26-014-en",
+        "original_labels": [
+          6,
+          7,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          7,
+          11
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch26-014-kn",
+        "original_labels": [
+          6,
+          7,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          7,
+          11
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Retain 7,9 and 6,7,11",
+    "taxonomy_v0.2.0_justification": "Public address exposure is separate from contamination; deed, crash and dashcam disclosure are independent.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 69,
+    "type": "label_boundary",
+    "identified_issue": "Verify independent paid-trip and bank charges in 012 and distinct disclosure denial beyond the environmental and title issues in 013.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch27-012-en",
+        "original_labels": [
+          3,
+          5,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          5,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "batch27-012-kn",
+        "original_labels": [
+          3,
+          5,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-068",
+        "refined_labels": [
+          3,
+          5,
+          10
+        ],
+        "refined_family": "family-pilot-068"
+      },
+      {
+        "scenario_id": "batch27-013-en",
+        "original_labels": [
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch27-013-kn",
+        "original_labels": [
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Retain 3,5,10 and 6,9,12",
+    "taxonomy_v0.2.0_justification": "The paid journey and duplicate charge are distinguishable; the public-file denial adds a separate procedural issue.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 70,
+    "type": "language_review",
+    "identified_issue": "Review concise conversational Kannada for temporary equipment trial and request for aid.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch27-003-en",
+        "original_labels": [
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-009",
+        "refined_labels": [
+          2
+        ],
+        "refined_family": "family-pilot-009"
+      },
+      {
+        "scenario_id": "batch27-003-kn",
+        "original_labels": [
+          2
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-009",
+        "refined_labels": [
+          2
+        ],
+        "refined_family": "family-pilot-009"
+      },
+      {
+        "scenario_id": "batch27-011-en",
+        "original_labels": [
+          2,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-civil-enforcement",
+        "refined_labels": [
+          2,
+          13
+        ],
+        "refined_family": "family-civil-enforcement"
+      },
+      {
+        "scenario_id": "batch27-011-kn",
+        "original_labels": [
+          2,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-civil-enforcement",
+        "refined_labels": [
+          2,
+          13
+        ],
+        "refined_family": "family-civil-enforcement"
+      }
+    ],
+    "proposed_correction": "Retain labels with native phrasing review",
+    "taxonomy_v0.2.0_justification": "Temporary equipment trial and free advice access retain distinct meaning.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 71,
+    "type": "label_boundary",
+    "identified_issue": "Four domains are grounded separately; review realism and distinguish bank payment dispute from paid service.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch28-011-en",
+        "original_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch28-011-kn",
+        "original_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch28-012-en",
+        "original_labels": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-007",
+        "refined_labels": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-007"
+      },
+      {
+        "scenario_id": "batch28-012-kn",
+        "original_labels": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-007",
+        "refined_labels": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-007"
+      }
+    ],
+    "proposed_correction": "Retain both four-label sets provisionally",
+    "taxonomy_v0.2.0_justification": "Each concerns four independently requested issues, but complex narratives need realism review.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 72,
+    "type": "family_overlap",
+    "identified_issue": "Both are toy-bus or toy-truck hard negatives, grouped conservatively.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch28-013-en",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch04-024",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      },
+      {
+        "scenario_id": "batch28-013-kn",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch04-024",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      },
+      {
+        "scenario_id": "batch04-024-en",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch04-024",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      },
+      {
+        "scenario_id": "batch04-024-kn",
+        "original_labels": [],
+        "original_status": "out_of_scope",
+        "original_family": "family-batch04-024",
+        "refined_labels": [],
+        "refined_family": "family-batch04-024"
+      }
+    ],
+    "proposed_correction": "Merge toy-painting family",
+    "taxonomy_v0.2.0_justification": "Repeated toy cue and painting or organization are hard negatives, with no extra legal issue.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 73,
+    "type": "family_overlap",
+    "identified_issue": "The speech order after an account-abuse investigation is a reused motif; review whether adding a specific aid request contributes sufficient diversity.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch29-010-en",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch29-010-kn",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch20-014-en",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch20-014-kn",
+        "original_labels": [
+          0,
+          1,
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      }
+    ],
+    "proposed_correction": "Keep speech/investigation family; consider replacement",
+    "taxonomy_v0.2.0_justification": "An explicit aid request adds 13 but does not make the base event novel.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 74,
+    "type": "label_boundary",
+    "identified_issue": "Verify independent deed access and separate bank/administrative claims.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch29-007-en",
+        "original_labels": [
+          3,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-developer-sale-and-extent",
+        "refined_labels": [
+          3,
+          6
+        ],
+        "refined_family": "family-developer-sale-and-extent"
+      },
+      {
+        "scenario_id": "batch29-007-kn",
+        "original_labels": [
+          3,
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-developer-sale-and-extent",
+        "refined_labels": [
+          3,
+          6
+        ],
+        "refined_family": "family-developer-sale-and-extent"
+      },
+      {
+        "scenario_id": "batch29-009-en",
+        "original_labels": [
+          7,
+          10,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          7,
+          10,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      },
+      {
+        "scenario_id": "batch29-009-kn",
+        "original_labels": [
+          7,
+          10,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          7,
+          10,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      }
+    ],
+    "proposed_correction": "Retain 3,6 and 7,10,12",
+    "taxonomy_v0.2.0_justification": "Deeded access and paid room are separate; the unrelated debit and official denial are separately stated.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 75,
+    "type": "family_overlap",
+    "identified_issue": "Both are paid trips affected by collisions, with spill and injury claims. Shared motor accident family; review whether the variation should be retained.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch30-010-en",
+        "original_labels": [
+          3,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          3,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch30-010-kn",
+        "original_labels": [
+          3,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          3,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch21-013-en",
+        "original_labels": [
+          3,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          3,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch21-013-kn",
+        "original_labels": [
+          3,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          3,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      }
+    ],
+    "proposed_correction": "Keep motor-accident family; review whether to keep both",
+    "taxonomy_v0.2.0_justification": "Service complaint, injury and spill repeat with modest contextual changes.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 76,
+    "type": "language_review",
+    "identified_issue": "Check natural Kannada for emissions measurement and distinct family versus school consent.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch30-006-en",
+        "original_labels": [
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-industrial-air-pollution",
+        "refined_labels": [
+          9
+        ],
+        "refined_family": "family-industrial-air-pollution"
+      },
+      {
+        "scenario_id": "batch30-006-kn",
+        "original_labels": [
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-industrial-air-pollution",
+        "refined_labels": [
+          9
+        ],
+        "refined_family": "family-industrial-air-pollution"
+      },
+      {
+        "scenario_id": "batch30-009-en",
+        "original_labels": [
+          5,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-care-consent-academic-placement",
+        "refined_labels": [
+          5,
+          8
+        ],
+        "refined_family": "family-care-consent-academic-placement"
+      },
+      {
+        "scenario_id": "batch30-009-kn",
+        "original_labels": [
+          5,
+          8
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-care-consent-academic-placement",
+        "refined_labels": [
+          5,
+          8
+        ],
+        "refined_family": "family-care-consent-academic-placement"
+      }
+    ],
+    "proposed_correction": "Retain labels with native phrasing review",
+    "taxonomy_v0.2.0_justification": "Measurement terminology and family versus school consent need precise agency and role wording.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 77,
+    "type": "boundary",
+    "identified_issue": "Check wallet access without a disputed transfer and distinguish licence renewal from incidental vehicle context.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch31-011-en",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-account-access",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-cyber-account-access"
+      },
+      {
+        "scenario_id": "batch31-011-kn",
+        "original_labels": [
+          7
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-cyber-account-access",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-cyber-account-access"
+      },
+      {
+        "scenario_id": "batch31-027-en",
+        "original_labels": [
+          7,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch31-027-kn",
+        "original_labels": [
+          7,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          7
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      }
+    ],
+    "proposed_correction": "Retain 7 in both; remove unsupported 11 in 027 and mask it",
+    "taxonomy_v0.2.0_justification": "There is no disputed debit in 011; 027 names a licence but does not establish whether it is a driving licence.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 78,
+    "type": "language_review",
+    "identified_issue": "Review natural translations of deeded recess and vehicle configuration.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch31-006-en",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-boundary-title",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-property-boundary-title"
+      },
+      {
+        "scenario_id": "batch31-006-kn",
+        "original_labels": [
+          6
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-boundary-title",
+        "refined_labels": [
+          6
+        ],
+        "refined_family": "family-property-boundary-title"
+      },
+      {
+        "scenario_id": "batch31-019-en",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      },
+      {
+        "scenario_id": "batch31-019-kn",
+        "original_labels": [
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pilot-047",
+        "refined_labels": [
+          11
+        ],
+        "refined_family": "family-pilot-047"
+      }
+    ],
+    "proposed_correction": "Retain 6 and 11; native terminology check",
+    "taxonomy_v0.2.0_justification": "A physical recess in a deed and vehicle configuration are the substantive issues.",
+    "human_review_required": "Native Kannada reviewer to read both texts and check factual equivalence.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 79,
+    "type": "family_overlap",
+    "identified_issue": "These pairs revisit strongly related issue sequences; retain common family and review whether shorter examples add enough value.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch32-036-en",
+        "original_labels": [
+          0,
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          0,
+          7,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      },
+      {
+        "scenario_id": "batch32-036-kn",
+        "original_labels": [
+          0,
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          0,
+          7,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      },
+      {
+        "scenario_id": "batch21-011-en",
+        "original_labels": [
+          0,
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          0,
+          7,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      },
+      {
+        "scenario_id": "batch21-011-kn",
+        "original_labels": [
+          0,
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-public-portal-disclosure-grievance",
+        "refined_labels": [
+          0,
+          7,
+          12
+        ],
+        "refined_family": "family-public-portal-disclosure-grievance"
+      },
+      {
+        "scenario_id": "batch32-037-en",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch32-037-kn",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch31-033-en",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch31-033-kn",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      }
+    ],
+    "proposed_correction": "Merge public disclosure/speech and records variants, keep refund variants together",
+    "taxonomy_v0.2.0_justification": "Both pairs share closely matching event sequences; review if one per pair should be replaced.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 80,
+    "type": "family_overlap",
+    "identified_issue": "Closely related facts and label sets. Keep families together and assess how much value each variation adds before training.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch33-031-en",
+        "original_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-003",
+        "refined_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-003"
+      },
+      {
+        "scenario_id": "batch33-031-kn",
+        "original_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-003",
+        "refined_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-003"
+      },
+      {
+        "scenario_id": "batch24-013-en",
+        "original_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-003",
+        "refined_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-003"
+      },
+      {
+        "scenario_id": "batch24-013-kn",
+        "original_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch19-003",
+        "refined_labels": [
+          1,
+          2,
+          7,
+          10
+        ],
+        "refined_family": "family-batch19-003"
+      },
+      {
+        "scenario_id": "batch33-029-en",
+        "original_labels": [
+          4,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch33-029-kn",
+        "original_labels": [
+          4,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch18-012-en",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch18-012-kn",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Keep both linked four-domain pairs in their families",
+    "taxonomy_v0.2.0_justification": "The tablet/transfer variants and quarry/wages variants repeat nearly all issues.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 81,
+    "type": "family_overlap",
+    "identified_issue": "Check closely related equality/guardianship and speech/impersonation examples before any split.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch34-024-en",
+        "original_labels": [
+          0,
+          5,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-004",
+        "refined_labels": [
+          0,
+          5,
+          12
+        ],
+        "refined_family": "family-batch18-004"
+      },
+      {
+        "scenario_id": "batch34-024-kn",
+        "original_labels": [
+          0,
+          5,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-004",
+        "refined_labels": [
+          0,
+          5,
+          12
+        ],
+        "refined_family": "family-batch18-004"
+      },
+      {
+        "scenario_id": "batch24-011-en",
+        "original_labels": [
+          0,
+          5,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-004",
+        "refined_labels": [
+          0,
+          5,
+          12
+        ],
+        "refined_family": "family-batch18-004"
+      },
+      {
+        "scenario_id": "batch24-011-kn",
+        "original_labels": [
+          0,
+          5,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch18-004",
+        "refined_labels": [
+          0,
+          5,
+          12
+        ],
+        "refined_family": "family-batch18-004"
+      },
+      {
+        "scenario_id": "batch34-029-en",
+        "original_labels": [
+          0,
+          1,
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch34-029-kn",
+        "original_labels": [
+          0,
+          1,
+          7,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          12
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch29-010-en",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch29-010-kn",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      }
+    ],
+    "proposed_correction": "Keep the paired families; flag duplication",
+    "taxonomy_v0.2.0_justification": "Equality/guardianship and speech/impersonation have close variants with meaningful facts to check.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 82,
+    "type": "family_overlap",
+    "identified_issue": "The quarry wage, title, pollution and records combination repeats at a higher semantic level. Keep family united and assess redundancy.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch35-029-en",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch35-029-kn",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch18-012-en",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch18-012-kn",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Keep quarry family; propose one replacement",
+    "taxonomy_v0.2.0_justification": "Same wage, title, pollution and records sequence dominates both.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 83,
+    "type": "family_overlap",
+    "identified_issue": "Closely related accident, wage and spill scenarios. Keep in one family and review for redundancy.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch36-032-en",
+        "original_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch36-032-kn",
+        "original_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch28-011-en",
+        "original_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      },
+      {
+        "scenario_id": "batch28-011-kn",
+        "original_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-motor-accident-compensation",
+        "refined_labels": [
+          1,
+          4,
+          9,
+          11
+        ],
+        "refined_family": "family-motor-accident-compensation"
+      }
+    ],
+    "proposed_correction": "Keep motor accident family; suggest one replacement",
+    "taxonomy_v0.2.0_justification": "The chronology and four claims are substantially the same.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 84,
+    "type": "family_overlap",
+    "identified_issue": "Very close account misuse, investigation, speech and aid combination. Review redundancy before splitting.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch37-036-en",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch37-036-kn",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch29-010-en",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      },
+      {
+        "scenario_id": "batch29-010-kn",
+        "original_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-constitutional-public-speech",
+        "refined_labels": [
+          0,
+          1,
+          7,
+          13
+        ],
+        "refined_family": "family-constitutional-public-speech"
+      }
+    ],
+    "proposed_correction": "Keep shared speech and legal aid family; propose replacement",
+    "taxonomy_v0.2.0_justification": "Both add an aid request to impersonation, investigation and the same speech restriction.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 85,
+    "type": "family_overlap",
+    "identified_issue": "Final-batch variants share issue sequences with earlier cases, including credential capture and wage/title/pollution. Keep unified families and review redundancy.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch38-034-en",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch38-034-kn",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch31-033-en",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch31-033-kn",
+        "original_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-phishing-bank-dispute",
+        "refined_labels": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "refined_family": "family-phishing-bank-dispute"
+      },
+      {
+        "scenario_id": "batch38-036-en",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch38-036-kn",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch35-029-en",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch35-029-kn",
+        "original_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          4,
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Keep the phishing and quarry variants in their families",
+    "taxonomy_v0.2.0_justification": "New objects or places do not materially change the main issue sequences.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 86,
+    "type": "label_boundary",
+    "identified_issue": "Verify separately supported paid employment, a supply contract, academic correction and explicit request for legal aid.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch38-035-en",
+        "original_labels": [
+          2,
+          4,
+          8,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          2,
+          4,
+          8,
+          13
+        ],
+        "refined_family": "family-school-staff-and-student"
+      },
+      {
+        "scenario_id": "batch38-035-kn",
+        "original_labels": [
+          2,
+          4,
+          8,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-school-staff-and-student",
+        "refined_labels": [
+          2,
+          4,
+          8,
+          13
+        ],
+        "refined_family": "family-school-staff-and-student"
+      }
+    ],
+    "proposed_correction": "Retain 2,4,8,13 provisionally",
+    "taxonomy_v0.2.0_justification": "Wages, separately signed purchase order, course-credit request and explicit free help independently support four labels.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 87,
+    "type": "cumulative_similarity_screen",
+    "identified_issue": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch05-017-en",
+        "original_labels": [
+          5,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-family-maintenance-separation",
+        "refined_labels": [
+          5,
+          13
+        ],
+        "refined_family": "family-seed-domain-5-1"
+      },
+      {
+        "scenario_id": "batch05-017-kn",
+        "original_labels": [
+          5,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-family-maintenance-separation",
+        "refined_labels": [
+          5,
+          13
+        ],
+        "refined_family": "family-seed-domain-5-1"
+      },
+      {
+        "scenario_id": "batch33-020-en",
+        "original_labels": [
+          5,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-seed-domain-5-1",
+        "refined_labels": [
+          5,
+          13
+        ],
+        "refined_family": "family-seed-domain-5-1"
+      },
+      {
+        "scenario_id": "batch33-020-kn",
+        "original_labels": [
+          5,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-seed-domain-5-1",
+        "refined_labels": [
+          5,
+          13
+        ],
+        "refined_family": "family-seed-domain-5-1"
+      }
+    ],
+    "proposed_correction": "Merge maintenance-and-aid family",
+    "taxonomy_v0.2.0_justification": "Both ask for the same maintenance and legal aid approach. Proposed replacement for the shorter duplicate.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 88,
+    "type": "cumulative_similarity_screen",
+    "identified_issue": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch07-013-en",
+        "original_labels": [
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "batch07-013-kn",
+        "original_labels": [
+          6,
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-property-environment-conflict",
+        "refined_labels": [
+          6,
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "pilot-092-en",
+        "original_labels": [
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pollution-and-public-records",
+        "refined_labels": [
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      },
+      {
+        "scenario_id": "pilot-092-kn",
+        "original_labels": [
+          9,
+          12
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-pollution-and-public-records",
+        "refined_labels": [
+          9,
+          12
+        ],
+        "refined_family": "family-pollution-and-public-records"
+      }
+    ],
+    "proposed_correction": "Merge drainage/title and pollution-record pairs conservatively",
+    "taxonomy_v0.2.0_justification": "One adds boundary and the other has pollution and refused inspection; common facts may leak across families.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 89,
+    "type": "cumulative_similarity_screen",
+    "identified_issue": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "batch08-019-en",
+        "original_labels": [
+          2,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch08-019",
+        "refined_labels": [
+          2,
+          9
+        ],
+        "refined_family": "family-batch22-011"
+      },
+      {
+        "scenario_id": "batch08-019-kn",
+        "original_labels": [
+          2,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch08-019",
+        "refined_labels": [
+          2,
+          9
+        ],
+        "refined_family": "family-batch22-011"
+      },
+      {
+        "scenario_id": "batch24-004-en",
+        "original_labels": [
+          2,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch22-011",
+        "refined_labels": [
+          2,
+          9
+        ],
+        "refined_family": "family-batch22-011"
+      },
+      {
+        "scenario_id": "batch24-004-kn",
+        "original_labels": [
+          2,
+          9
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-batch22-011",
+        "refined_labels": [
+          2,
+          9
+        ],
+        "refined_family": "family-batch22-011"
+      }
+    ],
+    "proposed_correction": "Merge drainage cost-sharing family",
+    "taxonomy_v0.2.0_justification": "The pollutant source differs but the private ditch agreement plus contamination pattern is the same.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": 90,
+    "type": "cumulative_similarity_screen",
+    "identified_issue": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+    "affected_scenarios": [
+      {
+        "scenario_id": "seed-domain-13-1-en",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "seed-domain-13-1-kn",
+        "original_labels": [
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-legal-aid-local-entry",
+        "refined_labels": [
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "seed-overlap-5-en",
+        "original_labels": [
+          4,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-employment-aid",
+        "refined_labels": [
+          4,
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      },
+      {
+        "scenario_id": "seed-overlap-5-kn",
+        "original_labels": [
+          4,
+          13
+        ],
+        "original_status": "in_scope",
+        "original_family": "family-employment-aid",
+        "refined_labels": [
+          4,
+          13
+        ],
+        "refined_family": "family-employment-aid"
+      }
+    ],
+    "proposed_correction": "Link generic aid request to employment-plus-aid conservatively for splitting",
+    "taxonomy_v0.2.0_justification": "The aid sentence is very close, while explicit withheld wages independently support 4. Keep distinctions in labels.",
+    "human_review_required": "Human reviewer to adjudicate label support and family proximity before training.",
+    "status": "pending"
+  },
+  {
+    "queue_item": "additional-01",
+    "type": "label_boundary",
+    "status": "pending",
+    "identified_issue": "The office could belong to the private factory; no independent public review is stated. Mask 12 pending confirmation.",
+    "affected_scenario_ids": [
+      "batch38-033-en",
+      "batch38-033-kn"
+    ],
+    "human_review_required": "Identify the refusing authority before restoring ID 12."
+  }
+]

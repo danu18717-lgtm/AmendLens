@@ -1,0 +1,100 @@
+{
+  "algorithm": "deterministic whole-family greedy plus improving moves",
+  "seed": "amendlens-refined-v1",
+  "target_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "counts": {
+    "train": {
+      "families": 140,
+      "counts": {
+        "category:clarification-required": 48,
+        "category:four-domain": 34,
+        "category:out-of-scope": 80,
+        "category:single-domain": 892,
+        "category:three-domain": 164,
+        "category:two-domain": 384,
+        "label:0": 146,
+        "label:1": 166,
+        "label:10": 168,
+        "label:11": 152,
+        "label:12": 184,
+        "label:13": 172,
+        "label:2": 154,
+        "label:3": 160,
+        "label:4": 154,
+        "label:5": 150,
+        "label:6": 174,
+        "label:7": 186,
+        "label:8": 160,
+        "label:9": 162,
+        "language:en": 801,
+        "language:kn": 801,
+        "records": 1602
+      }
+    },
+    "validation": {
+      "families": 76,
+      "counts": {
+        "category:clarification-required": 6,
+        "category:four-domain": 2,
+        "category:out-of-scope": 10,
+        "category:single-domain": 114,
+        "category:three-domain": 16,
+        "category:two-domain": 50,
+        "label:0": 20,
+        "label:1": 20,
+        "label:10": 22,
+        "label:11": 18,
+        "label:12": 20,
+        "label:13": 18,
+        "label:2": 20,
+        "label:3": 22,
+        "label:4": 20,
+        "label:5": 20,
+        "label:6": 14,
+        "label:7": 24,
+        "label:8": 14,
+        "label:9": 18,
+        "language:en": 99,
+        "language:kn": 99,
+        "records": 198
+      }
+    },
+    "test": {
+      "families": 68,
+      "counts": {
+        "category:clarification-required": 6,
+        "category:four-domain": 4,
+        "category:out-of-scope": 10,
+        "category:single-domain": 116,
+        "category:three-domain": 18,
+        "category:two-domain": 46,
+        "label:0": 18,
+        "label:1": 22,
+        "label:10": 20,
+        "label:11": 20,
+        "label:12": 20,
+        "label:13": 18,
+        "label:2": 20,
+        "label:3": 22,
+        "label:4": 20,
+        "label:5": 20,
+        "label:6": 22,
+        "label:7": 22,
+        "label:8": 16,
+        "label:9": 18,
+        "language:en": 100,
+        "language:kn": 100,
+        "records": 200
+      }
+    }
+  },
+  "cross_partition_candidates_from_baseline_sensitive_screen": [],
+  "assignment_exported": false,
+  "cross_partition_threshold": 0.55,
+  "cross_partition_pairs": [],
+  "deterministic_under_input_reordering": true
+}

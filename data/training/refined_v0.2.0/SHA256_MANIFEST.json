@@ -1,0 +1,30 @@
+{
+  "release": "refined-1",
+  "taxonomy_version": "0.2.0",
+  "baseline_commit": "7c68ac4",
+  "review_status": "pending",
+  "split": null,
+  "records": 2000,
+  "bilingual_groups": 1000,
+  "families": 284,
+  "reviewed_queue_items": 90,
+  "pending_human_items": 91,
+  "sha256": {
+    "amendlens_colab_export_refined_v0.2.0.json": "6492281423d74bb2641f427d6b5f73f7a5c633511f86480351a1e7a397114529",
+    "amendlens_dataset_refined_v0.2.0.json": "6492281423d74bb2641f427d6b5f73f7a5c633511f86480351a1e7a397114529",
+    "ANNOTATION_DECISION_REPORT.md": "0729373021940b9fece3779747bd5efe6814d8e68191e5ee9e265d531c5e97b4",
+    "annotation_decisions.json": "93055b62dfca55bebcb83c946fff1fc79cf5f750a62daaf211881a237391146e",
+    "dataset_audit.py": "54b1e71fed02a8142ca344baec639152cf7bdec597ed5e8bd0585ff34b9b9df3",
+    "dataset_audit_final.json": "9a6a6bc032e6eb3fec45948ee8b321f6bfa16c6a90532a2d4c2468fc86e4b5a8",
+    "dataset_distribution.json": "b77d5c3fe4b4408bc0155e8a92efef4cd113dd2c81a302c220abeb86d28da553",
+    "dataset_stratification.py": "11367e1219f75ee5a3930b655b8995e37aea76f611cb83f62642e101ae89e69f",
+    "FINAL_QUALITY_REPORT.md": "b5fc323491869a4250fa979ee5e72fa024e2ce2d824f6647c442c2434f202d5b",
+    "legal_domains.json": "50fcb34285d513982840c39cc69102bdea2c44efc84cbc7711818f8f15fee9b5",
+    "proposed_split_metrics.json": "54d51dab25abf97fddb86846bb45d80711f3fcffec365d3be35b47659792d412",
+    "PROPOSED_SPLIT_REPORT.md": "a301d61fc1df6610806915f204511f57c2faac93ba7f65ea163e94f5ca2764e5",
+    "record_level_change_log.json": "46024d519a6c2f3255f81c976f8efa143b356c897451dde83239c1c79321aa07",
+    "remaining_human_review_queue.json": "339e4e99900dc115916d59a77bfaedea58cec3b8564a58bdf5a5d580e4e927e0",
+    "scenario_family_crosswalk.json": "364774d55ed13a23aeb2f8e5ade13592115501896f0b9dfbfb96737e1f3c16b6",
+    "SEMANTIC_DIVERSITY_AUDIT.md": "5e3d992f6a8c6a993abec34515da7f8b4fceece3389ce2bdc6115b6a4d5d5a88"
+  }
+}

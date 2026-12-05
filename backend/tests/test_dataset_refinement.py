@@ -66,3 +66,29 @@ def test_clarification_and_unrestricted_label_shape():
     for item in ambiguous:
         item["supervision_mask"][0] = 0
     assert any("unsupervised positive" in message for message in validate(ambiguous, TAXONOMY)["quality_checks"]["errors"])
+
+def test_refined_split_balances_domains_without_family_leakage():
+    from data.training.dataset_stratification import propose_split
+    folder = TRAINING / "refined_v0.2.0"
+    rows = read_json(folder / "amendlens_dataset_refined_v0.2.0.json")
+    original = read_json(TRAINING / "amendlens_dataset_full_v0.2.0.json")
+    edits = read_json(folder / "record_level_change_log.json")
+    by_id = {row["scenario_id"]: row for row in rows}
+    baseline = {row["scenario_id"]: row for row in original}
+    assert len(rows) == len(by_id) == 2000
+    assert set(by_id) == set(baseline)
+    assert {edit["scenario_id"] for edit in edits} == {sid for sid in baseline if baseline[sid] != by_id[sid]}
+    for edit in edits:
+        sid = edit["scenario_id"]
+        assert edit["changes"] == {key: {"before": before, "after": by_id[sid][key]}
+                                    for key, before in baseline[sid].items() if by_id[sid][key] != before}
+    assert all(row["review_status"] == "pending" and "split" not in row for row in rows)
+    assert rows == read_json(folder / "amendlens_colab_export_refined_v0.2.0.json")
+    proposal = propose_split(rows)
+    verify = lambda split: {row["scenario_id"]: part for part, members in split.items() for row in members}
+    assert verify(proposal) == verify(propose_split(rows[::-1]))
+    validate_family_splits(proposal)
+    assert {k: len(p) for k, p in proposal.items()} == {"train": 1602, "validation": 198, "test": 200}
+    for part in proposal.values():
+        assert sum(row["language"] == "en" for row in part) == sum(row["language"] == "kn" for row in part)
+        assert {label for row in part for label in (row["labels"] or [])} == set(range(14))
