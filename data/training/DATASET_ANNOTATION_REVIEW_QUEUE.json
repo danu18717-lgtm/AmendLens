@@ -1,5 +1,5 @@
 {
-  "checkpoint": "08",
+  "checkpoint": "09",
   "status": "pending",
   "items": [
     {
@@ -239,6 +239,33 @@
         "batch08-017"
       ],
       "reason": "Check the Kannada equivalents for line-up identification and the office's return note.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch09-005",
+        "batch06-007"
+      ],
+      "reason": "Adjacent property document stories concern overlapping space but distinct tenure. Review shared family.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch09-012",
+        "batch09-019"
+      ],
+      "reason": "Interpreter request is legal aid access. Tanker scenario separately describes compensation, pollution, and an appealed refusal.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch09-007",
+        "batch09-017"
+      ],
+      "reason": "Check spoken Kannada for missing attendance record and formal inspection-file request.",
       "status": "pending"
     }
   ]
