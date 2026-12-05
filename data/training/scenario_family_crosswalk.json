@@ -445,6 +445,22 @@
     "batch22-014": "family-property-title-civil-process",
     "batch22-015": "family-batch22-015",
     "batch22-016": "family-batch22-016",
+    "batch23-001": "family-batch23-001",
+    "batch23-002": "family-criminal-bail-record-discrepancy",
+    "batch23-003": "family-pilot-009",
+    "batch23-004": "family-consumer-material-substitution",
+    "batch23-005": "family-batch04-007",
+    "batch23-006": "family-seed-domain-5-1",
+    "batch23-007": "family-unapproved-app-disclosure",
+    "batch23-008": "family-academic-recognition",
+    "batch23-009": "family-water-pollution-discharge",
+    "batch23-010": "family-batch23-010",
+    "batch23-011": "family-bank-reversal-and-constitutional-benefits",
+    "batch23-012": "family-property-environment-conflict",
+    "batch23-013": "family-paid-photo-privacy-and-loaned-equipment",
+    "batch23-014": "family-school-staff-and-student",
+    "batch23-015": "family-batch23-015",
+    "batch23-016": "family-batch23-016",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -651,6 +667,7 @@
       "batch15-009",
       "batch16-006",
       "batch18-006",
+      "batch23-008",
       "pilot-035",
       "pilot-036",
       "seed-domain-8-4"
@@ -710,7 +727,8 @@
     "family-batch04-007": [
       "batch09-003",
       "batch13-005",
-      "batch17-008"
+      "batch17-008",
+      "batch23-005"
     ],
     "family-batch05-003": [
       "batch05-003",
@@ -986,6 +1004,7 @@
       "batch11-003",
       "batch14-003",
       "batch19-003",
+      "batch23-003",
       "pilot-009"
     ],
     "family-pilot-013": [
@@ -1065,6 +1084,7 @@
       "batch14-017",
       "batch18-012",
       "batch19-008",
+      "batch23-012",
       "pilot-075",
       "pilot-090"
     ],
@@ -1119,6 +1139,7 @@
       "batch10-017",
       "batch16-011",
       "batch21-012",
+      "batch23-014",
       "pilot-087",
       "seed-overlap-6"
     ],
@@ -1167,6 +1188,7 @@
       "batch21-006",
       "batch22-003",
       "batch22-012",
+      "batch23-006",
       "seed-domain-5-1"
     ],
     "family-student-records-transfer": [
@@ -1207,6 +1229,7 @@
       "batch15-008",
       "batch18-008",
       "batch19-007",
+      "batch23-007",
       "pilot-030",
       "pilot-067",
       "pilot-086",
@@ -1226,6 +1249,7 @@
       "batch20-006",
       "batch21-009",
       "batch22-005",
+      "batch23-009",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"

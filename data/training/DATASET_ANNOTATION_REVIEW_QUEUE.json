@@ -1,5 +1,5 @@
 {
-  "checkpoint": "22",
+  "checkpoint": "23",
   "status": "pending",
   "items": [
     {
@@ -534,6 +534,23 @@
         "batch22-013"
       ],
       "reason": "Check explicit student admission, reported trespass, and the independently paid video service.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch23-013"
+      ],
+      "reason": "Review separate equipment-loan undertaking, defective product and publication issue.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch23-002",
+        "batch23-007"
+      ],
+      "reason": "Check colloquial language in bail records and downloadable metadata.",
       "status": "pending"
     }
   ]
