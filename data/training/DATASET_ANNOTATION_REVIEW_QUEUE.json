@@ -1,5 +1,5 @@
 {
-  "checkpoint": "16",
+  "checkpoint": "17",
   "status": "pending",
   "items": [
     {
@@ -425,6 +425,24 @@
         "batch16-009"
       ],
       "reason": "Distinct records refusal and criminal investigation are explicit. Check specialized and general label boundaries during adjudication.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch17-011",
+        "batch17-014"
+      ],
+      "reason": "Review whether two separately supported transactions proportionately represent a realistic query and each domain belongs independently.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch17-001",
+        "batch17-007"
+      ],
+      "reason": "Check Kannada terms for presiding during removal and for reed-bed habitat.",
       "status": "pending"
     }
   ]
