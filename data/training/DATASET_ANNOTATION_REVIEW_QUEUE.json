@@ -1,5 +1,5 @@
 {
-  "checkpoint": "32",
+  "checkpoint": "33",
   "status": "pending",
   "items": [
     {
@@ -706,6 +706,17 @@
         "batch31-033"
       ],
       "reason": "These pairs revisit strongly related issue sequences; retain common family and review whether shorter examples add enough value.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch33-031",
+        "batch24-013",
+        "batch33-029",
+        "batch18-012"
+      ],
+      "reason": "Closely related facts and label sets. Keep families together and assess how much value each variation adds before training.",
       "status": "pending"
     }
   ]
