@@ -1,5 +1,5 @@
 {
-  "checkpoint": "29",
+  "checkpoint": "30",
   "status": "pending",
   "items": [
     {
@@ -659,6 +659,24 @@
         "batch29-009"
       ],
       "reason": "Verify independent deed access and separate bank/administrative claims.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch30-010",
+        "batch21-013"
+      ],
+      "reason": "Both are paid trips affected by collisions, with spill and injury claims. Shared motor accident family; review whether the variation should be retained.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch30-006",
+        "batch30-009"
+      ],
+      "reason": "Check natural Kannada for emissions measurement and distinct family versus school consent.",
       "status": "pending"
     }
   ]
