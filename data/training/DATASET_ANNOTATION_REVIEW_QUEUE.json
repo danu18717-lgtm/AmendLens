@@ -1,5 +1,5 @@
 {
-  "checkpoint": "12",
+  "checkpoint": "13",
   "status": "pending",
   "items": [
     {
@@ -345,6 +345,23 @@
         "batch12-012"
       ],
       "reason": "Review wording for arson questioning and scrap-related registration cancellation.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch13-015"
+      ],
+      "reason": "Speech order is expressly challenged; keep separate from investigation and account compromise. Review whether the repeated speech family is conservative enough.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch13-004",
+        "batch13-010"
+      ],
+      "reason": "Check conversational equivalents for a dry cleaning complaint and local tank overflow vocabulary.",
       "status": "pending"
     }
   ]
