@@ -76,3 +76,29 @@ The existing import command accepts a prepared and independently verified editio
 ```
 
 The version in this example is a placeholder for the edition version in your import manifest. The public catalogue distinguishes source references from archived editions. The direct official source remains available while section-level review is pending.
+
+## Phase 5.7 local classifier
+
+Install the optional CPU model runtime alongside the backend dependencies. From the repository root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-ml.txt
+.\.venv\Scripts\python.exe -m backend.app.model_artifacts `
+  'artifacts/models/AmendLens_XLMR_v0.1.0.zip' `
+  'artifacts/models/AmendLens_XLMR_v0.1.0'
+$env:AMENDLENS_MODEL_DIR = (Resolve-Path 'artifacts/models/AmendLens_XLMR_v0.1.0').Path
+$env:OMP_NUM_THREADS = '4'
+$env:MKL_NUM_THREADS = '4'
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Use the installer once per destination. If port 8000 is already in use, start on a different loopback port or stop the existing instance before enabling the classifier. The current server does not adopt environment settings from a newly opened PowerShell window. The model can take longer to load on Windows than the existing launcher's readiness window.
+
+GET /api/ml/status reports operational availability and model identity. POST /api/ml/classify accepts the existing scenario shape with text and language en or kn. If no domain meets the original threshold, the API returns clarification_required and a localized prompt. Domain predictions are experimental routing metadata. The existing scenario and evidence API remain compatible, and the UI has not been connected to these predictions.
+
+Run the benchmark with
+
+```powershell
+.\.venv\Scripts\python.exe -m backend.app.benchmark_classifier `
+  'artifacts/models/AmendLens_XLMR_v0.1.0' --iterations 3
+```

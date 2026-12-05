@@ -6,3 +6,9 @@ __pycache__/
 *.sqlite3*
 .env
 !.env.example
+/artifacts/models/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+AmendLens_XLMR*.zip

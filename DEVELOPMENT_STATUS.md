@@ -140,3 +140,7 @@ Official references for the Twenty-fourth and Sixty-first Amendment Acts take co
 ### Full bilingual candidate dataset
 
 Checkpoint 38 completes the candidate corpus at 2,000 records across 1,000 bilingual groups. The canonical and Colab exports, distribution, scenario-family crosswalk, review queue, generation and quality reports, proposed corrections and release manifest are under data/training. The existing 1,472 records were preserved exactly. All records remain pending and unsplit, with independent legal, semantic and Kannada review outstanding. Model training and Phase 5 have not started.
+
+## Phase 5.7 · Local trained model integration
+
+The verified XLM-RoBERTa export is configured as an optional, offline FastAPI classifier. The original label mapping, inputs, weights, and 0.35 threshold are preserved. The two language routes and clarification were exercised with actual weights through live loopback HTTP. Local replay reproduced 194 of 194 archived label sets. Existing reviewed evidence counts remained unchanged. See PHASE_5_7_LOCAL_ML_REPORT.md for timings, verification and deployment details. Phase 6 awaits approval.

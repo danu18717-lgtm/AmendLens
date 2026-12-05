@@ -52,3 +52,9 @@ An additive SQLite extension provides legal instrument identity, official source
 The public read-only legal API provides paginated title, instrument type and proposed domain filtering with edition-specific details. Search and legal detail screens preserve the English official titles within the bilingual interface. The browser stores bookmarks through the existing reference store.
 
 The future classifier boundary is a Python protocol accepting scenario text and language and returning scores keyed by numeric label ID with explicit taxonomy and model versions. No classifier is registered or invoked and scenario responses retain the existing unavailable contract.
+
+## Phase 5.7 classifier boundary
+
+The optional local classifier reads a hash-pinned model installation once at FastAPI startup. ZIP installation rejects unapproved hashes, path traversal, symlinks, archived case collisions, unknown files and destination replacement. The runtime verifies the embedded manifest against its approved hash and the taxonomy label mapping against the application. Only local Safetensors and tokenizer files load. No remote model code is trusted.
+
+The CPU backend uses the exported 256-token truncation limit and global 0.35 sigmoid threshold. It serializes inference within a process to bound CPU contention and returns scores for the IDs that cross the threshold. No-label outputs take the localized clarification route. Missing or invalid model configuration leaves the constitutional, scenario and evidence endpoints available and makes the classifier endpoint return HTTP 503.

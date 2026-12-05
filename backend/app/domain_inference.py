@@ -1,4 +1,4 @@
-"""Contract for a future externally supplied classifier. No implementation is registered."""
+"""Inference contract shared by local and externally supplied classifiers."""
 from dataclasses import dataclass
 from typing import Protocol
 

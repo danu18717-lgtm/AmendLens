@@ -1,3 +1,4 @@
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -7,6 +8,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from .classifier_api import classifier_router
+from .local_classifier import LocalDomainClassifier
 from .constitution_api import constitution_router
 from .constitution_index import build_constitution_index
 from .contracts import HealthResponse, KnowledgeResponse, ScenarioRequest, ScenarioResponse
@@ -21,15 +24,30 @@ def create_app(database_path: Path | None = None) -> FastAPI:
     path = database_path if database_path is not None else default_database()
 
     @asynccontextmanager
-    async def lifespan(_: FastAPI):
+    async def lifespan(running_app: FastAPI):
         initialize(path)
         if database_path is None:
             seed_knowledge(path)
             build_constitution_index(path)
             seed_legal_catalogue(path)
-        yield
+        running_app.state.domain_classifier_reason = "model_not_configured"
+        model_path = os.getenv("AMENDLENS_MODEL_DIR")
+        if model_path:
+            try:
+                running_app.state.domain_classifier = LocalDomainClassifier(Path(model_path).expanduser())
+                running_app.state.domain_classifier_reason = None
+            except Exception:
+                logging.getLogger(__name__).exception("Local classifier failed to load")
+                running_app.state.domain_classifier_reason = "model_load_failed"
+        try:
+            yield
+        finally:
+            running_app.state.domain_classifier = None
 
     app = FastAPI(title="AmendLens", version="0.3.0", lifespan=lifespan)
+    app.state.domain_classifier = None
+    app.state.domain_classifier_reason = "model_not_configured"
+    app.include_router(classifier_router())
     app.include_router(constitution_router(path))
     app.include_router(discovery_router(path))
     app.include_router(admin_router(path))
