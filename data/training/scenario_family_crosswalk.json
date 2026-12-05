@@ -1,0 +1,386 @@
+{
+  "taxonomy_version": "0.2.0",
+  "status": "pending_review",
+  "review_basis": "Manual comparison of accessible taxonomy seeds and pilot groups. Shared family means keep together at split time.",
+  "group_to_family": {
+    "pilot-001": "family-constitutional-religious-equality",
+    "pilot-002": "family-constitutional-allocation",
+    "pilot-003": "family-constitutional-public-speech",
+    "pilot-004": "family-pilot-004",
+    "pilot-005": "family-pilot-005",
+    "pilot-006": "family-pilot-006",
+    "pilot-007": "family-pilot-007",
+    "pilot-008": "family-pilot-008",
+    "pilot-009": "family-pilot-009",
+    "pilot-010": "family-pilot-010",
+    "pilot-011": "family-civil-enforcement",
+    "pilot-012": "family-civil-contract-summons",
+    "pilot-013": "family-pilot-013",
+    "pilot-014": "family-pilot-014",
+    "pilot-015": "family-consumer-product-failure",
+    "pilot-016": "family-consumer-unperformed-service",
+    "pilot-017": "family-hazardous-work-safety",
+    "pilot-018": "family-pilot-018",
+    "pilot-019": "family-pilot-019",
+    "pilot-020": "family-pilot-020",
+    "pilot-021": "family-adoption-formalities",
+    "pilot-022": "family-family-marriage-registration",
+    "pilot-023": "family-family-maintenance-separation",
+    "pilot-024": "family-pilot-024",
+    "pilot-025": "family-property-boundary-title",
+    "pilot-026": "family-residential-tenancy-possession",
+    "pilot-027": "family-pilot-027",
+    "pilot-028": "family-property-boundary-title",
+    "pilot-029": "family-cyber-account-access",
+    "pilot-030": "family-unapproved-app-disclosure",
+    "pilot-031": "family-cyber-impersonation",
+    "pilot-032": "family-cyber-credential-capture",
+    "pilot-033": "family-pilot-033",
+    "pilot-034": "family-academic-exam-access",
+    "pilot-035": "family-academic-recognition",
+    "pilot-036": "family-academic-recognition",
+    "pilot-037": "family-industrial-air-pollution",
+    "pilot-038": "family-water-pollution-discharge",
+    "pilot-039": "family-environmental-project-clearance",
+    "pilot-040": "family-forest-project-clearance",
+    "pilot-041": "family-bank-loan-debit",
+    "pilot-042": "family-failed-payment-debit",
+    "pilot-043": "family-pilot-043",
+    "pilot-044": "family-pilot-044",
+    "pilot-045": "family-pilot-045",
+    "pilot-046": "family-motor-registration-transfer",
+    "pilot-047": "family-pilot-047",
+    "pilot-048": "family-motor-accident-compensation",
+    "pilot-049": "family-pilot-049",
+    "pilot-050": "family-public-office-application-record",
+    "pilot-051": "family-public-information-disclosure",
+    "pilot-052": "family-benefit-selection-procedure",
+    "pilot-053": "family-legal-aid-local-entry",
+    "pilot-054": "family-legal-aid-proof-review",
+    "pilot-055": "family-legal-aid-lok-adalat",
+    "pilot-056": "family-legal-aid-lok-adalat",
+    "pilot-057": "family-religious-discrimination-school",
+    "pilot-058": "family-constitutional-public-speech",
+    "pilot-059": "family-pilot-059",
+    "pilot-060": "family-partner-assault-custody",
+    "pilot-061": "family-cyber-impersonation",
+    "pilot-062": "family-motor-accident-compensation",
+    "pilot-063": "family-pilot-063",
+    "pilot-064": "family-property-title-civil-process",
+    "pilot-065": "family-pilot-065",
+    "pilot-066": "family-civil-enforcement",
+    "pilot-067": "family-unapproved-app-disclosure",
+    "pilot-068": "family-pilot-068",
+    "pilot-069": "family-consumer-unperformed-service",
+    "pilot-070": "family-student-records-transfer",
+    "pilot-071": "family-pilot-071",
+    "pilot-072": "family-termination-and-aid",
+    "pilot-073": "family-succession-and-land-title",
+    "pilot-074": "family-family-maintenance-separation",
+    "pilot-075": "family-property-environment-conflict",
+    "pilot-076": "family-property-boundary-title",
+    "pilot-077": "family-phishing-bank-dispute",
+    "pilot-078": "family-education-admission-refusal",
+    "pilot-079": "family-pollution-and-public-records",
+    "pilot-080": "family-bank-recovery-charges",
+    "pilot-081": "family-religious-discrimination-school",
+    "pilot-082": "family-partner-assault-custody",
+    "pilot-083": "family-phishing-bank-dispute",
+    "pilot-084": "family-motor-accident-compensation",
+    "pilot-085": "family-property-title-civil-process",
+    "pilot-086": "family-unapproved-app-disclosure",
+    "pilot-087": "family-school-staff-and-student",
+    "pilot-088": "family-pilot-088",
+    "pilot-089": "family-succession-and-land-title",
+    "pilot-090": "family-property-environment-conflict",
+    "pilot-091": "family-phishing-bank-dispute",
+    "pilot-092": "family-pollution-and-public-records",
+    "pilot-093": "family-pilot-093",
+    "pilot-094": "family-pilot-094",
+    "pilot-095": "family-pilot-095",
+    "pilot-096": "family-pilot-096",
+    "pilot-097": "family-pilot-097",
+    "pilot-098": "family-pilot-098",
+    "pilot-099": "family-pilot-099",
+    "pilot-100": "family-pilot-100",
+    "seed-clarify-1": "family-seed-clarify-1",
+    "seed-clarify-2": "family-phishing-bank-dispute",
+    "seed-domain-0-1": "family-seed-domain-0-1",
+    "seed-domain-0-2": "family-constitutional-religious-equality",
+    "seed-domain-0-3": "family-constitutional-public-speech",
+    "seed-domain-0-4": "family-constitutional-allocation",
+    "seed-domain-0-5": "family-seed-domain-0-5",
+    "seed-domain-1-1": "family-seed-domain-1-1",
+    "seed-domain-1-2": "family-seed-domain-1-2",
+    "seed-domain-1-3": "family-seed-domain-1-3",
+    "seed-domain-1-4": "family-seed-domain-1-4",
+    "seed-domain-1-5": "family-seed-domain-1-5",
+    "seed-domain-10-1": "family-bank-loan-debit",
+    "seed-domain-10-2": "family-failed-payment-debit",
+    "seed-domain-10-3": "family-seed-domain-10-3",
+    "seed-domain-10-4": "family-bank-recovery-charges",
+    "seed-domain-10-5": "family-seed-domain-10-5",
+    "seed-domain-11-1": "family-seed-domain-11-1",
+    "seed-domain-11-2": "family-seed-domain-11-2",
+    "seed-domain-11-3": "family-motor-registration-transfer",
+    "seed-domain-11-4": "family-motor-accident-compensation",
+    "seed-domain-11-5": "family-seed-domain-11-5",
+    "seed-domain-12-1": "family-seed-domain-12-1",
+    "seed-domain-12-2": "family-seed-domain-12-2",
+    "seed-domain-12-3": "family-public-information-disclosure",
+    "seed-domain-12-4": "family-seed-domain-12-4",
+    "seed-domain-12-5": "family-benefit-selection-procedure",
+    "seed-domain-13-1": "family-legal-aid-local-entry",
+    "seed-domain-13-2": "family-legal-aid-local-entry",
+    "seed-domain-13-3": "family-legal-aid-lok-adalat",
+    "seed-domain-13-4": "family-legal-aid-proof-review",
+    "seed-domain-13-5": "family-seed-domain-13-5",
+    "seed-domain-2-1": "family-seed-domain-2-1",
+    "seed-domain-2-2": "family-seed-domain-2-2",
+    "seed-domain-2-3": "family-seed-domain-2-3",
+    "seed-domain-2-4": "family-civil-enforcement",
+    "seed-domain-2-5": "family-civil-contract-summons",
+    "seed-domain-3-1": "family-consumer-product-failure",
+    "seed-domain-3-2": "family-seed-domain-3-2",
+    "seed-domain-3-3": "family-seed-domain-3-3",
+    "seed-domain-3-4": "family-consumer-unperformed-service",
+    "seed-domain-3-5": "family-seed-domain-3-5",
+    "seed-domain-4-1": "family-seed-domain-4-1",
+    "seed-domain-4-2": "family-hazardous-work-safety",
+    "seed-domain-4-3": "family-termination-and-aid",
+    "seed-domain-4-4": "family-seed-domain-4-4",
+    "seed-domain-4-5": "family-seed-domain-4-5",
+    "seed-domain-5-1": "family-seed-domain-5-1",
+    "seed-domain-5-2": "family-family-marriage-registration",
+    "seed-domain-5-3": "family-family-maintenance-separation",
+    "seed-domain-5-4": "family-adoption-formalities",
+    "seed-domain-5-5": "family-succession-and-land-title",
+    "seed-domain-6-1": "family-seed-domain-6-1",
+    "seed-domain-6-2": "family-residential-tenancy-possession",
+    "seed-domain-6-3": "family-property-boundary-title",
+    "seed-domain-6-4": "family-property-boundary-title",
+    "seed-domain-6-5": "family-seed-domain-6-5",
+    "seed-domain-7-1": "family-cyber-account-access",
+    "seed-domain-7-2": "family-unapproved-app-disclosure",
+    "seed-domain-7-3": "family-cyber-impersonation",
+    "seed-domain-7-4": "family-seed-domain-7-4",
+    "seed-domain-7-5": "family-cyber-credential-capture",
+    "seed-domain-8-1": "family-education-admission-refusal",
+    "seed-domain-8-2": "family-student-records-transfer",
+    "seed-domain-8-3": "family-student-records-transfer",
+    "seed-domain-8-4": "family-academic-recognition",
+    "seed-domain-8-5": "family-academic-exam-access",
+    "seed-domain-9-1": "family-water-pollution-discharge",
+    "seed-domain-9-2": "family-environmental-project-clearance",
+    "seed-domain-9-3": "family-industrial-air-pollution",
+    "seed-domain-9-4": "family-forest-project-clearance",
+    "seed-domain-9-5": "family-water-pollution-discharge",
+    "seed-overlap-1": "family-phishing-bank-dispute",
+    "seed-overlap-2": "family-cyber-investigation",
+    "seed-overlap-3": "family-succession-and-land-title",
+    "seed-overlap-4": "family-seed-overlap-4",
+    "seed-overlap-5": "family-employment-aid",
+    "seed-overlap-6": "family-school-staff-and-student",
+    "seed-scope-1": "family-seed-scope-1"
+  },
+  "multi_group_families": {
+    "family-academic-exam-access": [
+      "pilot-034",
+      "seed-domain-8-5"
+    ],
+    "family-academic-recognition": [
+      "pilot-035",
+      "pilot-036",
+      "seed-domain-8-4"
+    ],
+    "family-adoption-formalities": [
+      "pilot-021",
+      "seed-domain-5-4"
+    ],
+    "family-bank-loan-debit": [
+      "pilot-041",
+      "seed-domain-10-1"
+    ],
+    "family-bank-recovery-charges": [
+      "pilot-080",
+      "seed-domain-10-4"
+    ],
+    "family-benefit-selection-procedure": [
+      "pilot-052",
+      "seed-domain-12-5"
+    ],
+    "family-civil-contract-summons": [
+      "pilot-012",
+      "seed-domain-2-5"
+    ],
+    "family-civil-enforcement": [
+      "pilot-011",
+      "pilot-066",
+      "seed-domain-2-4"
+    ],
+    "family-constitutional-allocation": [
+      "pilot-002",
+      "seed-domain-0-4"
+    ],
+    "family-constitutional-public-speech": [
+      "pilot-003",
+      "pilot-058",
+      "seed-domain-0-3"
+    ],
+    "family-constitutional-religious-equality": [
+      "pilot-001",
+      "seed-domain-0-2"
+    ],
+    "family-consumer-product-failure": [
+      "pilot-015",
+      "seed-domain-3-1"
+    ],
+    "family-consumer-unperformed-service": [
+      "pilot-016",
+      "pilot-069",
+      "seed-domain-3-4"
+    ],
+    "family-cyber-account-access": [
+      "pilot-029",
+      "seed-domain-7-1"
+    ],
+    "family-cyber-credential-capture": [
+      "pilot-032",
+      "seed-domain-7-5"
+    ],
+    "family-cyber-impersonation": [
+      "pilot-031",
+      "pilot-061",
+      "seed-domain-7-3"
+    ],
+    "family-education-admission-refusal": [
+      "pilot-078",
+      "seed-domain-8-1"
+    ],
+    "family-environmental-project-clearance": [
+      "pilot-039",
+      "seed-domain-9-2"
+    ],
+    "family-failed-payment-debit": [
+      "pilot-042",
+      "seed-domain-10-2"
+    ],
+    "family-family-maintenance-separation": [
+      "pilot-023",
+      "pilot-074",
+      "seed-domain-5-3"
+    ],
+    "family-family-marriage-registration": [
+      "pilot-022",
+      "seed-domain-5-2"
+    ],
+    "family-forest-project-clearance": [
+      "pilot-040",
+      "seed-domain-9-4"
+    ],
+    "family-hazardous-work-safety": [
+      "pilot-017",
+      "seed-domain-4-2"
+    ],
+    "family-industrial-air-pollution": [
+      "pilot-037",
+      "seed-domain-9-3"
+    ],
+    "family-legal-aid-local-entry": [
+      "pilot-053",
+      "seed-domain-13-1",
+      "seed-domain-13-2"
+    ],
+    "family-legal-aid-lok-adalat": [
+      "pilot-055",
+      "pilot-056",
+      "seed-domain-13-3"
+    ],
+    "family-legal-aid-proof-review": [
+      "pilot-054",
+      "seed-domain-13-4"
+    ],
+    "family-motor-accident-compensation": [
+      "pilot-048",
+      "pilot-062",
+      "pilot-084",
+      "seed-domain-11-4"
+    ],
+    "family-motor-registration-transfer": [
+      "pilot-046",
+      "seed-domain-11-3"
+    ],
+    "family-partner-assault-custody": [
+      "pilot-060",
+      "pilot-082"
+    ],
+    "family-phishing-bank-dispute": [
+      "pilot-077",
+      "pilot-083",
+      "pilot-091",
+      "seed-clarify-2",
+      "seed-overlap-1"
+    ],
+    "family-pollution-and-public-records": [
+      "pilot-079",
+      "pilot-092"
+    ],
+    "family-property-boundary-title": [
+      "pilot-025",
+      "pilot-028",
+      "pilot-076",
+      "seed-domain-6-3",
+      "seed-domain-6-4"
+    ],
+    "family-property-environment-conflict": [
+      "pilot-075",
+      "pilot-090"
+    ],
+    "family-property-title-civil-process": [
+      "pilot-064",
+      "pilot-085"
+    ],
+    "family-public-information-disclosure": [
+      "pilot-051",
+      "seed-domain-12-3"
+    ],
+    "family-religious-discrimination-school": [
+      "pilot-057",
+      "pilot-081"
+    ],
+    "family-residential-tenancy-possession": [
+      "pilot-026",
+      "seed-domain-6-2"
+    ],
+    "family-school-staff-and-student": [
+      "pilot-087",
+      "seed-overlap-6"
+    ],
+    "family-student-records-transfer": [
+      "pilot-070",
+      "seed-domain-8-2",
+      "seed-domain-8-3"
+    ],
+    "family-succession-and-land-title": [
+      "pilot-073",
+      "pilot-089",
+      "seed-domain-5-5",
+      "seed-overlap-3"
+    ],
+    "family-termination-and-aid": [
+      "pilot-072",
+      "seed-domain-4-3"
+    ],
+    "family-unapproved-app-disclosure": [
+      "pilot-030",
+      "pilot-067",
+      "pilot-086",
+      "seed-domain-7-2"
+    ],
+    "family-water-pollution-discharge": [
+      "pilot-038",
+      "seed-domain-9-1",
+      "seed-domain-9-5"
+    ]
+  }
+}

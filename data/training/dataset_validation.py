@@ -34,7 +34,7 @@ def seed_examples(taxonomy):
 def category_for(labels, status):
     if status == "clarification_required":
         return "clarification-required"
-    return CATEGORIES[len(labels)]
+    return CATEGORIES[len(labels)] if len(labels) < len(CATEGORIES) else "five-plus-domain"
 
 
 def distribution(rows, domains):
@@ -53,7 +53,7 @@ def distribution(rows, domains):
     }
 
 
-def validate(rows, taxonomy, pilot=False):
+def validate(rows, taxonomy, pilot=False, *, family_crosswalk=None):
     errors = []
     buckets = defaultdict(list)
     seen_ids = set()
@@ -74,6 +74,9 @@ def validate(rows, taxonomy, pilot=False):
             errors.append(f"Repeated scenario_id {sid}")
         seen_ids.add(sid)
         buckets[row["group_id"]].append(row)
+        expected_family = (family_crosswalk or {}).get(row["group_id"])
+        if expected_family is not None and row["scenario_family_id"] != expected_family:
+            errors.append(f"{sid} disagrees with the reviewed family crosswalk")
         language = row["language"]
         status = row["status"]
         labels = row["labels"]
@@ -95,7 +98,7 @@ def validate(rows, taxonomy, pilot=False):
                     and isinstance(row["clarification_question"], str) and row["clarification_question"].strip()):
                 errors.append(f"{sid} has invalid clarification metadata")
         else:
-            if (not isinstance(labels, list) or len(labels) > 4
+            if (not isinstance(labels, list) or len(labels) > total_labels
                     or any(type(label) is not int or not 0 <= label < total_labels for label in labels)
                     or labels != sorted(set(labels))):
                 errors.append(f"{sid} has invalid label IDs")
@@ -103,10 +106,15 @@ def validate(rows, taxonomy, pilot=False):
             if bool(labels) != (status == "in_scope") or row["clarification_question"] is not None:
                 errors.append(f"{sid} has inconsistent labels or question")
             expected_vector = [int(label in labels) for label in range(total_labels)]
-            for field, expected in (("label_vector", expected_vector), ("supervision_mask", [1] * total_labels)):
-                actual = row[field]
-                if not isinstance(actual, list) or any(type(value) is not int for value in actual) or actual != expected:
-                    errors.append(f"{sid} has invalid {field}")
+            vector, mask = row["label_vector"], row["supervision_mask"]
+            if (not isinstance(vector, list) or any(type(value) is not int for value in vector)
+                    or vector != expected_vector):
+                errors.append(f"{sid} has invalid label_vector")
+            if (not isinstance(mask, list) or len(mask) != total_labels
+                    or any(type(value) is not int or value not in (0, 1) for value in mask)):
+                errors.append(f"{sid} has invalid supervision_mask")
+            elif any(mask[label] != 1 for label in labels) or (status == "out_of_scope" and 0 in mask):
+                errors.append(f"{sid} has unsupervised positive labels or an incomplete out-of-scope mask")
         if row["category"] != category_for(labels, status):
             errors.append(f"{sid} has a category inconsistent with its status and labels")
         comparable.append((sid, language, row["text"], row["group_id"]))
@@ -127,7 +135,8 @@ def validate(rows, taxonomy, pilot=False):
 
     seeds = seed_examples(taxonomy)
     comparable.extend((f"seed:{s['id']}:{lang}", lang, text, "")
-                      for s in seeds for lang, text in s["scenario"].items())
+                      for s in seeds if f"seed-{s['id']}" not in buckets
+                      for lang, text in s["scenario"].items())
     indexed = [(sid, lang, gid, normalize(text), grams(normalize(text))) for sid, lang, text, gid in comparable]
     exact, near = [], []
     for a, b in combinations(indexed, 2):
@@ -150,7 +159,8 @@ def validate(rows, taxonomy, pilot=False):
         "seeds": distribution(seed_rows, taxonomy["domains"]),
         "full_target_records_by_category": FULL_TARGET,
         "remaining_after_seed_and_pilot": {
-            k: target - sum(isinstance(row, dict) and row.get("category") == k for row in rows + seed_rows) for k, target in FULL_TARGET.items()
+            k: target - sum(isinstance(row, dict) and row.get("category") == k for row in rows)
+            - sum(row["category"] == k and f"seed-{row['group_id']}" not in buckets for row in seed_rows) for k, target in FULL_TARGET.items()
         },
         "quality_checks": {"errors": errors, "exact_duplicates": exact, "near_duplicates": near,
                            "near_duplicate_character_4gram_dice_threshold": THRESHOLD},
@@ -163,12 +173,14 @@ def main():
     parser.add_argument("--taxonomy", type=Path, default=Path(__file__).resolve().parents[2] / "legal_domains.json")
     parser.add_argument("--distribution", type=Path, required=True)
     parser.add_argument("--pilot", action="store_true", help="enforce the planned 100-group pilot balance")
+    parser.add_argument("--crosswalk", type=Path, help="validate canonical scenario-family assignments")
     args = parser.parse_args()
     taxonomy = json.loads(args.taxonomy.read_text(encoding="utf-8"))
     data = json.loads(args.dataset.read_text(encoding="utf-8"))
     if not isinstance(data, list):
         parser.error("A JSON array of records is required")
-    report = validate(data, taxonomy, args.pilot)
+    families = json.loads(args.crosswalk.read_text(encoding="utf-8"))["group_to_family"] if args.crosswalk else None
+    report = validate(data, taxonomy, args.pilot, family_crosswalk=families)
     args.distribution.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     quality = report["quality_checks"]
     print(f"{len(data)} records, {len(quality['errors'])} errors, {len(quality['near_duplicates'])} near-duplicate flags")

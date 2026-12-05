@@ -130,3 +130,9 @@ The First Amendment Act reference was added from indexed Legislative Department 
 Prepared 100 new bilingual groups with 200 pending-review records in data/training. The existing 79 bilingual seed groups remain unchanged. Automated validation found no structural errors or normalized exact duplicates. A lexical screen and manual seed-boundary audit are documented in the quality report. The remaining 1,642 records are pending pilot review. Model training and Phase 5 have not started.
 
 Added the Legislative Department source for the Eightieth Amendment Act, 2000 at the page where the enacted Act begins. The preceding cover and explanatory material refer to a different year. The directory now has 15 original Act references across 106 identities. The local archived Act count remains one because the shell could not resolve the official host for acquisition. All three discovery tests passed.
+
+### Pilot refinement checkpoint
+
+The original pilot and taxonomy remain reproducible. The refined pilot and combined Colab review export use a unified pending family crosswalk of 179 bilingual groups and 113 families. The data tools normalize canonical keys and aliases, accept partial masks, preserve null clarification targets, and keep families together for future splits. Three proposed overlap rewrites reduced artificial combinations. The annotation decision report records all seven seed concerns without relabeling original seeds. The 1,642 remaining records await review.
+
+Official references for the Twenty-fourth and Sixty-first Amendment Acts take coverage to 17 of 106. The Legislative Department PDFs were confirmed through indexed official content. Direct acquisition still failed at DNS resolution, so the local Act archive count remains one. Phase 5 has not started.
