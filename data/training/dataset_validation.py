@@ -137,7 +137,8 @@ def validate(rows, taxonomy, pilot=False, *, family_crosswalk=None):
     comparable.extend((f"seed:{s['id']}:{lang}", lang, text, "")
                       for s in seeds if f"seed-{s['id']}" not in buckets
                       for lang, text in s["scenario"].items())
-    indexed = [(sid, lang, gid, normalize(text), grams(normalize(text))) for sid, lang, text, gid in comparable]
+    indexed = [(sid, lang, gid, cleaned, grams(cleaned))
+               for sid, lang, text, gid in comparable if (cleaned := normalize(text))]
     exact, near = [], []
     for a, b in combinations(indexed, 2):
         if a[1] != b[1] or not (a[2] or b[2]):

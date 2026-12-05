@@ -1,0 +1,67 @@
+{
+  "checkpoint": "01",
+  "status": "pending",
+  "items": [
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch01-004",
+        "batch01-028"
+      ],
+      "reason": "Very similar driving test record appeal. Keep in one family and consider keeping only one.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch01-002",
+        "batch01-040"
+      ],
+      "reason": "Both ask about vehicle permits. Review whether enough context differs.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch01-001",
+        "pilot-047"
+      ],
+      "reason": "Both ask to correct a vehicle registration field. Reconcile family assignment before a split.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch01-007"
+      ],
+      "reason": "Confirm that the real traffic notice enquiry independently merits the traffic label alongside cybercrime and reporting.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch01-008"
+      ],
+      "reason": "Verify that timing of independent wage arrears is sufficiently clear across both languages.",
+      "status": "pending"
+    },
+    {
+      "type": "translation",
+      "group_ids": [
+        "batch01-002",
+        "batch01-026"
+      ],
+      "reason": "Check code-mixed permit language and the meaning of the unspecified paper and roadside stop.",
+      "status": "pending"
+    },
+    {
+      "type": "quality_review",
+      "group_ids": [
+        "batch01-022",
+        "batch01-023"
+      ],
+      "reason": "Check that each procedure is independent and the compound narratives reflect realistic citizen questions.",
+      "status": "pending"
+    }
+  ]
+}

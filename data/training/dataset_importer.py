@@ -172,6 +172,7 @@ def main():
     parser.add_argument("--taxonomy", type=Path, default=DEFAULT_TAXONOMY)
     parser.add_argument("--crosswalk", type=Path, default=HERE / "scenario_family_crosswalk.json")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--expected-records", type=int, help="reject an incomplete export for a planned checkpoint")
     args = parser.parse_args()
     if args.output.resolve() in {path.resolve() for path in (args.taxonomy, args.crosswalk, *args.inputs)}:
         parser.error("Output must differ from taxonomy, crosswalk, and input paths")
@@ -187,6 +188,8 @@ def main():
             parser.error(f"{path}: {error}")
     if not rows:
         parser.error("Supply an input dataset or --include-taxonomy-seeds")
+    if args.expected_records is not None and len(rows) != args.expected_records:
+        parser.error(f"Expected {args.expected_records} records, found {len(rows)}")
     report = validate(rows, taxonomy, family_crosswalk=families)
     if report["quality_checks"]["errors"]:
         parser.error("\n".join(report["quality_checks"]["errors"]))

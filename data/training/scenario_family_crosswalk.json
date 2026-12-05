@@ -3,6 +3,46 @@
   "status": "pending_review",
   "review_basis": "Manual comparison of accessible taxonomy seeds and pilot groups. Shared family means keep together at split time.",
   "group_to_family": {
+    "batch01-001": "family-batch01-001",
+    "batch01-002": "family-minibus-permit",
+    "batch01-003": "family-batch01-003",
+    "batch01-004": "family-driving-test-records",
+    "batch01-005": "family-motor-accident-compensation",
+    "batch01-006": "family-motor-registration-transfer",
+    "batch01-007": "family-batch01-007",
+    "batch01-008": "family-motor-accident-compensation",
+    "batch01-009": "family-batch01-009",
+    "batch01-010": "family-batch01-010",
+    "batch01-011": "family-batch01-011",
+    "batch01-012": "family-batch01-012",
+    "batch01-013": "family-batch01-013",
+    "batch01-014": "family-seed-domain-5-1",
+    "batch01-015": "family-pilot-027",
+    "batch01-016": "family-batch01-016",
+    "batch01-017": "family-academic-exam-access",
+    "batch01-018": "family-water-pollution-discharge",
+    "batch01-019": "family-batch01-019",
+    "batch01-020": "family-public-office-application-record",
+    "batch01-021": "family-batch01-021",
+    "batch01-022": "family-property-environment-conflict",
+    "batch01-023": "family-constitutional-public-speech",
+    "batch01-024": "family-batch01-024",
+    "batch01-025": "family-batch01-025",
+    "batch01-026": "family-batch01-026",
+    "batch01-027": "family-batch01-027",
+    "batch01-028": "family-driving-test-records",
+    "batch01-029": "family-motor-accident-compensation",
+    "batch01-030": "family-employment-aid",
+    "batch01-031": "family-unapproved-app-disclosure",
+    "batch01-032": "family-pilot-027",
+    "batch01-033": "family-batch01-033",
+    "batch01-034": "family-batch01-034",
+    "batch01-035": "family-succession-and-land-title",
+    "batch01-036": "family-batch01-036",
+    "batch01-037": "family-batch01-037",
+    "batch01-038": "family-pollution-and-public-records",
+    "batch01-039": "family-bank-recovery-charges",
+    "batch01-040": "family-minibus-permit",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -185,6 +225,7 @@
   },
   "multi_group_families": {
     "family-academic-exam-access": [
+      "batch01-017",
       "pilot-034",
       "seed-domain-8-5"
     ],
@@ -202,6 +243,7 @@
       "seed-domain-10-1"
     ],
     "family-bank-recovery-charges": [
+      "batch01-039",
       "pilot-080",
       "seed-domain-10-4"
     ],
@@ -223,6 +265,7 @@
       "seed-domain-0-4"
     ],
     "family-constitutional-public-speech": [
+      "batch01-023",
       "pilot-003",
       "pilot-058",
       "seed-domain-0-3"
@@ -253,9 +296,17 @@
       "pilot-061",
       "seed-domain-7-3"
     ],
+    "family-driving-test-records": [
+      "batch01-004",
+      "batch01-028"
+    ],
     "family-education-admission-refusal": [
       "pilot-078",
       "seed-domain-8-1"
+    ],
+    "family-employment-aid": [
+      "batch01-030",
+      "seed-overlap-5"
     ],
     "family-environmental-project-clearance": [
       "pilot-039",
@@ -300,13 +351,21 @@
       "pilot-054",
       "seed-domain-13-4"
     ],
+    "family-minibus-permit": [
+      "batch01-002",
+      "batch01-040"
+    ],
     "family-motor-accident-compensation": [
+      "batch01-005",
+      "batch01-008",
+      "batch01-029",
       "pilot-048",
       "pilot-062",
       "pilot-084",
       "seed-domain-11-4"
     ],
     "family-motor-registration-transfer": [
+      "batch01-006",
       "pilot-046",
       "seed-domain-11-3"
     ],
@@ -321,7 +380,13 @@
       "seed-clarify-2",
       "seed-overlap-1"
     ],
+    "family-pilot-027": [
+      "batch01-015",
+      "batch01-032",
+      "pilot-027"
+    ],
     "family-pollution-and-public-records": [
+      "batch01-038",
       "pilot-079",
       "pilot-092"
     ],
@@ -333,6 +398,7 @@
       "seed-domain-6-4"
     ],
     "family-property-environment-conflict": [
+      "batch01-022",
       "pilot-075",
       "pilot-090"
     ],
@@ -343,6 +409,10 @@
     "family-public-information-disclosure": [
       "pilot-051",
       "seed-domain-12-3"
+    ],
+    "family-public-office-application-record": [
+      "batch01-020",
+      "pilot-050"
     ],
     "family-religious-discrimination-school": [
       "pilot-057",
@@ -356,12 +426,17 @@
       "pilot-087",
       "seed-overlap-6"
     ],
+    "family-seed-domain-5-1": [
+      "batch01-014",
+      "seed-domain-5-1"
+    ],
     "family-student-records-transfer": [
       "pilot-070",
       "seed-domain-8-2",
       "seed-domain-8-3"
     ],
     "family-succession-and-land-title": [
+      "batch01-035",
       "pilot-073",
       "pilot-089",
       "seed-domain-5-5",
@@ -372,12 +447,14 @@
       "seed-domain-4-3"
     ],
     "family-unapproved-app-disclosure": [
+      "batch01-031",
       "pilot-030",
       "pilot-067",
       "pilot-086",
       "seed-domain-7-2"
     ],
     "family-water-pollution-discharge": [
+      "batch01-018",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"

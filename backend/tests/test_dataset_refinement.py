@@ -16,7 +16,7 @@ def test_review_export_and_family_integrity():
     quality = validate(rows, TAXONOMY, family_crosswalk=FAMILIES)["quality_checks"]
     assert not quality["errors"]
     assert len(rows) == 358
-    assert set(FAMILIES) == {row["group_id"] for row in rows}
+    assert {row["group_id"] for row in rows} <= set(FAMILIES)
     assert FAMILIES["pilot-035"] == FAMILIES["pilot-036"] == FAMILIES["seed-domain-8-4"]
     partitions = split_by_family(rows)
     assert partitions == split_by_family(rows)
