@@ -1,0 +1,27 @@
+{
+  "taxonomy_version": "0.2.0",
+  "status": "pending_review",
+  "base_commit": "27231cc",
+  "base_records": 1178,
+  "new_records": 32,
+  "checkpoint_records": 1210,
+  "target_records": 2000,
+  "remaining_records": 790,
+  "bilingual_groups": 605,
+  "families": 249,
+  "split": null,
+  "provenance": {
+    "previous": "amendlens_dataset_checkpoint20_v0.2.0.json",
+    "new": "synthetic_batch21"
+  },
+  "sha256": {
+    "data/training/amendlens_colab_export_checkpoint21_v0.2.0.json": "e3dd4ec06d8c6dfa710b4e5e24a159f5df7d7ea54bb4c791f7efc98246e8de7d",
+    "data/training/amendlens_dataset_batch21_v0.2.0.json": "815615829146aa2918c75c5a32c9cd62d6d43c8887b5580f59966e65beefde3c",
+    "data/training/amendlens_dataset_checkpoint20_v0.2.0.json": "2b6659fc3bf466a7f5bd3c31e8508c408ec455d7b241735bca08934b8238c09a",
+    "data/training/amendlens_dataset_checkpoint21_v0.2.0.json": "e3dd4ec06d8c6dfa710b4e5e24a159f5df7d7ea54bb4c791f7efc98246e8de7d",
+    "data/training/DATASET_ANNOTATION_REVIEW_QUEUE.json": "747c59dc00a576ad83bc9e80c7086dbd10a8c54e200571529dfbdc581ffafa2a",
+    "data/training/dataset_distribution_checkpoint21.json": "498dd6a4de775ca0d2a0420b6dfddfe10f20644edac0c140696d29a3a6182f8f",
+    "data/training/scenario_family_crosswalk.json": "56442e145b234ffaccec8cd9785ecd48ed17436c5b1451529f820db0cc0c76af",
+    "legal_domains.json": "50fcb34285d513982840c39cc69102bdea2c44efc84cbc7711818f8f15fee9b5"
+  }
+}

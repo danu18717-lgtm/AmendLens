@@ -1,5 +1,5 @@
 {
-  "checkpoint": "20",
+  "checkpoint": "21",
   "status": "pending",
   "items": [
     {
@@ -498,6 +498,23 @@
         "batch20-013"
       ],
       "reason": "Check independent factual support for criminal inquiry, deeded title and distinct administrative grievance.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch21-014",
+        "batch20-009"
+      ],
+      "reason": "Same alleged theft and wage-withholding core; retain same family and review separate bank dispute and aid request.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch21-013"
+      ],
+      "reason": "Confirm the trip facts support a distinct paid-service dispute in addition to accident and fuel spill.",
       "status": "pending"
     }
   ]
