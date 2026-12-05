@@ -1,5 +1,5 @@
 {
-  "checkpoint": "14",
+  "checkpoint": "15",
   "status": "pending",
   "items": [
     {
@@ -389,6 +389,24 @@
         "batch14-007"
       ],
       "reason": "Check terminology for state bill procedures and property schedule boundaries.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch15-015",
+        "pilot-060"
+      ],
+      "reason": "Both involve assault allegations at a family handover. Preserve family grouping, and consider deduplication based on the role of legal aid.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch15-013",
+        "batch15-014"
+      ],
+      "reason": "Check naturalness of the official deadline and proof-on-phone wording.",
       "status": "pending"
     }
   ]
