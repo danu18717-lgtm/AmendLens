@@ -1,5 +1,5 @@
 {
-  "checkpoint": "34",
+  "checkpoint": "35",
   "status": "pending",
   "items": [
     {
@@ -728,6 +728,15 @@
         "batch29-010"
       ],
       "reason": "Check closely related equality/guardianship and speech/impersonation examples before any split.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch35-029",
+        "batch18-012"
+      ],
+      "reason": "The quarry wage, title, pollution and records combination repeats at a higher semantic level. Keep family united and assess redundancy.",
       "status": "pending"
     }
   ]
