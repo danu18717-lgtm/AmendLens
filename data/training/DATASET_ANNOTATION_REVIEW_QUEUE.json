@@ -1,5 +1,5 @@
 {
-  "checkpoint": "15",
+  "checkpoint": "16",
   "status": "pending",
   "items": [
     {
@@ -407,6 +407,24 @@
         "batch15-014"
       ],
       "reason": "Check naturalness of the official deadline and proof-on-phone wording.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch16-008",
+        "batch09-019"
+      ],
+      "reason": "Both combine accident injuries and water contamination. Keep in a shared motor accident family and review marginal diversity.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch16-006",
+        "batch16-009"
+      ],
+      "reason": "Distinct records refusal and criminal investigation are explicit. Check specialized and general label boundaries during adjudication.",
       "status": "pending"
     }
   ]
