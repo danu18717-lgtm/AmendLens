@@ -1,5 +1,5 @@
 {
-  "checkpoint": "13",
+  "checkpoint": "14",
   "status": "pending",
   "items": [
     {
@@ -362,6 +362,33 @@
         "batch13-010"
       ],
       "reason": "Check conversational equivalents for a dry cleaning complaint and local tank overflow vocabulary.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch14-015",
+        "batch14-016"
+      ],
+      "reason": "Verify separately stated bank dispute and police action in 015, and the distinct employee and business contracts in 016.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch14-008",
+        "batch06-008"
+      ],
+      "reason": "Shared device or recorded personal-data exposure can use distinct families if reviewers confirm different mechanisms.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch14-001",
+        "batch14-007"
+      ],
+      "reason": "Check terminology for state bill procedures and property schedule boundaries.",
       "status": "pending"
     }
   ]
