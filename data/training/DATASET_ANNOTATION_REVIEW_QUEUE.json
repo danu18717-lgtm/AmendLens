@@ -1,5 +1,5 @@
 {
-  "checkpoint": "23",
+  "checkpoint": "24",
   "status": "pending",
   "items": [
     {
@@ -551,6 +551,24 @@
         "batch23-007"
       ],
       "reason": "Check colloquial language in bail records and downloadable metadata.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch24-011",
+        "batch24-013"
+      ],
+      "reason": "Review whether the guardianship decision is distinct from programme access and whether the bank debit is sufficiently independent of the theft.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch24-003",
+        "batch09-014"
+      ],
+      "reason": "Threats and explicit police reporting can overlap digital identity abuse; keep the existing shared family where appropriate.",
       "status": "pending"
     }
   ]
