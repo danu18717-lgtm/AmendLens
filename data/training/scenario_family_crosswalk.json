@@ -365,6 +365,21 @@
     "batch17-014": "family-pilot-068",
     "batch17-015": "family-batch17-015",
     "batch17-016": "family-batch17-016",
+    "batch18-001": "family-batch18-001",
+    "batch18-002": "family-constitutional-allocation",
+    "batch18-003": "family-employment-and-independent-contract",
+    "batch18-004": "family-seed-domain-5-1",
+    "batch18-005": "family-family-maintenance-separation",
+    "batch18-006": "family-academic-recognition",
+    "batch18-007": "family-water-pollution-discharge",
+    "batch18-008": "family-unapproved-app-disclosure",
+    "batch18-009": "family-property-title-civil-process",
+    "batch18-010": "family-religious-discrimination-school",
+    "batch18-011": "family-phishing-bank-dispute",
+    "batch18-012": "family-property-environment-conflict",
+    "batch18-013": "family-batch18-013",
+    "batch18-014": "family-batch18-014",
+    "batch18-015": "family-batch18-015",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -567,6 +582,7 @@
       "batch14-009",
       "batch15-009",
       "batch16-006",
+      "batch18-006",
       "pilot-035",
       "pilot-036",
       "seed-domain-8-4"
@@ -661,6 +677,7 @@
       "batch15-001",
       "batch16-001",
       "batch17-002",
+      "batch18-002",
       "pilot-002",
       "seed-domain-0-4"
     ],
@@ -748,6 +765,7 @@
       "batch03-006",
       "batch05-017",
       "batch07-009",
+      "batch18-005",
       "pilot-023",
       "pilot-074",
       "seed-domain-5-3"
@@ -848,6 +866,7 @@
       "batch04-022",
       "batch05-023",
       "batch14-015",
+      "batch18-011",
       "pilot-077",
       "pilot-083",
       "pilot-091",
@@ -938,6 +957,7 @@
       "batch07-013",
       "batch10-018",
       "batch14-017",
+      "batch18-012",
       "pilot-075",
       "pilot-090"
     ],
@@ -945,6 +965,7 @@
       "batch11-019",
       "batch12-015",
       "batch16-004",
+      "batch18-009",
       "pilot-064",
       "pilot-085"
     ],
@@ -968,6 +989,7 @@
     ],
     "family-religious-discrimination-school": [
       "batch09-013",
+      "batch18-010",
       "pilot-057",
       "pilot-081"
     ],
@@ -1023,6 +1045,7 @@
       "batch13-006",
       "batch15-006",
       "batch17-003",
+      "batch18-004",
       "seed-domain-5-1"
     ],
     "family-student-records-transfer": [
@@ -1060,6 +1083,7 @@
       "batch12-008",
       "batch13-008",
       "batch15-008",
+      "batch18-008",
       "pilot-030",
       "pilot-067",
       "pilot-086",
@@ -1075,6 +1099,7 @@
       "batch10-010",
       "batch12-010",
       "batch13-010",
+      "batch18-007",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"

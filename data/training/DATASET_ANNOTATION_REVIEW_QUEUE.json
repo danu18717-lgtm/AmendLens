@@ -1,5 +1,5 @@
 {
-  "checkpoint": "17",
+  "checkpoint": "18",
   "status": "pending",
   "items": [
     {
@@ -443,6 +443,24 @@
         "batch17-007"
       ],
       "reason": "Check Kannada terms for presiding during removal and for reed-bed habitat.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch18-012",
+        "pilot-092"
+      ],
+      "reason": "Related quarry wage and land-dispute motif; review whether the environmental disclosure requests are sufficiently distinct.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch18-008",
+        "batch18-011"
+      ],
+      "reason": "Review bilingual rendering of searchable disclosure and digital account compromise.",
       "status": "pending"
     }
   ]
