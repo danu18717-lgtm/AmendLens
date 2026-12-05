@@ -1,5 +1,5 @@
 {
-  "checkpoint": "36",
+  "checkpoint": "37",
   "status": "pending",
   "items": [
     {
@@ -746,6 +746,15 @@
         "batch28-011"
       ],
       "reason": "Closely related accident, wage and spill scenarios. Keep in one family and review for redundancy.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch37-036",
+        "batch29-010"
+      ],
+      "reason": "Very close account misuse, investigation, speech and aid combination. Review redundancy before splitting.",
       "status": "pending"
     }
   ]

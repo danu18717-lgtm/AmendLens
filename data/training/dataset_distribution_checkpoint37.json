@@ -1,0 +1,233 @@
+{
+  "taxonomy_version": "0.2.0",
+  "review_status": "pending",
+  "pilot": {
+    "records": 1928,
+    "bilingual_groups": 964,
+    "records_by_language": {
+      "en": 964,
+      "kn": 964
+    },
+    "records_by_category": {
+      "clarification-required": 60,
+      "four-domain": 34,
+      "out-of-scope": 100,
+      "single-domain": 1076,
+      "three-domain": 194,
+      "two-domain": 464
+    },
+    "label_records_by_domain": [
+      {
+        "id": 0,
+        "key": "constitutional_rights",
+        "records": 180,
+        "single_domain_groups": 41
+      },
+      {
+        "id": 1,
+        "key": "criminal_law",
+        "records": 198,
+        "single_domain_groups": 38
+      },
+      {
+        "id": 2,
+        "key": "civil_law",
+        "records": 186,
+        "single_domain_groups": 38
+      },
+      {
+        "id": 3,
+        "key": "consumer_protection",
+        "records": 196,
+        "single_domain_groups": 38
+      },
+      {
+        "id": 4,
+        "key": "employment_labour",
+        "records": 186,
+        "single_domain_groups": 39
+      },
+      {
+        "id": 5,
+        "key": "family_marriage",
+        "records": 186,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 6,
+        "key": "property_land",
+        "records": 200,
+        "single_domain_groups": 38
+      },
+      {
+        "id": 7,
+        "key": "cybercrime_privacy",
+        "records": 220,
+        "single_domain_groups": 37
+      },
+      {
+        "id": 8,
+        "key": "education_law",
+        "records": 180,
+        "single_domain_groups": 39
+      },
+      {
+        "id": 9,
+        "key": "environmental_law",
+        "records": 190,
+        "single_domain_groups": 39
+      },
+      {
+        "id": 10,
+        "key": "banking_finance",
+        "records": 202,
+        "single_domain_groups": 38
+      },
+      {
+        "id": 11,
+        "key": "motor_vehicles_traffic",
+        "records": 190,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 12,
+        "key": "administrative_law",
+        "records": 212,
+        "single_domain_groups": 36
+      },
+      {
+        "id": 13,
+        "key": "legal_aid",
+        "records": 196,
+        "single_domain_groups": 37
+      }
+    ]
+  },
+  "seeds": {
+    "records": 158,
+    "bilingual_groups": 79,
+    "records_by_language": {
+      "en": 79,
+      "kn": 79
+    },
+    "records_by_category": {
+      "clarification-required": 4,
+      "out-of-scope": 2,
+      "single-domain": 140,
+      "two-domain": 12
+    },
+    "label_records_by_domain": [
+      {
+        "id": 0,
+        "key": "constitutional_rights",
+        "records": 12,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 1,
+        "key": "criminal_law",
+        "records": 12,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 2,
+        "key": "civil_law",
+        "records": 10,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 3,
+        "key": "consumer_protection",
+        "records": 10,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 4,
+        "key": "employment_labour",
+        "records": 14,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 5,
+        "key": "family_marriage",
+        "records": 12,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 6,
+        "key": "property_land",
+        "records": 12,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 7,
+        "key": "cybercrime_privacy",
+        "records": 14,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 8,
+        "key": "education_law",
+        "records": 12,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 9,
+        "key": "environmental_law",
+        "records": 10,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 10,
+        "key": "banking_finance",
+        "records": 12,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 11,
+        "key": "motor_vehicles_traffic",
+        "records": 10,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 12,
+        "key": "administrative_law",
+        "records": 12,
+        "single_domain_groups": 5
+      },
+      {
+        "id": 13,
+        "key": "legal_aid",
+        "records": 12,
+        "single_domain_groups": 5
+      }
+    ]
+  },
+  "full_target_records_by_category": {
+    "out-of-scope": 100,
+    "single-domain": 1120,
+    "two-domain": 480,
+    "three-domain": 200,
+    "four-domain": 40,
+    "clarification-required": 60
+  },
+  "remaining_after_seed_and_pilot": {
+    "out-of-scope": 0,
+    "single-domain": 44,
+    "two-domain": 16,
+    "three-domain": 6,
+    "four-domain": 6,
+    "clarification-required": 0
+  },
+  "quality_checks": {
+    "errors": [],
+    "exact_duplicates": [],
+    "near_duplicates": [],
+    "near_duplicate_character_4gram_dice_threshold": 0.7
+  },
+  "checkpoint": {
+    "number": "37",
+    "added_records": 72,
+    "families": 293
+  }
+}
