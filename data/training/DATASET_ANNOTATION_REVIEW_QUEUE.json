@@ -1,5 +1,5 @@
 {
-  "checkpoint": "24",
+  "checkpoint": "25",
   "status": "pending",
   "items": [
     {
@@ -569,6 +569,24 @@
         "batch09-014"
       ],
       "reason": "Threats and explicit police reporting can overlap digital identity abuse; keep the existing shared family where appropriate.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch25-012",
+        "batch25-013"
+      ],
+      "reason": "Verify independently stated education versus vehicle testing and independently purchased fair service versus equality appeal.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch25-008",
+        "batch25-010"
+      ],
+      "reason": "Review colloquial Kannada for alleged withdrawal slip and reserved land access.",
       "status": "pending"
     }
   ]
