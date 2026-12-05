@@ -1,5 +1,5 @@
 {
-  "checkpoint": "06",
+  "checkpoint": "07",
   "status": "pending",
   "items": [
     {
@@ -195,6 +195,24 @@
         "batch06-014"
       ],
       "reason": "Check natural use of spoken Kannada for wage records and legal aid accessibility.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch07-003",
+        "pilot-041"
+      ],
+      "reason": "Both involve disputed loan debits or bookkeeping; check whether prior overlap should share an even broader family.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch07-008",
+        "batch07-015"
+      ],
+      "reason": "Check conversational Kannada treatment of app delivery and ambiguous counterparty.",
       "status": "pending"
     }
   ]

@@ -164,6 +164,21 @@
     "batch06-018": "family-batch06-018",
     "batch06-019": "family-batch06-019",
     "batch06-020": "family-batch06-020",
+    "batch07-001": "family-academic-recognition",
+    "batch07-002": "family-water-pollution-discharge",
+    "batch07-003": "family-bank-loan-debit",
+    "batch07-004": "family-minibus-permit",
+    "batch07-005": "family-public-office-application-record",
+    "batch07-006": "family-legal-aid-local-entry",
+    "batch07-007": "family-batch04-005",
+    "batch07-008": "family-batch05-015",
+    "batch07-009": "family-family-maintenance-separation",
+    "batch07-010": "family-unapproved-app-disclosure",
+    "batch07-011": "family-motor-accident-compensation",
+    "batch07-012": "family-employment-aid",
+    "batch07-013": "family-property-environment-conflict",
+    "batch07-014": "family-batch07-014",
+    "batch07-015": "family-batch07-015",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -355,6 +370,7 @@
       "seed-domain-8-5"
     ],
     "family-academic-recognition": [
+      "batch07-001",
       "pilot-035",
       "pilot-036",
       "seed-domain-8-4"
@@ -365,6 +381,7 @@
       "seed-domain-5-4"
     ],
     "family-bank-loan-debit": [
+      "batch07-003",
       "pilot-041",
       "seed-domain-10-1"
     ],
@@ -380,6 +397,10 @@
     "family-batch02-012": [
       "batch02-012",
       "batch03-010"
+    ],
+    "family-batch04-005": [
+      "batch04-005",
+      "batch07-007"
     ],
     "family-benefit-selection-procedure": [
       "batch03-015",
@@ -453,6 +474,7 @@
     ],
     "family-employment-aid": [
       "batch01-030",
+      "batch07-012",
       "seed-overlap-5"
     ],
     "family-environmental-project-clearance": [
@@ -467,6 +489,7 @@
     "family-family-maintenance-separation": [
       "batch03-006",
       "batch05-017",
+      "batch07-009",
       "pilot-023",
       "pilot-074",
       "seed-domain-5-3"
@@ -493,6 +516,7 @@
       "batch04-016",
       "batch05-012",
       "batch06-014",
+      "batch07-006",
       "pilot-053",
       "seed-domain-13-1",
       "seed-domain-13-2"
@@ -508,7 +532,8 @@
     ],
     "family-minibus-permit": [
       "batch01-002",
-      "batch01-040"
+      "batch01-040",
+      "batch07-004"
     ],
     "family-motor-accident-compensation": [
       "batch01-005",
@@ -519,6 +544,7 @@
       "batch04-017",
       "batch05-014",
       "batch05-020",
+      "batch07-011",
       "pilot-048",
       "pilot-062",
       "pilot-084",
@@ -606,6 +632,7 @@
       "batch01-022",
       "batch05-022",
       "batch06-017",
+      "batch07-013",
       "pilot-075",
       "pilot-090"
     ],
@@ -622,6 +649,7 @@
       "batch02-015",
       "batch04-015",
       "batch05-011",
+      "batch07-005",
       "pilot-050"
     ],
     "family-religious-discrimination-school": [
@@ -686,6 +714,7 @@
       "batch05-006",
       "batch05-015",
       "batch06-008",
+      "batch07-010",
       "pilot-030",
       "pilot-067",
       "pilot-086",
@@ -697,6 +726,7 @@
       "batch04-012",
       "batch05-008",
       "batch06-010",
+      "batch07-002",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"
