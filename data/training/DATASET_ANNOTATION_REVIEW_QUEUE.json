@@ -1,5 +1,5 @@
 {
-  "checkpoint": "05",
+  "checkpoint": "06",
   "status": "pending",
   "items": [
     {
@@ -168,6 +168,33 @@
         "batch05-024"
       ],
       "reason": "Review naturalness of wage phrasing and kitchen vocabulary.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch06-003",
+        "batch06-016"
+      ],
+      "reason": "Review the deliberate omission of Property and inclusion of Motor Vehicles on their explicitly stated issue boundaries.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch06-019",
+        "batch04-024"
+      ],
+      "reason": "Both are out-of-scope toy vehicle painting questions. Reconcile family or replace one before final split.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch06-005",
+        "batch06-014"
+      ],
+      "reason": "Check natural use of spoken Kannada for wage records and legal aid accessibility.",
       "status": "pending"
     }
   ]
