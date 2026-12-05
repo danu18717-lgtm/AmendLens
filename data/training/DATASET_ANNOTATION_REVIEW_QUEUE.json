@@ -1,5 +1,5 @@
 {
-  "checkpoint": "01",
+  "checkpoint": "02",
   "status": "pending",
   "items": [
     {
@@ -61,6 +61,32 @@
         "batch01-023"
       ],
       "reason": "Check that each procedure is independent and the compound narratives reflect realistic citizen questions.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch02-003"
+      ],
+      "reason": "Confirm the road-readiness inspection is independently intended beyond civil delivery of the van.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch02-018",
+        "pilot-068"
+      ],
+      "reason": "Both turn on a disputed card refund for an unsatisfactory purchase. Keep together.",
+      "status": "pending"
+    },
+    {
+      "type": "translation",
+      "group_ids": [
+        "batch02-014",
+        "batch02-024"
+      ],
+      "reason": "Check conversational/code-mixed Kannada and the distinctions between settlement, credit and withholding.",
       "status": "pending"
     }
   ]

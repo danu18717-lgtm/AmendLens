@@ -43,6 +43,31 @@
     "batch01-038": "family-pollution-and-public-records",
     "batch01-039": "family-bank-recovery-charges",
     "batch01-040": "family-minibus-permit",
+    "batch02-001": "family-pilot-045",
+    "batch02-002": "family-batch02-002",
+    "batch02-003": "family-batch02-003",
+    "batch02-004": "family-motor-accident-compensation",
+    "batch02-005": "family-motor-accident-compensation",
+    "batch02-006": "family-seed-domain-1-2",
+    "batch02-007": "family-batch02-007",
+    "batch02-008": "family-batch02-008",
+    "batch02-009": "family-batch02-009",
+    "batch02-010": "family-property-boundary-title",
+    "batch02-011": "family-batch02-011",
+    "batch02-012": "family-batch02-012",
+    "batch02-013": "family-water-pollution-discharge",
+    "batch02-014": "family-batch02-014",
+    "batch02-015": "family-public-office-application-record",
+    "batch02-016": "family-batch02-016",
+    "batch02-017": "family-batch02-017",
+    "batch02-018": "family-pilot-068",
+    "batch02-019": "family-partner-assault-custody",
+    "batch02-020": "family-property-boundary-title",
+    "batch02-021": "family-academic-exam-access",
+    "batch02-022": "family-batch02-022",
+    "batch02-023": "family-batch02-023",
+    "batch02-024": "family-batch02-024",
+    "batch02-025": "family-batch02-025",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -226,6 +251,7 @@
   "multi_group_families": {
     "family-academic-exam-access": [
       "batch01-017",
+      "batch02-021",
       "pilot-034",
       "seed-domain-8-5"
     ],
@@ -359,6 +385,8 @@
       "batch01-005",
       "batch01-008",
       "batch01-029",
+      "batch02-004",
+      "batch02-005",
       "pilot-048",
       "pilot-062",
       "pilot-084",
@@ -370,6 +398,7 @@
       "seed-domain-11-3"
     ],
     "family-partner-assault-custody": [
+      "batch02-019",
       "pilot-060",
       "pilot-082"
     ],
@@ -385,12 +414,22 @@
       "batch01-032",
       "pilot-027"
     ],
+    "family-pilot-045": [
+      "batch02-001",
+      "pilot-045"
+    ],
+    "family-pilot-068": [
+      "batch02-018",
+      "pilot-068"
+    ],
     "family-pollution-and-public-records": [
       "batch01-038",
       "pilot-079",
       "pilot-092"
     ],
     "family-property-boundary-title": [
+      "batch02-010",
+      "batch02-020",
       "pilot-025",
       "pilot-028",
       "pilot-076",
@@ -412,6 +451,7 @@
     ],
     "family-public-office-application-record": [
       "batch01-020",
+      "batch02-015",
       "pilot-050"
     ],
     "family-religious-discrimination-school": [
@@ -425,6 +465,10 @@
     "family-school-staff-and-student": [
       "pilot-087",
       "seed-overlap-6"
+    ],
+    "family-seed-domain-1-2": [
+      "batch02-006",
+      "seed-domain-1-2"
     ],
     "family-seed-domain-5-1": [
       "batch01-014",
@@ -455,6 +499,7 @@
     ],
     "family-water-pollution-discharge": [
       "batch01-018",
+      "batch02-013",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"
