@@ -90,6 +90,33 @@
     "batch03-020": "family-constitutional-public-speech",
     "batch03-021": "family-batch03-021",
     "batch03-022": "family-batch03-022",
+    "batch04-001": "family-constitutional-public-speech",
+    "batch04-002": "family-batch04-002",
+    "batch04-003": "family-batch04-003",
+    "batch04-004": "family-seed-domain-2-3",
+    "batch04-005": "family-batch04-005",
+    "batch04-006": "family-consumer-unperformed-service",
+    "batch04-007": "family-batch02-011",
+    "batch04-008": "family-seed-domain-5-1",
+    "batch04-009": "family-pilot-027",
+    "batch04-010": "family-batch04-010",
+    "batch04-011": "family-academic-exam-access",
+    "batch04-012": "family-water-pollution-discharge",
+    "batch04-013": "family-failed-payment-debit",
+    "batch04-014": "family-pilot-047",
+    "batch04-015": "family-public-office-application-record",
+    "batch04-016": "family-legal-aid-local-entry",
+    "batch04-017": "family-motor-accident-compensation",
+    "batch04-018": "family-motor-registration-transfer",
+    "batch04-019": "family-pollution-and-public-records",
+    "batch04-020": "family-school-staff-and-student",
+    "batch04-021": "family-pilot-027",
+    "batch04-022": "family-phishing-bank-dispute",
+    "batch04-023": "family-pilot-027",
+    "batch04-024": "family-batch04-024",
+    "batch04-025": "family-batch04-025",
+    "batch04-026": "family-batch04-026",
+    "batch04-027": "family-batch04-027",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -274,6 +301,7 @@
     "family-academic-exam-access": [
       "batch01-017",
       "batch02-021",
+      "batch04-011",
       "pilot-034",
       "seed-domain-8-5"
     ],
@@ -294,6 +322,10 @@
       "batch01-039",
       "pilot-080",
       "seed-domain-10-4"
+    ],
+    "family-batch02-011": [
+      "batch02-011",
+      "batch04-007"
     ],
     "family-batch02-012": [
       "batch02-012",
@@ -321,6 +353,7 @@
     "family-constitutional-public-speech": [
       "batch01-023",
       "batch03-020",
+      "batch04-001",
       "pilot-003",
       "pilot-058",
       "seed-domain-0-3"
@@ -336,6 +369,7 @@
     ],
     "family-consumer-unperformed-service": [
       "batch03-002",
+      "batch04-006",
       "pilot-016",
       "pilot-069",
       "seed-domain-3-4"
@@ -371,6 +405,7 @@
       "seed-domain-9-2"
     ],
     "family-failed-payment-debit": [
+      "batch04-013",
       "pilot-042",
       "seed-domain-10-2"
     ],
@@ -399,6 +434,7 @@
     ],
     "family-legal-aid-local-entry": [
       "batch03-016",
+      "batch04-016",
       "pilot-053",
       "seed-domain-13-1",
       "seed-domain-13-2"
@@ -422,6 +458,7 @@
       "batch01-029",
       "batch02-004",
       "batch02-005",
+      "batch04-017",
       "pilot-048",
       "pilot-062",
       "pilot-084",
@@ -429,6 +466,7 @@
     ],
     "family-motor-registration-transfer": [
       "batch01-006",
+      "batch04-018",
       "pilot-046",
       "seed-domain-11-3"
     ],
@@ -439,6 +477,7 @@
     ],
     "family-phishing-bank-dispute": [
       "batch03-018",
+      "batch04-022",
       "pilot-077",
       "pilot-083",
       "pilot-091",
@@ -452,11 +491,18 @@
     "family-pilot-027": [
       "batch01-015",
       "batch01-032",
+      "batch04-009",
+      "batch04-021",
+      "batch04-023",
       "pilot-027"
     ],
     "family-pilot-045": [
       "batch02-001",
       "pilot-045"
+    ],
+    "family-pilot-047": [
+      "batch04-014",
+      "pilot-047"
     ],
     "family-pilot-068": [
       "batch02-018",
@@ -464,6 +510,7 @@
     ],
     "family-pollution-and-public-records": [
       "batch01-038",
+      "batch04-019",
       "pilot-079",
       "pilot-092"
     ],
@@ -493,6 +540,7 @@
     "family-public-office-application-record": [
       "batch01-020",
       "batch02-015",
+      "batch04-015",
       "pilot-050"
     ],
     "family-religious-discrimination-school": [
@@ -504,6 +552,7 @@
       "seed-domain-6-2"
     ],
     "family-school-staff-and-student": [
+      "batch04-020",
       "pilot-087",
       "seed-overlap-6"
     ],
@@ -515,9 +564,14 @@
       "batch03-012",
       "seed-domain-10-3"
     ],
+    "family-seed-domain-2-3": [
+      "batch04-004",
+      "seed-domain-2-3"
+    ],
     "family-seed-domain-5-1": [
       "batch01-014",
       "batch03-005",
+      "batch04-008",
       "seed-domain-5-1"
     ],
     "family-student-records-transfer": [
@@ -547,6 +601,7 @@
     "family-water-pollution-discharge": [
       "batch01-018",
       "batch02-013",
+      "batch04-012",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"

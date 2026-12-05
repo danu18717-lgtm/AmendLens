@@ -1,5 +1,5 @@
 {
-  "checkpoint": "03",
+  "checkpoint": "04",
   "status": "pending",
   "items": [
     {
@@ -115,6 +115,33 @@
         "batch03-019"
       ],
       "reason": "Review colloquial equivalents for scheduled rest, payment-provider disputes, and explicit free legal help.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch04-014"
+      ],
+      "reason": "Check that workshop involvement is incidental to the requested registration check.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch04-021",
+        "batch04-023",
+        "pilot-027"
+      ],
+      "reason": "Land access motif with different added claims. Review conservatively in one family.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch04-020",
+        "batch04-027"
+      ],
+      "reason": "Check distinct work and study roles, and the colloquial phrasing of uncertain money loss.",
       "status": "pending"
     }
   ]
