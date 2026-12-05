@@ -1,5 +1,5 @@
 {
-  "checkpoint": "35",
+  "checkpoint": "36",
   "status": "pending",
   "items": [
     {
@@ -737,6 +737,15 @@
         "batch18-012"
       ],
       "reason": "The quarry wage, title, pollution and records combination repeats at a higher semantic level. Keep family united and assess redundancy.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch36-032",
+        "batch28-011"
+      ],
+      "reason": "Closely related accident, wage and spill scenarios. Keep in one family and review for redundancy.",
       "status": "pending"
     }
   ]

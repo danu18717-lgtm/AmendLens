@@ -720,6 +720,38 @@
     "batch35-027": "family-property-environment-conflict",
     "batch35-028": "family-consumer-disclosure-bank-debit",
     "batch35-029": "family-property-environment-conflict",
+    "batch36-001": "family-seed-domain-1-2",
+    "batch36-002": "family-batch01-007",
+    "batch36-003": "family-batch04-005",
+    "batch36-004": "family-consumer-product-failure",
+    "batch36-005": "family-consumer-unperformed-service",
+    "batch36-006": "family-batch04-007",
+    "batch36-007": "family-family-maintenance-separation",
+    "batch36-008": "family-pilot-027",
+    "batch36-009": "family-residential-tenancy-possession",
+    "batch36-010": "family-unapproved-app-disclosure",
+    "batch36-011": "family-academic-exam-access",
+    "batch36-012": "family-water-pollution-discharge",
+    "batch36-013": "family-seed-domain-10-3",
+    "batch36-014": "family-pilot-047",
+    "batch36-015": "family-benefit-selection-procedure",
+    "batch36-016": "family-legal-aid-local-entry",
+    "batch36-017": "family-constitutional-public-speech",
+    "batch36-018": "family-false-delivery-signature",
+    "batch36-019": "family-care-and-separate-loan",
+    "batch36-020": "family-motor-registration-transfer",
+    "batch36-021": "family-criminal-allegation-wage-withholding",
+    "batch36-022": "family-property-environment-conflict",
+    "batch36-023": "family-phishing-bank-dispute",
+    "batch36-024": "family-academic-exam-access",
+    "batch36-025": "family-motor-accident-compensation",
+    "batch36-026": "family-benefit-selection-procedure",
+    "batch36-027": "family-constitutional-public-speech",
+    "batch36-028": "family-partner-assault-custody",
+    "batch36-029": "family-pilot-068",
+    "batch36-030": "family-wages-bank-reversal",
+    "batch36-031": "family-property-environment-conflict",
+    "batch36-032": "family-motor-accident-compensation",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -920,6 +952,8 @@
       "batch32-018",
       "batch33-008",
       "batch34-022",
+      "batch36-011",
+      "batch36-024",
       "pilot-034",
       "seed-domain-8-5"
     ],
@@ -976,7 +1010,8 @@
       "batch13-002",
       "batch30-002",
       "batch32-004",
-      "batch35-002"
+      "batch35-002",
+      "batch36-002"
     ],
     "family-batch01-019": [
       "batch01-019",
@@ -1006,7 +1041,8 @@
       "batch13-003",
       "batch15-003",
       "batch16-003",
-      "batch32-006"
+      "batch32-006",
+      "batch36-003"
     ],
     "family-batch04-007": [
       "batch09-003",
@@ -1022,7 +1058,8 @@
       "batch32-009",
       "batch32-010",
       "batch33-004",
-      "batch35-005"
+      "batch35-005",
+      "batch36-006"
     ],
     "family-batch04-024": [
       "batch04-024",
@@ -1097,13 +1134,16 @@
       "batch33-024",
       "batch34-005",
       "batch34-023",
+      "batch36-015",
+      "batch36-026",
       "pilot-052",
       "seed-domain-12-5"
     ],
     "family-care-and-separate-loan": [
       "batch20-015",
       "batch25-014",
-      "batch28-009"
+      "batch28-009",
+      "batch36-019"
     ],
     "family-care-consent-academic-placement": [
       "batch20-012",
@@ -1159,6 +1199,8 @@
       "batch33-026",
       "batch34-029",
       "batch35-025",
+      "batch36-017",
+      "batch36-027",
       "pilot-003",
       "pilot-058",
       "seed-domain-0-3"
@@ -1188,6 +1230,7 @@
       "batch32-007",
       "batch33-003",
       "batch34-010",
+      "batch36-004",
       "pilot-015",
       "seed-domain-3-1"
     ],
@@ -1201,6 +1244,7 @@
       "batch31-013",
       "batch32-008",
       "batch35-004",
+      "batch36-005",
       "pilot-016",
       "pilot-069",
       "seed-domain-3-4"
@@ -1208,7 +1252,8 @@
     "family-criminal-allegation-wage-withholding": [
       "batch20-009",
       "batch21-014",
-      "batch31-022"
+      "batch31-022",
+      "batch36-021"
     ],
     "family-criminal-bail-record-discrepancy": [
       "batch23-002",
@@ -1289,7 +1334,8 @@
     ],
     "family-false-delivery-signature": [
       "batch26-009",
-      "batch35-015"
+      "batch35-015",
+      "batch36-018"
     ],
     "family-family-maintenance-separation": [
       "batch03-006",
@@ -1298,6 +1344,7 @@
       "batch18-005",
       "batch20-004",
       "batch35-019",
+      "batch36-007",
       "pilot-023",
       "pilot-074",
       "seed-domain-5-3"
@@ -1350,6 +1397,7 @@
       "batch34-008",
       "batch34-009",
       "batch35-014",
+      "batch36-016",
       "pilot-053",
       "seed-domain-13-1",
       "seed-domain-13-2"
@@ -1397,6 +1445,8 @@
       "batch33-025",
       "batch34-016",
       "batch35-023",
+      "batch36-025",
+      "batch36-032",
       "pilot-048",
       "pilot-062",
       "pilot-084",
@@ -1409,6 +1459,7 @@
       "batch21-005",
       "batch24-012",
       "batch28-006",
+      "batch36-020",
       "pilot-046",
       "seed-domain-11-3"
     ],
@@ -1423,6 +1474,7 @@
       "batch17-013",
       "batch33-016",
       "batch35-026",
+      "batch36-028",
       "pilot-060",
       "pilot-082"
     ],
@@ -1440,6 +1492,7 @@
       "batch32-037",
       "batch34-021",
       "batch34-025",
+      "batch36-023",
       "pilot-077",
       "pilot-083",
       "pilot-091",
@@ -1482,6 +1535,7 @@
       "batch25-010",
       "batch30-004",
       "batch32-013",
+      "batch36-008",
       "pilot-027"
     ],
     "family-pilot-045": [
@@ -1502,6 +1556,7 @@
       "batch28-001",
       "batch31-019",
       "batch32-023",
+      "batch36-014",
       "pilot-047"
     ],
     "family-pilot-059": [
@@ -1519,6 +1574,7 @@
       "batch32-031",
       "batch33-028",
       "batch34-026",
+      "batch36-029",
       "pilot-068"
     ],
     "family-pollution-and-public-records": [
@@ -1569,6 +1625,8 @@
       "batch34-020",
       "batch35-027",
       "batch35-029",
+      "batch36-022",
+      "batch36-031",
       "pilot-075",
       "pilot-090"
     ],
@@ -1632,6 +1690,7 @@
       "batch06-007",
       "batch31-008",
       "batch34-001",
+      "batch36-009",
       "pilot-026",
       "seed-domain-6-2"
     ],
@@ -1657,6 +1716,7 @@
       "batch32-003",
       "batch33-001",
       "batch34-011",
+      "batch36-001",
       "seed-domain-1-2"
     ],
     "family-seed-domain-10-3": [
@@ -1670,6 +1730,7 @@
       "batch22-006",
       "batch27-008",
       "batch31-017",
+      "batch36-013",
       "seed-domain-10-3"
     ],
     "family-seed-domain-10-5": [
@@ -1766,6 +1827,7 @@
       "batch33-007",
       "batch34-003",
       "batch35-008",
+      "batch36-010",
       "pilot-030",
       "pilot-067",
       "pilot-086",
@@ -1773,7 +1835,8 @@
     ],
     "family-wages-bank-reversal": [
       "batch20-011",
-      "batch33-019"
+      "batch33-019",
+      "batch36-030"
     ],
     "family-water-pollution-discharge": [
       "batch01-018",
@@ -1800,6 +1863,7 @@
       "batch32-020",
       "batch33-009",
       "batch35-010",
+      "batch36-012",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"
