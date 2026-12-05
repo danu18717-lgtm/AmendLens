@@ -1,5 +1,5 @@
 {
-  "checkpoint": "11",
+  "checkpoint": "12",
   "status": "pending",
   "items": [
     {
@@ -319,6 +319,32 @@
         "batch11-020"
       ],
       "reason": "Review Kannada for easement/access concepts and colloquial alarm question.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch12-007",
+        "batch09-005"
+      ],
+      "reason": "Parking and roof allocations have different facts but related common-space deed disputes. Review family placement.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch12-006"
+      ],
+      "reason": "Check that the stated question is guardianship rather than succession merely because someone died.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch12-002",
+        "batch12-012"
+      ],
+      "reason": "Review wording for arson questioning and scrap-related registration cancellation.",
       "status": "pending"
     }
   ]

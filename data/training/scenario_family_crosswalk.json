@@ -266,6 +266,22 @@
     "batch11-019": "family-property-title-civil-process",
     "batch11-020": "family-batch11-020",
     "batch11-021": "family-batch11-021",
+    "batch12-001": "family-constitutional-public-speech",
+    "batch12-002": "family-batch12-002",
+    "batch12-003": "family-batch04-005",
+    "batch12-004": "family-batch12-004",
+    "batch12-005": "family-termination-and-aid",
+    "batch12-006": "family-adoption-formalities",
+    "batch12-007": "family-batch12-007",
+    "batch12-008": "family-unapproved-app-disclosure",
+    "batch12-009": "family-academic-exam-access",
+    "batch12-010": "family-water-pollution-discharge",
+    "batch12-011": "family-batch01-019",
+    "batch12-012": "family-pilot-047",
+    "batch12-013": "family-public-office-application-record",
+    "batch12-014": "family-legal-aid-local-entry",
+    "batch12-015": "family-property-title-civil-process",
+    "batch12-016": "family-batch12-016",
     "pilot-001": "family-constitutional-religious-equality",
     "pilot-002": "family-constitutional-allocation",
     "pilot-003": "family-constitutional-public-speech",
@@ -455,6 +471,7 @@
       "batch06-009",
       "batch08-012",
       "batch09-007",
+      "batch12-009",
       "pilot-034",
       "seed-domain-8-5"
     ],
@@ -468,6 +485,7 @@
     ],
     "family-adoption-formalities": [
       "batch06-006",
+      "batch12-006",
       "pilot-021",
       "seed-domain-5-4"
     ],
@@ -490,6 +508,10 @@
       "batch01-007",
       "batch08-004"
     ],
+    "family-batch01-019": [
+      "batch01-019",
+      "batch12-011"
+    ],
     "family-batch02-011": [
       "batch02-011",
       "batch04-007"
@@ -501,7 +523,8 @@
     "family-batch04-005": [
       "batch04-005",
       "batch07-007",
-      "batch09-001"
+      "batch09-001",
+      "batch12-003"
     ],
     "family-benefit-selection-procedure": [
       "batch03-015",
@@ -532,6 +555,7 @@
       "batch05-021",
       "batch11-001",
       "batch11-015",
+      "batch12-001",
       "pilot-003",
       "pilot-058",
       "seed-domain-0-3"
@@ -633,6 +657,7 @@
       "batch09-012",
       "batch10-014",
       "batch11-014",
+      "batch12-014",
       "pilot-053",
       "seed-domain-13-1",
       "seed-domain-13-2"
@@ -730,6 +755,7 @@
       "batch08-015",
       "batch09-010",
       "batch10-012",
+      "batch12-012",
       "pilot-047"
     ],
     "family-pilot-059": [
@@ -771,6 +797,7 @@
     ],
     "family-property-title-civil-process": [
       "batch11-019",
+      "batch12-015",
       "pilot-064",
       "pilot-085"
     ],
@@ -788,6 +815,7 @@
       "batch09-011",
       "batch10-013",
       "batch11-013",
+      "batch12-013",
       "pilot-050"
     ],
     "family-religious-discrimination-school": [
@@ -857,6 +885,7 @@
       "seed-overlap-3"
     ],
     "family-termination-and-aid": [
+      "batch12-005",
       "pilot-072",
       "seed-domain-4-3"
     ],
@@ -870,6 +899,7 @@
       "batch10-008",
       "batch11-008",
       "batch11-016",
+      "batch12-008",
       "pilot-030",
       "pilot-067",
       "pilot-086",
@@ -883,6 +913,7 @@
       "batch06-010",
       "batch07-002",
       "batch10-010",
+      "batch12-010",
       "pilot-038",
       "seed-domain-9-1",
       "seed-domain-9-5"
