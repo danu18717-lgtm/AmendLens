@@ -1,5 +1,5 @@
 {
-  "checkpoint": "10",
+  "checkpoint": "11",
   "status": "pending",
   "items": [
     {
@@ -293,6 +293,32 @@
         "batch10-014"
       ],
       "reason": "Review Kannada register choices for field placement and an oral legal aid request.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch11-019",
+        "batch04-023"
+      ],
+      "reason": "Both enforce access pathways with related third issues. Consider consolidating access-decree families without altering preserved checkpoint records.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch11-018"
+      ],
+      "reason": "Check that school is context and does not itself imply an education label. Independently stated issues are parenting, disclosure and legal aid.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch11-007",
+        "batch11-020"
+      ],
+      "reason": "Review Kannada for easement/access concepts and colloquial alarm question.",
       "status": "pending"
     }
   ]
