@@ -1,5 +1,5 @@
 {
-  "checkpoint": "09",
+  "checkpoint": "10",
   "status": "pending",
   "items": [
     {
@@ -266,6 +266,33 @@
         "batch09-017"
       ],
       "reason": "Check spoken Kannada for missing attendance record and formal inspection-file request.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch10-015",
+        "pilot-084"
+      ],
+      "reason": "Closely related road injury and aid examples. Retain shared family and review whether both add useful variation.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch10-017",
+        "batch10-018"
+      ],
+      "reason": "Review whether each request adds an independent issue. The stated rejected information requests justify candidates for Administrative Law.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch10-009",
+        "batch10-014"
+      ],
+      "reason": "Review Kannada register choices for field placement and an oral legal aid request.",
       "status": "pending"
     }
   ]
