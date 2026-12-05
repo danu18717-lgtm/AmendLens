@@ -1,5 +1,5 @@
 {
-  "checkpoint": "31",
+  "checkpoint": "32",
   "status": "pending",
   "items": [
     {
@@ -695,6 +695,17 @@
         "batch31-019"
       ],
       "reason": "Review natural translations of deeded recess and vehicle configuration.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch32-036",
+        "batch21-011",
+        "batch32-037",
+        "batch31-033"
+      ],
+      "reason": "These pairs revisit strongly related issue sequences; retain common family and review whether shorter examples add enough value.",
       "status": "pending"
     }
   ]
