@@ -1,5 +1,5 @@
 {
-  "checkpoint": "21",
+  "checkpoint": "22",
   "status": "pending",
   "items": [
     {
@@ -515,6 +515,25 @@
         "batch21-013"
       ],
       "reason": "Confirm the trip facts support a distinct paid-service dispute in addition to accident and fuel spill.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch22-011",
+        "batch18-007"
+      ],
+      "reason": "Paid collection and environmental dumping are closely related; exact wording differs but the family is shared.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch22-008",
+        "batch22-009",
+        "batch22-013"
+      ],
+      "reason": "Check explicit student admission, reported trespass, and the independently paid video service.",
       "status": "pending"
     }
   ]
