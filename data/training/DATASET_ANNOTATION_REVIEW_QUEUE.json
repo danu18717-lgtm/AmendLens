@@ -1,5 +1,5 @@
 {
-  "checkpoint": "30",
+  "checkpoint": "31",
   "status": "pending",
   "items": [
     {
@@ -677,6 +677,24 @@
         "batch30-009"
       ],
       "reason": "Check natural Kannada for emissions measurement and distinct family versus school consent.",
+      "status": "pending"
+    },
+    {
+      "type": "boundary",
+      "group_ids": [
+        "batch31-011",
+        "batch31-027"
+      ],
+      "reason": "Check wallet access without a disputed transfer and distinguish licence renewal from incidental vehicle context.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch31-006",
+        "batch31-019"
+      ],
+      "reason": "Review natural translations of deeded recess and vehicle configuration.",
       "status": "pending"
     }
   ]
