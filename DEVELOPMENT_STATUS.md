@@ -136,3 +136,7 @@ Added the Legislative Department source for the Eightieth Amendment Act, 2000 at
 The original pilot and taxonomy remain reproducible. The refined pilot and combined Colab review export use a unified pending family crosswalk of 179 bilingual groups and 113 families. The data tools normalize canonical keys and aliases, accept partial masks, preserve null clarification targets, and keep families together for future splits. Three proposed overlap rewrites reduced artificial combinations. The annotation decision report records all seven seed concerns without relabeling original seeds. The 1,642 remaining records await review.
 
 Official references for the Twenty-fourth and Sixty-first Amendment Acts take coverage to 17 of 106. The Legislative Department PDFs were confirmed through indexed official content. Direct acquisition still failed at DNS resolution, so the local Act archive count remains one. Phase 5 has not started.
+
+### Full bilingual candidate dataset
+
+Checkpoint 38 completes the candidate corpus at 2,000 records across 1,000 bilingual groups. The canonical and Colab exports, distribution, scenario-family crosswalk, review queue, generation and quality reports, proposed corrections and release manifest are under data/training. The existing 1,472 records were preserved exactly. All records remain pending and unsplit, with independent legal, semantic and Kannada review outstanding. Model training and Phase 5 have not started.

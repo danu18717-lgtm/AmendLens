@@ -1,0 +1,287 @@
+{
+  "record_counts": {
+    "records": 2000,
+    "bilingual_groups": 1000,
+    "records_by_language": {
+      "en": 1000,
+      "kn": 1000
+    },
+    "records_by_category": {
+      "clarification-required": 60,
+      "four-domain": 40,
+      "out-of-scope": 100,
+      "single-domain": 1120,
+      "three-domain": 200,
+      "two-domain": 480
+    },
+    "label_records_by_domain": [
+      {
+        "id": 0,
+        "key": "constitutional_rights",
+        "records": 184,
+        "single_domain_groups": 41
+      },
+      {
+        "id": 1,
+        "key": "criminal_law",
+        "records": 208,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 2,
+        "key": "civil_law",
+        "records": 194,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 3,
+        "key": "consumer_protection",
+        "records": 204,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 4,
+        "key": "employment_labour",
+        "records": 194,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 5,
+        "key": "family_marriage",
+        "records": 190,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 6,
+        "key": "property_land",
+        "records": 210,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 7,
+        "key": "cybercrime_privacy",
+        "records": 232,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 8,
+        "key": "education_law",
+        "records": 190,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 9,
+        "key": "environmental_law",
+        "records": 198,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 10,
+        "key": "banking_finance",
+        "records": 210,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 11,
+        "key": "motor_vehicles_traffic",
+        "records": 192,
+        "single_domain_groups": 40
+      },
+      {
+        "id": 12,
+        "key": "administrative_law",
+        "records": 226,
+        "single_domain_groups": 39
+      },
+      {
+        "id": 13,
+        "key": "legal_aid",
+        "records": 208,
+        "single_domain_groups": 40
+      }
+    ]
+  },
+  "preserved_records": 1472,
+  "new_records": 528,
+  "families": 293,
+  "multi_group_families": 102,
+  "largest_families": [
+    {
+      "family_id": "family-seed-domain-5-1",
+      "groups": 34
+    },
+    {
+      "family_id": "family-constitutional-public-speech",
+      "groups": 33
+    },
+    {
+      "family_id": "family-legal-aid-local-entry",
+      "groups": 32
+    },
+    {
+      "family_id": "family-motor-accident-compensation",
+      "groups": 31
+    },
+    {
+      "family_id": "family-unapproved-app-disclosure",
+      "groups": 31
+    },
+    {
+      "family_id": "family-water-pollution-discharge",
+      "groups": 29
+    },
+    {
+      "family_id": "family-property-environment-conflict",
+      "groups": 25
+    },
+    {
+      "family_id": "family-academic-exam-access",
+      "groups": 24
+    },
+    {
+      "family_id": "family-property-boundary-title",
+      "groups": 24
+    },
+    {
+      "family_id": "family-academic-recognition",
+      "groups": 21
+    },
+    {
+      "family_id": "family-phishing-bank-dispute",
+      "groups": 21
+    },
+    {
+      "family_id": "family-public-office-application-record",
+      "groups": 21
+    },
+    {
+      "family_id": "family-batch04-007",
+      "groups": 17
+    },
+    {
+      "family_id": "family-benefit-selection-procedure",
+      "groups": 17
+    },
+    {
+      "family_id": "family-consumer-unperformed-service",
+      "groups": 15
+    }
+  ],
+  "queue_items": 86,
+  "queue_type_counts": {
+    "boundary": 1,
+    "family_overlap": 35,
+    "label_boundary": 27,
+    "language_review": 19,
+    "quality_review": 1,
+    "translation": 3
+  },
+  "record_counts_by_source": {
+    "seed": 158,
+    "synthetic_batch01": 80,
+    "synthetic_batch02": 50,
+    "synthetic_batch03": 44,
+    "synthetic_batch04": 54,
+    "synthetic_batch05": 54,
+    "synthetic_batch06": 40,
+    "synthetic_batch07": 30,
+    "synthetic_batch08": 50,
+    "synthetic_batch09": 42,
+    "synthetic_batch10": 40,
+    "synthetic_batch11": 42,
+    "synthetic_batch12": 32,
+    "synthetic_batch13": 32,
+    "synthetic_batch14": 38,
+    "synthetic_batch15": 38,
+    "synthetic_batch16": 26,
+    "synthetic_batch17": 32,
+    "synthetic_batch18": 30,
+    "synthetic_batch19": 32,
+    "synthetic_batch20": 34,
+    "synthetic_batch21": 32,
+    "synthetic_batch22": 32,
+    "synthetic_batch23": 32,
+    "synthetic_batch24": 30,
+    "synthetic_batch25": 32,
+    "synthetic_batch26": 30,
+    "synthetic_batch27": 30,
+    "synthetic_batch28": 28,
+    "synthetic_batch29": 24,
+    "synthetic_batch30": 24,
+    "synthetic_batch31": 68,
+    "synthetic_batch32": 74,
+    "synthetic_batch33": 62,
+    "synthetic_batch34": 58,
+    "synthetic_batch35": 58,
+    "synthetic_batch36": 64,
+    "synthetic_batch37": 72,
+    "synthetic_batch38": 72,
+    "synthetic_pilot": 200
+  },
+  "approved_records": 0,
+  "cross_family_lexical_threshold": 0.55,
+  "cross_family_lexical_candidates": [
+    {
+      "language": "en",
+      "scenario_ids": [
+        "seed-domain-13-1-en",
+        "seed-overlap-5-en"
+      ],
+      "group_ids": [
+        "seed-domain-13-1",
+        "seed-overlap-5"
+      ],
+      "lexical_dice": 0.691
+    },
+    {
+      "language": "kn",
+      "scenario_ids": [
+        "batch05-017-kn",
+        "batch33-020-kn"
+      ],
+      "group_ids": [
+        "batch05-017",
+        "batch33-020"
+      ],
+      "lexical_dice": 0.657
+    },
+    {
+      "language": "kn",
+      "scenario_ids": [
+        "batch08-019-kn",
+        "batch24-004-kn"
+      ],
+      "group_ids": [
+        "batch08-019",
+        "batch24-004"
+      ],
+      "lexical_dice": 0.613
+    },
+    {
+      "language": "kn",
+      "scenario_ids": [
+        "seed-domain-13-1-kn",
+        "seed-overlap-5-kn"
+      ],
+      "group_ids": [
+        "seed-domain-13-1",
+        "seed-overlap-5"
+      ],
+      "lexical_dice": 0.602
+    },
+    {
+      "language": "en",
+      "scenario_ids": [
+        "pilot-092-en",
+        "batch07-013-en"
+      ],
+      "group_ids": [
+        "pilot-092",
+        "batch07-013"
+      ],
+      "lexical_dice": 0.553
+    }
+  ],
+  "bilingual_heuristic_flags": [],
+  "review_limit": "Semantic, Kannada equivalence and legal annotation adjudication remain pending."
+}

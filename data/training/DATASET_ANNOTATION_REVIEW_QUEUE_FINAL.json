@@ -1,0 +1,886 @@
+{
+  "checkpoint": "38",
+  "status": "pending",
+  "items": [
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch01-004",
+        "batch01-028"
+      ],
+      "reason": "Very similar driving test record appeal. Keep in one family and consider keeping only one.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch01-002",
+        "batch01-040"
+      ],
+      "reason": "Both ask about vehicle permits. Review whether enough context differs.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch01-001",
+        "pilot-047"
+      ],
+      "reason": "Both ask to correct a vehicle registration field. Reconcile family assignment before a split.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch01-007"
+      ],
+      "reason": "Confirm that the real traffic notice enquiry independently merits the traffic label alongside cybercrime and reporting.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch01-008"
+      ],
+      "reason": "Verify that timing of independent wage arrears is sufficiently clear across both languages.",
+      "status": "pending"
+    },
+    {
+      "type": "translation",
+      "group_ids": [
+        "batch01-002",
+        "batch01-026"
+      ],
+      "reason": "Check code-mixed permit language and the meaning of the unspecified paper and roadside stop.",
+      "status": "pending"
+    },
+    {
+      "type": "quality_review",
+      "group_ids": [
+        "batch01-022",
+        "batch01-023"
+      ],
+      "reason": "Check that each procedure is independent and the compound narratives reflect realistic citizen questions.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch02-003"
+      ],
+      "reason": "Confirm the road-readiness inspection is independently intended beyond civil delivery of the van.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch02-018",
+        "pilot-068"
+      ],
+      "reason": "Both turn on a disputed card refund for an unsatisfactory purchase. Keep together.",
+      "status": "pending"
+    },
+    {
+      "type": "translation",
+      "group_ids": [
+        "batch02-014",
+        "batch02-024"
+      ],
+      "reason": "Check conversational/code-mixed Kannada and the distinctions between settlement, credit and withholding.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch03-010",
+        "batch02-012"
+      ],
+      "reason": "Both address midcourse academic policy changes. Keep grouped provisionally.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch03-014",
+        "batch01-004"
+      ],
+      "reason": "Both involve a transport inspection or test record and a separately refused official record. Review whether these need one conservative family.",
+      "status": "pending"
+    },
+    {
+      "type": "translation",
+      "group_ids": [
+        "batch03-004",
+        "batch03-018",
+        "batch03-019"
+      ],
+      "reason": "Review colloquial equivalents for scheduled rest, payment-provider disputes, and explicit free legal help.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch04-014"
+      ],
+      "reason": "Check that workshop involvement is incidental to the requested registration check.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch04-021",
+        "batch04-023",
+        "pilot-027"
+      ],
+      "reason": "Land access motif with different added claims. Review conservatively in one family.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch04-020",
+        "batch04-027"
+      ],
+      "reason": "Check distinct work and study roles, and the colloquial phrasing of uncertain money loss.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch05-023"
+      ],
+      "reason": "Review that the seller replacement issue remains separate from the fake support incident and bank dispute.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch05-021",
+        "batch01-023"
+      ],
+      "reason": "Campus event speech and denied records overlap strongly. Confirm shared family before any split.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch05-003",
+        "batch05-024"
+      ],
+      "reason": "Review naturalness of wage phrasing and kitchen vocabulary.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch06-003",
+        "batch06-016"
+      ],
+      "reason": "Review the deliberate omission of Property and inclusion of Motor Vehicles on their explicitly stated issue boundaries.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch06-019",
+        "batch04-024"
+      ],
+      "reason": "Both are out-of-scope toy vehicle painting questions. Reconcile family or replace one before final split.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch06-005",
+        "batch06-014"
+      ],
+      "reason": "Check natural use of spoken Kannada for wage records and legal aid accessibility.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch07-003",
+        "pilot-041"
+      ],
+      "reason": "Both involve disputed loan debits or bookkeeping; check whether prior overlap should share an even broader family.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch07-008",
+        "batch07-015"
+      ],
+      "reason": "Check conversational Kannada treatment of app delivery and ambiguous counterparty.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch08-021"
+      ],
+      "reason": "School bus work is setting only; the requested issues are wages and education records.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch08-014",
+        "pilot-043"
+      ],
+      "reason": "Review shared post-death bank-account procedures before stratification.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch08-003",
+        "batch08-017"
+      ],
+      "reason": "Check the Kannada equivalents for line-up identification and the office's return note.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch09-005",
+        "batch06-007"
+      ],
+      "reason": "Adjacent property document stories concern overlapping space but distinct tenure. Review shared family.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch09-012",
+        "batch09-019"
+      ],
+      "reason": "Interpreter request is legal aid access. Tanker scenario separately describes compensation, pollution, and an appealed refusal.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch09-007",
+        "batch09-017"
+      ],
+      "reason": "Check spoken Kannada for missing attendance record and formal inspection-file request.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch10-015",
+        "pilot-084"
+      ],
+      "reason": "Closely related road injury and aid examples. Retain shared family and review whether both add useful variation.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch10-017",
+        "batch10-018"
+      ],
+      "reason": "Review whether each request adds an independent issue. The stated rejected information requests justify candidates for Administrative Law.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch10-009",
+        "batch10-014"
+      ],
+      "reason": "Review Kannada register choices for field placement and an oral legal aid request.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch11-019",
+        "batch04-023"
+      ],
+      "reason": "Both enforce access pathways with related third issues. Consider consolidating access-decree families without altering preserved checkpoint records.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch11-018"
+      ],
+      "reason": "Check that school is context and does not itself imply an education label. Independently stated issues are parenting, disclosure and legal aid.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch11-007",
+        "batch11-020"
+      ],
+      "reason": "Review Kannada for easement/access concepts and colloquial alarm question.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch12-007",
+        "batch09-005"
+      ],
+      "reason": "Parking and roof allocations have different facts but related common-space deed disputes. Review family placement.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch12-006"
+      ],
+      "reason": "Check that the stated question is guardianship rather than succession merely because someone died.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch12-002",
+        "batch12-012"
+      ],
+      "reason": "Review wording for arson questioning and scrap-related registration cancellation.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch13-015"
+      ],
+      "reason": "Speech order is expressly challenged; keep separate from investigation and account compromise. Review whether the repeated speech family is conservative enough.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch13-004",
+        "batch13-010"
+      ],
+      "reason": "Check conversational equivalents for a dry cleaning complaint and local tank overflow vocabulary.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch14-015",
+        "batch14-016"
+      ],
+      "reason": "Verify separately stated bank dispute and police action in 015, and the distinct employee and business contracts in 016.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch14-008",
+        "batch06-008"
+      ],
+      "reason": "Shared device or recorded personal-data exposure can use distinct families if reviewers confirm different mechanisms.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch14-001",
+        "batch14-007"
+      ],
+      "reason": "Check terminology for state bill procedures and property schedule boundaries.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch15-015",
+        "pilot-060"
+      ],
+      "reason": "Both involve assault allegations at a family handover. Preserve family grouping, and consider deduplication based on the role of legal aid.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch15-013",
+        "batch15-014"
+      ],
+      "reason": "Check naturalness of the official deadline and proof-on-phone wording.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch16-008",
+        "batch09-019"
+      ],
+      "reason": "Both combine accident injuries and water contamination. Keep in a shared motor accident family and review marginal diversity.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch16-006",
+        "batch16-009"
+      ],
+      "reason": "Distinct records refusal and criminal investigation are explicit. Check specialized and general label boundaries during adjudication.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch17-011",
+        "batch17-014"
+      ],
+      "reason": "Review whether two separately supported transactions proportionately represent a realistic query and each domain belongs independently.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch17-001",
+        "batch17-007"
+      ],
+      "reason": "Check Kannada terms for presiding during removal and for reed-bed habitat.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch18-012",
+        "pilot-092"
+      ],
+      "reason": "Related quarry wage and land-dispute motif; review whether the environmental disclosure requests are sufficiently distinct.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch18-008",
+        "batch18-011"
+      ],
+      "reason": "Review bilingual rendering of searchable disclosure and digital account compromise.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch19-003",
+        "batch19-011"
+      ],
+      "reason": "Check independent police investigation and civil agreement in 003, and unrelated lender and pollution issues in 011.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch19-008",
+        "batch18-012"
+      ],
+      "reason": "Land and environmental scenarios share a broad family; confirm variation in marsh filling versus quarry runoff.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch20-014",
+        "batch13-015"
+      ],
+      "reason": "Both describe impersonation, investigation and a later speech restriction. Review whether retaining both adds sufficient variation.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch20-009",
+        "batch20-010",
+        "batch20-013"
+      ],
+      "reason": "Check independent factual support for criminal inquiry, deeded title and distinct administrative grievance.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch21-014",
+        "batch20-009"
+      ],
+      "reason": "Same alleged theft and wage-withholding core; retain same family and review separate bank dispute and aid request.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch21-013"
+      ],
+      "reason": "Confirm the trip facts support a distinct paid-service dispute in addition to accident and fuel spill.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch22-011",
+        "batch18-007"
+      ],
+      "reason": "Paid collection and environmental dumping are closely related; exact wording differs but the family is shared.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch22-008",
+        "batch22-009",
+        "batch22-013"
+      ],
+      "reason": "Check explicit student admission, reported trespass, and the independently paid video service.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch23-013"
+      ],
+      "reason": "Review separate equipment-loan undertaking, defective product and publication issue.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch23-002",
+        "batch23-007"
+      ],
+      "reason": "Check colloquial language in bail records and downloadable metadata.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch24-011",
+        "batch24-013"
+      ],
+      "reason": "Review whether the guardianship decision is distinct from programme access and whether the bank debit is sufficiently independent of the theft.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch24-003",
+        "batch09-014"
+      ],
+      "reason": "Threats and explicit police reporting can overlap digital identity abuse; keep the existing shared family where appropriate.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch25-012",
+        "batch25-013"
+      ],
+      "reason": "Verify independently stated education versus vehicle testing and independently purchased fair service versus equality appeal.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch25-008",
+        "batch25-010"
+      ],
+      "reason": "Review colloquial Kannada for alleged withdrawal slip and reserved land access.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch26-010",
+        "pilot-068"
+      ],
+      "reason": "Keep same refund-tracing family. Review marginal novelty.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch26-012",
+        "batch26-014"
+      ],
+      "reason": "Check independent digital disclosure and the property/traffic distinction.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch27-012",
+        "batch27-013"
+      ],
+      "reason": "Verify independent paid-trip and bank charges in 012 and distinct disclosure denial beyond the environmental and title issues in 013.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch27-003",
+        "batch27-011"
+      ],
+      "reason": "Review concise conversational Kannada for temporary equipment trial and request for aid.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch28-011",
+        "batch28-012"
+      ],
+      "reason": "Four domains are grounded separately; review realism and distinguish bank payment dispute from paid service.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch28-013",
+        "batch04-024"
+      ],
+      "reason": "Both are toy-bus or toy-truck hard negatives, grouped conservatively.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch29-010",
+        "batch20-014"
+      ],
+      "reason": "The speech order after an account-abuse investigation is a reused motif; review whether adding a specific aid request contributes sufficient diversity.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch29-007",
+        "batch29-009"
+      ],
+      "reason": "Verify independent deed access and separate bank/administrative claims.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch30-010",
+        "batch21-013"
+      ],
+      "reason": "Both are paid trips affected by collisions, with spill and injury claims. Shared motor accident family; review whether the variation should be retained.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch30-006",
+        "batch30-009"
+      ],
+      "reason": "Check natural Kannada for emissions measurement and distinct family versus school consent.",
+      "status": "pending"
+    },
+    {
+      "type": "boundary",
+      "group_ids": [
+        "batch31-011",
+        "batch31-027"
+      ],
+      "reason": "Check wallet access without a disputed transfer and distinguish licence renewal from incidental vehicle context.",
+      "status": "pending"
+    },
+    {
+      "type": "language_review",
+      "group_ids": [
+        "batch31-006",
+        "batch31-019"
+      ],
+      "reason": "Review natural translations of deeded recess and vehicle configuration.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch32-036",
+        "batch21-011",
+        "batch32-037",
+        "batch31-033"
+      ],
+      "reason": "These pairs revisit strongly related issue sequences; retain common family and review whether shorter examples add enough value.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch33-031",
+        "batch24-013",
+        "batch33-029",
+        "batch18-012"
+      ],
+      "reason": "Closely related facts and label sets. Keep families together and assess how much value each variation adds before training.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch34-024",
+        "batch24-011",
+        "batch34-029",
+        "batch29-010"
+      ],
+      "reason": "Check closely related equality/guardianship and speech/impersonation examples before any split.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch35-029",
+        "batch18-012"
+      ],
+      "reason": "The quarry wage, title, pollution and records combination repeats at a higher semantic level. Keep family united and assess redundancy.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch36-032",
+        "batch28-011"
+      ],
+      "reason": "Closely related accident, wage and spill scenarios. Keep in one family and review for redundancy.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch37-036",
+        "batch29-010"
+      ],
+      "reason": "Very close account misuse, investigation, speech and aid combination. Review redundancy before splitting.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch38-034",
+        "batch31-033",
+        "batch38-036",
+        "batch35-029"
+      ],
+      "reason": "Final-batch variants share issue sequences with earlier cases, including credential capture and wage/title/pollution. Keep unified families and review redundancy.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch38-035"
+      ],
+      "reason": "Verify separately supported paid employment, a supply contract, academic correction and explicit request for legal aid.",
+      "status": "pending"
+    },
+    {
+      "type": "cumulative_similarity_screen",
+      "group_ids": [
+        "batch05-017",
+        "batch33-020"
+      ],
+      "evidence": [
+        {
+          "language": "kn",
+          "scenario_ids": [
+            "batch05-017-kn",
+            "batch33-020-kn"
+          ],
+          "group_ids": [
+            "batch05-017",
+            "batch33-020"
+          ],
+          "lexical_dice": 0.657
+        }
+      ],
+      "reason": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+      "status": "pending"
+    },
+    {
+      "type": "cumulative_similarity_screen",
+      "group_ids": [
+        "batch07-013",
+        "pilot-092"
+      ],
+      "evidence": [
+        {
+          "language": "en",
+          "scenario_ids": [
+            "pilot-092-en",
+            "batch07-013-en"
+          ],
+          "group_ids": [
+            "pilot-092",
+            "batch07-013"
+          ],
+          "lexical_dice": 0.553
+        }
+      ],
+      "reason": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+      "status": "pending"
+    },
+    {
+      "type": "cumulative_similarity_screen",
+      "group_ids": [
+        "batch08-019",
+        "batch24-004"
+      ],
+      "evidence": [
+        {
+          "language": "kn",
+          "scenario_ids": [
+            "batch08-019-kn",
+            "batch24-004-kn"
+          ],
+          "group_ids": [
+            "batch08-019",
+            "batch24-004"
+          ],
+          "lexical_dice": 0.613
+        }
+      ],
+      "reason": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+      "status": "pending"
+    },
+    {
+      "type": "cumulative_similarity_screen",
+      "group_ids": [
+        "seed-domain-13-1",
+        "seed-overlap-5"
+      ],
+      "evidence": [
+        {
+          "language": "en",
+          "scenario_ids": [
+            "seed-domain-13-1-en",
+            "seed-overlap-5-en"
+          ],
+          "group_ids": [
+            "seed-domain-13-1",
+            "seed-overlap-5"
+          ],
+          "lexical_dice": 0.691
+        },
+        {
+          "language": "kn",
+          "scenario_ids": [
+            "seed-domain-13-1-kn",
+            "seed-overlap-5-kn"
+          ],
+          "group_ids": [
+            "seed-domain-13-1",
+            "seed-overlap-5"
+          ],
+          "lexical_dice": 0.602
+        }
+      ],
+      "reason": "Below the standard lexical cutoff. Review semantic similarity and whether the families should be merged.",
+      "status": "pending"
+    }
+  ],
+  "original_items": 86,
+  "cumulative_similarity_items": 4
+}

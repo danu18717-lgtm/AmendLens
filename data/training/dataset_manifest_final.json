@@ -1,0 +1,41 @@
+{
+  "release": "full-v0.2.0",
+  "taxonomy_version": "0.2.0",
+  "status": "pending_review",
+  "split": null,
+  "checkpoint_commit": "c999b41",
+  "preserved_baseline_commit": "e57f64b",
+  "records": 2000,
+  "records_by_language": {
+    "en": 1000,
+    "kn": 1000
+  },
+  "groups": 1000,
+  "families": 293,
+  "pending_review_records": 2000,
+  "open_review_items": 90,
+  "provenance": {
+    "preserved_records": 1472,
+    "new_this_run": 528,
+    "taxonomy_seeds": 158,
+    "refined_pilot": 200,
+    "generated_candidate_records": 1642
+  },
+  "sha256": {
+    "data/training/amendlens_colab_export_full_v0.2.0.json": "24da0f155b270ead7426d4b4c52bb1b3dbcb31986e73939490f056034eb077af",
+    "data/training/amendlens_dataset_full_v0.2.0.json": "24da0f155b270ead7426d4b4c52bb1b3dbcb31986e73939490f056034eb077af",
+    "data/training/DATASET_ANNOTATION_REVIEW_QUEUE.json": "9647ebf870358e422679f3b2bf562d5046d63fc90ef027159c59e4c6b51c226f",
+    "data/training/DATASET_ANNOTATION_REVIEW_QUEUE_FINAL.json": "478eff8577ba6c19261ac4d7a12ff7e0aaca93053b05e537822e4662b820d6d3",
+    "data/training/dataset_audit.py": "54b1e71fed02a8142ca344baec639152cf7bdec597ed5e8bd0585ff34b9b9df3",
+    "data/training/dataset_audit_final.json": "9a6a6bc032e6eb3fec45948ee8b321f6bfa16c6a90532a2d4c2468fc86e4b5a8",
+    "data/training/dataset_distribution_final.json": "fa672078179bbf603ad9466082069e668ef76d86d281c01c7e28b94123c5b293",
+    "data/training/DATASET_GENERATION_FINAL_REPORT.md": "583f66c6e5c57fe77326d1883123af0ba748692ab81dbd16f1846398fcb44a51",
+    "data/training/dataset_importer.py": "da68c137d5f69d59398adc5ab4f1354eefb4ff4824ed2d8d51f199a5911890c7",
+    "data/training/dataset_manifest_checkpoint38.json": "6282cc5b03b15843094ba63810db7a6ab4a50980d57bb5c3b9383cf54d16f5bd",
+    "data/training/DATASET_PROPOSED_CORRECTIONS.md": "3e6e536ce9544c410a773bc28d28e4ff894ab55b512829ff6557fda12afe8eae",
+    "data/training/DATASET_QUALITY_FINAL_REPORT.md": "6f24b002a503b4c0927bda9c141d01555226718d073ebb486ac5e871ac370f5f",
+    "data/training/dataset_validation.py": "dd6bab0685c7b8aa72238fd8ed7f47a6111d1491f645393d7ce7f93049f310b4",
+    "data/training/scenario_family_crosswalk.json": "bd94e4deefbf27c5735c516e236324a3f89e2fd8f96bdcfe4f5cff456b5e3798",
+    "legal_domains.json": "50fcb34285d513982840c39cc69102bdea2c44efc84cbc7711818f8f15fee9b5"
+  }
+}
