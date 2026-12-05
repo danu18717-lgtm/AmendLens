@@ -1,5 +1,5 @@
 {
-  "checkpoint": "28",
+  "checkpoint": "29",
   "status": "pending",
   "items": [
     {
@@ -641,6 +641,24 @@
         "batch04-024"
       ],
       "reason": "Both are toy-bus or toy-truck hard negatives, grouped conservatively.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch29-010",
+        "batch20-014"
+      ],
+      "reason": "The speech order after an account-abuse investigation is a reused motif; review whether adding a specific aid request contributes sufficient diversity.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch29-007",
+        "batch29-009"
+      ],
+      "reason": "Verify independent deed access and separate bank/administrative claims.",
       "status": "pending"
     }
   ]
