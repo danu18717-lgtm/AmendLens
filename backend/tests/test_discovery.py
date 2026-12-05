@@ -27,7 +27,7 @@ def directory(routes, **overrides):
 def test_act_identity_is_separate_from_verified_mapping(library):
     result = directory(library)
     assert [item["number"] for item in result["items"]] == list(range(1, 107))
-    assert sum(item["document_status"] == "official_link" for item in result["items"]) == 18
+    assert sum(item["document_status"] == "official_link" for item in result["items"]) == 19
     assert sum(item["mapping_count"] > 0 for item in result["items"]) == 23
     assert [item["number"] for item in directory(library, q="Amendment 86", year=2002)["items"]] == [86]
     assert [item["number"] for item in directory(library, article="21A", operation="insertion")["items"]] == [86]
