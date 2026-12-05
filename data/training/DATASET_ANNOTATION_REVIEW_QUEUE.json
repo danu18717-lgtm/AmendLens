@@ -1,5 +1,5 @@
 {
-  "checkpoint": "37",
+  "checkpoint": "38",
   "status": "pending",
   "items": [
     {
@@ -755,6 +755,25 @@
         "batch29-010"
       ],
       "reason": "Very close account misuse, investigation, speech and aid combination. Review redundancy before splitting.",
+      "status": "pending"
+    },
+    {
+      "type": "family_overlap",
+      "group_ids": [
+        "batch38-034",
+        "batch31-033",
+        "batch38-036",
+        "batch35-029"
+      ],
+      "reason": "Final-batch variants share issue sequences with earlier cases, including credential capture and wage/title/pollution. Keep unified families and review redundancy.",
+      "status": "pending"
+    },
+    {
+      "type": "label_boundary",
+      "group_ids": [
+        "batch38-035"
+      ],
+      "reason": "Verify separately supported paid employment, a supply contract, academic correction and explicit request for legal aid.",
       "status": "pending"
     }
   ]
