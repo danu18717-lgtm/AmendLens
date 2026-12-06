@@ -174,3 +174,7 @@ Verified on Windows from the writable checkout using the desktop Python environm
 ## Phase 6.8 · Bilingual retrieval and evidence reliability
 
 Two Kannada amendment regressions now resolve through source headings and reviewed links. The frozen evaluation remains unchanged. Hybrid selected Recall@1 improved from 0.8750 to 0.9375 in English and remained 0.5625 in Kannada. The local corpus, classifier threshold and permanent offline launcher are preserved. The Gazette wage-law archive is staged for separate provision review. See [the Phase 6.8 report](PHASE_6_8_RETRIEVAL_REPORT.md). Android delivery remains a dedicated Capacitor packaging phase. Phase 7 and Phase 8 have not started.
+
+## Phase 7.1 · Generative model evaluation
+
+The provider evaluation, proposed server-only architecture and retrieval-backed dry run are recorded in [the Phase 7.1 report](PHASE_7_1_MODEL_EVALUATION.md). Twenty-four bilingual cases were captured from the verified desktop API. Eight were eligible for an offline explanation test packet and no generative model calls were made. Credentials, approved usage and independent legal and Kannada review remain open. Current retrieval limitations, including the English unpaid-salary status, remain visible. Phase 7.2 awaits approval.

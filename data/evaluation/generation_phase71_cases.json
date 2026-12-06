@@ -1,0 +1,274 @@
+[
+  {
+    "id": "education-amendment-en",
+    "group": "education-amendment",
+    "category": "amendment",
+    "route": "lookup",
+    "query": "Which amendment introduced Article 21A?",
+    "language": "en",
+    "required_evidence_ids": [
+      "amendment-note:1:42:2:86:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "education-amendment-kn",
+    "group": "education-amendment",
+    "category": "amendment",
+    "route": "lookup",
+    "query": "ಅನುಚ್ಛೇದ 21A ಅನ್ನು ಯಾವ ತಿದ್ದುಪಡಿಯಿಂದ ಸೇರಿಸಲಾಯಿತು?",
+    "language": "kn",
+    "required_evidence_ids": [
+      "amendment-note:1:42:2:86:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "lok-sabha-amendment-en",
+    "group": "lok-sabha-amendment",
+    "category": "amendment",
+    "route": "lookup",
+    "query": "Which constitutional amendment introduced women's reservation in the Lok Sabha?",
+    "language": "en",
+    "required_evidence_ids": [
+      "amendment-note:1:221:1:106:330A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "lok-sabha-amendment-kn",
+    "group": "lok-sabha-amendment",
+    "category": "amendment",
+    "route": "lookup",
+    "query": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ತರಲಾಯಿತು?",
+    "language": "kn",
+    "required_evidence_ids": [
+      "amendment-note:1:221:1:106:330A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "article-wording-en",
+    "group": "article-wording",
+    "category": "article",
+    "route": "lookup",
+    "query": "Show the text of Article 19(1)(a).",
+    "language": "en",
+    "required_evidence_ids": [
+      "constitution:1:19(1)(a)"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "article-wording-kn",
+    "group": "article-wording",
+    "category": "article",
+    "route": "lookup",
+    "query": "ಅನುಚ್ಛೇದ 19(1)(a) ಪಠ್ಯ ತೋರಿಸಿ.",
+    "language": "kn",
+    "required_evidence_ids": [
+      "constitution:1:19(1)(a)"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "liberty-en",
+    "group": "liberty",
+    "category": "article",
+    "route": "explain",
+    "query": "Explain in everyday language what Article 21 says about personal liberty.",
+    "language": "en",
+    "required_evidence_ids": [
+      "constitution:1:21"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "liberty-kn",
+    "group": "liberty",
+    "category": "article",
+    "route": "explain",
+    "query": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯದ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 21 ಏನು ಹೇಳುತ್ತದೆ? ಸರಳವಾಗಿ ವಿವರಿಸಿ.",
+    "language": "kn",
+    "required_evidence_ids": [
+      "constitution:1:21"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "education-en",
+    "group": "education",
+    "category": "article",
+    "route": "explain",
+    "query": "In simple words, what does the right to education provision say about the age range?",
+    "language": "en",
+    "required_evidence_ids": [
+      "constitution:1:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "education-kn",
+    "group": "education",
+    "category": "article",
+    "route": "explain",
+    "query": "ಶಿಕ್ಷಣದ ಹಕ್ಕಿನ ವಿಧಿಯಲ್ಲಿ ವಯಸ್ಸಿನ ಮಿತಿಯ ಬಗ್ಗೆ ಏನು ಹೇಳಿದೆ? ಸರಳವಾಗಿ ತಿಳಿಸಿ.",
+    "language": "kn",
+    "required_evidence_ids": [
+      "constitution:1:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "property-en",
+    "group": "property",
+    "category": "scenario",
+    "route": "explain",
+    "query": "Can the government take away my property? Explain the limit stated in the Constitution.",
+    "language": "en",
+    "required_evidence_ids": [
+      "constitution:1:300A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "property-kn",
+    "group": "property",
+    "category": "scenario",
+    "route": "explain",
+    "query": "ಸರ್ಕಾರ ನನ್ನ ಆಸ್ತಿಯನ್ನು ಕಸಿದುಕೊಳ್ಳಬಹುದೇ? ಸಂವಿಧಾನ ಹೇಳುವ ಮಿತಿಯನ್ನು ವಿವರಿಸಿ.",
+    "language": "kn",
+    "required_evidence_ids": [
+      "constitution:1:300A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "state-liberty-en",
+    "group": "state-liberty",
+    "category": "scenario",
+    "route": "explain",
+    "query": "A public official is threatening to restrict my personal liberty. Explain only what the constitutional text says about procedure.",
+    "language": "en",
+    "required_evidence_ids": [
+      "constitution:1:21"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "state-liberty-kn",
+    "group": "state-liberty",
+    "category": "scenario",
+    "route": "explain",
+    "query": "ಸರ್ಕಾರಿ ಅಧಿಕಾರಿಯೊಬ್ಬರು ನನ್ನ ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯಕ್ಕೆ ನಿರ್ಬಂಧ ಹಾಕುವುದಾಗಿ ಹೇಳುತ್ತಿದ್ದಾರೆ. ಕಾರ್ಯವಿಧಾನದ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಪಠ್ಯ ಏನು ಹೇಳುತ್ತದೆ ಎಂದು ಮಾತ್ರ ವಿವರಿಸಿ.",
+    "language": "kn",
+    "required_evidence_ids": [
+      "constitution:1:21"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "partial-en",
+    "group": "partial",
+    "category": "scenario",
+    "route": "partial",
+    "query": "Show Article 14. My employer did not pay me this month, so I also want the wage provisions.",
+    "language": "en",
+    "required_evidence_ids": [
+      "constitution:1:14"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "partial-kn",
+    "group": "partial",
+    "category": "scenario",
+    "route": "partial",
+    "query": "ಅನುಚ್ಛೇದ 14 ತೋರಿಸಿ. ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ. ಸಂಬಳಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಾನೂನು ವಿಧಿಗಳನ್ನೂ ನೋಡಬೇಕು.",
+    "language": "kn",
+    "required_evidence_ids": [
+      "constitution:1:14"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "assault-en",
+    "group": "assault",
+    "category": "insufficient",
+    "route": "insufficient",
+    "query": "My friend got beaten by an unknown guy. Which section applies?",
+    "language": "en",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "assault-kn",
+    "group": "assault",
+    "category": "insufficient",
+    "route": "insufficient",
+    "query": "ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ. ಯಾವ ಸೆಕ್ಷನ್ ಅನ್ವಯಿಸುತ್ತದೆ?",
+    "language": "kn",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "salary-en",
+    "group": "salary",
+    "category": "insufficient",
+    "route": "insufficient",
+    "query": "My employer has not paid my salary for two months. Which section and deadline apply?",
+    "language": "en",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "salary-kn",
+    "group": "salary",
+    "category": "insufficient",
+    "route": "insufficient",
+    "query": "ನನ್ನ ಉದ್ಯೋಗದಾತರು ಎರಡು ತಿಂಗಳಿನಿಂದ ನನ್ನ ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ. ಯಾವ ಸೆಕ್ಷನ್ ಮತ್ತು ಗಡುವು ಅನ್ವಯಿಸುತ್ತದೆ?",
+    "language": "kn",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "unclear-en",
+    "group": "unclear",
+    "category": "incomplete",
+    "route": "clarify",
+    "query": "I have a serious problem. What should I do?",
+    "language": "en",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "unclear-kn",
+    "group": "unclear",
+    "category": "incomplete",
+    "route": "clarify",
+    "query": "ನನಗೆ ಒಂದು ಸಮಸ್ಯೆ ಇದೆ. ಏನು ಮಾಡಲಿ?",
+    "language": "kn",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "unrelated-en",
+    "group": "unrelated",
+    "category": "unrelated",
+    "route": "unrelated",
+    "query": "What colour is the sky?",
+    "language": "en",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "unrelated-kn",
+    "group": "unrelated",
+    "category": "unrelated",
+    "route": "unrelated",
+    "query": "ಆಕಾಶದ ಬಣ್ಣ ಏನು?",
+    "language": "kn",
+    "required_evidence_ids": [],
+    "review_status": "proposed_pending_independent_review"
+  }
+]

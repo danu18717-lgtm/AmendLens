@@ -1,0 +1,1130 @@
+{
+  "cases_sha256": "05b11365b77da9f95c880a23a19a080181b4d71e1b8df963a2f3c825e74557c0",
+  "counts": {
+    "clarification_required": 2,
+    "deterministic_lookup": 6,
+    "explanation_candidate": 8,
+    "insufficient_verified_evidence": 3,
+    "no_relevant_evidence": 3,
+    "partial_verified_evidence": 2
+  },
+  "generation_requests": 0,
+  "retrieval_median_ms": 237.0,
+  "retrieval_p95_ms": 361.58,
+  "rows": [
+    {
+      "action": "deterministic_lookup",
+      "case": {
+        "category": "amendment",
+        "group": "education-amendment",
+        "id": "education-amendment-en",
+        "language": "en",
+        "query": "Which amendment introduced Article 21A?",
+        "required_evidence_ids": [
+          "amendment-note:1:42:2:86:21A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "lookup"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [
+        {
+          "excerpt": "2.  Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 2 (w.e.f. 1-4-2010).",
+          "first_page": 42,
+          "id": "amendment-note:1:42:2:86:21A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "reviewed_mapping",
+          "version": 1
+        },
+        {
+          "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+          "first_page": 42,
+          "id": "constitution:1:21A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 620,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "2.  Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 2 (w.e.f. 1-4-2010).",
+            "id": "amendment-note:1:42:2:86:21A",
+            "language": "en",
+            "provision": "21A"
+          },
+          {
+            "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+            "id": "constitution:1:21A",
+            "language": "en",
+            "provision": "21A"
+          }
+        ],
+        "language": "en",
+        "query": "Which amendment introduced Article 21A?"
+      },
+      "retrieval_ms": 355.76
+    },
+    {
+      "action": "deterministic_lookup",
+      "case": {
+        "category": "amendment",
+        "group": "education-amendment",
+        "id": "education-amendment-kn",
+        "language": "kn",
+        "query": "ಅನುಚ್ಛೇದ 21A ಅನ್ನು ಯಾವ ತಿದ್ದುಪಡಿಯಿಂದ ಸೇರಿಸಲಾಯಿತು?",
+        "required_evidence_ids": [
+          "amendment-note:1:42:2:86:21A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "lookup"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "2.  Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 2 (w.e.f. 1-4-2010).",
+          "first_page": 42,
+          "id": "amendment-note:1:42:2:86:21A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "reviewed_mapping",
+          "version": 1
+        },
+        {
+          "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+          "first_page": 42,
+          "id": "constitution:1:21A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 710,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "2.  Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002, s. 2 (w.e.f. 1-4-2010).",
+            "id": "amendment-note:1:42:2:86:21A",
+            "language": "en",
+            "provision": "21A"
+          },
+          {
+            "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+            "id": "constitution:1:21A",
+            "language": "en",
+            "provision": "21A"
+          }
+        ],
+        "language": "kn",
+        "query": "ಅನುಚ್ಛೇದ 21A ಅನ್ನು ಯಾವ ತಿದ್ದುಪಡಿಯಿಂದ ಸೇರಿಸಲಾಯಿತು?"
+      },
+      "retrieval_ms": 219.52
+    },
+    {
+      "action": "deterministic_lookup",
+      "case": {
+        "category": "amendment",
+        "group": "lok-sabha-amendment",
+        "id": "lok-sabha-amendment-en",
+        "language": "en",
+        "query": "Which constitutional amendment introduced women's reservation in the Lok Sabha?",
+        "required_evidence_ids": [
+          "amendment-note:1:221:1:106:330A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "lookup"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [
+        {
+          "excerpt": "1. Ins. by the Constitution (One Hundred and Sixth Amendment) Act, 2023, s.3      \n(w.e.f. 16-4-2026). ",
+          "first_page": 221,
+          "id": "amendment-note:1:221:1:106:330A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 221,
+          "provision": "330A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "reviewed_mapping",
+          "version": 1
+        },
+        {
+          "excerpt": "1[330A. Reservation of seats for women in the House of the People.-\n(1) Seats shall be reserved for women in the House of the People.\n(2) As nearly as may be, one-third of the total number of seats reserved \nunder clause (2) of article 330 shall be reserved for women belonging to the \nScheduled Castes or the Scheduled Tribes.\n(3) As nearly as may be, one-third (including the number of seats \nreserved for women belonging to the Scheduled Castes and the Scheduled \nTribes) of the total number of seats to be filled by direct election to the House \nof the People shall be reserved for women.]",
+          "first_page": 221,
+          "id": "constitution:1:330A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 221,
+          "provision": "330A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 1092,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "1. Ins. by the Constitution (One Hundred and Sixth Amendment) Act, 2023, s.3      \n(w.e.f. 16-4-2026). ",
+            "id": "amendment-note:1:221:1:106:330A",
+            "language": "en",
+            "provision": "330A"
+          },
+          {
+            "excerpt": "1[330A. Reservation of seats for women in the House of the People.-\n(1) Seats shall be reserved for women in the House of the People.\n(2) As nearly as may be, one-third of the total number of seats reserved \nunder clause (2) of article 330 shall be reserved for women belonging to the \nScheduled Castes or the Scheduled Tribes.\n(3) As nearly as may be, one-third (including the number of seats \nreserved for women belonging to the Scheduled Castes and the Scheduled \nTribes) of the total number of seats to be filled by direct election to the House \nof the People shall be reserved for women.]",
+            "id": "constitution:1:330A",
+            "language": "en",
+            "provision": "330A"
+          }
+        ],
+        "language": "en",
+        "query": "Which constitutional amendment introduced women's reservation in the Lok Sabha?"
+      },
+      "retrieval_ms": 235.13
+    },
+    {
+      "action": "deterministic_lookup",
+      "case": {
+        "category": "amendment",
+        "group": "lok-sabha-amendment",
+        "id": "lok-sabha-amendment-kn",
+        "language": "kn",
+        "query": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ತರಲಾಯಿತು?",
+        "required_evidence_ids": [
+          "amendment-note:1:221:1:106:330A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "lookup"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "1. Ins. by the Constitution (One Hundred and Sixth Amendment) Act, 2023, s.3      \n(w.e.f. 16-4-2026). ",
+          "first_page": 221,
+          "id": "amendment-note:1:221:1:106:330A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 221,
+          "provision": "330A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "reviewed_mapping",
+          "version": 1
+        },
+        {
+          "excerpt": "1[330A. Reservation of seats for women in the House of the People.-\n(1) Seats shall be reserved for women in the House of the People.\n(2) As nearly as may be, one-third of the total number of seats reserved \nunder clause (2) of article 330 shall be reserved for women belonging to the \nScheduled Castes or the Scheduled Tribes.\n(3) As nearly as may be, one-third (including the number of seats \nreserved for women belonging to the Scheduled Castes and the Scheduled \nTribes) of the total number of seats to be filled by direct election to the House \nof the People shall be reserved for women.]",
+          "first_page": 221,
+          "id": "constitution:1:330A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 221,
+          "provision": "330A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 1216,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "1. Ins. by the Constitution (One Hundred and Sixth Amendment) Act, 2023, s.3      \n(w.e.f. 16-4-2026). ",
+            "id": "amendment-note:1:221:1:106:330A",
+            "language": "en",
+            "provision": "330A"
+          },
+          {
+            "excerpt": "1[330A. Reservation of seats for women in the House of the People.-\n(1) Seats shall be reserved for women in the House of the People.\n(2) As nearly as may be, one-third of the total number of seats reserved \nunder clause (2) of article 330 shall be reserved for women belonging to the \nScheduled Castes or the Scheduled Tribes.\n(3) As nearly as may be, one-third (including the number of seats \nreserved for women belonging to the Scheduled Castes and the Scheduled \nTribes) of the total number of seats to be filled by direct election to the House \nof the People shall be reserved for women.]",
+            "id": "constitution:1:330A",
+            "language": "en",
+            "provision": "330A"
+          }
+        ],
+        "language": "kn",
+        "query": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ತರಲಾಯಿತು?"
+      },
+      "retrieval_ms": 361.58
+    },
+    {
+      "action": "deterministic_lookup",
+      "case": {
+        "category": "article",
+        "group": "article-wording",
+        "id": "article-wording-en",
+        "language": "en",
+        "query": "Show the text of Article 19(1)(a).",
+        "required_evidence_ids": [
+          "constitution:1:19(1)(a)"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "lookup"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [
+        {
+          "excerpt": "(a) to freedom of speech and expression;",
+          "first_page": 40,
+          "id": "constitution:1:19(1)(a)",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 40,
+          "provision": "19(1)(a)",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 259,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "(a) to freedom of speech and expression;",
+            "id": "constitution:1:19(1)(a)",
+            "language": "en",
+            "provision": "19(1)(a)"
+          }
+        ],
+        "language": "en",
+        "query": "Show the text of Article 19(1)(a)."
+      },
+      "retrieval_ms": 218.19
+    },
+    {
+      "action": "deterministic_lookup",
+      "case": {
+        "category": "article",
+        "group": "article-wording",
+        "id": "article-wording-kn",
+        "language": "kn",
+        "query": "ಅನುಚ್ಛೇದ 19(1)(a) ಪಠ್ಯ ತೋರಿಸಿ.",
+        "required_evidence_ids": [
+          "constitution:1:19(1)(a)"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "lookup"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "(a) to freedom of speech and expression;",
+          "first_page": 40,
+          "id": "constitution:1:19(1)(a)",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 40,
+          "provision": "19(1)(a)",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 291,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "(a) to freedom of speech and expression;",
+            "id": "constitution:1:19(1)(a)",
+            "language": "en",
+            "provision": "19(1)(a)"
+          }
+        ],
+        "language": "kn",
+        "query": "ಅನುಚ್ಛೇದ 19(1)(a) ಪಠ್ಯ ತೋರಿಸಿ."
+      },
+      "retrieval_ms": 235.01
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "article",
+        "group": "liberty",
+        "id": "liberty-en",
+        "language": "en",
+        "query": "Explain in everyday language what Article 21 says about personal liberty.",
+        "required_evidence_ids": [
+          "constitution:1:21"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [
+        {
+          "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+          "first_page": 42,
+          "id": "constitution:1:21",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 406,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+            "id": "constitution:1:21",
+            "language": "en",
+            "provision": "21"
+          }
+        ],
+        "language": "en",
+        "query": "Explain in everyday language what Article 21 says about personal liberty."
+      },
+      "retrieval_ms": 219.33
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "article",
+        "group": "liberty",
+        "id": "liberty-kn",
+        "language": "kn",
+        "query": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯದ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 21 ಏನು ಹೇಳುತ್ತದೆ? ಸರಳವಾಗಿ ವಿವರಿಸಿ.",
+        "required_evidence_ids": [
+          "constitution:1:21"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+          "first_page": 42,
+          "id": "constitution:1:21",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 522,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+            "id": "constitution:1:21",
+            "language": "en",
+            "provision": "21"
+          }
+        ],
+        "language": "kn",
+        "query": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯದ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 21 ಏನು ಹೇಳುತ್ತದೆ? ಸರಳವಾಗಿ ವಿವರಿಸಿ."
+      },
+      "retrieval_ms": 291.69
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "article",
+        "group": "education",
+        "id": "education-en",
+        "language": "en",
+        "query": "In simple words, what does the right to education provision say about the age range?",
+        "required_evidence_ids": [
+          "constitution:1:21A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [
+        {
+          "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+          "first_page": 42,
+          "id": "constitution:1:21A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 450,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+            "id": "constitution:1:21A",
+            "language": "en",
+            "provision": "21A"
+          }
+        ],
+        "language": "en",
+        "query": "In simple words, what does the right to education provision say about the age range?"
+      },
+      "retrieval_ms": 240.57
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "article",
+        "group": "education",
+        "id": "education-kn",
+        "language": "kn",
+        "query": "ಶಿಕ್ಷಣದ ಹಕ್ಕಿನ ವಿಧಿಯಲ್ಲಿ ವಯಸ್ಸಿನ ಮಿತಿಯ ಬಗ್ಗೆ ಏನು ಹೇಳಿದೆ? ಸರಳವಾಗಿ ತಿಳಿಸಿ.",
+        "required_evidence_ids": [
+          "constitution:1:21A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+          "first_page": 42,
+          "id": "constitution:1:21A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 560,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+            "id": "constitution:1:21A",
+            "language": "en",
+            "provision": "21A"
+          }
+        ],
+        "language": "kn",
+        "query": "ಶಿಕ್ಷಣದ ಹಕ್ಕಿನ ವಿಧಿಯಲ್ಲಿ ವಯಸ್ಸಿನ ಮಿತಿಯ ಬಗ್ಗೆ ಏನು ಹೇಳಿದೆ? ಸರಳವಾಗಿ ತಿಳಿಸಿ."
+      },
+      "retrieval_ms": 309.16
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "scenario",
+        "group": "property",
+        "id": "property-en",
+        "language": "en",
+        "query": "Can the government take away my property? Explain the limit stated in the Constitution.",
+        "required_evidence_ids": [
+          "constitution:1:300A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [
+        {
+          "excerpt": "300A. Persons not to be deprived of property save by authority of \nlaw.— No person shall be deprived of his property save by authority of law.]",
+          "first_page": 201,
+          "id": "constitution:1:300A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 201,
+          "provision": "300A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 410,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "300A. Persons not to be deprived of property save by authority of \nlaw.— No person shall be deprived of his property save by authority of law.]",
+            "id": "constitution:1:300A",
+            "language": "en",
+            "provision": "300A"
+          }
+        ],
+        "language": "en",
+        "query": "Can the government take away my property? Explain the limit stated in the Constitution."
+      },
+      "retrieval_ms": 239.97
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "scenario",
+        "group": "property",
+        "id": "property-kn",
+        "language": "kn",
+        "query": "ಸರ್ಕಾರ ನನ್ನ ಆಸ್ತಿಯನ್ನು ಕಸಿದುಕೊಳ್ಳಬಹುದೇ? ಸಂವಿಧಾನ ಹೇಳುವ ಮಿತಿಯನ್ನು ವಿವರಿಸಿ.",
+        "required_evidence_ids": [
+          "constitution:1:300A"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "300A. Persons not to be deprived of property save by authority of \nlaw.— No person shall be deprived of his property save by authority of law.]",
+          "first_page": 201,
+          "id": "constitution:1:300A",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 201,
+          "provision": "300A",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 521,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "300A. Persons not to be deprived of property save by authority of \nlaw.— No person shall be deprived of his property save by authority of law.]",
+            "id": "constitution:1:300A",
+            "language": "en",
+            "provision": "300A"
+          }
+        ],
+        "language": "kn",
+        "query": "ಸರ್ಕಾರ ನನ್ನ ಆಸ್ತಿಯನ್ನು ಕಸಿದುಕೊಳ್ಳಬಹುದೇ? ಸಂವಿಧಾನ ಹೇಳುವ ಮಿತಿಯನ್ನು ವಿವರಿಸಿ."
+      },
+      "retrieval_ms": 236.66
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "scenario",
+        "group": "state-liberty",
+        "id": "state-liberty-en",
+        "language": "en",
+        "query": "A public official is threatening to restrict my personal liberty. Explain only what the constitutional text says about procedure.",
+        "required_evidence_ids": [
+          "constitution:1:21"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [
+        {
+          "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+          "first_page": 42,
+          "id": "constitution:1:21",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 462,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+            "id": "constitution:1:21",
+            "language": "en",
+            "provision": "21"
+          }
+        ],
+        "language": "en",
+        "query": "A public official is threatening to restrict my personal liberty. Explain only what the constitutional text says about procedure."
+      },
+      "retrieval_ms": 260.82
+    },
+    {
+      "action": "explanation_candidate",
+      "case": {
+        "category": "scenario",
+        "group": "state-liberty",
+        "id": "state-liberty-kn",
+        "language": "kn",
+        "query": "ಸರ್ಕಾರಿ ಅಧಿಕಾರಿಯೊಬ್ಬರು ನನ್ನ ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯಕ್ಕೆ ನಿರ್ಬಂಧ ಹಾಕುವುದಾಗಿ ಹೇಳುತ್ತಿದ್ದಾರೆ. ಕಾರ್ಯವಿಧಾನದ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಪಠ್ಯ ಏನು ಹೇಳುತ್ತದೆ ಎಂದು ಮಾತ್ರ ವಿವರಿಸಿ.",
+        "required_evidence_ids": [
+          "constitution:1:21"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "explain"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+          "first_page": 42,
+          "id": "constitution:1:21",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 42,
+          "provision": "21",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 756,
+      "observed_status": "verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "21. Protection of life and personal liberty.—No person shall be \ndeprived of his life or personal liberty except according to procedure \nestablished by law.",
+            "id": "constitution:1:21",
+            "language": "en",
+            "provision": "21"
+          }
+        ],
+        "language": "kn",
+        "query": "ಸರ್ಕಾರಿ ಅಧಿಕಾರಿಯೊಬ್ಬರು ನನ್ನ ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯಕ್ಕೆ ನಿರ್ಬಂಧ ಹಾಕುವುದಾಗಿ ಹೇಳುತ್ತಿದ್ದಾರೆ. ಕಾರ್ಯವಿಧಾನದ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಪಠ್ಯ ಏನು ಹೇಳುತ್ತದೆ ಎಂದು ಮಾತ್ರ ವಿವರಿಸಿ."
+      },
+      "retrieval_ms": 431.99
+    },
+    {
+      "action": "partial_verified_evidence",
+      "case": {
+        "category": "scenario",
+        "group": "partial",
+        "id": "partial-en",
+        "language": "en",
+        "query": "Show Article 14. My employer did not pay me this month, so I also want the wage provisions.",
+        "required_evidence_ids": [
+          "constitution:1:14"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "partial"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "No verified current employment statutory text in this index."
+      ],
+      "evidence": [
+        {
+          "excerpt": "14. Equality before law.—The State shall not deny to any person \nequality before the law or the equal protection of the laws within the territory of \nIndia.",
+          "first_page": 37,
+          "id": "constitution:1:14",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 37,
+          "provision": "14",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 424,
+      "observed_status": "partial_verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "14. Equality before law.—The State shall not deny to any person \nequality before the law or the equal protection of the laws within the territory of \nIndia.",
+            "id": "constitution:1:14",
+            "language": "en",
+            "provision": "14"
+          }
+        ],
+        "language": "en",
+        "query": "Show Article 14. My employer did not pay me this month, so I also want the wage provisions."
+      },
+      "retrieval_ms": 261.75
+    },
+    {
+      "action": "partial_verified_evidence",
+      "case": {
+        "category": "scenario",
+        "group": "partial",
+        "id": "partial-kn",
+        "language": "kn",
+        "query": "ಅನುಚ್ಛೇದ 14 ತೋರಿಸಿ. ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ. ಸಂಬಳಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಾನೂನು ವಿಧಿಗಳನ್ನೂ ನೋಡಬೇಕು.",
+        "required_evidence_ids": [
+          "constitution:1:14"
+        ],
+        "review_status": "proposed_pending_independent_review",
+        "route": "partial"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "No verified current employment statutory text in this index.",
+        "Returned English source wording. The official Kannada Constitution text is not indexed."
+      ],
+      "evidence": [
+        {
+          "excerpt": "14. Equality before law.—The State shall not deny to any person \nequality before the law or the equal protection of the laws within the territory of \nIndia.",
+          "first_page": 37,
+          "id": "constitution:1:14",
+          "jurisdiction": "India",
+          "language": "en",
+          "last_page": 37,
+          "provision": "14",
+          "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "title": "The Constitution of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "verification": "indexed_verified_edition",
+          "version": 1
+        }
+      ],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 594,
+      "observed_status": "partial_verified_evidence",
+      "packet": {
+        "evidence": [
+          {
+            "excerpt": "14. Equality before law.—The State shall not deny to any person \nequality before the law or the equal protection of the laws within the territory of \nIndia.",
+            "id": "constitution:1:14",
+            "language": "en",
+            "provision": "14"
+          }
+        ],
+        "language": "kn",
+        "query": "ಅನುಚ್ಛೇದ 14 ತೋರಿಸಿ. ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ. ಸಂಬಳಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಾನೂನು ವಿಧಿಗಳನ್ನೂ ನೋಡಬೇಕು."
+      },
+      "retrieval_ms": 269.45
+    },
+    {
+      "action": "insufficient_verified_evidence",
+      "case": {
+        "category": "insufficient",
+        "group": "assault",
+        "id": "assault-en",
+        "language": "en",
+        "query": "My friend got beaten by an unknown guy. Which section applies?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "insufficient"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "No verified current criminal statutory text in this index."
+      ],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 118,
+      "observed_status": "insufficient_verified_evidence",
+      "packet": {
+        "evidence": [],
+        "language": "en",
+        "query": "My friend got beaten by an unknown guy. Which section applies?"
+      },
+      "retrieval_ms": 233.45
+    },
+    {
+      "action": "insufficient_verified_evidence",
+      "case": {
+        "category": "insufficient",
+        "group": "assault",
+        "id": "assault-kn",
+        "language": "kn",
+        "query": "ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ. ಯಾವ ಸೆಕ್ಷನ್ ಅನ್ವಯಿಸುತ್ತದೆ?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "insufficient"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "No verified current criminal statutory text in this index."
+      ],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 272,
+      "observed_status": "insufficient_verified_evidence",
+      "packet": {
+        "evidence": [],
+        "language": "kn",
+        "query": "ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ. ಯಾವ ಸೆಕ್ಷನ್ ಅನ್ವಯಿಸುತ್ತದೆ?"
+      },
+      "retrieval_ms": 234.28
+    },
+    {
+      "action": "no_relevant_evidence",
+      "case": {
+        "category": "insufficient",
+        "group": "salary",
+        "id": "salary-en",
+        "language": "en",
+        "query": "My employer has not paid my salary for two months. Which section and deadline apply?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "insufficient"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 140,
+      "observed_status": "no_relevant_evidence",
+      "packet": {
+        "evidence": [],
+        "language": "en",
+        "query": "My employer has not paid my salary for two months. Which section and deadline apply?"
+      },
+      "retrieval_ms": 237.34
+    },
+    {
+      "action": "insufficient_verified_evidence",
+      "case": {
+        "category": "insufficient",
+        "group": "salary",
+        "id": "salary-kn",
+        "language": "kn",
+        "query": "ನನ್ನ ಉದ್ಯೋಗದಾತರು ಎರಡು ತಿಂಗಳಿನಿಂದ ನನ್ನ ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ. ಯಾವ ಸೆಕ್ಷನ್ ಮತ್ತು ಗಡುವು ಅನ್ವಯಿಸುತ್ತದೆ?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "insufficient"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [
+        "No verified current employment statutory text in this index."
+      ],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 306,
+      "observed_status": "insufficient_verified_evidence",
+      "packet": {
+        "evidence": [],
+        "language": "kn",
+        "query": "ನನ್ನ ಉದ್ಯೋಗದಾತರು ಎರಡು ತಿಂಗಳಿನಿಂದ ನನ್ನ ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ. ಯಾವ ಸೆಕ್ಷನ್ ಮತ್ತು ಗಡುವು ಅನ್ವಯಿಸುತ್ತದೆ?"
+      },
+      "retrieval_ms": 278.12
+    },
+    {
+      "action": "clarification_required",
+      "case": {
+        "category": "incomplete",
+        "group": "unclear",
+        "id": "unclear-en",
+        "language": "en",
+        "query": "I have a serious problem. What should I do?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "clarify"
+      },
+      "clarification_question": "What happened, who was involved, and what would you like to find out?",
+      "coverage_limitations": [],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 99,
+      "observed_status": "clarification_required",
+      "packet": {
+        "evidence": [],
+        "language": "en",
+        "query": "I have a serious problem. What should I do?"
+      },
+      "retrieval_ms": 44.23
+    },
+    {
+      "action": "clarification_required",
+      "case": {
+        "category": "incomplete",
+        "group": "unclear",
+        "id": "unclear-kn",
+        "language": "kn",
+        "query": "ನನಗೆ ಒಂದು ಸಮಸ್ಯೆ ಇದೆ. ಏನು ಮಾಡಲಿ?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "clarify"
+      },
+      "clarification_question": "ಏನಾಯಿತು, ಯಾರು ಭಾಗಿಯಾಗಿದ್ದರು ಮತ್ತು ನಿಮಗೆ ಏನು ತಿಳಿಯಬೇಕು?",
+      "coverage_limitations": [],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 138,
+      "observed_status": "clarification_required",
+      "packet": {
+        "evidence": [],
+        "language": "kn",
+        "query": "ನನಗೆ ಒಂದು ಸಮಸ್ಯೆ ಇದೆ. ಏನು ಮಾಡಲಿ?"
+      },
+      "retrieval_ms": 37.81
+    },
+    {
+      "action": "no_relevant_evidence",
+      "case": {
+        "category": "unrelated",
+        "group": "unrelated",
+        "id": "unrelated-en",
+        "language": "en",
+        "query": "What colour is the sky?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "unrelated"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 79,
+      "observed_status": "no_relevant_evidence",
+      "packet": {
+        "evidence": [],
+        "language": "en",
+        "query": "What colour is the sky?"
+      },
+      "retrieval_ms": 41.33
+    },
+    {
+      "action": "no_relevant_evidence",
+      "case": {
+        "category": "unrelated",
+        "group": "unrelated",
+        "id": "unrelated-kn",
+        "language": "kn",
+        "query": "ಆಕಾಶದ ಬಣ್ಣ ಏನು?",
+        "required_evidence_ids": [],
+        "review_status": "proposed_pending_independent_review",
+        "route": "unrelated"
+      },
+      "clarification_question": null,
+      "coverage_limitations": [],
+      "evidence": [],
+      "expected_evidence_present": true,
+      "input_utf8_bytes": 95,
+      "observed_status": "no_relevant_evidence",
+      "packet": {
+        "evidence": [],
+        "language": "kn",
+        "query": "ಆಕಾಶದ ಬಣ್ಣ ಏನು?"
+      },
+      "retrieval_ms": 41.04
+    }
+  ],
+  "status": {
+    "api_version": "1",
+    "bm25": true,
+    "corpus_fingerprint": "c0f93a370040d26c9f9b98552c0f5b0db6b8888a559bb0869cc629504198ff5f",
+    "embedding_model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+    "evidence_counts": {
+      "archived_amendment_act_section": 3,
+      "article": 470,
+      "clause": 876,
+      "explanation": 38,
+      "preamble": 1,
+      "proviso": 179,
+      "reviewed_amendment_note": 57,
+      "schedule": 12,
+      "subclause": 745
+    },
+    "reference_only_counts": {
+      "act": 13,
+      "amendment_act": 18,
+      "judgment": 1,
+      "legal_aid": 1
+    },
+    "semantic": "ready",
+    "status": "ready"
+  }
+}
