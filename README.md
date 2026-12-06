@@ -105,4 +105,4 @@ Run the benchmark with
 
 ## Evidence retrieval
 
-Phase 6 adds evidence-only search at GET /api/retrieval/status and POST /api/retrieval/search. Run python -m backend.retrieval_cli --help for local inspection. See [the Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) for the verified corpus, offline vector setup and evaluation limits.
+Phase 6 adds evidence-only search at GET /api/retrieval/status and POST /api/retrieval/search. On Windows, the launcher automatically selects artifacts/models/BAAI-bge-m3-phase6 and artifacts/retrieval. Install the pinned FAISS dependency in the project virtual environment from backend/requirements-retrieval.txt. AMENDLENS_EMBEDDING_DIR and AMENDLENS_VECTOR_DIR can override these paths. Relative overrides are resolved from the project directory. Keep the verified embedding and index files in place before startup. Run python -m backend.retrieval_cli --help for local inspection. See [the Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) for the verified corpus, offline vector setup and evaluation limits.

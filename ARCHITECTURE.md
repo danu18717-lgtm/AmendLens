@@ -6,7 +6,17 @@ The React client presents five hash-based destinations in a portrait-first shell
 
 FastAPI receives the current message and language over the existing scenario endpoint. Each message is independent. The client displays submitted text and the actual available service status in memory for the current tab. The endpoint validates input and returns an unavailable status with no evidence. SQLite stores schema metadata and reserved legal records. It has no scenario table. Only theme and language preferences use browser storage.
 
-For future Capacitor integration, Vite builds relative asset URLs into the dist directory, the app uses hash routes, and the backend remains a separate HTTP service. Supply an absolute API origin as VITE_API_URL at build time for a packaged client. Configure AMENDLENS_CORS_ORIGINS for the actual client origin and serve the API over HTTPS. No native shell or APK is included at this stage.
+Vite builds relative asset URLs into the dist directory, and the app uses hash routes for web and packaged navigation.
+
+## Android delivery and Capacitor compatibility
+
+AmendLens ships as an installable Android APK built with Capacitor. The browser build supports development and testing. The React client and FastAPI backend remain separate services, and the release APK must communicate with a deployed backend.
+
+- Preserve the mobile-first, native-like layout, floating bottom navigation, and responsive English and Kannada interfaces. Verify Android safe areas and keyboard insets with the composer open. Use native back-button behavior that dismisses the active sheet or dialog before navigating back.
+- Use Capacitor-compatible microphone capture and system file picking. Request Android permissions when the user invokes the feature, handle denial and cancellation, and keep recording or document access limited to the requested action. Make uploads and their server-side processing explicit to the user.
+- Configure the deployed API origin with an absolute HTTPS `VITE_API_URL`. Keep localhost and the Vite proxy confined to development. Configure `AMENDLENS_CORS_ORIGINS` for the packaged client's actual origin. Handle offline and network failure states explicitly, preserve in-progress input where appropriate, and offer retry without implying that a server operation completed.
+- Keep XLM-RoBERTa, BGE-M3, FAISS, the legal database, and the future generative AI pipeline on the server. Only consider moving inference on-device after a separate mobile feasibility and privacy evaluation.
+- Reserve native shell integration, APK building, and device acceptance testing for the dedicated Android packaging phase.
 
 ### API
 

@@ -158,3 +158,15 @@ The accepted desktop commit and verified evidence are the starting baseline. Pha
 ### Multilingual Hybrid RAG verification
 
 Phase 6 development added a read-only, provenance-gated evidence corpus, BM25 retrieval, optional offline dense retrieval and FAISS indexing, a dedicated retrieval API and an independent bilingual evaluation benchmark. Live tests on the laptop from the writable checkout confirmed BM25 and BGE-M3/FAISS readiness over FastAPI and Vite using the accepted desktop database backup. The index contains 2,381 evidence chunks. Held-out selected Recall@1 was 0.875 English and 0.5625 Kannada in hybrid mode. Classifier guidance did not change selection on this corpus. Desktop fast-forward and acceptance remain pending. See [the Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) for the evidence inventory, verification, memory, latency and known coverage gaps. Phase 7 requires separate approval.
+
+## Android deliverable
+
+The final deliverable is a Capacitor Android APK that connects to the deployed FastAPI backend over a configurable HTTPS API origin. The browser remains the development and testing environment. Subsequent phases must preserve the mobile-first English and Kannada experience, floating navigation, Android safe areas and keyboard handling, native back behavior, microphone and file picking, explicit network and offline states, and permission and privacy controls.
+
+The classifier, embedding model, vector index, legal database and future generative pipeline stay server-side unless a separate evaluation justifies on-device inference. Android packaging and device acceptance belong to a dedicated upcoming phase. Phase 6 desktop synchronization continues on its existing checkpoint.
+
+### Phase 6.1 · Permanent offline launcher
+
+The Windows launcher resolves the installed classifier, BGE-M3 and FAISS artifacts relative to the project. Explicit embedding and vector directory overrides may be absolute or project-relative. Startup requires direct and proxied BM25 and semantic readiness, the expected embedding model version, the index corpus fingerprint and the manifest evidence count. The launcher reports missing dependencies or invalid artifacts and performs no downloads or index rebuilds. The Scenario Analyzer contract is preserved. Desktop deployment of this launcher update is a separate fast-forward from the accepted Phase 6 commit.
+
+Verified on Windows from the writable checkout using the desktop Python environment and a consistent read-only snapshot of the desktop database. Startup without model overrides and compatible relaunch both passed. Direct and proxied English and Kannada queries matched with 2,381 indexed chunks. The startup checks rejected an alternate index path on occupied ports, missing files, malformed JSON, and a same-length corrupt vector payload. The active servers stayed available after rejected launches.

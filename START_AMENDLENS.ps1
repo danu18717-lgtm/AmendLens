@@ -43,12 +43,41 @@ function Start-Server($Name, $Executable, $Arguments) {
     return $process
 }
 
+function Resolve-ArtifactDirectory($Value, $DefaultPath, $Name) {
+    $path = if ($Value) { $Value } else { $DefaultPath }
+    if (-not [IO.Path]::IsPathRooted($path)) { $path = Join-Path $root $path }
+    if (-not (Test-Path -LiteralPath $path -PathType Container)) {
+        throw "$Name directory does not exist: $path"
+    }
+    return (Resolve-Path -LiteralPath $path).ProviderPath
+}
+
+function Get-ArtifactHash($Path) {
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    try {
+        $file = [IO.File]::OpenRead($Path)
+        try { return [BitConverter]::ToString($algorithm.ComputeHash($file)).Replace('-', '') }
+        finally { $file.Dispose() }
+    } finally { $algorithm.Dispose() }
+}
+
+function Read-ArtifactManifest($Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "Artifact manifest is missing: $Path"
+    }
+    try {
+        $manifest = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($manifest -isnot [PSCustomObject]) { throw 'Expected a JSON object.' }
+        return $manifest
+    } catch { throw "Malformed artifact manifest at ${Path}: $($_.Exception.Message)" }
+}
+
 function Test-ExistingServer($Port, $IdentityUrl) {
     $listeners = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
     if ($Port -notin $listeners.Port) { return $false }
     try { $owner = (Get-Json $IdentityUrl).instance } catch { $owner = $null }
     if ($owner -ne $env:AMENDLENS_STARTUP_ID) {
-        throw "Port $Port is occupied by an unrecognized listener. Stop it yourself or choose another port."
+        throw "Port $Port is occupied by an unrelated listener or an AmendLens instance with different startup settings. Stop it from its original session or choose another port."
     }
     return $true
 }
@@ -76,7 +105,41 @@ try {
     if ($model -and -not (Test-Path -LiteralPath $model -PathType Container)) {
         throw "Model directory does not exist: $model"
     }
+    if ($model) { $model = (Resolve-Path -LiteralPath $model).ProviderPath }
+    $embedding = Resolve-ArtifactDirectory $env:AMENDLENS_EMBEDDING_DIR 'artifacts/models/BAAI-bge-m3-phase6' 'Embedding model'
+    $vector = Resolve-ArtifactDirectory $env:AMENDLENS_VECTOR_DIR 'artifacts/retrieval' 'Retrieval index'
+    $embeddingManifestPath = Join-Path $embedding 'amendlens-embedding.json'
+    $vectorManifestPath = Join-Path $vector 'manifest.json'
+    $embeddingManifest = Read-ArtifactManifest $embeddingManifestPath
+    $vectorManifest = Read-ArtifactManifest $vectorManifestPath
+    $descriptor = $vectorManifest.descriptor
+    if ($embeddingManifest.model -cne 'BAAI/bge-m3' -or $embeddingManifest.revision -cnotmatch '^[0-9a-f]{40}$') {
+        throw "Incompatible BGE-M3 identity in $embeddingManifestPath."
+    }
+    if ($descriptor.format -cne 'amendlens-bge-m3-cls-v1' -or $descriptor.dimension -ne 1024 -or
+        $descriptor.corpus -cnotmatch '^[0-9a-f]{64}$' -or $vectorManifest.sha256 -cnotmatch '^[0-9a-f]{64}$') {
+        throw "Malformed or incompatible retrieval index manifest: $vectorManifestPath"
+    }
+    $evidenceIds = @($descriptor.ids)
+    $inventory = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($id in $evidenceIds) {
+        if ($id -isnot [string] -or [string]::IsNullOrWhiteSpace($id) -or -not $inventory.Add($id)) {
+            throw "Invalid or duplicate evidence ID in $vectorManifestPath."
+        }
+    }
+    $vectorsFile = Join-Path $vector 'vectors.f32'
+    if ($inventory.Count -eq 0 -or -not (Test-Path -LiteralPath $vectorsFile -PathType Leaf) -or
+        (Get-Item -LiteralPath $vectorsFile).Length -ne ([long]$inventory.Count * 1024 * 4) -or
+        (Get-ArtifactHash $vectorsFile) -ine $vectorManifest.sha256) {
+        throw "Missing or corrupt retrieval vectors: $vectorsFile. Use a verified index. Startup does not rebuild it."
+    }
+    $embeddingVersion = "$($embeddingManifest.model)@$($embeddingManifest.revision)"
+    $embeddingHash = (Get-ArtifactHash $embeddingManifestPath)
+    $indexHash = (Get-ArtifactHash $vectorManifestPath)
+
     $env:AMENDLENS_MODEL_DIR = $model
+    $env:AMENDLENS_EMBEDDING_DIR = $embedding
+    $env:AMENDLENS_VECTOR_DIR = $vector
     $env:HF_HUB_OFFLINE = '1'
     $env:TRANSFORMERS_OFFLINE = '1'
     $env:PYTHONUTF8 = '1'
@@ -84,18 +147,33 @@ try {
     $env:AMENDLENS_DEV_API_PORT = "$ApiPort"
     $sha = [Security.Cryptography.SHA256]::Create()
     try {
-        $identity = "$($root.ToUpperInvariant())|$ApiPort|$FrontendPort|$model|phase5.8"
+        $identity = @($root, $ApiPort, $FrontendPort, $python, $model, $embedding, $embeddingHash,
+            $vector, $indexHash, $env:AMENDLENS_DB_PATH, (Get-ArtifactHash $PSCommandPath)) |
+            ConvertTo-Json -Compress
         $env:AMENDLENS_STARTUP_ID = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($identity))).Replace('-', '')
     } finally { $sha.Dispose() }
 
     $existingApi = Test-ExistingServer $ApiPort "$api/api/startup"
     $existingWeb = Test-ExistingServer $FrontendPort "$web/__amendlens_dev"
+    if ($existingApi) {
+        # The running encoder cannot detect a changed file on disk after loading.
+        foreach ($entry in $embeddingManifest.sha256.PSObject.Properties) {
+            if ([IO.Path]::GetFileName($entry.Name) -cne $entry.Name) {
+                throw "Invalid embedding filename in $embeddingManifestPath."
+            }
+            $filePath = Join-Path $embedding $entry.Name
+            if (-not (Test-Path -LiteralPath $filePath -PathType Leaf) -or
+                (Get-ArtifactHash $filePath) -ine $entry.Value) {
+                throw "Missing or corrupt embedding artifact: $filePath"
+            }
+        }
+    }
     if (-not $existingApi) {
-        $imports = 'import fastapi, pymupdf, uvicorn'
-        if ($model) { $imports += '; import torch, transformers, safetensors' }
+        $imports = 'import fastapi, pymupdf, uvicorn, torch, transformers, safetensors, numpy, faiss; faiss.IndexFlatIP(1024)'
         & $python -c $imports
-        if ($LASTEXITCODE -ne 0) { throw 'Install the required Python dependencies. See README.md.' }
+        if ($LASTEXITCODE -ne 0) { throw 'Install the backend, ML and FAISS dependencies from backend/requirements.txt, backend/requirements-ml.txt and backend/requirements-retrieval.txt in the project virtual environment.' }
         if ($model) { Write-Host "Loading offline model at $model" } else { Write-Host 'No extracted model found. Starting explorer without inference.' }
+        Write-Host "Loading offline embedding model at $embedding with index $vector"
         $apiProcess = Start-Server 'api' $python @('-m','uvicorn','backend.app.main:app','--host','127.0.0.1','--port',"$ApiPort")
         $started += $apiProcess
     } else { Write-Host 'Reusing verified AmendLens API.' }
@@ -115,6 +193,23 @@ try {
         Write-Host 'Experimental model ready (0.1.0, taxonomy 0.2.0, CPU, threshold 0.35).'
     } elseif ($ml.reason -ne 'model_not_configured') { throw 'Unexpected API model configuration.' }
 
+    $retrieval = Get-Json "$api/api/retrieval/status"
+    $count = 0L
+    if ($retrieval.evidence_counts -is [PSCustomObject]) {
+        foreach ($item in $retrieval.evidence_counts.PSObject.Properties) {
+            if (($item.Value -isnot [int] -and $item.Value -isnot [long]) -or $item.Value -le 0) {
+                throw "Invalid retrieval evidence count for $($item.Name)."
+            }
+            $count += $item.Value
+        }
+    }
+    if ($retrieval.api_version -ne '1' -or $retrieval.status -ne 'ready' -or $retrieval.bm25 -ne $true -or
+        $retrieval.semantic -ne 'ready' -or $retrieval.embedding_model_version -cne $embeddingVersion -or
+        $retrieval.corpus_fingerprint -cne $descriptor.corpus -or $count -ne $inventory.Count) {
+        throw "Retrieval readiness failed. Expected BM25 and $embeddingVersion, corpus $($descriptor.corpus), and $($inventory.Count) evidence chunks. Backend reported $($retrieval | ConvertTo-Json -Compress). Check API logs and use a verified index matching the database."
+    }
+    Write-Host "BM25 and semantic retrieval ready ($count evidence chunks, corpus $($retrieval.corpus_fingerprint))."
+
     if (-not $existingWeb) {
         $webProcess = Start-Server 'frontend' $node @($vite)
         $started += $webProcess
@@ -125,12 +220,14 @@ try {
         $proxyOwner = Get-Json "$web/api/startup"
         $proxyHealth = Get-Json "$web/api/health"
         $proxyMl = Get-Json "$web/api/ml/status"
+        $proxyRetrieval = Get-Json "$web/api/retrieval/status"
         $client = Invoke-WebRequest -UseBasicParsing "$web/@vite/client" -TimeoutSec 2
         $refresh = Invoke-WebRequest -UseBasicParsing "$web/@react-refresh" -TimeoutSec 2
         $css = Invoke-WebRequest -UseBasicParsing "$web/frontend/style.css?direct" -TimeoutSec 2
         $owner.instance -eq $env:AMENDLENS_STARTUP_ID -and $proxyOwner.instance -eq $owner.instance -and
             $proxyHealth.status -eq 'ok' -and $proxyHealth.schema_version -eq 3 -and
             ($proxyMl | ConvertTo-Json -Compress) -eq ($ml | ConvertTo-Json -Compress) -and
+            ($proxyRetrieval | ConvertTo-Json -Depth 6 -Compress) -ceq ($retrieval | ConvertTo-Json -Depth 6 -Compress) -and
             $client.Content -match 'createHotContext' -and $refresh.Content -match 'export (const|function|\{)[^\r\n]*\bregister\b' -and
             $css.Content -match '\.bottom-nav'
     }
