@@ -1,6 +1,6 @@
 """Generate a separate proposed benchmark and score candidate and selected retrieval."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from math import log2
@@ -112,19 +112,28 @@ def evaluate(service, cases, classifier, mode):
     results = []
     totals = defaultdict(list)
     by_group = defaultdict(list)
+    channel_groups = defaultdict(list)
+    status_counts = Counter()
+    rejection_counts = Counter()
     start_wall, start_cpu = perf_counter(), process_time()
     for case in cases:
         response = service.search(case["text"], case["language"], 10, classifier, mode=mode, debug=True)
         actual = [item["id"] for item in response["evidence"]]
         measured = {"status_correct": response["status"] == case["expected_status"]}
+        status_counts[case["expected_status"] + " -> " + response["status"]] += 1
+        diagnostics = response.get("diagnostics", {})
+        rejection_counts.update(item["reason"] for item in diagnostics.get("rejected", []))
         expected = set(case["expected_evidence"])
         if expected:
             measured.update(scores(expected, actual))
-            for channel in ("bm25", "semantic"):
-                candidate = [item["id"] for item in response.get("diagnostics", {}).get(channel, [])]
-                if (channel == "bm25" and mode != "semantic") or (channel == "semantic" and service.semantic and mode != "bm25"):
-                    measured.update({f"{channel}_candidates_{key}": value
-                                     for key, value in scores(expected, candidate).items()})
+        for channel in ("bm25", "semantic"):
+            enabled = (channel == "bm25" and mode != "semantic") or (
+                channel == "semantic" and service.semantic and mode != "bm25")
+            if enabled and expected:
+                candidate = [item["id"] for item in diagnostics.get(channel, [])]
+                channel_groups[(channel, case["group"])].append(candidate[:3])
+                measured.update({f"{channel}_candidates_{key}": value
+                                 for key, value in scores(expected, candidate).items()})
         for key, value in measured.items():
             totals[(case["partition"], case["language"], key)].append(value)
         by_group[case["group"]].append((response["status"], actual[:3]))
@@ -134,7 +143,14 @@ def evaluate(service, cases, classifier, mode):
             "predictions": response["classifier_predictions"], "expected_evidence": case["expected_evidence"],
         })
     timings = sorted(item["latency_ms"] for item in results)
+    channel_agreement = {}
+    for channel in ("bm25", "semantic"):
+        pairs = [pair for (name, _), pair in channel_groups.items() if name == channel and len(pair) == 2]
+        if pairs:
+            channel_agreement[channel] = sum(pair[0] == pair[1] for pair in pairs) / len(pairs)
     return {
+        "status_counts": dict(status_counts), "rejection_counts": dict(rejection_counts),
+        "bilingual_candidate_top3_agreement": channel_agreement,
         "metrics": {"/".join(key): sum(values) / len(values) for key, values in sorted(totals.items())},
         "bilingual_top3_and_status_agreement": sum(len(pair) == 2 and pair[0] == pair[1]
                                                   for pair in by_group.values()) / len(by_group),

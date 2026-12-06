@@ -154,3 +154,7 @@ The historical frontend failure's root cause remains unconfirmed. The experiment
 ## Phase 6 · Multilingual Hybrid RAG
 
 The accepted desktop commit and verified evidence are the starting baseline. Phase 4 knowledge expansion and independent legal and Kannada annotation validation remain open. Phase 6 development awaits the owner's detailed implementation prompt.
+
+### Retrieval implementation checkpoint
+
+Phase 6 development added a read-only, provenance-gated evidence corpus, BM25 retrieval, optional offline dense retrieval and FAISS indexing, a dedicated retrieval API and an independent bilingual evaluation benchmark. The [Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) records verified results and deployment status. Phase 7 requires separate approval.
