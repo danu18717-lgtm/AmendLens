@@ -1,5 +1,6 @@
 import logging
 import os
+import sqlite3
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from .contracts import HealthResponse, KnowledgeResponse, ScenarioRequest, Scena
 from .discovery_api import discovery_router
 from .database import default_database, initialize, schema_version
 from .review_admin import admin_router
+from .retrieval_api import RetrievalRuntime, retrieval_router
 from .legal_catalogue import legal_router, seed_legal_catalogue
 from .knowledge import knowledge_catalog, seed_knowledge
 
@@ -25,6 +27,8 @@ def create_app(database_path: Path | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(running_app: FastAPI):
+        retrieval = RetrievalRuntime(path)
+        running_app.state.retrieval = retrieval
         initialize(path)
         if database_path is None:
             seed_knowledge(path)
@@ -40,14 +44,20 @@ def create_app(database_path: Path | None = None) -> FastAPI:
                 logging.getLogger(__name__).exception("Local classifier failed to load")
                 running_app.state.domain_classifier_reason = "model_load_failed"
         try:
+            retrieval.initialize()
+        except (OSError, ValueError, sqlite3.Error):
+            logging.getLogger(__name__).exception("Evidence retrieval snapshot could not be initialized")
+        try:
             yield
         finally:
+            retrieval.close()
             running_app.state.domain_classifier = None
 
     app = FastAPI(title="AmendLens", version="0.3.0", lifespan=lifespan)
     app.state.domain_classifier = None
     app.state.domain_classifier_reason = "model_not_configured"
     app.include_router(classifier_router())
+    app.include_router(retrieval_router())
     app.include_router(constitution_router(path))
     app.include_router(discovery_router(path))
     app.include_router(admin_router(path))

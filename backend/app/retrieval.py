@@ -1,0 +1,177 @@
+"""Evidence retrieval service independent of HTTP and of any answer generator."""
+from dataclasses import asdict
+import re
+from time import perf_counter
+from uuid import uuid4
+
+from .retrieval_lexical import BM25, identifier_matches, normalize, prepare, tokens
+
+CLARIFICATION = {
+    "en": "What happened, who was involved, and what would you like to find out?",
+    "kn": "ಏನಾಯಿತು, ಯಾರು ಭಾಗಿಯಾಗಿದ್ದರು ಮತ್ತು ನಿಮಗೆ ಏನು ತಿಳಿಯಬೇಕು?",
+}
+VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(?: me)?[.! ]*|what should i do[? ]*|ನನಗೆ (?:ಒಂದು )?ಸಮಸ್ಯೆ ಇದೆ[.! ]*|ಏನು ಮಾಡಲಿ[? ]*)+$")
+UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
+COVERAGE_RULES = (
+    (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
+    (re.compile(r"\b(?:unpaid wages?|did not pay me|owed wages?|salary withheld)\b|ಸಂಬಳ.*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ)"), 4, "employment statutory text"),
+)
+TOPICS = (
+    (re.compile(r"right to education|ಶಿಕ್ಷಣದ ಹಕ್ಕು"), "21a"),
+    (re.compile(r"personal liberty|ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ"), "21"),
+    (re.compile(r"(?:government|state).*(?:take|deprive|seize).*property|right to property|ಆಸ್ತಿಯ ಹಕ್ಕ[ುಿ]|ಸರ್ಕಾರ.*ಆಸ್ತಿ.*ಕಸಿದು"), "300a"),
+    (re.compile(r"(?=.*(?:women.*reserv|reserv.*women|ಮಹಿಳಾ ಮೀಸಲಾತಿ))(?=.*(?:lok sabha|house of the people|ಲೋಕಸಭೆ))"), "330a"),
+)
+
+
+def intent(text, terms):
+    normalized = normalize(text).strip()
+    if not terms or VAGUE.fullmatch(normalized):
+        return "clarification_required"
+    if UNRELATED.fullmatch(normalized):
+        return "no_relevant_evidence"
+    return None
+
+
+class Retrieval:
+    def __init__(self, corpus, semantic=None):
+        self.corpus = corpus
+        self.lexical = BM25(corpus.evidence)
+        self.semantic = semantic
+
+    def search(self, text, language, limit, classifier=None, *, mode="hybrid", debug=False):
+        started = perf_counter()
+        terms, articles, amendments, sections, expansions = prepare(text)
+        normalized = normalize(text)
+        outcome = intent(text, terms)
+        amendment_intent = bool(amendments) or bool(re.search(
+            r"\bamend(?:ment|ed|ments)\b|ತಿದ್ದುಪಡಿ", normalized))
+        topics = {article for pattern, article in TOPICS if pattern.search(normalized)}
+        requested = [(domain, description) for pattern, domain, description in COVERAGE_RULES
+                     if pattern.search(normalized)]
+        expected_domains = {domain for domain, _ in requested}
+        needs_reference = bool(articles or amendments or sections or topics or amendment_intent)
+
+        result = {
+            "api_version": "1", "request_id": uuid4().hex, "language": language, "status": outcome,
+            "classifier_predictions": [], "classifier_status": "not_used",
+            "query_processing": {"articles": sorted(articles), "amendments": sorted(amendments),
+                                 "sections": sorted(sections), "terminology_expansions": expansions},
+            "evidence": [], "references": [], "coverage_limitations": list(self.corpus.exclusions),
+            "clarification_question": CLARIFICATION[language] if outcome == "clarification_required" else None,
+            "index_version": "evidence-v1:" + self.corpus.fingerprint,
+            "embedding_model_version": self.semantic.version if self.semantic else None,
+            "retrieval_mode": mode,
+            "dense_rankings_used": False,
+            "semantic_status": "disabled" if self.semantic is None else "ready",
+        }
+        if outcome is None:
+            if classifier is not None and mode == "hybrid_guided":
+                try:
+                    prediction = classifier.predict(text, language)
+                    labels = getattr(classifier, "metadata", {}).get("id2label", {})
+                    result["classifier_predictions"] = [
+                        {**asdict(item), "key": labels.get(str(item.label_id))} for item in prediction.labels
+                    ]
+                    result["classifier_status"] = "available"
+                except (RuntimeError, ValueError):
+                    result["classifier_status"] = "unavailable"
+            elif mode == "hybrid_guided":
+                result["classifier_status"] = "unavailable"
+            self.rank(result, text, terms, articles, amendments, sections, topics,
+                      amendment_intent, requested, expected_domains, needs_reference, limit, mode, debug)
+        if debug:
+            result["original_query"] = text
+        result["latency_ms"] = round((perf_counter() - started) * 1000, 2)
+        return result
+
+    def rank(self, result, text, terms, articles, amendments, sections, topics, amendment_intent,
+             requested, expected_domains, needs_reference, limit, mode, debug):
+        rows = self.corpus.evidence
+        if not rows or (mode == "semantic" and self.semantic is None):
+            result["status"] = "retrieval_unavailable"
+            return
+
+        lexical = self.lexical.rank(terms)[:80] if mode != "semantic" else []
+        dense = []
+        if self.semantic is not None and mode != "bm25":
+            try:
+                dense = self.semantic.rank(text, 80)
+                result["dense_rankings_used"] = bool(dense)
+            except (RuntimeError, ValueError):
+                result["semantic_status"] = "unavailable"
+                if mode == "semantic":
+                    result["status"] = "retrieval_unavailable"
+                    return
+        lx = {idx: (rank, score) for rank, (idx, score) in enumerate(lexical, 1)}
+        sem = {idx: (rank, score) for rank, (idx, score) in enumerate(dense, 1)}
+        exact = {idx for idx, row in enumerate(rows) if identifier_matches(row, articles, amendments, sections)}
+        topic_ids = {idx for idx, row in enumerate(rows)
+                     if row.document == "constitution-en" and row.provision.casefold() in topics
+                     and row.kind in {"article", "reviewed_amendment_note"}}
+        target_notes = {idx for idx, row in enumerate(rows) if amendment_intent
+                        and row.kind == "reviewed_amendment_note"
+                        and row.provision.casefold() in (articles | topics)}
+        missing = [(domain, description) for domain, description in requested if not any(
+            row.verification == "verified_provision" and domain in row.domain_ids
+            and row.lifecycle == "current" for row in rows)]
+        if missing:
+            result["coverage_limitations"].extend(f"No verified current {description} in this index."
+                                                  for _, description in missing)
+        result["references"] = [dict(ref, status="reference_only") for ref in self.corpus.references
+                                if ref["domain_id"] in expected_domains][:5]
+
+        predictions = {item["label_id"] for item in result["classifier_predictions"]}
+        ranked = []
+        term_set = set(terms)
+        for idx in set(lx) | set(sem) | exact | topic_ids | target_notes:
+            item = rows[idx]
+            heading_terms = set(tokens(item.heading))
+            heading_matches = term_set & heading_terms
+            strong_heading = (len(heading_matches) >= 3
+                              and len(heading_matches) >= 0.75 * len(heading_terms)
+                              and not (articles or amendments or sections))
+            support = idx in exact or idx in topic_ids or idx in target_notes or strong_heading
+            lex_rank, lex_score = lx.get(idx, (None, None))
+            sem_rank, sem_score = sem.get(idx, (None, None))
+            fused = sum(1 / (60 + rank) for rank in (lex_rank, sem_rank) if rank)
+            boost = 0.001 if fused and predictions.intersection(item.domain_ids) else 0.0
+            priority = 3 if idx in target_notes else 2 if idx in exact else int(idx in topic_ids)
+            reason = None
+            if item.kind == "reviewed_amendment_note" and not amendment_intent:
+                reason = "historical_note_not_requested"
+            elif item.lifecycle in {"repealed", "superseded", "unassessed"}:
+                reason = "lifecycle_not_current"
+            elif missing and not support and not expected_domains.intersection(item.domain_ids):
+                reason = "different_domain_from_missing_evidence"
+            elif not support:
+                reason = "insufficient_relevance_for_authoritative_selection"
+            ranked.append((priority, fused + boost, item.id, item, reason, {
+                "bm25_rank": lex_rank, "bm25_score": lex_score, "semantic_rank": sem_rank,
+                "semantic_score": sem_score, "rrf_score": fused, "domain_boost": boost,
+                "identifier_match": idx in exact,
+            }))
+        ranked.sort(key=lambda value: (-value[0], -value[1], value[2]))
+        seen = set()
+        rejected = []
+        for rank, (_, _, _, item, reason, scores) in enumerate(ranked, 1):
+            equivalent = (item.version, item.kind, " ".join(item.excerpt.split()))
+            if equivalent in seen:
+                reason = "duplicate_excerpt"
+            if reason or len(result["evidence"]) >= limit:
+                if debug:
+                    rejected.append({"id": item.id, "rank": rank, "reason": reason or "result_limit", **scores})
+                continue
+            seen.add(equivalent)
+            result["evidence"].append({**asdict(item), **scores, "hybrid_rank": rank,
+                                       "extraction_caveat": "�" in item.excerpt or item.kind == "schedule"})
+        if result["evidence"]:
+            result["status"] = "partial_verified_evidence" if missing else "verified_evidence"
+        else:
+            result["status"] = "insufficient_verified_evidence" if missing or needs_reference else "no_relevant_evidence"
+        if debug:
+            result["diagnostics"] = {
+                "bm25": [{"id": rows[idx].id, "score": score} for idx, score in lexical],
+                "semantic": [{"id": rows[idx].id, "score": score} for idx, score in dense],
+                "rejected": rejected,
+            }

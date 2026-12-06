@@ -1,0 +1,98 @@
+"""Versioned evidence retrieval endpoints, with bounded local inference concurrency."""
+import asyncio
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import logging
+import os
+from pathlib import Path
+from threading import Lock
+
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import Field
+from typing import Literal
+
+from .contracts import ScenarioRequest
+from .database import DATA
+from .retrieval import Retrieval
+from .retrieval_corpus import load_corpus
+
+LOGGER = logging.getLogger(__name__)
+
+
+class SearchRequest(ScenarioRequest):
+    limit: int = Field(default=5, ge=1, le=10)
+    mode: Literal["bm25", "semantic", "hybrid", "hybrid_guided"] = "hybrid_guided"
+
+
+class RetrievalRuntime:
+    def __init__(self, database):
+        self.database = database
+        self.service = None
+        self.model_status = "not_configured"
+        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="retrieval")
+        self.lock = Lock()
+
+    def initialize(self):
+        corpus = load_corpus(self.database, DATA)
+        self.service = Retrieval(corpus)
+        model = os.getenv("AMENDLENS_EMBEDDING_DIR")
+        if model and corpus.evidence:
+            try:
+                from .retrieval_vectors import DenseEncoder, DenseIndex
+                index = Path(os.getenv("AMENDLENS_VECTOR_DIR", str(DATA.parent / "artifacts" / "retrieval")))
+                if not (index / "manifest.json").is_file() or not (index / "vectors.f32").is_file():
+                    raise ValueError("Build the semantic index offline before enabling it")
+                self.service = Retrieval(corpus, DenseIndex(corpus, DenseEncoder(Path(model)), index))
+                self.model_status = "ready"
+            except (OSError, ValueError, KeyError, RuntimeError, ImportError, TypeError):
+                LOGGER.warning("Configured semantic index could not be loaded. BM25 remains available.")
+                self.model_status = "unavailable"
+
+    def submit(self, attempt, *args):
+        if not self.lock.acquire(blocking=False):
+            raise HTTPException(503, "Retrieval busy", headers={"Retry-After": "1"})
+        try:
+            future = self.worker.submit(attempt, *args)
+        except BaseException:
+            self.lock.release()
+            raise
+        future.add_done_callback(lambda _: self.lock.release())
+        return future
+
+    def close(self):
+        self.worker.shutdown(wait=False, cancel_futures=True)
+
+
+def retrieval_router():
+    router = APIRouter(prefix="/api/retrieval", tags=["Evidence retrieval"])
+
+    @router.get("/status")
+    def status(request: Request):
+        runtime = request.app.state.retrieval
+        service = runtime.service
+        counts = Counter(item.kind for item in service.corpus.evidence) if service else {}
+        return {
+            "api_version": "1", "status": "ready" if counts else "retrieval_unavailable",
+            "bm25": bool(counts), "semantic": runtime.model_status, "evidence_counts": dict(counts),
+            "reference_only_count": len(service.corpus.references) if service else 0,
+            "corpus_fingerprint": service.corpus.fingerprint if service else None,
+            "embedding_model_version": service.semantic.version if service and service.semantic else None,
+        }
+
+    @router.post("/search")
+    async def search(params: SearchRequest, request: Request):
+        runtime = request.app.state.retrieval
+
+        def retrieve():
+            service = runtime.service
+            if service is None:
+                raise HTTPException(503, "Retrieval corpus unavailable")
+            return service.search(params.text, params.language, params.limit,
+                                  request.app.state.domain_classifier, mode=params.mode)
+
+        try:
+            return await asyncio.wait_for(asyncio.wrap_future(runtime.submit(retrieve)), timeout=15)
+        except TimeoutError as error:
+            raise HTTPException(503, "Retrieval timeout") from error
+
+    return router
