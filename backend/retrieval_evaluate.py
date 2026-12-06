@@ -7,12 +7,13 @@ from math import log2
 from pathlib import Path
 from statistics import median
 from time import perf_counter, process_time
+from types import SimpleNamespace
 
 from backend.app.database import DATA, default_database
 from backend.app.local_classifier import LocalDomainClassifier
 from backend.app.retrieval import Retrieval
 from backend.app.retrieval_corpus import load_corpus
-from backend.app.retrieval_vectors import DenseEncoder, DenseIndex
+from backend.app.retrieval_vectors import BATCH, DenseEncoder, DenseIndex
 
 # Fixed provision list from the indexed edition, spanning multiple Parts.
 DIRECT = """5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 21A 22 23 24 25 26 27 28 29 30
@@ -179,12 +180,23 @@ def main():
         cases = json.loads(args.benchmark.read_text(encoding="utf-8"))
         classifier = LocalDomainClassifier(args.classifier) if args.classifier else None
         semantic = DenseIndex(corpus, DenseEncoder(args.embedding), args.index) if args.embedding else None
+        dense_precompute = None
+        if semantic:
+            started = perf_counter()
+            queries = list(dict.fromkeys(case["text"] for case in cases))
+            cached = {}
+            for offset in range(0, len(queries), BATCH):
+                batch = queries[offset:offset + BATCH]
+                cached.update(zip(batch, semantic.rank_batch(batch, 80), strict=True))
+            dense_precompute = {"queries": len(queries), "seconds": perf_counter() - started}
+            semantic = SimpleNamespace(version=semantic.version, rank=lambda query, limit: cached[query][:limit])
         service = Retrieval(corpus, semantic)
         modes = ["bm25", "hybrid", "hybrid_guided"]
         if semantic:
             modes.append("semantic")
         output = {mode: evaluate(service, cases, classifier, mode) for mode in modes}
         output["semantic_enabled"] = bool(semantic)
+        output["dense_precompute"] = dense_precompute
         output["classifier_enabled"] = bool(classifier)
         args.output.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

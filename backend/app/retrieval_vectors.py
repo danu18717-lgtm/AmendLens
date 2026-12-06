@@ -143,7 +143,13 @@ class DenseIndex:
         self.index.add(matrix)
 
     def rank(self, query, limit):
-        vector = self.encoder.encode([query])
-        scores, indexes = self.index.search(vector, min(limit, self.index.ntotal))
-        return [(int(index), float(score)) for index, score in zip(indexes[0], scores[0], strict=True)
-                if index >= 0]
+        return self.rank_batch([query], limit)[0]
+
+    def rank_batch(self, queries, limit):
+        vectors = self.encoder.encode(queries)
+        scores, indexes = self.index.search(vectors, min(limit, self.index.ntotal))
+        return [
+            [(int(index), float(score)) for index, score in zip(row_indexes, row_scores, strict=True)
+             if index >= 0]
+            for row_indexes, row_scores in zip(indexes, scores, strict=True)
+        ]
