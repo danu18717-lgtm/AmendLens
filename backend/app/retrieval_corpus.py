@@ -1,6 +1,6 @@
 """Read-only evidence snapshot. Search text and source excerpts have separate fields."""
 from contextlib import closing
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import file_digest, sha256
 from pathlib import Path
 import json
@@ -113,6 +113,10 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
                 row["printed_page"], row["effective_date"],
             ))
 
+        for source in version_by_id.values():
+            if source["document_key"] == "constitution-en":
+                evidence.extend(original_act_sections(db, source))
+
         references = []
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='legal_source_editions'").fetchone():
             references = [dict(row) for row in db.execute("""
@@ -143,6 +147,17 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
                     "verified_provision", (row["domain_id"],),
                 ))
 
+    amendment_registry = data_root / "metadata" / "amendment-acts.json"
+    if amendment_registry.is_file():
+        for row in json.loads(amendment_registry.read_text(encoding="utf-8")):
+            url = urlsplit(row.get("act_url", ""))
+            if (row.get("verified_on") and url.scheme == "https"
+                    and url.hostname in {"www.legislative.gov.in", "legislative.gov.in"}
+                    and not url.username and not url.password):
+                references.append({"kind": "amendment_act", "title": row["name"],
+                                   "amendment": row["number"], "official_url": row["act_url"],
+                                   "domain_id": 0})
+
     ordered = tuple(sorted(evidence, key=lambda item: item.id))
     encoded = json.dumps([asdict(item) for item in ordered], sort_keys=True, ensure_ascii=False)
     return Corpus(ordered, sha256(encoded.encode()).hexdigest(), tuple(references), tuple(excluded))
@@ -159,3 +174,33 @@ def make_evidence(source, identity, provision, kind, excerpt, parent, heading, f
         verification=verification, source_hash=source["sha256"], domain_ids=domains,
         amendment=amendment, printed_page=printed_page,
     )
+def original_act_sections(db, source):
+    """Pinned Appendix I. Table-heavy Schedules stay linked in the archive."""
+    if source["sha256"] != "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608":
+        return
+    pages = dict(db.execute("""
+        SELECT page_number, text FROM document_pages
+        WHERE source_version_id=? AND page_number BETWEEN 382 AND 383
+    """, (source["id"],)))
+    first, second = pages.get(382, ""), pages.get(383, "")
+    if not all(anchor in page for page, anchor in (
+        (first, "1. Short title."), (first, "2. Definitions."),
+        (second, "(d) “transferred territory”"), (second, "3. Amendment of First Schedule")
+    )):
+        return
+    title = "The Constitution (One Hundredth Amendment) Act, 2015"
+    one, two = first[first.index("1. Short title."):].split("2. Definitions.", 1)
+    definitions, three = second[second.index("(d) “transferred territory”"):].split(
+        "3. Amendment of First Schedule", 1)
+    sections = (
+        ("1", "Short title", one, 382, 382),
+        ("2", "Definitions", "2. Definitions." + two + definitions, 382, 383),
+        ("3", "Amendment of First Schedule to Constitution", "3. Amendment of First Schedule" + three, 383, 383),
+    )
+    for number, heading, excerpt, start, end in sections:
+        item = make_evidence(
+            source, f"original-act:{source['id']}:100:{number}", f"Section {number}",
+            "archived_amendment_act_section", excerpt.rstrip(), title, heading, start, end, "en",
+            "historical_change", "archived_original_act", (0,), 100,
+        )
+        yield replace(item, title=title)

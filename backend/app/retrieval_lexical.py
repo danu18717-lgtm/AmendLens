@@ -56,6 +56,8 @@ def prepare(text):
 
 def identifier_matches(item: Evidence, articles, amendments, sections):
     root = item.provision.split("(", 1)[0].casefold()
+    if item.kind == "archived_amendment_act_section":
+        return item.amendment in amendments and (not sections or root.removeprefix("section ") in sections)
     if item.document == "constitution-en":
         return ((item.kind == "article" and root in articles) or
                 (item.amendment is not None and item.amendment in amendments))

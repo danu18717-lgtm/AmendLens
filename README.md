@@ -102,3 +102,7 @@ Run the benchmark with
 .\.venv\Scripts\python.exe -m backend.app.benchmark_classifier `
   'artifacts/models/AmendLens_XLMR_v0.1.0' --iterations 3
 ```
+
+## Evidence retrieval
+
+Phase 6 adds evidence-only search at GET /api/retrieval/status and POST /api/retrieval/search. Run python -m backend.retrieval_cli --help for local inspection. See [the Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) for the verified corpus, offline vector setup and evaluation limits.

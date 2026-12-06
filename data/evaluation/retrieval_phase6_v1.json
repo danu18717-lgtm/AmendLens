@@ -1,0 +1,4746 @@
+[
+  {
+    "id": "retrieval-001-en",
+    "group": "retrieval-001",
+    "language": "en",
+    "text": "What does Article 5 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:5"
+    ],
+    "relevant_provisions": [
+      "5"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-001-kn",
+    "group": "retrieval-001",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 5 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:5"
+    ],
+    "relevant_provisions": [
+      "5"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-002-en",
+    "group": "retrieval-002",
+    "language": "en",
+    "text": "What does Article 6 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:6"
+    ],
+    "relevant_provisions": [
+      "6"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-002-kn",
+    "group": "retrieval-002",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 6 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:6"
+    ],
+    "relevant_provisions": [
+      "6"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-003-en",
+    "group": "retrieval-003",
+    "language": "en",
+    "text": "What does Article 7 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:7"
+    ],
+    "relevant_provisions": [
+      "7"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-003-kn",
+    "group": "retrieval-003",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 7 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:7"
+    ],
+    "relevant_provisions": [
+      "7"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-004-en",
+    "group": "retrieval-004",
+    "language": "en",
+    "text": "What does Article 8 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:8"
+    ],
+    "relevant_provisions": [
+      "8"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-004-kn",
+    "group": "retrieval-004",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 8 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:8"
+    ],
+    "relevant_provisions": [
+      "8"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-005-en",
+    "group": "retrieval-005",
+    "language": "en",
+    "text": "What does Article 9 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:9"
+    ],
+    "relevant_provisions": [
+      "9"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-005-kn",
+    "group": "retrieval-005",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 9 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:9"
+    ],
+    "relevant_provisions": [
+      "9"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-006-en",
+    "group": "retrieval-006",
+    "language": "en",
+    "text": "What does Article 10 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:10"
+    ],
+    "relevant_provisions": [
+      "10"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-006-kn",
+    "group": "retrieval-006",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 10 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:10"
+    ],
+    "relevant_provisions": [
+      "10"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-007-en",
+    "group": "retrieval-007",
+    "language": "en",
+    "text": "What does Article 11 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:11"
+    ],
+    "relevant_provisions": [
+      "11"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-007-kn",
+    "group": "retrieval-007",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 11 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:11"
+    ],
+    "relevant_provisions": [
+      "11"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-008-en",
+    "group": "retrieval-008",
+    "language": "en",
+    "text": "What does Article 12 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:12"
+    ],
+    "relevant_provisions": [
+      "12"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-008-kn",
+    "group": "retrieval-008",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 12 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:12"
+    ],
+    "relevant_provisions": [
+      "12"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-009-en",
+    "group": "retrieval-009",
+    "language": "en",
+    "text": "What does Article 13 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:13"
+    ],
+    "relevant_provisions": [
+      "13"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-009-kn",
+    "group": "retrieval-009",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 13 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:13"
+    ],
+    "relevant_provisions": [
+      "13"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-010-en",
+    "group": "retrieval-010",
+    "language": "en",
+    "text": "What does Article 14 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:14"
+    ],
+    "relevant_provisions": [
+      "14"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-010-kn",
+    "group": "retrieval-010",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 14 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:14"
+    ],
+    "relevant_provisions": [
+      "14"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-011-en",
+    "group": "retrieval-011",
+    "language": "en",
+    "text": "What does Article 15 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:15"
+    ],
+    "relevant_provisions": [
+      "15"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-011-kn",
+    "group": "retrieval-011",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 15 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:15"
+    ],
+    "relevant_provisions": [
+      "15"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-012-en",
+    "group": "retrieval-012",
+    "language": "en",
+    "text": "What does Article 16 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:16"
+    ],
+    "relevant_provisions": [
+      "16"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-012-kn",
+    "group": "retrieval-012",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 16 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:16"
+    ],
+    "relevant_provisions": [
+      "16"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-013-en",
+    "group": "retrieval-013",
+    "language": "en",
+    "text": "What does Article 17 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:17"
+    ],
+    "relevant_provisions": [
+      "17"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-013-kn",
+    "group": "retrieval-013",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 17 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:17"
+    ],
+    "relevant_provisions": [
+      "17"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-014-en",
+    "group": "retrieval-014",
+    "language": "en",
+    "text": "What does Article 18 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:18"
+    ],
+    "relevant_provisions": [
+      "18"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-014-kn",
+    "group": "retrieval-014",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 18 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:18"
+    ],
+    "relevant_provisions": [
+      "18"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-015-en",
+    "group": "retrieval-015",
+    "language": "en",
+    "text": "What does Article 19 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:19"
+    ],
+    "relevant_provisions": [
+      "19"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-015-kn",
+    "group": "retrieval-015",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 19 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:19"
+    ],
+    "relevant_provisions": [
+      "19"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-016-en",
+    "group": "retrieval-016",
+    "language": "en",
+    "text": "What does Article 20 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:20"
+    ],
+    "relevant_provisions": [
+      "20"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-016-kn",
+    "group": "retrieval-016",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 20 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:20"
+    ],
+    "relevant_provisions": [
+      "20"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-017-en",
+    "group": "retrieval-017",
+    "language": "en",
+    "text": "What does Article 21 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21"
+    ],
+    "relevant_provisions": [
+      "21"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-017-kn",
+    "group": "retrieval-017",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 21 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21"
+    ],
+    "relevant_provisions": [
+      "21"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-018-en",
+    "group": "retrieval-018",
+    "language": "en",
+    "text": "What does Article 21A say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21A"
+    ],
+    "relevant_provisions": [
+      "21A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-018-kn",
+    "group": "retrieval-018",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 21A ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21A"
+    ],
+    "relevant_provisions": [
+      "21A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-019-en",
+    "group": "retrieval-019",
+    "language": "en",
+    "text": "What does Article 22 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:22"
+    ],
+    "relevant_provisions": [
+      "22"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-019-kn",
+    "group": "retrieval-019",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 22 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:22"
+    ],
+    "relevant_provisions": [
+      "22"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-020-en",
+    "group": "retrieval-020",
+    "language": "en",
+    "text": "What does Article 23 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:23"
+    ],
+    "relevant_provisions": [
+      "23"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-020-kn",
+    "group": "retrieval-020",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 23 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:23"
+    ],
+    "relevant_provisions": [
+      "23"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-021-en",
+    "group": "retrieval-021",
+    "language": "en",
+    "text": "What does Article 24 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:24"
+    ],
+    "relevant_provisions": [
+      "24"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-021-kn",
+    "group": "retrieval-021",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 24 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:24"
+    ],
+    "relevant_provisions": [
+      "24"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-022-en",
+    "group": "retrieval-022",
+    "language": "en",
+    "text": "What does Article 25 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:25"
+    ],
+    "relevant_provisions": [
+      "25"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-022-kn",
+    "group": "retrieval-022",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 25 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:25"
+    ],
+    "relevant_provisions": [
+      "25"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-023-en",
+    "group": "retrieval-023",
+    "language": "en",
+    "text": "What does Article 26 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:26"
+    ],
+    "relevant_provisions": [
+      "26"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-023-kn",
+    "group": "retrieval-023",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 26 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:26"
+    ],
+    "relevant_provisions": [
+      "26"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-024-en",
+    "group": "retrieval-024",
+    "language": "en",
+    "text": "What does Article 27 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:27"
+    ],
+    "relevant_provisions": [
+      "27"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-024-kn",
+    "group": "retrieval-024",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 27 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:27"
+    ],
+    "relevant_provisions": [
+      "27"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-025-en",
+    "group": "retrieval-025",
+    "language": "en",
+    "text": "What does Article 28 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:28"
+    ],
+    "relevant_provisions": [
+      "28"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-025-kn",
+    "group": "retrieval-025",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 28 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:28"
+    ],
+    "relevant_provisions": [
+      "28"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-026-en",
+    "group": "retrieval-026",
+    "language": "en",
+    "text": "What does Article 29 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:29"
+    ],
+    "relevant_provisions": [
+      "29"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-026-kn",
+    "group": "retrieval-026",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 29 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:29"
+    ],
+    "relevant_provisions": [
+      "29"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-027-en",
+    "group": "retrieval-027",
+    "language": "en",
+    "text": "What does Article 30 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:30"
+    ],
+    "relevant_provisions": [
+      "30"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-027-kn",
+    "group": "retrieval-027",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 30 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:30"
+    ],
+    "relevant_provisions": [
+      "30"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-028-en",
+    "group": "retrieval-028",
+    "language": "en",
+    "text": "What does Article 32 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:32"
+    ],
+    "relevant_provisions": [
+      "32"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-028-kn",
+    "group": "retrieval-028",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 32 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:32"
+    ],
+    "relevant_provisions": [
+      "32"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-029-en",
+    "group": "retrieval-029",
+    "language": "en",
+    "text": "What does Article 33 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:33"
+    ],
+    "relevant_provisions": [
+      "33"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-029-kn",
+    "group": "retrieval-029",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 33 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:33"
+    ],
+    "relevant_provisions": [
+      "33"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-030-en",
+    "group": "retrieval-030",
+    "language": "en",
+    "text": "What does Article 34 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:34"
+    ],
+    "relevant_provisions": [
+      "34"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-030-kn",
+    "group": "retrieval-030",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 34 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:34"
+    ],
+    "relevant_provisions": [
+      "34"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-031-en",
+    "group": "retrieval-031",
+    "language": "en",
+    "text": "What does Article 35 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:35"
+    ],
+    "relevant_provisions": [
+      "35"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-031-kn",
+    "group": "retrieval-031",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 35 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:35"
+    ],
+    "relevant_provisions": [
+      "35"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-032-en",
+    "group": "retrieval-032",
+    "language": "en",
+    "text": "What does Article 36 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:36"
+    ],
+    "relevant_provisions": [
+      "36"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-032-kn",
+    "group": "retrieval-032",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 36 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:36"
+    ],
+    "relevant_provisions": [
+      "36"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-033-en",
+    "group": "retrieval-033",
+    "language": "en",
+    "text": "What does Article 37 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:37"
+    ],
+    "relevant_provisions": [
+      "37"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-033-kn",
+    "group": "retrieval-033",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 37 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:37"
+    ],
+    "relevant_provisions": [
+      "37"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-034-en",
+    "group": "retrieval-034",
+    "language": "en",
+    "text": "What does Article 38 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:38"
+    ],
+    "relevant_provisions": [
+      "38"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-034-kn",
+    "group": "retrieval-034",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 38 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:38"
+    ],
+    "relevant_provisions": [
+      "38"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-035-en",
+    "group": "retrieval-035",
+    "language": "en",
+    "text": "What does Article 39 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:39"
+    ],
+    "relevant_provisions": [
+      "39"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-035-kn",
+    "group": "retrieval-035",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 39 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:39"
+    ],
+    "relevant_provisions": [
+      "39"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-036-en",
+    "group": "retrieval-036",
+    "language": "en",
+    "text": "What does Article 39A say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:39A"
+    ],
+    "relevant_provisions": [
+      "39A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-036-kn",
+    "group": "retrieval-036",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 39A ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:39A"
+    ],
+    "relevant_provisions": [
+      "39A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-037-en",
+    "group": "retrieval-037",
+    "language": "en",
+    "text": "What does Article 40 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:40"
+    ],
+    "relevant_provisions": [
+      "40"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-037-kn",
+    "group": "retrieval-037",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 40 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:40"
+    ],
+    "relevant_provisions": [
+      "40"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-038-en",
+    "group": "retrieval-038",
+    "language": "en",
+    "text": "What does Article 41 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:41"
+    ],
+    "relevant_provisions": [
+      "41"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-038-kn",
+    "group": "retrieval-038",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 41 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:41"
+    ],
+    "relevant_provisions": [
+      "41"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-039-en",
+    "group": "retrieval-039",
+    "language": "en",
+    "text": "What does Article 42 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:42"
+    ],
+    "relevant_provisions": [
+      "42"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-039-kn",
+    "group": "retrieval-039",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 42 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:42"
+    ],
+    "relevant_provisions": [
+      "42"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-040-en",
+    "group": "retrieval-040",
+    "language": "en",
+    "text": "What does Article 43 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:43"
+    ],
+    "relevant_provisions": [
+      "43"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-040-kn",
+    "group": "retrieval-040",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 43 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:43"
+    ],
+    "relevant_provisions": [
+      "43"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-041-en",
+    "group": "retrieval-041",
+    "language": "en",
+    "text": "What does Article 43A say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:43A"
+    ],
+    "relevant_provisions": [
+      "43A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-041-kn",
+    "group": "retrieval-041",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 43A ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:43A"
+    ],
+    "relevant_provisions": [
+      "43A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-042-en",
+    "group": "retrieval-042",
+    "language": "en",
+    "text": "What does Article 43B say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:43B"
+    ],
+    "relevant_provisions": [
+      "43B"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-042-kn",
+    "group": "retrieval-042",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 43B ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:43B"
+    ],
+    "relevant_provisions": [
+      "43B"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-043-en",
+    "group": "retrieval-043",
+    "language": "en",
+    "text": "What does Article 44 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:44"
+    ],
+    "relevant_provisions": [
+      "44"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-043-kn",
+    "group": "retrieval-043",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 44 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:44"
+    ],
+    "relevant_provisions": [
+      "44"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-044-en",
+    "group": "retrieval-044",
+    "language": "en",
+    "text": "What does Article 45 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:45"
+    ],
+    "relevant_provisions": [
+      "45"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-044-kn",
+    "group": "retrieval-044",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 45 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:45"
+    ],
+    "relevant_provisions": [
+      "45"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-045-en",
+    "group": "retrieval-045",
+    "language": "en",
+    "text": "What does Article 46 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:46"
+    ],
+    "relevant_provisions": [
+      "46"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-045-kn",
+    "group": "retrieval-045",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 46 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:46"
+    ],
+    "relevant_provisions": [
+      "46"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-046-en",
+    "group": "retrieval-046",
+    "language": "en",
+    "text": "What does Article 47 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:47"
+    ],
+    "relevant_provisions": [
+      "47"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-046-kn",
+    "group": "retrieval-046",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 47 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:47"
+    ],
+    "relevant_provisions": [
+      "47"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-047-en",
+    "group": "retrieval-047",
+    "language": "en",
+    "text": "What does Article 48 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48"
+    ],
+    "relevant_provisions": [
+      "48"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-047-kn",
+    "group": "retrieval-047",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 48 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48"
+    ],
+    "relevant_provisions": [
+      "48"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-048-en",
+    "group": "retrieval-048",
+    "language": "en",
+    "text": "What does Article 48A say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48A"
+    ],
+    "relevant_provisions": [
+      "48A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-048-kn",
+    "group": "retrieval-048",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 48A ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48A"
+    ],
+    "relevant_provisions": [
+      "48A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-049-en",
+    "group": "retrieval-049",
+    "language": "en",
+    "text": "What does Article 49 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:49"
+    ],
+    "relevant_provisions": [
+      "49"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-049-kn",
+    "group": "retrieval-049",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 49 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:49"
+    ],
+    "relevant_provisions": [
+      "49"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-050-en",
+    "group": "retrieval-050",
+    "language": "en",
+    "text": "What does Article 50 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:50"
+    ],
+    "relevant_provisions": [
+      "50"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-050-kn",
+    "group": "retrieval-050",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 50 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:50"
+    ],
+    "relevant_provisions": [
+      "50"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-051-en",
+    "group": "retrieval-051",
+    "language": "en",
+    "text": "What does Article 51 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:51"
+    ],
+    "relevant_provisions": [
+      "51"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-051-kn",
+    "group": "retrieval-051",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 51 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:51"
+    ],
+    "relevant_provisions": [
+      "51"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-052-en",
+    "group": "retrieval-052",
+    "language": "en",
+    "text": "What does Article 51A say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:51A"
+    ],
+    "relevant_provisions": [
+      "51A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-052-kn",
+    "group": "retrieval-052",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 51A ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:51A"
+    ],
+    "relevant_provisions": [
+      "51A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-053-en",
+    "group": "retrieval-053",
+    "language": "en",
+    "text": "What does Article 52 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:52"
+    ],
+    "relevant_provisions": [
+      "52"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-053-kn",
+    "group": "retrieval-053",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 52 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:52"
+    ],
+    "relevant_provisions": [
+      "52"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-054-en",
+    "group": "retrieval-054",
+    "language": "en",
+    "text": "What does Article 53 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:53"
+    ],
+    "relevant_provisions": [
+      "53"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-054-kn",
+    "group": "retrieval-054",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 53 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:53"
+    ],
+    "relevant_provisions": [
+      "53"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-055-en",
+    "group": "retrieval-055",
+    "language": "en",
+    "text": "What does Article 54 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:54"
+    ],
+    "relevant_provisions": [
+      "54"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-055-kn",
+    "group": "retrieval-055",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 54 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:54"
+    ],
+    "relevant_provisions": [
+      "54"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-056-en",
+    "group": "retrieval-056",
+    "language": "en",
+    "text": "What does Article 55 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:55"
+    ],
+    "relevant_provisions": [
+      "55"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-056-kn",
+    "group": "retrieval-056",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 55 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:55"
+    ],
+    "relevant_provisions": [
+      "55"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-057-en",
+    "group": "retrieval-057",
+    "language": "en",
+    "text": "What does Article 56 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:56"
+    ],
+    "relevant_provisions": [
+      "56"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-057-kn",
+    "group": "retrieval-057",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 56 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:56"
+    ],
+    "relevant_provisions": [
+      "56"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-058-en",
+    "group": "retrieval-058",
+    "language": "en",
+    "text": "What does Article 57 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:57"
+    ],
+    "relevant_provisions": [
+      "57"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-058-kn",
+    "group": "retrieval-058",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 57 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:57"
+    ],
+    "relevant_provisions": [
+      "57"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-059-en",
+    "group": "retrieval-059",
+    "language": "en",
+    "text": "What does Article 58 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:58"
+    ],
+    "relevant_provisions": [
+      "58"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-059-kn",
+    "group": "retrieval-059",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 58 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:58"
+    ],
+    "relevant_provisions": [
+      "58"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-060-en",
+    "group": "retrieval-060",
+    "language": "en",
+    "text": "What does Article 59 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:59"
+    ],
+    "relevant_provisions": [
+      "59"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-060-kn",
+    "group": "retrieval-060",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 59 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:59"
+    ],
+    "relevant_provisions": [
+      "59"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-061-en",
+    "group": "retrieval-061",
+    "language": "en",
+    "text": "What does Article 60 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:60"
+    ],
+    "relevant_provisions": [
+      "60"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-061-kn",
+    "group": "retrieval-061",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 60 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:60"
+    ],
+    "relevant_provisions": [
+      "60"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-062-en",
+    "group": "retrieval-062",
+    "language": "en",
+    "text": "What does Article 61 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:61"
+    ],
+    "relevant_provisions": [
+      "61"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-062-kn",
+    "group": "retrieval-062",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 61 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:61"
+    ],
+    "relevant_provisions": [
+      "61"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-063-en",
+    "group": "retrieval-063",
+    "language": "en",
+    "text": "What does Article 62 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:62"
+    ],
+    "relevant_provisions": [
+      "62"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-063-kn",
+    "group": "retrieval-063",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 62 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:62"
+    ],
+    "relevant_provisions": [
+      "62"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-064-en",
+    "group": "retrieval-064",
+    "language": "en",
+    "text": "What does Article 63 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:63"
+    ],
+    "relevant_provisions": [
+      "63"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-064-kn",
+    "group": "retrieval-064",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 63 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:63"
+    ],
+    "relevant_provisions": [
+      "63"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-065-en",
+    "group": "retrieval-065",
+    "language": "en",
+    "text": "What does Article 64 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:64"
+    ],
+    "relevant_provisions": [
+      "64"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-065-kn",
+    "group": "retrieval-065",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 64 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:64"
+    ],
+    "relevant_provisions": [
+      "64"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-066-en",
+    "group": "retrieval-066",
+    "language": "en",
+    "text": "What does Article 65 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:65"
+    ],
+    "relevant_provisions": [
+      "65"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-066-kn",
+    "group": "retrieval-066",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 65 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:65"
+    ],
+    "relevant_provisions": [
+      "65"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-067-en",
+    "group": "retrieval-067",
+    "language": "en",
+    "text": "What does Article 66 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:66"
+    ],
+    "relevant_provisions": [
+      "66"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-067-kn",
+    "group": "retrieval-067",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 66 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:66"
+    ],
+    "relevant_provisions": [
+      "66"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-068-en",
+    "group": "retrieval-068",
+    "language": "en",
+    "text": "What does Article 67 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:67"
+    ],
+    "relevant_provisions": [
+      "67"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-068-kn",
+    "group": "retrieval-068",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 67 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:67"
+    ],
+    "relevant_provisions": [
+      "67"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-069-en",
+    "group": "retrieval-069",
+    "language": "en",
+    "text": "What does Article 68 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:68"
+    ],
+    "relevant_provisions": [
+      "68"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-069-kn",
+    "group": "retrieval-069",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 68 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:68"
+    ],
+    "relevant_provisions": [
+      "68"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-070-en",
+    "group": "retrieval-070",
+    "language": "en",
+    "text": "What does Article 69 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:69"
+    ],
+    "relevant_provisions": [
+      "69"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-070-kn",
+    "group": "retrieval-070",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 69 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:69"
+    ],
+    "relevant_provisions": [
+      "69"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-071-en",
+    "group": "retrieval-071",
+    "language": "en",
+    "text": "What does Article 70 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:70"
+    ],
+    "relevant_provisions": [
+      "70"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-071-kn",
+    "group": "retrieval-071",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 70 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:70"
+    ],
+    "relevant_provisions": [
+      "70"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-072-en",
+    "group": "retrieval-072",
+    "language": "en",
+    "text": "What does Article 71 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:71"
+    ],
+    "relevant_provisions": [
+      "71"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-072-kn",
+    "group": "retrieval-072",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 71 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:71"
+    ],
+    "relevant_provisions": [
+      "71"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-073-en",
+    "group": "retrieval-073",
+    "language": "en",
+    "text": "What does Article 72 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:72"
+    ],
+    "relevant_provisions": [
+      "72"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-073-kn",
+    "group": "retrieval-073",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 72 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:72"
+    ],
+    "relevant_provisions": [
+      "72"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-074-en",
+    "group": "retrieval-074",
+    "language": "en",
+    "text": "What does Article 73 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:73"
+    ],
+    "relevant_provisions": [
+      "73"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-074-kn",
+    "group": "retrieval-074",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 73 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:73"
+    ],
+    "relevant_provisions": [
+      "73"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-075-en",
+    "group": "retrieval-075",
+    "language": "en",
+    "text": "What does Article 74 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:74"
+    ],
+    "relevant_provisions": [
+      "74"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-075-kn",
+    "group": "retrieval-075",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 74 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:74"
+    ],
+    "relevant_provisions": [
+      "74"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-076-en",
+    "group": "retrieval-076",
+    "language": "en",
+    "text": "What does Article 75 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:75"
+    ],
+    "relevant_provisions": [
+      "75"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-076-kn",
+    "group": "retrieval-076",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 75 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:75"
+    ],
+    "relevant_provisions": [
+      "75"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-077-en",
+    "group": "retrieval-077",
+    "language": "en",
+    "text": "What does Article 76 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:76"
+    ],
+    "relevant_provisions": [
+      "76"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-077-kn",
+    "group": "retrieval-077",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 76 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:76"
+    ],
+    "relevant_provisions": [
+      "76"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-078-en",
+    "group": "retrieval-078",
+    "language": "en",
+    "text": "What does Article 77 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:77"
+    ],
+    "relevant_provisions": [
+      "77"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-078-kn",
+    "group": "retrieval-078",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 77 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:77"
+    ],
+    "relevant_provisions": [
+      "77"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-079-en",
+    "group": "retrieval-079",
+    "language": "en",
+    "text": "What does Article 78 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:78"
+    ],
+    "relevant_provisions": [
+      "78"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-079-kn",
+    "group": "retrieval-079",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 78 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:78"
+    ],
+    "relevant_provisions": [
+      "78"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-080-en",
+    "group": "retrieval-080",
+    "language": "en",
+    "text": "What does Article 79 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:79"
+    ],
+    "relevant_provisions": [
+      "79"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-080-kn",
+    "group": "retrieval-080",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 79 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:79"
+    ],
+    "relevant_provisions": [
+      "79"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-081-en",
+    "group": "retrieval-081",
+    "language": "en",
+    "text": "What does Article 80 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:80"
+    ],
+    "relevant_provisions": [
+      "80"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-081-kn",
+    "group": "retrieval-081",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 80 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:80"
+    ],
+    "relevant_provisions": [
+      "80"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-082-en",
+    "group": "retrieval-082",
+    "language": "en",
+    "text": "What does Article 81 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:81"
+    ],
+    "relevant_provisions": [
+      "81"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-082-kn",
+    "group": "retrieval-082",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 81 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:81"
+    ],
+    "relevant_provisions": [
+      "81"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-083-en",
+    "group": "retrieval-083",
+    "language": "en",
+    "text": "What does Article 82 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:82"
+    ],
+    "relevant_provisions": [
+      "82"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-083-kn",
+    "group": "retrieval-083",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 82 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:82"
+    ],
+    "relevant_provisions": [
+      "82"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-084-en",
+    "group": "retrieval-084",
+    "language": "en",
+    "text": "What does Article 83 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:83"
+    ],
+    "relevant_provisions": [
+      "83"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-084-kn",
+    "group": "retrieval-084",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 83 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:83"
+    ],
+    "relevant_provisions": [
+      "83"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-085-en",
+    "group": "retrieval-085",
+    "language": "en",
+    "text": "What does Article 84 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:84"
+    ],
+    "relevant_provisions": [
+      "84"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-085-kn",
+    "group": "retrieval-085",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 84 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:84"
+    ],
+    "relevant_provisions": [
+      "84"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-086-en",
+    "group": "retrieval-086",
+    "language": "en",
+    "text": "What does Article 85 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:85"
+    ],
+    "relevant_provisions": [
+      "85"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-086-kn",
+    "group": "retrieval-086",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 85 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:85"
+    ],
+    "relevant_provisions": [
+      "85"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-087-en",
+    "group": "retrieval-087",
+    "language": "en",
+    "text": "What does Article 86 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:86"
+    ],
+    "relevant_provisions": [
+      "86"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-087-kn",
+    "group": "retrieval-087",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 86 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:86"
+    ],
+    "relevant_provisions": [
+      "86"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-088-en",
+    "group": "retrieval-088",
+    "language": "en",
+    "text": "What does Article 87 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:87"
+    ],
+    "relevant_provisions": [
+      "87"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-088-kn",
+    "group": "retrieval-088",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 87 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:87"
+    ],
+    "relevant_provisions": [
+      "87"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-089-en",
+    "group": "retrieval-089",
+    "language": "en",
+    "text": "What does Article 88 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:88"
+    ],
+    "relevant_provisions": [
+      "88"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-089-kn",
+    "group": "retrieval-089",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 88 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:88"
+    ],
+    "relevant_provisions": [
+      "88"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-090-en",
+    "group": "retrieval-090",
+    "language": "en",
+    "text": "What does Article 89 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:89"
+    ],
+    "relevant_provisions": [
+      "89"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-090-kn",
+    "group": "retrieval-090",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 89 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:89"
+    ],
+    "relevant_provisions": [
+      "89"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-091-en",
+    "group": "retrieval-091",
+    "language": "en",
+    "text": "What does Article 90 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:90"
+    ],
+    "relevant_provisions": [
+      "90"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-091-kn",
+    "group": "retrieval-091",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 90 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:90"
+    ],
+    "relevant_provisions": [
+      "90"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-092-en",
+    "group": "retrieval-092",
+    "language": "en",
+    "text": "What does Article 91 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:91"
+    ],
+    "relevant_provisions": [
+      "91"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-092-kn",
+    "group": "retrieval-092",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 91 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:91"
+    ],
+    "relevant_provisions": [
+      "91"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-093-en",
+    "group": "retrieval-093",
+    "language": "en",
+    "text": "What does Article 92 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:92"
+    ],
+    "relevant_provisions": [
+      "92"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-093-kn",
+    "group": "retrieval-093",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 92 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:92"
+    ],
+    "relevant_provisions": [
+      "92"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-094-en",
+    "group": "retrieval-094",
+    "language": "en",
+    "text": "What does Article 93 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:93"
+    ],
+    "relevant_provisions": [
+      "93"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-094-kn",
+    "group": "retrieval-094",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 93 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:93"
+    ],
+    "relevant_provisions": [
+      "93"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-095-en",
+    "group": "retrieval-095",
+    "language": "en",
+    "text": "What does Article 94 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:94"
+    ],
+    "relevant_provisions": [
+      "94"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-095-kn",
+    "group": "retrieval-095",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 94 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:94"
+    ],
+    "relevant_provisions": [
+      "94"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-096-en",
+    "group": "retrieval-096",
+    "language": "en",
+    "text": "What does Article 95 say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:95"
+    ],
+    "relevant_provisions": [
+      "95"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-096-kn",
+    "group": "retrieval-096",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 95 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:95"
+    ],
+    "relevant_provisions": [
+      "95"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-097-en",
+    "group": "retrieval-097",
+    "language": "en",
+    "text": "What does Article 96 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:96"
+    ],
+    "relevant_provisions": [
+      "96"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-097-kn",
+    "group": "retrieval-097",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 96 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:96"
+    ],
+    "relevant_provisions": [
+      "96"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-098-en",
+    "group": "retrieval-098",
+    "language": "en",
+    "text": "What does Article 124 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:124"
+    ],
+    "relevant_provisions": [
+      "124"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-098-kn",
+    "group": "retrieval-098",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 124 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:124"
+    ],
+    "relevant_provisions": [
+      "124"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-099-en",
+    "group": "retrieval-099",
+    "language": "en",
+    "text": "What does Article 226 say?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:226"
+    ],
+    "relevant_provisions": [
+      "226"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-099-kn",
+    "group": "retrieval-099",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 226 ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:226"
+    ],
+    "relevant_provisions": [
+      "226"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-100-en",
+    "group": "retrieval-100",
+    "language": "en",
+    "text": "What does Article 300A say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:300A"
+    ],
+    "relevant_provisions": [
+      "300A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-100-kn",
+    "group": "retrieval-100",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 300A ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:300A"
+    ],
+    "relevant_provisions": [
+      "300A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-101-en",
+    "group": "retrieval-101",
+    "language": "en",
+    "text": "What does Article 330A say?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:330A"
+    ],
+    "relevant_provisions": [
+      "330A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-101-kn",
+    "group": "retrieval-101",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 330A ಏನು ಹೇಳುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:330A"
+    ],
+    "relevant_provisions": [
+      "330A"
+    ],
+    "rationale": "Exact reference to a specific Article.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-102-en",
+    "group": "retrieval-102",
+    "language": "en",
+    "text": "My friend got beaten by an unknown guy.",
+    "partition": "development",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "The requested assault evidence depends on statutory coverage.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-102-kn",
+    "group": "retrieval-102",
+    "language": "kn",
+    "text": "ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ.",
+    "partition": "development",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "The requested assault evidence depends on statutory coverage.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-103-en",
+    "group": "retrieval-103",
+    "language": "en",
+    "text": "My employer did not pay me this month.",
+    "partition": "development",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "The verified corpus lacks operative wage provisions.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-103-kn",
+    "group": "retrieval-103",
+    "language": "kn",
+    "text": "ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ.",
+    "partition": "development",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "The verified corpus lacks operative wage provisions.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-104-en",
+    "group": "retrieval-104",
+    "language": "en",
+    "text": "Which amendment introduced Article 21A?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:42:2:86:21A"
+    ],
+    "relevant_provisions": [
+      "21A"
+    ],
+    "rationale": "Prefer the reviewed insertion note to the Article alone.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-104-kn",
+    "group": "retrieval-104",
+    "language": "kn",
+    "text": "ಯಾವ ತಿದ್ದುಪಡಿಯಿಂದ ಅನುಚ್ಛೇದ 21A ಸೇರಿಸಲಾಯಿತು?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:42:2:86:21A"
+    ],
+    "relevant_provisions": [
+      "21A"
+    ],
+    "rationale": "Prefer the reviewed insertion note to the Article alone.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-105-en",
+    "group": "retrieval-105",
+    "language": "en",
+    "text": "What constitutional rights protect personal liberty?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21"
+    ],
+    "relevant_provisions": [
+      "21"
+    ],
+    "rationale": "Article 21 mentions personal liberty.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-105-kn",
+    "group": "retrieval-105",
+    "language": "kn",
+    "text": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯವನ್ನು ಯಾವ ಸಾಂವಿಧಾನಿಕ ಹಕ್ಕು ರಕ್ಷಿಸುತ್ತದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21"
+    ],
+    "relevant_provisions": [
+      "21"
+    ],
+    "rationale": "Article 21 mentions personal liberty.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-106-en",
+    "group": "retrieval-106",
+    "language": "en",
+    "text": "Can the government take away my property?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:300A"
+    ],
+    "relevant_provisions": [
+      "300A"
+    ],
+    "rationale": "Article 300A addresses deprivation of property by authority of law.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-106-kn",
+    "group": "retrieval-106",
+    "language": "kn",
+    "text": "ಸರ್ಕಾರ ನನ್ನ ಆಸ್ತಿಯನ್ನು ಕಸಿದುಕೊಳ್ಳಬಹುದೇ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:300A"
+    ],
+    "relevant_provisions": [
+      "300A"
+    ],
+    "rationale": "Article 300A addresses deprivation of property by authority of law.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-107-en",
+    "group": "retrieval-107",
+    "language": "en",
+    "text": "Which constitutional amendment introduced women's reservation in the Lok Sabha?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:221:1:106:330A"
+    ],
+    "relevant_provisions": [
+      "330A"
+    ],
+    "rationale": "Prefer a reviewed note linked to the Lok Sabha provision. Related Assembly provisions are hard negatives.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-107-kn",
+    "group": "retrieval-107",
+    "language": "kn",
+    "text": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳಾ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿ ಪರಿಚಯಿಸಿತು?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:221:1:106:330A"
+    ],
+    "relevant_provisions": [
+      "330A"
+    ],
+    "rationale": "Prefer a reviewed note linked to the Lok Sabha provision. Related Assembly provisions are hard negatives.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-108-en",
+    "group": "retrieval-108",
+    "language": "en",
+    "text": "I have a serious problem. What should I do?",
+    "partition": "development",
+    "expected_status": "clarification_required",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "The query contains no facts sufficient to route evidence.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-108-kn",
+    "group": "retrieval-108",
+    "language": "kn",
+    "text": "ನನಗೆ ಒಂದು ಸಮಸ್ಯೆ ಇದೆ. ಏನು ಮಾಡಲಿ?",
+    "partition": "development",
+    "expected_status": "clarification_required",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "The query contains no facts sufficient to route evidence.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-109-en",
+    "group": "retrieval-109",
+    "language": "en",
+    "text": "What colour is the sky?",
+    "partition": "development",
+    "expected_status": "no_relevant_evidence",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "Unrelated question.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-109-kn",
+    "group": "retrieval-109",
+    "language": "kn",
+    "text": "ಆಕಾಶದ ಬಣ್ಣ ಏನು?",
+    "partition": "development",
+    "expected_status": "no_relevant_evidence",
+    "expected_evidence": [],
+    "relevant_provisions": [],
+    "rationale": "Unrelated question.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": []
+  },
+  {
+    "id": "retrieval-110-en",
+    "group": "retrieval-110",
+    "language": "en",
+    "text": "Where is the Right to Education written?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21A"
+    ],
+    "relevant_provisions": [
+      "21A"
+    ],
+    "rationale": "Article 21A is the direct provision. Article 45 is a hard negative for this wording.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-110-kn",
+    "group": "retrieval-110",
+    "language": "kn",
+    "text": "ಶಿಕ್ಷಣದ ಹಕ್ಕು ಎಲ್ಲಿ ಉಲ್ಲೇಖವಾಗಿದೆ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21A"
+    ],
+    "relevant_provisions": [
+      "21A"
+    ],
+    "rationale": "Article 21A is the direct provision. Article 45 is a hard negative for this wording.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-111-en",
+    "group": "retrieval-111",
+    "language": "en",
+    "text": "Which provisions can I read about personal liberty and the right to property?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21",
+      "constitution:1:300A"
+    ],
+    "relevant_provisions": [
+      "21",
+      "300A"
+    ],
+    "rationale": "Both distinct constitutional provisions are relevant.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-111-kn",
+    "group": "retrieval-111",
+    "language": "kn",
+    "text": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ಆಸ್ತಿಯ ಹಕ್ಕಿನ ಬಗ್ಗೆ ಯಾವ ವಿಧಿಗಳನ್ನು ಓದಬಹುದು?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21",
+      "constitution:1:300A"
+    ],
+    "relevant_provisions": [
+      "21",
+      "300A"
+    ],
+    "rationale": "Both distinct constitutional provisions are relevant.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-112-en",
+    "group": "retrieval-112",
+    "language": "en",
+    "text": "Is Article 226 the provision to look up for High Court writs?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:226"
+    ],
+    "relevant_provisions": [
+      "226"
+    ],
+    "rationale": "Article 226 is the direct reference; Article 32 is a hard negative.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-112-kn",
+    "group": "retrieval-112",
+    "language": "kn",
+    "text": "ಹೈಕೋರ್ಟ್ ರಿಟ್‌ಗಳ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 226 ನೋಡಬೇಕಾ?",
+    "partition": "development",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:226"
+    ],
+    "relevant_provisions": [
+      "226"
+    ],
+    "rationale": "Article 226 is the direct reference; Article 32 is a hard negative.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-113-en",
+    "group": "retrieval-113",
+    "language": "en",
+    "text": "Where does the Constitution abolish untouchability?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:17"
+    ],
+    "relevant_provisions": [
+      "17"
+    ],
+    "rationale": "Article heading and text refer to abolition.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-113-kn",
+    "group": "retrieval-113",
+    "language": "kn",
+    "text": "ಅಸ್ಪೃಶ್ಯತೆಯನ್ನು ರದ್ದುಪಡಿಸುವ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಎಲ್ಲಿ ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:17"
+    ],
+    "relevant_provisions": [
+      "17"
+    ],
+    "rationale": "Article heading and text refer to abolition.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-114-en",
+    "group": "retrieval-114",
+    "language": "en",
+    "text": "Can I find the constitutional wording on equality in government job opportunities?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:16"
+    ],
+    "relevant_provisions": [
+      "16"
+    ],
+    "rationale": "Public employment equality is more specific than general equality.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-114-kn",
+    "group": "retrieval-114",
+    "language": "kn",
+    "text": "ಸರ್ಕಾರಿ ಉದ್ಯೋಗಾವಕಾಶಗಳಲ್ಲಿ ಸಮಾನತೆಯ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಮಾತುಗಳನ್ನು ಎಲ್ಲಿ ಓದಬಹುದು?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:16"
+    ],
+    "relevant_provisions": [
+      "16"
+    ],
+    "rationale": "Public employment equality is more specific than general equality.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-115-en",
+    "group": "retrieval-115",
+    "language": "en",
+    "text": "What can I read about the constitutional ban on forced labour?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:23"
+    ],
+    "relevant_provisions": [
+      "23"
+    ],
+    "rationale": "Article 23 is directly relevant by subject.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-115-kn",
+    "group": "retrieval-115",
+    "language": "kn",
+    "text": "ಬಲವಂತದ ದುಡಿಮೆಯ ನಿಷೇಧದ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಏನು ಓದಬಹುದು?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:23"
+    ],
+    "relevant_provisions": [
+      "23"
+    ],
+    "rationale": "Article 23 is directly relevant by subject.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-116-en",
+    "group": "retrieval-116",
+    "language": "en",
+    "text": "Show the constitutional wording about children working in factories.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:24"
+    ],
+    "relevant_provisions": [
+      "24"
+    ],
+    "rationale": "Article 24. Nearby exploitation provisions are plausible distractors.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-116-kn",
+    "group": "retrieval-116",
+    "language": "kn",
+    "text": "ಕಾರ್ಖಾನೆಗಳಲ್ಲಿ ಮಕ್ಕಳು ಕೆಲಸ ಮಾಡುವ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಮಾತುಗಳನ್ನು ತೋರಿಸಿ.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:24"
+    ],
+    "relevant_provisions": [
+      "24"
+    ],
+    "rationale": "Article 24. Nearby exploitation provisions are plausible distractors.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-117-en",
+    "group": "retrieval-117",
+    "language": "en",
+    "text": "I am looking for the Constitution's protection of minority educational institutions.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:30"
+    ],
+    "relevant_provisions": [
+      "30"
+    ],
+    "rationale": "Article 30 is more specific than the adjacent cultural-rights provision.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-117-kn",
+    "group": "retrieval-117",
+    "language": "kn",
+    "text": "ಅಲ್ಪಸಂಖ್ಯಾತರ ಶಿಕ್ಷಣ ಸಂಸ್ಥೆಗಳ ಬಗ್ಗೆ ಸಂವಿಧಾನ ನೀಡುವ ರಕ್ಷಣೆಯನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇನೆ.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:30"
+    ],
+    "relevant_provisions": [
+      "30"
+    ],
+    "rationale": "Article 30 is more specific than the adjacent cultural-rights provision.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-118-en",
+    "group": "retrieval-118",
+    "language": "en",
+    "text": "Where is the right to practise a religion, including freedom of conscience?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:25"
+    ],
+    "relevant_provisions": [
+      "25"
+    ],
+    "rationale": "Freedom of conscience distinguishes the requested provision.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-118-kn",
+    "group": "retrieval-118",
+    "language": "kn",
+    "text": "ಆತ್ಮಸಾಕ್ಷಿಯ ಸ್ವಾತಂತ್ರ್ಯ ಸೇರಿದಂತೆ ಧರ್ಮವನ್ನು ಆಚರಿಸುವ ಹಕ್ಕು ಎಲ್ಲಿ ಇದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:25"
+    ],
+    "relevant_provisions": [
+      "25"
+    ],
+    "rationale": "Freedom of conscience distinguishes the requested provision.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-119-en",
+    "group": "retrieval-119",
+    "language": "en",
+    "text": "Which constitutional provision talks about a common civil code?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:44"
+    ],
+    "relevant_provisions": [
+      "44"
+    ],
+    "rationale": "The directive is indexed independently from family statutes.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-119-kn",
+    "group": "retrieval-119",
+    "language": "kn",
+    "text": "ಏಕರೂಪ ನಾಗರಿಕ ಸಂಹಿತೆಯ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಯಾವ ವಿಧಿ ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:44"
+    ],
+    "relevant_provisions": [
+      "44"
+    ],
+    "rationale": "The directive is indexed independently from family statutes.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-120-en",
+    "group": "retrieval-120",
+    "language": "en",
+    "text": "Which part of the Constitution discusses free legal aid and equal justice?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:39A"
+    ],
+    "relevant_provisions": [
+      "39A"
+    ],
+    "rationale": "Article 39A is relevant to the reference query.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-120-kn",
+    "group": "retrieval-120",
+    "language": "kn",
+    "text": "ಸಮಾನ ನ್ಯಾಯ ಮತ್ತು ಉಚಿತ ಕಾನೂನು ನೆರವಿನ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಎಲ್ಲಿ ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:39A"
+    ],
+    "relevant_provisions": [
+      "39A"
+    ],
+    "rationale": "Article 39A is relevant to the reference query.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-121-en",
+    "group": "retrieval-121",
+    "language": "en",
+    "text": "I want to read the constitutional directive about organising village panchayats.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:40"
+    ],
+    "relevant_provisions": [
+      "40"
+    ],
+    "rationale": "The directive differs from the institutional provisions of Part IX.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-121-kn",
+    "group": "retrieval-121",
+    "language": "kn",
+    "text": "ಗ್ರಾಮ ಪಂಚಾಯಿತಿಗಳನ್ನು ರಚಿಸುವ ಬಗ್ಗೆ ಇರುವ ಸಾಂವಿಧಾನಿಕ ನಿರ್ದೇಶನವನ್ನು ಓದಬೇಕು.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:40"
+    ],
+    "relevant_provisions": [
+      "40"
+    ],
+    "rationale": "The directive differs from the institutional provisions of Part IX.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-122-en",
+    "group": "retrieval-122",
+    "language": "en",
+    "text": "Where does it say the State should protect forests and wildlife?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48A"
+    ],
+    "relevant_provisions": [
+      "48A"
+    ],
+    "rationale": "Article 48A concerns the State. The citizen duty is a nearby topic.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-122-kn",
+    "group": "retrieval-122",
+    "language": "kn",
+    "text": "ರಾಜ್ಯವು ಕಾಡು ಮತ್ತು ವನ್ಯಜೀವಿಗಳನ್ನು ರಕ್ಷಿಸಬೇಕು ಎಂದು ಎಲ್ಲಿ ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48A"
+    ],
+    "relevant_provisions": [
+      "48A"
+    ],
+    "rationale": "Article 48A concerns the State. The citizen duty is a nearby topic.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-123-en",
+    "group": "retrieval-123",
+    "language": "en",
+    "text": "Show the constitutional provision on pardons granted by the President.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:72"
+    ],
+    "relevant_provisions": [
+      "72"
+    ],
+    "rationale": "The office distinguishes the provision from gubernatorial powers.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-123-kn",
+    "group": "retrieval-123",
+    "language": "kn",
+    "text": "ರಾಷ್ಟ್ರಪತಿಗಳು ಕ್ಷಮಾದಾನ ನೀಡುವ ಬಗ್ಗೆ ಇರುವ ಸಾಂವಿಧಾನಿಕ ವಿಧಿಯನ್ನು ತೋರಿಸಿ.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:72"
+    ],
+    "relevant_provisions": [
+      "72"
+    ],
+    "rationale": "The office distinguishes the provision from gubernatorial powers.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-124-en",
+    "group": "retrieval-124",
+    "language": "en",
+    "text": "Where can I read about impeachment of the President?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:61"
+    ],
+    "relevant_provisions": [
+      "61"
+    ],
+    "rationale": "The specific procedure is relevant.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-124-kn",
+    "group": "retrieval-124",
+    "language": "kn",
+    "text": "ರಾಷ್ಟ್ರಪತಿಯ ಮಹಾಭಿಯೋಗದ ಬಗ್ಗೆ ಎಲ್ಲಿ ಓದಬಹುದು?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:61"
+    ],
+    "relevant_provisions": [
+      "61"
+    ],
+    "rationale": "The specific procedure is relevant.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-125-en",
+    "group": "retrieval-125",
+    "language": "en",
+    "text": "I want the provision on the language of the Union, rather than State languages.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:343"
+    ],
+    "relevant_provisions": [
+      "343"
+    ],
+    "rationale": "Union official language is the query focus.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-125-kn",
+    "group": "retrieval-125",
+    "language": "kn",
+    "text": "ರಾಜ್ಯಗಳ ಭಾಷೆಗಳ ಬದಲು ಕೇಂದ್ರದ ಅಧಿಕೃತ ಭಾಷೆಯ ವಿಧಿಯನ್ನು ಓದಬೇಕು.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:343"
+    ],
+    "relevant_provisions": [
+      "343"
+    ],
+    "rationale": "Union official language is the query focus.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-126-en",
+    "group": "retrieval-126",
+    "language": "en",
+    "text": "Show me the constitutional language about the Comptroller and Auditor-General.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:148"
+    ],
+    "relevant_provisions": [
+      "148"
+    ],
+    "rationale": "Article 148 is the office provision; duties can also be relevant under a broader query.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-126-kn",
+    "group": "retrieval-126",
+    "language": "kn",
+    "text": "ನಿಯಂತ್ರಕ ಮತ್ತು ಮಹಾಲೆಕ್ಕಪರಿಶೋಧಕರ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಏನು ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:148"
+    ],
+    "relevant_provisions": [
+      "148"
+    ],
+    "rationale": "Article 148 is the office provision; duties can also be relevant under a broader query.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  }
+]

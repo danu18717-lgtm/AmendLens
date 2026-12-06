@@ -119,7 +119,7 @@ class Retrieval:
             result["coverage_limitations"].extend(f"No verified current {description} in this index."
                                                   for _, description in missing)
         result["references"] = [dict(ref, status="reference_only") for ref in self.corpus.references
-                                if ref["domain_id"] in expected_domains][:5]
+                                if ref["domain_id"] in expected_domains or ref.get("amendment") in amendments][:5]
 
         predictions = {item["label_id"] for item in result["classifier_predictions"]}
         ranked = []
@@ -131,14 +131,17 @@ class Retrieval:
             strong_heading = (len(heading_matches) >= 3
                               and len(heading_matches) >= 0.75 * len(heading_terms)
                               and not (articles or amendments or sections))
-            support = idx in exact or idx in topic_ids or idx in target_notes or strong_heading
             lex_rank, lex_score = lx.get(idx, (None, None))
             sem_rank, sem_score = sem.get(idx, (None, None))
+            corroborated = (sem_rank is not None and sem_rank <= 5 and lex_rank is not None
+                            and lex_rank <= 10 and len(heading_matches) >= 2
+                            and not needs_reference and not missing)
+            support = idx in exact or idx in topic_ids or idx in target_notes or strong_heading or corroborated
             fused = sum(1 / (60 + rank) for rank in (lex_rank, sem_rank) if rank)
             boost = 0.001 if fused and predictions.intersection(item.domain_ids) else 0.0
             priority = 3 if idx in target_notes else 2 if idx in exact else int(idx in topic_ids)
             reason = None
-            if item.kind == "reviewed_amendment_note" and not amendment_intent:
+            if item.amendment is not None and not amendment_intent:
                 reason = "historical_note_not_requested"
             elif item.lifecycle in {"repealed", "superseded", "unassessed"}:
                 reason = "lifecycle_not_current"

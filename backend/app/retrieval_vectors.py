@@ -15,7 +15,7 @@ FORMAT = "amendlens-bge-m3-cls-v1"
 DIMENSION = 1024
 MAX_TOKENS = 512
 BATCH = 8
-REQUIRED_FILES = {"config.json", "model.safetensors", "tokenizer.json"}
+REQUIRED_FILES = {"config.json", "tokenizer.json"}
 
 
 def digest(path):
@@ -43,6 +43,17 @@ class DenseEncoder:
             path = root / name
             if Path(name).name != name or path.is_symlink() or not path.is_file() or digest(path) != expected:
                 raise ValueError("BGE-M3 file failed integrity verification")
+
+        if "model.safetensors" not in files:
+            index_file = "model.safetensors.index.json"
+            if index_file not in files:
+                raise ValueError("No pinned safetensors weights found")
+            shard_map = json.loads((root / index_file).read_text(encoding="utf-8"))["weight_map"]
+            shards = set(shard_map.values())
+            if not shards or not shards <= files.keys() or not all(
+                name.endswith(".safetensors") for name in shards
+            ):
+                raise ValueError("Invalid safetensors shard mapping")
 
         self.torch = torch
         self.tokenizer = AutoTokenizer.from_pretrained(root, local_files_only=True, trust_remote_code=False)
@@ -105,7 +116,11 @@ def build_index(corpus, encoder, directory):
         raise ValueError("Cannot build index without evidence")
     directory.mkdir(parents=True, exist_ok=True)
     chunks = [f"{item.heading}\n{item.provision}\n{item.excerpt}" for item in corpus.evidence]
-    matrix = np.concatenate([encoder.encode(chunks[i:i + BATCH]) for i in range(0, len(chunks), BATCH)])
+    order = sorted(range(len(chunks)), key=lambda index: len(chunks[index]))
+    matrix = np.empty((len(chunks), DIMENSION), dtype=np.float32)
+    for offset in range(0, len(order), BATCH):
+        batch = order[offset:offset + BATCH]
+        matrix[batch] = encoder.encode([chunks[index] for index in batch])
     if matrix.shape != (len(chunks), DIMENSION) or not np.isfinite(matrix).all():
         raise ValueError("Invalid embedding matrix")
     payload = matrix.astype("<f4").tobytes()

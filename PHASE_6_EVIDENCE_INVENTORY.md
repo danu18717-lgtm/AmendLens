@@ -21,3 +21,4 @@ BAAI publishes BGE-M3 under MIT. Its model repository is 4.59 GB including alter
 - [BAAI BGE-M3 model card](https://huggingface.co/BAAI/bge-m3)
 - [BAAI files](https://huggingface.co/BAAI/bge-m3/tree/main)
 - [FAISS CPU distributions](https://pypi.org/project/faiss-cpu/)
+On the i5-1334U host, Windows reported 16.8 GB of physical memory and 3.04 GB available during verification. Free C: storage was 172.1 GB. The upstream PyTorch weight file is 2.27 GB and the ONNX directory is 2.29 GB. Upstream does not list model.safetensors. The manifest-gated adapter uses a provenance-recorded safetensors export derived from the publisher checkpoint. The optional FAISS 1.16.1 wheel passed a Python 3.13 Windows exact-index test. One publisher revision was selected for acquisition and local benchmarking.

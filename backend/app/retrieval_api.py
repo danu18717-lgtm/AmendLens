@@ -74,7 +74,7 @@ def retrieval_router():
         return {
             "api_version": "1", "status": "ready" if counts else "retrieval_unavailable",
             "bm25": bool(counts), "semantic": runtime.model_status, "evidence_counts": dict(counts),
-            "reference_only_count": len(service.corpus.references) if service else 0,
+            "reference_only_counts": dict(Counter(ref["kind"] for ref in service.corpus.references)) if service else {},
             "corpus_fingerprint": service.corpus.fingerprint if service else None,
             "embedding_model_version": service.semantic.version if service and service.semantic else None,
         }
