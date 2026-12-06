@@ -1,6 +1,6 @@
 # AmendLens
 
-AmendLens is a scenario-based Constitutional Amendment Explorer for Indian citizens. This Phase 1 checkpoint includes the scenario workspace, application navigation and backend contract. The knowledge database starts empty and legal analysis is explicitly unavailable.
+AmendLens is a bilingual Constitutional Amendment Explorer for Indian citizens. It provides source-linked constitutional browsing and an awareness API. The installable Capacitor Android APK is the final deliverable. The React browser build supports local development and testing.
 
 ## Run locally on Windows
 
@@ -106,3 +106,7 @@ Run the benchmark with
 ## Evidence retrieval
 
 Phase 6 adds evidence-only search at GET /api/retrieval/status and POST /api/retrieval/search. On Windows, the launcher automatically selects artifacts/models/BAAI-bge-m3-phase6 and artifacts/retrieval. Install the pinned FAISS dependency in the project virtual environment from backend/requirements-retrieval.txt. AMENDLENS_EMBEDDING_DIR and AMENDLENS_VECTOR_DIR can override these paths. Relative overrides are resolved from the project directory. Keep the verified embedding and index files in place before startup. Run python -m backend.retrieval_cli --help for local inspection. See [the Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) for the verified corpus, offline vector setup and evaluation limits.
+
+## Awareness pilot
+
+`POST /api/awareness/explain` accepts `text` and `language` (`en` or `kn`). Providers are disabled by default. The API returns verified excerpts, source links and explicit evidence gaps. Entries in `official_references` are reference links. The legacy Scenario Analyzer uses `POST /api/scenarios`. See [Phase 7.3](PHASE_7_3_REPORT.md) for evaluation and synchronization.

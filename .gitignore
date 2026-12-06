@@ -15,3 +15,4 @@ AmendLens_XLMR*.zip
 /artifacts/logs/
 /artifacts/retrieval/
 /artifacts/bge-upstream/
+/artifacts/sync/

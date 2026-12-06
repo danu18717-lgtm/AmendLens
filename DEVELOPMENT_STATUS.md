@@ -182,3 +182,9 @@ The provider evaluation, proposed server-only architecture and retrieval-backed 
 ## Phase 7.2 · Provider-independent awareness backend
 
 The separate awareness pilot supports OpenAI, Anthropic, Gemini and deterministic mocks. Live bilingual routing confirmed the English salary coverage correction, with no statutory text added. Provider calls remain disabled by default and no billable requests were made. See [the implementation and verification report](PHASE_7_2_PROVIDER_ARCHITECTURE.md). The current Scenario Analyzer, Android architecture and offline retrieval stack remain in place. Phase 7.3 requires separate approval.
+
+## Phase 7.3 · Intelligent query routing and token optimization
+
+The awareness endpoint now resolves both sides of explicit comparisons, checks recognized statutory gaps, renders bilingual source-grounded answers, and distinguishes reviewed amendment relationships from official reference links. The provider pilot retains full indexed qualifications within its input budget and coalesces identical authorized in-flight evidence packets. See the [implementation and verification report](PHASE_7_3_REPORT.md) for measured results and desktop synchronization.
+
+The frontend and Scenario Analyzer remain on their existing contracts. The final deliverable is an installable Capacitor Android APK backed by a deployed FastAPI HTTPS origin. Phase 7.4, Phase 8 and Android packaging await separate approval.

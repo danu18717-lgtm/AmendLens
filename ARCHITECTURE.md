@@ -76,3 +76,9 @@ The FastAPI retriever keeps original BM25 and dense candidate channels and may a
 ## Phase 7.2 awareness pilot
 
 The separate FastAPI awareness endpoint routes deterministic source lookups and evidence gaps locally. Optional explanation uses a server-configured provider protocol with explicit pilot authorization, fixed HTTPS provider endpoints, a bounded token reservation, structured output checks, and deterministic verified-source fallback. It sends eligible constitutional excerpts and a language choice without forwarding citizen input. The Android client remains a separate configurable HTTPS API consumer. See [the provider architecture report](PHASE_7_2_PROVIDER_ARCHITECTURE.md).
+
+## Phase 7.3 awareness routing
+
+Awareness resolves explicit Article and amendment identities against the verified retrieval snapshot. It checks each comparison target and recognized coverage gap before considering a single-Article explanation. XLM-R supplies domain metadata and a small retrieval ranking signal. English and Kannada templates label indexed wording, reviewed historical relationships and source-page citations. Official reference links have their own `reference_only` field in the API. Kannada labels accompany the original English wording.
+
+Provider packets carry verbatim indexed units and preserve separately indexed qualifications. The backend removes redundant copies where the enclosing unit already contains the exact wording. An oversized qualified packet falls back to deterministic evidence. Providers remain disabled by default. Once authorized, identical in-flight packets can share one request in the worker. Citizen text, credentials and completed answers are absent from the coalescing key and cache. Deployment with paid usage requires a durable shared quota and provider-side spending controls. [Phase 7.3 report](PHASE_7_3_REPORT.md)

@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
+from hashlib import sha256
 from secrets import compare_digest
 from threading import Lock
 from time import perf_counter
@@ -14,7 +15,9 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from .contracts import Language, ScenarioRequest
-from .llm_providers import HTTPProvider, SYSTEM, Provider, ProviderError, Settings, wire
+from .awareness_context import answer_text, input_estimate, provider_context, verified_rows
+from .awareness_routing import route
+from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval_lexical import normalize
 
 DECLARED_SCHEMA = {
@@ -30,18 +33,8 @@ DECLARED_SCHEMA = {
     },
     "required": ["status", "language", "claims"],
 }
-EXPLANATION = re.compile(r"\b(?:explain|summari[sz]e|in simple words|what does .{1,100} mean)\b|ವಿವರಿಸಿ|ಸರಳವಾಗಿ")
-ACTIONABLE = re.compile(r"\b(?:deadline|remed(?:y|ies)|should i|what can i do|what should|file (?:a|an)|"
-                        r"how (?:can|do) i|which section applies)\b|ಗಡುವು|ಪರಿಹಾರ|ಏನು ಮಾಡಲಿ")
-UNSUPPORTED = (
-    (re.compile(r"\b(?:divorce|child custody|maintenance after separation)\b|ವಿಚ್ಛೇದನ|ಮಕ್ಕಳ ಪಾಲನೆ"), 5),
-    (re.compile(r"\b(?:consumer complaint|consumer refund)\b|ಗ್ರಾಹಕ ದೂರು"), 3),
-    (re.compile(r"\b(?:cybercrime|online fraud|phishing)\b|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್ ವಂಚನೆ"), 7),
-)
 NUMBERS = re.compile(r"\d+[a-z]{0,3}(?:\([a-z0-9]+\))*", re.I)
 LINK = re.compile(r"\b[a-z][a-z0-9+.-]{1,20}\s*://|\bmailto:|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,63}\b", re.I)
-COVERED_VERIFICATION = {"indexed_verified_edition", "reviewed_mapping", "archived_original_act",
-                        "verified_provision"}
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
 Status = Literal["verified_lookup", "verified_excerpt", "explained", "clarification_required",
                  "insufficient_verified_evidence", "partial_verified_evidence", "no_relevant_evidence",
@@ -127,6 +120,13 @@ class AwarenessResponse(BaseModel):
     token_usage: TokenUsage | None = None
     estimated_generation_cost_usd: Decimal | None = None
     processing_ms: float
+    official_references: list["OfficialReference"] = Field(default_factory=list)
+
+
+class OfficialReference(BaseModel):
+    title: str
+    official_url: str
+    status: Literal["reference_only"] = "reference_only"
 
 
 @dataclass
@@ -138,6 +138,8 @@ class Diagnostics:
     input_tokens: int | None = None
     output_tokens: int | None = None
     estimated_usd: Decimal | None = None
+    estimated_input_tokens: int | None = None
+    full_input_tokens: int | None = None
 
 
 class TokenBudget:
@@ -185,32 +187,12 @@ def validate_generation(text, language, sources):
     return result
 
 
-def decide(request, result, corpus):
-    state = result["status"]
-    if state == "no_relevant_evidence":
-        matched = {domain for pattern, domain in UNSUPPORTED if pattern.search(normalize(request.text))}
-        available = {domain for item in corpus if item.verification == "verified_provision"
-                     and item.lifecycle == "current" for domain in item.domain_ids}
-        if matched - available:
-            return "unsupported_legal_domain"
-    if state in COPY["en"] and state != "verified_excerpt":
-        return state
-    if state != "verified_evidence" or not result["evidence"]:
-        return "retrieval_unavailable"
-    text = normalize(request.text)
-    if EXPLANATION.search(text) and not ACTIONABLE.search(text):
-        return "explain"
-    lookup = any(row.get("identifier_match") for row in result["evidence"])
-    if re.search(r"\bamendment\b|ತಿದ್ದುಪಡಿ", text):
-        lookup = lookup or any(row.get("amendment") is not None for row in result["evidence"])
-    return "verified_lookup" if lookup else "verified_excerpt"
-
-
 class Awareness:
     def __init__(self, settings: Settings, provider: Provider | None = None):
         self.settings = settings
         self.provider = provider
         self.budget = TokenBudget(settings.daily_tokens)
+        self.in_flight = {}
 
     def availability(self, token):
         if self.provider is not None:
@@ -230,22 +212,40 @@ class Awareness:
 
     async def explain(self, request, result, corpus, token=None):
         started = perf_counter()
-        state = decide(request, result, corpus)
-        sources = [EvidenceSource.model_validate(item) for item in result["evidence"]
-                   if item["verification"] in COVERED_VERIFICATION]
+        result = {**result, "evidence": list(verified_rows(result["evidence"]))}
+        state, rows, gaps, clarification = route(request, result, corpus)
+        rows = list(verified_rows(rows))
+        sources = [EvidenceSource.model_validate(item) for item in rows]
         diag = Diagnostics()
         claims = []
         if state == "explain":
+            constitutional = [row for row in rows if row["document"] == "constitution-en"
+                              and row["verification"] == "indexed_verified_edition"]
+            context = provider_context(constitutional, corpus)
             # Only verified constitutional wording travels externally. The scenario never does.
-            allowed = {source.id: source for source in sources if source.document == "constitution-en"}
+            allowed = {key: EvidenceSource.model_validate(row) for key, row in context.items()}
             packet = {"language": request.language,
                       "evidence": [{key: getattr(source, key) for key in ("id", "excerpt", "language")}
                                    for source in allowed.values()]}
-            reason = self.availability(token) if allowed else "pilot_scope_unsupported"
-            if not reason:
-                claims = await self.generate(packet, allowed, diag)
-                reason = diag.reason
-            diag.reason = reason
+            provider_name = self.provider.name if self.provider else self.settings.provider
+            diag.full_input_tokens = input_estimate(provider_name, {
+                "language": request.language, "evidence": [
+                    {key: row[key] for key in ("id", "excerpt", "language")} for row in constitutional
+                ],
+            }, DECLARED_SCHEMA)
+            diag.estimated_input_tokens = input_estimate(provider_name, packet, DECLARED_SCHEMA)
+            if not allowed or any("�" in source.excerpt for source in allowed.values()):
+                diag.reason = "pilot_scope_unsupported"
+            elif reason := self.availability(token):
+                diag.reason = reason
+            else:
+                claims, diag = await self.generate_once(packet, allowed, diag)
+            if claims:
+                cited = {claim.source_id for claim in claims}
+                returned = {source.id for source in sources}
+                for source in allowed.values():
+                    if source.id in cited - returned:
+                        sources.append(source)
             state = "explained" if claims else "provider_fallback"
         articles = set()
         amendments = set()
@@ -257,24 +257,41 @@ class Awareness:
         language = request.language
         public = AwarenessResponse(
             status=state, language=language,
-            answer_text="\n".join(claim.text for claim in claims) if claims else COPY[language][state],
+            answer_text="\n".join(claim.text for claim in claims) if claims else
+            answer_text(language, rows, state, COPY[language][state]),
             legal_domains=sorted({item["key"] for item in result.get("classifier_predictions", []) if item.get("key")}),
             evidence_ids=[source.id for source in sources], evidence=sources,
             constitutional_articles=sorted(articles), amendment_references=sorted(amendments),
-            coverage_limitations=result.get("coverage_limitations", []),
-            clarification_question=result.get("clarification_question"), disclaimer=COPY[language]["disclaimer"],
+            coverage_limitations=list(dict.fromkeys([*result.get("coverage_limitations", []), *gaps])),
+            clarification_question=clarification, disclaimer=COPY[language]["disclaimer"],
             claims=claims,
             token_usage=TokenUsage(input_tokens=diag.input_tokens, output_tokens=diag.output_tokens)
             if diag.input_tokens is not None or diag.output_tokens is not None else None,
             estimated_generation_cost_usd=diag.estimated_usd,
             processing_ms=round((perf_counter() - started) * 1000, 2),
+            official_references=[OfficialReference.model_validate(row) for row in result.get("references", [])],
         )
         return public, diag
 
+    async def generate_once(self, packet, allowed, diag):
+        # Authorization has already been checked for this caller. Only a digest
+        # of public evidence and the requested language keys an in-flight task.
+        key = sha256(wire(packet).encode()).digest()
+        if pending := self.in_flight.get(key):
+            claims = await asyncio.shield(pending)
+            diag.reason = "duplicate_coalesced"
+            return claims, diag
+        if len(self.in_flight) >= 32:
+            diag.reason = "provider_busy"
+            return [], diag
+        pending = asyncio.create_task(self.generate(packet, allowed, diag))
+        self.in_flight[key] = pending
+        pending.add_done_callback(lambda _: self.in_flight.pop(key, None))
+        return await asyncio.shield(pending), diag
+
     async def generate(self, packet, allowed, diag):
         settings = self.settings
-        # Conservative local envelope estimate, not a provider tokenizer.
-        inbound = len(wire(packet).encode()) + len(wire(DECLARED_SCHEMA).encode()) + len(SYSTEM.encode()) + 256
+        inbound = diag.estimated_input_tokens
         if inbound > settings.max_input:
             diag.reason = "input_budget_exceeded"
             return []
