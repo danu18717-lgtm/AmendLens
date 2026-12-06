@@ -23,7 +23,7 @@ TOPICS = (
     (re.compile(r"right to education|ಶಿಕ್ಷಣದ ಹಕ್ಕು"), "21a"),
     (re.compile(r"personal liberty|ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ"), "21"),
     (re.compile(r"(?:government|state).*(?:take|deprive|seize).*property|right to property|ಆಸ್ತಿಯ ಹಕ್ಕ[ುಿ]|ಸರ್ಕಾರ.*ಆಸ್ತಿ.*ಕಸಿದು"), "300a"),
-    (re.compile(r"(?=.*(?:women.*reserv|reserv.*women|ಮಹಿಳಾ ಮೀಸಲಾತಿ))(?=.*(?:lok sabha|house of the people|ಲೋಕಸಭೆ))"), "330a"),
+    (re.compile(r"^(?=.*(?:women.*reserv|reserv.*women|ಮಹಿಳಾ ಮೀಸಲಾತಿ))(?=.*(?:lok sabha|house of the people|ಲೋಕಸಭೆ))"), "330a"),
 )
 
 
@@ -45,7 +45,7 @@ class Retrieval:
     def search(self, text, language, limit, classifier=None, *, mode="hybrid", debug=False):
         started = perf_counter()
         terms, articles, amendments, sections, expansions = prepare(text)
-        normalized = normalize(text)
+        normalized = " ".join(normalize(text).split())
         outcome = intent(text, terms)
         amendment_intent = bool(amendments) or bool(re.search(
             r"\bamend(?:ment|ed|ments)\b|ತಿದ್ದುಪಡಿ", normalized))
@@ -85,6 +85,10 @@ class Retrieval:
                 result["classifier_status"] = "unavailable"
             self.rank(result, text, terms, articles, amendments, sections, topics,
                       amendment_intent, requested, expected_domains, needs_reference, limit, mode, debug)
+        if language == "kn" and any(item["language"] == "en" for item in result["evidence"]):
+            result["coverage_limitations"].append(
+                "Returned English source wording. The official Kannada Constitution text is not indexed."
+            )
         if debug:
             result["original_query"] = text
         result["latency_ms"] = round((perf_counter() - started) * 1000, 2)

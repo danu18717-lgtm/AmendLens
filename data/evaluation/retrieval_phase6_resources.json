@@ -1,0 +1,62 @@
+{
+  "corpus": {
+    "seconds": 0.3181584000003568,
+    "memory_bytes": {
+      "working_set": 29765632,
+      "peak_working_set": 41017344,
+      "private": 20455424
+    }
+  },
+  "classifier_init": {
+    "seconds": 18.879364100000203,
+    "memory_bytes": {
+      "working_set": 1744801792,
+      "peak_working_set": 2173452288,
+      "private": 1929175040
+    }
+  },
+  "encoder_init": {
+    "seconds": 10.650179799999933,
+    "memory_bytes": {
+      "working_set": 4359933952,
+      "peak_working_set": 4397383680,
+      "private": 4555145216
+    }
+  },
+  "index_load": {
+    "seconds": 0.2509092000000237,
+    "memory_bytes": {
+      "working_set": 4375846912,
+      "peak_working_set": 4397383680,
+      "private": 5239865344
+    }
+  },
+  "bm25_index": {
+    "seconds": 0.37957579999965674,
+    "memory_bytes": {
+      "working_set": 4378714112,
+      "peak_working_set": 4397383680,
+      "private": 5242810368
+    }
+  },
+  "index_bytes": 9816046,
+  "en": [
+    292.06,
+    164.66,
+    160.83,
+    153.87,
+    143.13
+  ],
+  "kn": [
+    122.15,
+    126.7,
+    130.18,
+    118.51,
+    135.35
+  ],
+  "post_query_memory_bytes": {
+    "working_set": 4384866304,
+    "peak_working_set": 4397383680,
+    "private": 5244588032
+  }
+}

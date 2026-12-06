@@ -50,7 +50,7 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
         versions = db.execute("""
-            SELECT v.*, d.raw_file, d.sha256 AS archive_hash, d.languages_json
+            SELECT v.*, d.raw_file, d.sha256 AS archive_hash, d.languages_json, s.url AS registry_url
             FROM source_versions v JOIN ingested_documents d ON d.source_version_id=v.id
             JOIN official_sources s ON s.id=d.source_id
             WHERE v.verification='verified' AND s.verification='verified'
@@ -59,7 +59,10 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
         version_by_id = {}
         for row in versions:
             url = urlsplit(row["official_url"])
-            if url.scheme != "https" or not url.hostname or url.username or url.password:
+            registry_host = urlsplit(row["registry_url"]).hostname
+            if (url.scheme != "https" or not url.hostname or not registry_host
+                    or url.hostname.removeprefix("www.") != registry_host.removeprefix("www.")
+                    or url.username or url.password):
                 excluded.append(f"Source {row['id']}: invalid official URL")
                 continue
             path = (data_root / row["raw_file"]).resolve()

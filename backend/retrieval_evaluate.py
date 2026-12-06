@@ -67,6 +67,19 @@ CHALLENGE = [
     ("Show me the constitutional language about the Comptroller and Auditor-General.", "ನಿಯಂತ್ರಕ ಮತ್ತು ಮಹಾಲೆಕ್ಕಪರಿಶೋಧಕರ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಏನು ಹೇಳಿದೆ?", ["148"], "Article 148 is the office provision; duties can also be relevant under a broader query."),
 ]
 
+MULTI_DOMAIN = [
+    (
+        "I am reading Article 21 about personal liberty. My friend got beaten by an unknown guy. What criminal statute can I look up?",
+        "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯದ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 21 ಓದುತ್ತಿದ್ದೇನೆ. ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ. ಯಾವ ಅಪರಾಧ ಕಾನೂನನ್ನು ನೋಡಬಹುದು?",
+        "partial_verified_evidence", ["21"], "The Article is an explicit constitutional reference. Verified assault provisions are unavailable.",
+    ),
+    (
+        "Show Article 14. My employer did not pay me this month, so I also want the wage provisions.",
+        "ಅನುಚ್ಛೇದ 14 ತೋರಿಸಿ. ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ. ಸಂಬಳಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಾನೂನು ವಿಧಿಗಳನ್ನೂ ನೋಡಬೇಕು.",
+        "partial_verified_evidence", ["14"], "Retrieve the separately requested Article without assuming discrimination. Verified wage sections are unavailable.",
+    ),
+]
+
 def benchmark(corpus):
     entries = []
     for number in DIRECT:
@@ -75,6 +88,8 @@ def benchmark(corpus):
     entries += SCENARIOS
     tuned_count = len(entries)
     entries += [(en, kn, "verified_evidence", provisions, rationale) for en, kn, provisions, rationale in CHALLENGE]
+    frozen_end = len(entries)
+    entries += MULTI_DOMAIN
     cases = []
     for index, (en, kn, status, provisions, rationale) in enumerate(entries, 1):
         items = []
@@ -85,7 +100,7 @@ def benchmark(corpus):
                 raise ValueError(f"Expected evidence missing for {provision}, {kind}")
             items.extend(matches)
         group = f"retrieval-{index:03}"
-        partition = "frozen" if (index > tuned_count or index <= len(DIRECT) and int(sha256(group.encode()).hexdigest(), 16) % 4 == 0) else "development"
+        partition = "frozen" if (tuned_count < index <= frozen_end or index <= len(DIRECT) and int(sha256(group.encode()).hexdigest(), 16) % 4 == 0) else "development"
         for lang, query in (("en", en), ("kn", kn)):
             cases.append({
                 "id": f"{group}-{lang}", "group": group, "language": lang, "text": query,

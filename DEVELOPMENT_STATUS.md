@@ -153,8 +153,8 @@ The historical frontend failure's root cause remains unconfirmed. The experiment
 
 ## Phase 6 · Multilingual Hybrid RAG
 
-The accepted desktop commit and verified evidence are the starting baseline. Phase 4 knowledge expansion and independent legal and Kannada annotation validation remain open. Phase 6 development awaits the owner's detailed implementation prompt.
+The accepted desktop commit and verified evidence are the starting baseline. Phase 4 knowledge expansion and independent legal and Kannada annotation validation remain open. The approved Phase 6 brief uses this baseline.
 
-### Retrieval implementation checkpoint
+### Multilingual Hybrid RAG verification
 
-Phase 6 development added a read-only, provenance-gated evidence corpus, BM25 retrieval, optional offline dense retrieval and FAISS indexing, a dedicated retrieval API and an independent bilingual evaluation benchmark. The [Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) records verified results and deployment status. Phase 7 requires separate approval.
+Phase 6 development added a read-only, provenance-gated evidence corpus, BM25 retrieval, optional offline dense retrieval and FAISS indexing, a dedicated retrieval API and an independent bilingual evaluation benchmark. Live tests on the laptop from the writable checkout confirmed BM25 and BGE-M3/FAISS readiness over FastAPI and Vite using the accepted desktop database backup. The index contains 2,381 evidence chunks. Held-out selected Recall@1 was 0.875 English and 0.5625 Kannada in hybrid mode. Classifier guidance did not change selection on this corpus. Desktop fast-forward and acceptance remain pending. See [the Phase 6 report](PHASE_6_RETRIEVAL_REPORT.md) for the evidence inventory, verification, memory, latency and known coverage gaps. Phase 7 requires separate approval.

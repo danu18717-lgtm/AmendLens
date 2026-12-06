@@ -4742,5 +4742,81 @@
     "sources": [
       "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
     ]
+  },
+  {
+    "id": "retrieval-127-en",
+    "group": "retrieval-127",
+    "language": "en",
+    "text": "I am reading Article 21 about personal liberty. My friend got beaten by an unknown guy. What criminal statute can I look up?",
+    "partition": "development",
+    "expected_status": "partial_verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21"
+    ],
+    "relevant_provisions": [
+      "21"
+    ],
+    "rationale": "The Article is an explicit constitutional reference. Verified assault provisions are unavailable.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-127-kn",
+    "group": "retrieval-127",
+    "language": "kn",
+    "text": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯದ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 21 ಓದುತ್ತಿದ್ದೇನೆ. ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ. ಯಾವ ಅಪರಾಧ ಕಾನೂನನ್ನು ನೋಡಬಹುದು?",
+    "partition": "development",
+    "expected_status": "partial_verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21"
+    ],
+    "relevant_provisions": [
+      "21"
+    ],
+    "rationale": "The Article is an explicit constitutional reference. Verified assault provisions are unavailable.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-128-en",
+    "group": "retrieval-128",
+    "language": "en",
+    "text": "Show Article 14. My employer did not pay me this month, so I also want the wage provisions.",
+    "partition": "development",
+    "expected_status": "partial_verified_evidence",
+    "expected_evidence": [
+      "constitution:1:14"
+    ],
+    "relevant_provisions": [
+      "14"
+    ],
+    "rationale": "Retrieve the separately requested Article without assuming discrimination. Verified wage sections are unavailable.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
+  },
+  {
+    "id": "retrieval-128-kn",
+    "group": "retrieval-128",
+    "language": "kn",
+    "text": "ಅನುಚ್ಛೇದ 14 ತೋರಿಸಿ. ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ. ಸಂಬಳಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಾನೂನು ವಿಧಿಗಳನ್ನೂ ನೋಡಬೇಕು.",
+    "partition": "development",
+    "expected_status": "partial_verified_evidence",
+    "expected_evidence": [
+      "constitution:1:14"
+    ],
+    "relevant_provisions": [
+      "14"
+    ],
+    "rationale": "Retrieve the separately requested Article without assuming discrimination. Verified wage sections are unavailable.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ]
   }
 ]

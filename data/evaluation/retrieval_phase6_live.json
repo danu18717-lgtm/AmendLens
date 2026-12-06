@@ -1,0 +1,2116 @@
+{
+  "8063": {
+    "/api/retrieval/status": [
+      200,
+      {
+        "api_version": "1",
+        "status": "ready",
+        "bm25": true,
+        "semantic": "ready",
+        "evidence_counts": {
+          "reviewed_amendment_note": 57,
+          "article": 470,
+          "clause": 876,
+          "subclause": 745,
+          "proviso": 179,
+          "explanation": 38,
+          "schedule": 12,
+          "preamble": 1,
+          "archived_amendment_act_section": 3
+        },
+        "reference_only_counts": {
+          "act": 13,
+          "judgment": 1,
+          "legal_aid": 1,
+          "amendment_act": 18
+        },
+        "corpus_fingerprint": "c0f93a370040d26c9f9b98552c0f5b0db6b8888a559bb0869cc629504198ff5f",
+        "embedding_model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+      },
+      96.0
+    ],
+    "/api/health": [
+      200,
+      {
+        "status": "ok",
+        "schema_version": 3,
+        "knowledge_status": "official_documents_available"
+      },
+      15.87
+    ],
+    "/api/ml/status": [
+      200,
+      {
+        "status": "ready",
+        "model_version": "0.1.0",
+        "taxonomy_version": "0.2.0",
+        "device": "cpu",
+        "threshold": 0.35,
+        "model_status": "experimental"
+      },
+      4.9
+    ],
+    "/api/constitution/statistics": [
+      200,
+      {
+        "source_version_id": 1,
+        "language": "en",
+        "kannada_status": "text_layer_requires_remediation",
+        "unit_counts": {
+          "article": 502,
+          "chapter": 22,
+          "clause": 876,
+          "explanation": 38,
+          "part": 25,
+          "preamble": 1,
+          "proviso": 179,
+          "schedule": 12,
+          "subclause": 745,
+          "subheading": 30
+        },
+        "page_range": [
+          32,
+          381
+        ],
+        "footnotes_detected": 704,
+        "amendment_references_extracted": 480,
+        "unique_amendment_numbers_extracted": 101,
+        "verified_amendment_numbers": 23,
+        "verified_mappings": 63,
+        "reviewed_footnotes": 52,
+        "unreviewed_single_target_candidates": 620,
+        "unresolved_footnotes": 32,
+        "duplicate_structure_candidates": 12,
+        "persisted_duplicate_provision_keys": 0,
+        "visually_reviewed_articles": [
+          "19",
+          "21",
+          "21A",
+          "31",
+          "243D",
+          "243T",
+          "300A",
+          "330A",
+          "332A",
+          "334A",
+          "368"
+        ],
+        "source": {
+          "source_version_id": 1,
+          "title": "The Constitution of India",
+          "version": "Sixth pocket-size edition",
+          "official_url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "sha256": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "edition_as_of": "2026-09-10"
+        }
+      },
+      15.48
+    ],
+    "/api/legal/catalogue": [
+      200,
+      {
+        "items": [
+          {
+            "id": "kesavananda-bharati-1973",
+            "kind": "judgment",
+            "title": "His Holiness Kesavananda Bharati v State of Kerala [1973] Supp SCR 1",
+            "domain_id": 0,
+            "jurisdiction": "Supreme Court of India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.sci.gov.in/document/his-holiness-kesavananda-bharati-v-state-of-kerala-1973-supp-scr-1/",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "Supreme Court of India"
+          },
+          {
+            "id": "nalsa-legal-services-faq",
+            "kind": "legal_aid",
+            "title": "National Legal Services Authority FAQs",
+            "domain_id": 13,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://nalsa.gov.in/faqs/",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "National Legal Services Authority"
+          },
+          {
+            "id": "banking-regulation-act-1949",
+            "kind": "act",
+            "title": "The Banking Regulation Act, 1949",
+            "domain_id": 10,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/bitstream/123456789/1885/1/A1949-10.pdf#page=1",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "bharatiya-nyaya-sanhita-2023",
+            "kind": "act",
+            "title": "The Bharatiya Nyaya Sanhita, 2023",
+            "domain_id": 1,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/20062?col=123456789%2F1362&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "code-of-civil-procedure-1908",
+            "kind": "act",
+            "title": "The Code of Civil Procedure, 1908",
+            "domain_id": 2,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/2191?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "consumer-protection-act-2019",
+            "kind": "act",
+            "title": "The Consumer Protection Act, 2019",
+            "domain_id": 3,
+            "jurisdiction": "India",
+            "enacted_on": "2019-08-09",
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/15256?sam_handle=123456789%2F1362&view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "environment-protection-act-1986",
+            "kind": "act",
+            "title": "The Environment (Protection) Act, 1986",
+            "domain_id": 9,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1876?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "hindu-marriage-act-1955",
+            "kind": "act",
+            "title": "The Hindu Marriage Act, 1955",
+            "domain_id": 5,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1560?sam_handle=123456789%2F1362&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "industrial-relations-code-2020",
+            "kind": "act",
+            "title": "The Industrial Relations Code, 2020",
+            "domain_id": 4,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/22040?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "information-technology-act-2000",
+            "kind": "act",
+            "title": "The Information Technology Act, 2000",
+            "domain_id": 7,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999?locale=en",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "legal-services-authorities-act-1987",
+            "kind": "act",
+            "title": "The Legal Services Authorities Act, 1987",
+            "domain_id": 13,
+            "jurisdiction": "India",
+            "enacted_on": "1987-10-11",
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1925?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "motor-vehicles-act-1988",
+            "kind": "act",
+            "title": "The Motor Vehicles Act, 1988",
+            "domain_id": 11,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1798?col=123456789%2F1362&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "right-to-education-act-2009",
+            "kind": "act",
+            "title": "The Right of Children to Free and Compulsory Education Act, 2009",
+            "domain_id": 8,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/2086?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "right-to-information-act-2005",
+            "kind": "act",
+            "title": "The Right to Information Act, 2005",
+            "domain_id": 12,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/17520?col=123456789%2F2510&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "transfer-of-property-act-1882",
+            "kind": "act",
+            "title": "The Transfer of Property Act, 1882",
+            "domain_id": 6,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/bitstream/123456789/2338/1/A1882-04.pdf#page=1",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          }
+        ]
+      },
+      12.53
+    ],
+    "old_scenario": [
+      200,
+      {
+        "status": "unavailable",
+        "reason": "knowledge_not_configured",
+        "language": "en",
+        "evidence": []
+      },
+      5.61
+    ],
+    "too_long": [
+      422,
+      {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "text"
+            ],
+            "type": "string_too_long"
+          }
+        ]
+      },
+      9.92
+    ],
+    "semantic": [
+      200,
+      {
+        "api_version": "1",
+        "request_id": "6d20225ad2c54e67a77a40de276b5e95",
+        "language": "en",
+        "status": "verified_evidence",
+        "classifier_predictions": [],
+        "classifier_status": "not_used",
+        "query_processing": {
+          "articles": [
+            "21a"
+          ],
+          "amendments": [],
+          "sections": [],
+          "terminology_expansions": []
+        },
+        "evidence": [
+          {
+            "id": "constitution:1:21A",
+            "document": "constitution-en",
+            "version": 1,
+            "title": "The Constitution of India",
+            "provision": "21A",
+            "kind": "article",
+            "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+            "parent": "Part III",
+            "heading": "Right to education",
+            "first_page": 42,
+            "last_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+            "language": "en",
+            "jurisdiction": "India",
+            "effective_date": null,
+            "lifecycle": "indexed_edition",
+            "verification": "indexed_verified_edition",
+            "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+            "domain_ids": [
+              0
+            ],
+            "amendment": null,
+            "printed_page": "11",
+            "bm25_rank": null,
+            "bm25_score": null,
+            "semantic_rank": 52,
+            "semantic_score": 0.4990233778953552,
+            "rrf_score": 0.008928571428571428,
+            "domain_boost": 0.0,
+            "identifier_match": true,
+            "hybrid_rank": 1,
+            "extraction_caveat": false
+          }
+        ],
+        "references": [],
+        "coverage_limitations": [],
+        "clarification_question": null,
+        "index_version": "evidence-v1:c0f93a370040d26c9f9b98552c0f5b0db6b8888a559bb0869cc629504198ff5f",
+        "embedding_model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+        "retrieval_mode": "semantic",
+        "dense_rankings_used": true,
+        "semantic_status": "ready",
+        "latency_ms": 240.54
+      },
+      244.66
+    ],
+    "queries": [
+      {
+        "query": "retrieval-102-en",
+        "text": "My friend got beaten by an unknown guy.",
+        "status": "insufficient_verified_evidence",
+        "ms": 192.58,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-102-kn",
+        "text": "ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ.",
+        "status": "insufficient_verified_evidence",
+        "ms": 189.73,
+        "evidence": [],
+        "classifier": [
+          {
+            "label_id": 1,
+            "score": 0.9078540802001953,
+            "key": "criminal_law"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-103-en",
+        "text": "My employer did not pay me this month.",
+        "status": "insufficient_verified_evidence",
+        "ms": 172.4,
+        "evidence": [],
+        "classifier": [
+          {
+            "label_id": 4,
+            "score": 0.9257842302322388,
+            "key": "employment_labour"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-103-kn",
+        "text": "ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ.",
+        "status": "insufficient_verified_evidence",
+        "ms": 237.85,
+        "evidence": [],
+        "classifier": [
+          {
+            "label_id": 4,
+            "score": 0.9110474586486816,
+            "key": "employment_labour"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-104-en",
+        "text": "Which amendment introduced Article 21A?",
+        "status": "verified_evidence",
+        "ms": 162.79,
+        "evidence": [
+          {
+            "id": "amendment-note:1:42:2:86:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 12.915549739169677,
+            "semantic_rank": 6,
+            "semantic_score": 0.49688485264778137,
+            "rrf_score": 0.031544957774465976,
+            "verification": "reviewed_mapping",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 2,
+            "bm25_rank": 4,
+            "bm25_score": 11.141613300068812,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.015625,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9310259222984314,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-104-kn",
+        "text": "ಯಾವ ತಿದ್ದುಪಡಿಯಿಂದ ಅನುಚ್ಛೇದ 21A ಸೇರಿಸಲಾಯಿತು?",
+        "status": "verified_evidence",
+        "ms": 180.09,
+        "evidence": [
+          {
+            "id": "amendment-note:1:42:2:86:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 2,
+            "bm25_score": 8.557693488054035,
+            "semantic_rank": 1,
+            "semantic_score": 0.5089496374130249,
+            "rrf_score": 0.03252247488101534,
+            "verification": "reviewed_mapping",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 2,
+            "bm25_rank": 1,
+            "bm25_score": 11.141613300068812,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.01639344262295082,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-105-en",
+        "text": "What constitutional rights protect personal liberty?",
+        "status": "verified_evidence",
+        "ms": 142.82,
+        "evidence": [
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 1,
+            "semantic_score": 0.5976089239120483,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9176026582717896,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-105-kn",
+        "text": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯವನ್ನು ಯಾವ ಸಾಂವಿಧಾನಿಕ ಹಕ್ಕು ರಕ್ಷಿಸುತ್ತದೆ?",
+        "status": "verified_evidence",
+        "ms": 155.37,
+        "evidence": [
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 1,
+            "semantic_score": 0.5430195331573486,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.8879984617233276,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-106-en",
+        "text": "Can the government take away my property?",
+        "status": "verified_evidence",
+        "ms": 160.79,
+        "evidence": [
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 1,
+            "bm25_rank": 14,
+            "bm25_score": 7.232576565891186,
+            "semantic_rank": 13,
+            "semantic_score": 0.5461972951889038,
+            "rrf_score": 0.027212143650499815,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 6,
+            "score": 0.4250807464122772,
+            "key": "property_land"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-106-kn",
+        "text": "ಸರ್ಕಾರ ನನ್ನ ಆಸ್ತಿಯನ್ನು ಕಸಿದುಕೊಳ್ಳಬಹುದೇ?",
+        "status": "verified_evidence",
+        "ms": 171.48,
+        "evidence": [
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 1,
+            "bm25_rank": null,
+            "bm25_score": null,
+            "semantic_rank": 18,
+            "semantic_score": 0.5302712321281433,
+            "rrf_score": 0.01282051282051282,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-107-en",
+        "text": "Which constitutional amendment introduced women's reservation in the Lok Sabha?",
+        "status": "verified_evidence",
+        "ms": 193.73,
+        "evidence": [
+          {
+            "id": "amendment-note:1:221:1:106:330A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 22.67133473829804,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.01639344262295082,
+            "verification": "reviewed_mapping",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:330A",
+            "hybrid_rank": 2,
+            "bm25_rank": 2,
+            "bm25_score": 20.647197710882114,
+            "semantic_rank": 13,
+            "semantic_score": 0.49466776847839355,
+            "rrf_score": 0.029827662395050816,
+            "verification": "indexed_verified_edition",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9085632562637329,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-107-kn",
+        "text": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳಾ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿ ಪರಿಚಯಿಸಿತು?",
+        "status": "verified_evidence",
+        "ms": 231.5,
+        "evidence": [
+          {
+            "id": "amendment-note:1:221:1:106:330A",
+            "hybrid_rank": 1,
+            "bm25_rank": 10,
+            "bm25_score": 18.081617533631064,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.014285714285714285,
+            "verification": "reviewed_mapping",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:330A",
+            "hybrid_rank": 2,
+            "bm25_rank": 1,
+            "bm25_score": 26.179489951494947,
+            "semantic_rank": 11,
+            "semantic_score": 0.4765608012676239,
+            "rrf_score": 0.03047794966520434,
+            "verification": "indexed_verified_edition",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.8993818163871765,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-108-en",
+        "text": "I have a serious problem. What should I do?",
+        "status": "clarification_required",
+        "ms": 2.6,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-108-kn",
+        "text": "ನನಗೆ ಒಂದು ಸಮಸ್ಯೆ ಇದೆ. ಏನು ಮಾಡಲಿ?",
+        "status": "clarification_required",
+        "ms": 2.13,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-109-en",
+        "text": "What colour is the sky?",
+        "status": "no_relevant_evidence",
+        "ms": 2.05,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-109-kn",
+        "text": "ಆಕಾಶದ ಬಣ್ಣ ಏನು?",
+        "status": "no_relevant_evidence",
+        "ms": 2.98,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-110-en",
+        "text": "Where is the Right to Education written?",
+        "status": "verified_evidence",
+        "ms": 162.67,
+        "evidence": [
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 14.633458787063558,
+            "semantic_rank": 1,
+            "semantic_score": 0.621379554271698,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-110-kn",
+        "text": "ಶಿಕ್ಷಣದ ಹಕ್ಕು ಎಲ್ಲಿ ಉಲ್ಲೇಖವಾಗಿದೆ?",
+        "status": "verified_evidence",
+        "ms": 151.29,
+        "evidence": [
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 14.633458787063558,
+            "semantic_rank": 1,
+            "semantic_score": 0.6148491501808167,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 8,
+            "score": 0.8343714475631714,
+            "key": "education_law"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-111-en",
+        "text": "Which provisions can I read about personal liberty and the right to property?",
+        "status": "verified_evidence",
+        "ms": 187.07,
+        "evidence": [
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 10,
+            "semantic_score": 0.5220453143119812,
+            "rrf_score": 0.030679156908665108,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 2,
+            "bm25_rank": 6,
+            "bm25_score": 7.232576565891186,
+            "semantic_rank": 21,
+            "semantic_score": 0.4973278045654297,
+            "rrf_score": 0.02749719416386083,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.6988377571105957,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-111-kn",
+        "text": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ಆಸ್ತಿಯ ಹಕ್ಕಿನ ಬಗ್ಗೆ ಯಾವ ವಿಧಿಗಳನ್ನು ಓದಬಹುದು?",
+        "status": "verified_evidence",
+        "ms": 199.59,
+        "evidence": [
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 1,
+            "bm25_rank": 5,
+            "bm25_score": 7.232576565891186,
+            "semantic_rank": 16,
+            "semantic_score": 0.47443315386772156,
+            "rrf_score": 0.02854251012145749,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 2,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 52,
+            "semantic_score": 0.4433920681476593,
+            "rrf_score": 0.02532201405152225,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.7725157737731934,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-112-en",
+        "text": "Is Article 226 the provision to look up for High Court writs?",
+        "status": "verified_evidence",
+        "ms": 185.27,
+        "evidence": [
+          {
+            "id": "constitution:1:226",
+            "hybrid_rank": 1,
+            "bm25_rank": 3,
+            "bm25_score": 20.219859858220033,
+            "semantic_rank": 2,
+            "semantic_score": 0.5996625423431396,
+            "rrf_score": 0.03200204813108039,
+            "verification": "indexed_verified_edition",
+            "first_page": 135,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.5657541155815125,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-112-kn",
+        "text": "ಹೈಕೋರ್ಟ್ ರಿಟ್‌ಗಳ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 226 ನೋಡಬೇಕಾ?",
+        "status": "verified_evidence",
+        "ms": 195.61,
+        "evidence": [
+          {
+            "id": "constitution:1:226",
+            "hybrid_rank": 1,
+            "bm25_rank": 6,
+            "bm25_score": 4.118462505997455,
+            "semantic_rank": 10,
+            "semantic_score": 0.505004346370697,
+            "rrf_score": 0.029437229437229435,
+            "verification": "indexed_verified_edition",
+            "first_page": 135,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "probe-original-act",
+        "text": "Show Section 3 of the 100th Amendment",
+        "status": "verified_evidence",
+        "ms": 161.65,
+        "evidence": [
+          {
+            "id": "original-act:1:100:3",
+            "hybrid_rank": 1,
+            "bm25_rank": 2,
+            "bm25_score": 11.684678276651825,
+            "semantic_rank": 7,
+            "semantic_score": 0.5040240287780762,
+            "rrf_score": 0.031054405392392875,
+            "verification": "archived_original_act",
+            "first_page": 383,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9375484585762024,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "probe-subclause",
+        "text": "Article 19(1)(a)",
+        "status": "verified_evidence",
+        "ms": 167.26,
+        "evidence": [
+          {
+            "id": "constitution:1:19(1)(a)",
+            "hybrid_rank": 1,
+            "bm25_rank": 3,
+            "bm25_score": 7.432812620331583,
+            "semantic_rank": 2,
+            "semantic_score": 0.7460614442825317,
+            "rrf_score": 0.03200204813108039,
+            "verification": "indexed_verified_edition",
+            "first_page": 40,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.8623809218406677,
+            "key": "constitutional_rights"
+          }
+        ]
+      }
+    ]
+  },
+  "5163": {
+    "/api/retrieval/status": [
+      200,
+      {
+        "api_version": "1",
+        "status": "ready",
+        "bm25": true,
+        "semantic": "ready",
+        "evidence_counts": {
+          "reviewed_amendment_note": 57,
+          "article": 470,
+          "clause": 876,
+          "subclause": 745,
+          "proviso": 179,
+          "explanation": 38,
+          "schedule": 12,
+          "preamble": 1,
+          "archived_amendment_act_section": 3
+        },
+        "reference_only_counts": {
+          "act": 13,
+          "judgment": 1,
+          "legal_aid": 1,
+          "amendment_act": 18
+        },
+        "corpus_fingerprint": "c0f93a370040d26c9f9b98552c0f5b0db6b8888a559bb0869cc629504198ff5f",
+        "embedding_model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+      },
+      21.77
+    ],
+    "/api/health": [
+      200,
+      {
+        "status": "ok",
+        "schema_version": 3,
+        "knowledge_status": "official_documents_available"
+      },
+      7.39
+    ],
+    "/api/ml/status": [
+      200,
+      {
+        "status": "ready",
+        "model_version": "0.1.0",
+        "taxonomy_version": "0.2.0",
+        "device": "cpu",
+        "threshold": 0.35,
+        "model_status": "experimental"
+      },
+      4.25
+    ],
+    "/api/constitution/statistics": [
+      200,
+      {
+        "source_version_id": 1,
+        "language": "en",
+        "kannada_status": "text_layer_requires_remediation",
+        "unit_counts": {
+          "article": 502,
+          "chapter": 22,
+          "clause": 876,
+          "explanation": 38,
+          "part": 25,
+          "preamble": 1,
+          "proviso": 179,
+          "schedule": 12,
+          "subclause": 745,
+          "subheading": 30
+        },
+        "page_range": [
+          32,
+          381
+        ],
+        "footnotes_detected": 704,
+        "amendment_references_extracted": 480,
+        "unique_amendment_numbers_extracted": 101,
+        "verified_amendment_numbers": 23,
+        "verified_mappings": 63,
+        "reviewed_footnotes": 52,
+        "unreviewed_single_target_candidates": 620,
+        "unresolved_footnotes": 32,
+        "duplicate_structure_candidates": 12,
+        "persisted_duplicate_provision_keys": 0,
+        "visually_reviewed_articles": [
+          "19",
+          "21",
+          "21A",
+          "31",
+          "243D",
+          "243T",
+          "300A",
+          "330A",
+          "332A",
+          "334A",
+          "368"
+        ],
+        "source": {
+          "source_version_id": 1,
+          "title": "The Constitution of India",
+          "version": "Sixth pocket-size edition",
+          "official_url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+          "sha256": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+          "edition_as_of": "2026-09-10"
+        }
+      },
+      6.47
+    ],
+    "/api/legal/catalogue": [
+      200,
+      {
+        "items": [
+          {
+            "id": "kesavananda-bharati-1973",
+            "kind": "judgment",
+            "title": "His Holiness Kesavananda Bharati v State of Kerala [1973] Supp SCR 1",
+            "domain_id": 0,
+            "jurisdiction": "Supreme Court of India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.sci.gov.in/document/his-holiness-kesavananda-bharati-v-state-of-kerala-1973-supp-scr-1/",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "Supreme Court of India"
+          },
+          {
+            "id": "nalsa-legal-services-faq",
+            "kind": "legal_aid",
+            "title": "National Legal Services Authority FAQs",
+            "domain_id": 13,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://nalsa.gov.in/faqs/",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "National Legal Services Authority"
+          },
+          {
+            "id": "banking-regulation-act-1949",
+            "kind": "act",
+            "title": "The Banking Regulation Act, 1949",
+            "domain_id": 10,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/bitstream/123456789/1885/1/A1949-10.pdf#page=1",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "bharatiya-nyaya-sanhita-2023",
+            "kind": "act",
+            "title": "The Bharatiya Nyaya Sanhita, 2023",
+            "domain_id": 1,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/20062?col=123456789%2F1362&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "code-of-civil-procedure-1908",
+            "kind": "act",
+            "title": "The Code of Civil Procedure, 1908",
+            "domain_id": 2,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/2191?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "consumer-protection-act-2019",
+            "kind": "act",
+            "title": "The Consumer Protection Act, 2019",
+            "domain_id": 3,
+            "jurisdiction": "India",
+            "enacted_on": "2019-08-09",
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/15256?sam_handle=123456789%2F1362&view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "environment-protection-act-1986",
+            "kind": "act",
+            "title": "The Environment (Protection) Act, 1986",
+            "domain_id": 9,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1876?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "hindu-marriage-act-1955",
+            "kind": "act",
+            "title": "The Hindu Marriage Act, 1955",
+            "domain_id": 5,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1560?sam_handle=123456789%2F1362&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "industrial-relations-code-2020",
+            "kind": "act",
+            "title": "The Industrial Relations Code, 2020",
+            "domain_id": 4,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/22040?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "information-technology-act-2000",
+            "kind": "act",
+            "title": "The Information Technology Act, 2000",
+            "domain_id": 7,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999?locale=en",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "legal-services-authorities-act-1987",
+            "kind": "act",
+            "title": "The Legal Services Authorities Act, 1987",
+            "domain_id": 13,
+            "jurisdiction": "India",
+            "enacted_on": "1987-10-11",
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1925?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "motor-vehicles-act-1988",
+            "kind": "act",
+            "title": "The Motor Vehicles Act, 1988",
+            "domain_id": 11,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1798?col=123456789%2F1362&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "right-to-education-act-2009",
+            "kind": "act",
+            "title": "The Right of Children to Free and Compulsory Education Act, 2009",
+            "domain_id": 8,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/2086?view_type=browse",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "right-to-information-act-2005",
+            "kind": "act",
+            "title": "The Right to Information Act, 2005",
+            "domain_id": 12,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/17520?col=123456789%2F2510&view_type=search",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          },
+          {
+            "id": "transfer-of-property-act-1882",
+            "kind": "act",
+            "title": "The Transfer of Property Act, 1882",
+            "domain_id": 6,
+            "jurisdiction": "India",
+            "enacted_on": null,
+            "commencement_on": null,
+            "lifecycle": "unassessed",
+            "operation": "unassessed",
+            "edition": "official-entry",
+            "official_url": "https://www.indiacode.nic.in/bitstream/123456789/2338/1/A1882-04.pdf#page=1",
+            "verified_on": "2026-12-04",
+            "retrieved_on": null,
+            "sha256": null,
+            "source_status": "official_reference",
+            "source_name": "India Code"
+          }
+        ]
+      },
+      7.87
+    ],
+    "old_scenario": [
+      200,
+      {
+        "status": "unavailable",
+        "reason": "knowledge_not_configured",
+        "language": "en",
+        "evidence": []
+      },
+      4.07
+    ],
+    "too_long": [
+      422,
+      {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "text"
+            ],
+            "type": "string_too_long"
+          }
+        ]
+      },
+      4.55
+    ],
+    "semantic": [
+      200,
+      {
+        "api_version": "1",
+        "request_id": "e10c3c822a384732a31e16abf1aefe8a",
+        "language": "en",
+        "status": "verified_evidence",
+        "classifier_predictions": [],
+        "classifier_status": "not_used",
+        "query_processing": {
+          "articles": [
+            "21a"
+          ],
+          "amendments": [],
+          "sections": [],
+          "terminology_expansions": []
+        },
+        "evidence": [
+          {
+            "id": "constitution:1:21A",
+            "document": "constitution-en",
+            "version": 1,
+            "title": "The Constitution of India",
+            "provision": "21A",
+            "kind": "article",
+            "excerpt": "2[21A. Right to education.—The State shall provide free and \ncompulsory education to all children of the age of six to fourteen years in such \nmanner as the State may, by law, determine.]",
+            "parent": "Part III",
+            "heading": "Right to education",
+            "first_page": 42,
+            "last_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+            "language": "en",
+            "jurisdiction": "India",
+            "effective_date": null,
+            "lifecycle": "indexed_edition",
+            "verification": "indexed_verified_edition",
+            "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608",
+            "domain_ids": [
+              0
+            ],
+            "amendment": null,
+            "printed_page": "11",
+            "bm25_rank": null,
+            "bm25_score": null,
+            "semantic_rank": 52,
+            "semantic_score": 0.4990233778953552,
+            "rrf_score": 0.008928571428571428,
+            "domain_boost": 0.0,
+            "identifier_match": true,
+            "hybrid_rank": 1,
+            "extraction_caveat": false
+          }
+        ],
+        "references": [],
+        "coverage_limitations": [],
+        "clarification_question": null,
+        "index_version": "evidence-v1:c0f93a370040d26c9f9b98552c0f5b0db6b8888a559bb0869cc629504198ff5f",
+        "embedding_model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+        "retrieval_mode": "semantic",
+        "dense_rankings_used": true,
+        "semantic_status": "ready",
+        "latency_ms": 92.31
+      },
+      114.91
+    ],
+    "queries": [
+      {
+        "query": "retrieval-102-en",
+        "text": "My friend got beaten by an unknown guy.",
+        "status": "insufficient_verified_evidence",
+        "ms": 201.43,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-102-kn",
+        "text": "ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬ ಹೊಡೆದಿದ್ದಾನೆ.",
+        "status": "insufficient_verified_evidence",
+        "ms": 194.69,
+        "evidence": [],
+        "classifier": [
+          {
+            "label_id": 1,
+            "score": 0.9078540802001953,
+            "key": "criminal_law"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-103-en",
+        "text": "My employer did not pay me this month.",
+        "status": "insufficient_verified_evidence",
+        "ms": 168.07,
+        "evidence": [],
+        "classifier": [
+          {
+            "label_id": 4,
+            "score": 0.9257842302322388,
+            "key": "employment_labour"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-103-kn",
+        "text": "ಈ ತಿಂಗಳು ಕೆಲಸ ಮಾಡಿದ ಸಂಬಳ ಬಂದಿಲ್ಲ.",
+        "status": "insufficient_verified_evidence",
+        "ms": 147.17,
+        "evidence": [],
+        "classifier": [
+          {
+            "label_id": 4,
+            "score": 0.9110474586486816,
+            "key": "employment_labour"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-104-en",
+        "text": "Which amendment introduced Article 21A?",
+        "status": "verified_evidence",
+        "ms": 148.51,
+        "evidence": [
+          {
+            "id": "amendment-note:1:42:2:86:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 12.915549739169677,
+            "semantic_rank": 6,
+            "semantic_score": 0.49688485264778137,
+            "rrf_score": 0.031544957774465976,
+            "verification": "reviewed_mapping",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 2,
+            "bm25_rank": 4,
+            "bm25_score": 11.141613300068812,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.015625,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9310259222984314,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-104-kn",
+        "text": "ಯಾವ ತಿದ್ದುಪಡಿಯಿಂದ ಅನುಚ್ಛೇದ 21A ಸೇರಿಸಲಾಯಿತು?",
+        "status": "verified_evidence",
+        "ms": 207.1,
+        "evidence": [
+          {
+            "id": "amendment-note:1:42:2:86:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 2,
+            "bm25_score": 8.557693488054035,
+            "semantic_rank": 1,
+            "semantic_score": 0.5089496374130249,
+            "rrf_score": 0.03252247488101534,
+            "verification": "reviewed_mapping",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 2,
+            "bm25_rank": 1,
+            "bm25_score": 11.141613300068812,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.01639344262295082,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-105-en",
+        "text": "What constitutional rights protect personal liberty?",
+        "status": "verified_evidence",
+        "ms": 141.69,
+        "evidence": [
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 1,
+            "semantic_score": 0.5976089239120483,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9176026582717896,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-105-kn",
+        "text": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯವನ್ನು ಯಾವ ಸಾಂವಿಧಾನಿಕ ಹಕ್ಕು ರಕ್ಷಿಸುತ್ತದೆ?",
+        "status": "verified_evidence",
+        "ms": 188.31,
+        "evidence": [
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 1,
+            "semantic_score": 0.5430195331573486,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.8879984617233276,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-106-en",
+        "text": "Can the government take away my property?",
+        "status": "verified_evidence",
+        "ms": 170.61,
+        "evidence": [
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 1,
+            "bm25_rank": 14,
+            "bm25_score": 7.232576565891186,
+            "semantic_rank": 13,
+            "semantic_score": 0.5461972951889038,
+            "rrf_score": 0.027212143650499815,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 6,
+            "score": 0.4250807464122772,
+            "key": "property_land"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-106-kn",
+        "text": "ಸರ್ಕಾರ ನನ್ನ ಆಸ್ತಿಯನ್ನು ಕಸಿದುಕೊಳ್ಳಬಹುದೇ?",
+        "status": "verified_evidence",
+        "ms": 168.85,
+        "evidence": [
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 1,
+            "bm25_rank": null,
+            "bm25_score": null,
+            "semantic_rank": 18,
+            "semantic_score": 0.5302712321281433,
+            "rrf_score": 0.01282051282051282,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-107-en",
+        "text": "Which constitutional amendment introduced women's reservation in the Lok Sabha?",
+        "status": "verified_evidence",
+        "ms": 190.16,
+        "evidence": [
+          {
+            "id": "amendment-note:1:221:1:106:330A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 22.67133473829804,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.01639344262295082,
+            "verification": "reviewed_mapping",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:330A",
+            "hybrid_rank": 2,
+            "bm25_rank": 2,
+            "bm25_score": 20.647197710882114,
+            "semantic_rank": 13,
+            "semantic_score": 0.49466776847839355,
+            "rrf_score": 0.029827662395050816,
+            "verification": "indexed_verified_edition",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9085632562637329,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-107-kn",
+        "text": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳಾ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿ ಪರಿಚಯಿಸಿತು?",
+        "status": "verified_evidence",
+        "ms": 225.49,
+        "evidence": [
+          {
+            "id": "amendment-note:1:221:1:106:330A",
+            "hybrid_rank": 1,
+            "bm25_rank": 10,
+            "bm25_score": 18.081617533631064,
+            "semantic_rank": null,
+            "semantic_score": null,
+            "rrf_score": 0.014285714285714285,
+            "verification": "reviewed_mapping",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:330A",
+            "hybrid_rank": 2,
+            "bm25_rank": 1,
+            "bm25_score": 26.179489951494947,
+            "semantic_rank": 11,
+            "semantic_score": 0.4765608012676239,
+            "rrf_score": 0.03047794966520434,
+            "verification": "indexed_verified_edition",
+            "first_page": 221,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.8993818163871765,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-108-en",
+        "text": "I have a serious problem. What should I do?",
+        "status": "clarification_required",
+        "ms": 3.47,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-108-kn",
+        "text": "ನನಗೆ ಒಂದು ಸಮಸ್ಯೆ ಇದೆ. ಏನು ಮಾಡಲಿ?",
+        "status": "clarification_required",
+        "ms": 24.39,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-109-en",
+        "text": "What colour is the sky?",
+        "status": "no_relevant_evidence",
+        "ms": 4.26,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-109-kn",
+        "text": "ಆಕಾಶದ ಬಣ್ಣ ಏನು?",
+        "status": "no_relevant_evidence",
+        "ms": 23.22,
+        "evidence": [],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-110-en",
+        "text": "Where is the Right to Education written?",
+        "status": "verified_evidence",
+        "ms": 143.92,
+        "evidence": [
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 14.633458787063558,
+            "semantic_rank": 1,
+            "semantic_score": 0.621379554271698,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "retrieval-110-kn",
+        "text": "ಶಿಕ್ಷಣದ ಹಕ್ಕು ಎಲ್ಲಿ ಉಲ್ಲೇಖವಾಗಿದೆ?",
+        "status": "verified_evidence",
+        "ms": 159.34,
+        "evidence": [
+          {
+            "id": "constitution:1:21A",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 14.633458787063558,
+            "semantic_rank": 1,
+            "semantic_score": 0.6148491501808167,
+            "rrf_score": 0.03278688524590164,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 8,
+            "score": 0.8343714475631714,
+            "key": "education_law"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-111-en",
+        "text": "Which provisions can I read about personal liberty and the right to property?",
+        "status": "verified_evidence",
+        "ms": 190.26,
+        "evidence": [
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 1,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 10,
+            "semantic_score": 0.5220453143119812,
+            "rrf_score": 0.030679156908665108,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 2,
+            "bm25_rank": 6,
+            "bm25_score": 7.232576565891186,
+            "semantic_rank": 21,
+            "semantic_score": 0.4973278045654297,
+            "rrf_score": 0.02749719416386083,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.6988377571105957,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-111-kn",
+        "text": "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ ಮತ್ತು ಆಸ್ತಿಯ ಹಕ್ಕಿನ ಬಗ್ಗೆ ಯಾವ ವಿಧಿಗಳನ್ನು ಓದಬಹುದು?",
+        "status": "verified_evidence",
+        "ms": 220.0,
+        "evidence": [
+          {
+            "id": "constitution:1:300A",
+            "hybrid_rank": 1,
+            "bm25_rank": 5,
+            "bm25_score": 7.232576565891186,
+            "semantic_rank": 16,
+            "semantic_score": 0.47443315386772156,
+            "rrf_score": 0.02854251012145749,
+            "verification": "indexed_verified_edition",
+            "first_page": 201,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          },
+          {
+            "id": "constitution:1:21",
+            "hybrid_rank": 2,
+            "bm25_rank": 1,
+            "bm25_score": 23.584706455981216,
+            "semantic_rank": 52,
+            "semantic_score": 0.4433920681476593,
+            "rrf_score": 0.02532201405152225,
+            "verification": "indexed_verified_edition",
+            "first_page": 42,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.7725157737731934,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-112-en",
+        "text": "Is Article 226 the provision to look up for High Court writs?",
+        "status": "verified_evidence",
+        "ms": 188.53,
+        "evidence": [
+          {
+            "id": "constitution:1:226",
+            "hybrid_rank": 1,
+            "bm25_rank": 3,
+            "bm25_score": 20.219859858220033,
+            "semantic_rank": 2,
+            "semantic_score": 0.5996625423431396,
+            "rrf_score": 0.03200204813108039,
+            "verification": "indexed_verified_edition",
+            "first_page": 135,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.5657541155815125,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "retrieval-112-kn",
+        "text": "ಹೈಕೋರ್ಟ್ ರಿಟ್‌ಗಳ ಬಗ್ಗೆ ಅನುಚ್ಛೇದ 226 ನೋಡಬೇಕಾ?",
+        "status": "verified_evidence",
+        "ms": 203.91,
+        "evidence": [
+          {
+            "id": "constitution:1:226",
+            "hybrid_rank": 1,
+            "bm25_rank": 6,
+            "bm25_score": 4.118462505997455,
+            "semantic_rank": 10,
+            "semantic_score": 0.505004346370697,
+            "rrf_score": 0.029437229437229435,
+            "verification": "indexed_verified_edition",
+            "first_page": 135,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": []
+      },
+      {
+        "query": "probe-original-act",
+        "text": "Show Section 3 of the 100th Amendment",
+        "status": "verified_evidence",
+        "ms": 185.14,
+        "evidence": [
+          {
+            "id": "original-act:1:100:3",
+            "hybrid_rank": 1,
+            "bm25_rank": 2,
+            "bm25_score": 11.684678276651825,
+            "semantic_rank": 7,
+            "semantic_score": 0.5040240287780762,
+            "rrf_score": 0.031054405392392875,
+            "verification": "archived_original_act",
+            "first_page": 383,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.9375484585762024,
+            "key": "constitutional_rights"
+          }
+        ]
+      },
+      {
+        "query": "probe-subclause",
+        "text": "Article 19(1)(a)",
+        "status": "verified_evidence",
+        "ms": 150.38,
+        "evidence": [
+          {
+            "id": "constitution:1:19(1)(a)",
+            "hybrid_rank": 1,
+            "bm25_rank": 3,
+            "bm25_score": 7.432812620331583,
+            "semantic_rank": 2,
+            "semantic_score": 0.7460614442825317,
+            "rrf_score": 0.03200204813108039,
+            "verification": "indexed_verified_edition",
+            "first_page": 40,
+            "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+          }
+        ],
+        "classifier": [
+          {
+            "label_id": 0,
+            "score": 0.8623809218406677,
+            "key": "constitutional_rights"
+          }
+        ]
+      }
+    ]
+  },
+  "concurrent": [
+    [
+      200,
+      169.66
+    ],
+    [
+      503,
+      5.18
+    ],
+    [
+      503,
+      7.46
+    ],
+    [
+      503,
+      11.13
+    ],
+    [
+      503,
+      19.26
+    ],
+    [
+      503,
+      12.86
+    ],
+    [
+      503,
+      14.33
+    ],
+    [
+      503,
+      15.5
+    ]
+  ]
+}
