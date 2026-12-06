@@ -122,7 +122,7 @@ def evaluate(service, cases, classifier, mode):
             measured.update(scores(expected, actual))
             for channel in ("bm25", "semantic"):
                 candidate = [item["id"] for item in response.get("diagnostics", {}).get(channel, [])]
-                if candidate:
+                if (channel == "bm25" and mode != "semantic") or (channel == "semantic" and service.semantic and mode != "bm25"):
                     measured.update({f"{channel}_candidates_{key}": value
                                      for key, value in scores(expected, candidate).items()})
         for key, value in measured.items():

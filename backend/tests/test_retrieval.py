@@ -19,6 +19,7 @@ def article():
 def test_unicode_terms_and_number_identifiers():
     assert tokens("ಶಿಕ್ಷಣದ ಹಕ್ಕು") == ["ಶಿಕ್ಷಣದ", "ಹಕ್ಕು"]
     _, articles, amendments, sections, expansions = prepare("ಅನುಚ್ಛೇದ ೨೧A 86th Amendment Section 23")
+    assert prepare("Article 19(1)(a)")[1] == {"19(1)(a)"}
     assert (articles, amendments, sections, expansions) == ({"21a"}, {86}, {"23"}, [])
 
 
@@ -87,3 +88,52 @@ def test_real_faiss_exact_index_with_fixture(tmp_path):
     encoder = SimpleNamespace(version="fixture", fingerprint="fixture", encode=encode)
     build_index(corpus, encoder, tmp_path)
     assert DenseIndex(corpus, encoder, tmp_path).rank("Detention", 2) == [(1, 1.0), (0, 0.0)]
+
+def test_corpus_omits_ineligible_units_and_detects_changed_source(tmp_path):
+    import sqlite3
+    from hashlib import sha256
+    from backend.app.database import initialize
+    from backend.app.retrieval_corpus import load_corpus
+
+    db_path = tmp_path / "knowledge.sqlite3"
+    archive = tmp_path / "constitution.pdf"
+    archive.write_bytes(b"fixture archive")
+    digest = sha256(archive.read_bytes()).hexdigest()
+    initialize(db_path)
+    with sqlite3.connect(db_path) as db:
+        db.execute("INSERT INTO official_sources VALUES (?,?,?,?,?)",
+                   ("publisher", "Publisher", "https://example.gov.in/", "verified", "2020-01-01"))
+        db.execute("""
+            INSERT INTO source_versions
+            (id, document_key, title, publisher, official_url, version, retrieved_at, sha256, jurisdiction, verification)
+            VALUES (1,'constitution-en','Constitution','Publisher','https://example.gov.in/a.pdf',
+                    'edition','2020-01-01',?,'India','verified')
+        """, (digest,))
+        db.execute("""
+            INSERT INTO ingested_documents
+            (source_version_id, source_id, category, sha256, raw_file, languages_json, verified_on,
+             page_count, review_page_count, pdf_metadata_json, extractor_version)
+            VALUES (1,'publisher','constitution',?,'constitution.pdf','["en"]','2020-01-01',1,0,'{}','fixture')
+        """, (digest,))
+        db.execute("INSERT INTO constitution_index VALUES(1,'test','{}')")
+        for reference, parent, kind, omitted in (
+            ("21", None, "article", 0), ("22", None, "article", 1), ("22(1)", "22", "clause", 0)
+        ):
+            db.execute("INSERT INTO constitution_units VALUES(1,?,?,?,'heading','wording','wording',1,1,NULL,?)",
+                       (reference, parent, kind, omitted))
+        for note_id, state in ((1, "reviewed"), (2, "candidate")):
+            db.execute("INSERT INTO constitution_notes VALUES(?,1,1,1,NULL,?,'1','wording','[]',?)",
+                       (note_id, note_id, state))
+            db.execute("""
+                INSERT INTO constitution_changes
+                (note_id,amendment_number,act_name,amendment_year,target,status)
+                VALUES (?,86,'Fixture amendment',2002,'21',?)
+            """, (note_id, "verified" if note_id == 1 else "extracted"))
+
+    corpus = load_corpus(db_path, tmp_path)
+    assert [(item.kind, item.provision) for item in corpus.evidence] == [
+        ("reviewed_amendment_note", "21"), ("article", "21")
+    ]
+    archive.write_bytes(b"modified")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        load_corpus(db_path, tmp_path)

@@ -16,6 +16,9 @@ COVERAGE_RULES = (
     (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
     (re.compile(r"\b(?:unpaid wages?|did not pay me|owed wages?|salary withheld)\b|ಸಂಬಳ.*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ)"), 4, "employment statutory text"),
 )
+RIGHTS_OVERVIEW = re.compile(
+    r"^(?:what are (?:the )?)?fundamental rights[?! .]*$|^ಮೂಲಭೂತ ಹಕ್ಕುಗಳು(?: ಯಾವುವು)?[?! .]*$"
+)
 TOPICS = (
     (re.compile(r"right to education|ಶಿಕ್ಷಣದ ಹಕ್ಕು"), "21a"),
     (re.compile(r"personal liberty|ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ"), "21"),
@@ -47,6 +50,8 @@ class Retrieval:
         amendment_intent = bool(amendments) or bool(re.search(
             r"\bamend(?:ment|ed|ments)\b|ತಿದ್ದುಪಡಿ", normalized))
         topics = {article for pattern, article in TOPICS if pattern.search(normalized)}
+        if RIGHTS_OVERVIEW.fullmatch(normalized):
+            topics.update(("12", "13"))
         requested = [(domain, description) for pattern, domain, description in COVERAGE_RULES
                      if pattern.search(normalized)]
         expected_domains = {domain for domain, _ in requested}

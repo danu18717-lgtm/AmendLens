@@ -110,7 +110,7 @@ def atomic_bytes(path, data):
             tmp.unlink(missing_ok=True)
 
 
-def build_index(corpus, encoder, directory):
+def build_index(corpus, encoder, directory, progress=None):
     import numpy as np
     if not corpus.evidence:
         raise ValueError("Cannot build index without evidence")
@@ -121,6 +121,9 @@ def build_index(corpus, encoder, directory):
     for offset in range(0, len(order), BATCH):
         batch = order[offset:offset + BATCH]
         matrix[batch] = encoder.encode([chunks[index] for index in batch])
+        completed = min(offset + BATCH, len(order))
+        if progress and (completed % 128 == 0 or completed == len(order)):
+            progress(completed, len(order))
     if matrix.shape != (len(chunks), DIMENSION) or not np.isfinite(matrix).all():
         raise ValueError("Invalid embedding matrix")
     payload = matrix.astype("<f4").tobytes()

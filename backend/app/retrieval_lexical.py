@@ -6,9 +6,9 @@ import unicodedata
 
 from .retrieval_corpus import Evidence
 
-ARTICLE = re.compile(r"(?:\barticles?\s*|ಅನುಚ್ಛೇದ\s*|ವಿಧಿ\s*)(\d+[a-z]{0,3})\b", re.I)
-AMENDMENT = re.compile(r"\b(\d+)(?:st|nd|rd|th)?\s*(?:constitutional\s+)?amendment\b|(?:ತಿದ್ದುಪಡಿ\s*(\d+)|(\d+)\s*(?:ನೇ\s*)?ತಿದ್ದುಪಡಿ)", re.I)
-SECTION = re.compile(r"(?:\bsections?\s*|ಸೆಕ್ಷನ್\s*)(\d+[a-z]{0,3})\b", re.I)
+ARTICLE = re.compile(r"(?:\barticles?\s*|ಅನುಚ್ಛೇದ\s*|ವಿಧಿ\s*)(\d+[a-z]{0,3}(?:\([a-z0-9]+\)){0,4})(?!\w)", re.I)
+AMENDMENT = re.compile(r"\b(\d+)(?:st|nd|rd|th)?\s*(?:constitutional\s+)?amendment\b|\bamendment\s+(\d+)\b|(?:ತಿದ್ದುಪಡಿ\s*(\d+)|(\d+)\s*(?:ನೇ\s*)?ತಿದ್ದುಪಡಿ)", re.I)
+SECTION = re.compile(r"(?:\bsections?\s*|ಸೆಕ್ಷನ್\s*)(\d+[a-z]{0,3}(?:\([a-z0-9]+\)){0,4})(?!\w)", re.I)
 
 # Small, inspectable query aliases. They affect search terms only, never source wording.
 ALIASES = {
@@ -55,13 +55,13 @@ def prepare(text):
 
 
 def identifier_matches(item: Evidence, articles, amendments, sections):
-    root = item.provision.split("(", 1)[0].casefold()
+    reference = item.provision.casefold()
     if item.kind == "archived_amendment_act_section":
-        return item.amendment in amendments and (not sections or root.removeprefix("section ") in sections)
+        return item.amendment in amendments and (not sections or reference.removeprefix("section ") in sections)
     if item.document == "constitution-en":
-        return ((item.kind == "article" and root in articles) or
+        return ((item.kind in {"article", "clause", "subclause"} and reference in articles) or
                 (item.amendment is not None and item.amendment in amendments))
-    legal_reference = re.sub(r"^section\s+", "", root)
+    legal_reference = re.sub(r"^section\s+", "", reference)
     return legal_reference in sections
 
 

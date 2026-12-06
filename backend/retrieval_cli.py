@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import json
 import os
+import sys
 from pathlib import Path
 
 from backend.app.database import DATA, default_database
@@ -34,7 +35,10 @@ def main():
         from backend.app.retrieval_vectors import DenseEncoder, DenseIndex, build_index
         encoder = DenseEncoder(args.embedding)
         if args.command == "build-index":
-            print(json.dumps({"bytes": build_index(corpus, encoder, args.index), "model": encoder.version}))
+            def progress(completed, total):
+                print(f"Encoded {completed}/{total} evidence chunks.", file=sys.stderr, flush=True)
+            bytes_written = build_index(corpus, encoder, args.index, progress)
+            print(json.dumps({"bytes": bytes_written, "model": encoder.version}))
             return
         semantic = DenseIndex(corpus, encoder, args.index)
     if args.command == "build-index":
