@@ -1,0 +1,1428 @@
+[
+  {
+    "id": "probe-1",
+    "language": "kn",
+    "text": "ಶಿಕ್ಷಣದ ಹಕ್ಕನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ಸೇರಿಸಲಾಯಿತು?",
+    "expected_evidence": [
+      "amendment-note:1:42:2:86:21A"
+    ],
+    "before_status": "insufficient_verified_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8857908844947815,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "amendment-note:1:42:2:86:21A",
+          "score": 0.40422531962394714,
+          "component_rank": 78
+        }
+      ],
+      "rejected": [
+        {
+          "id": "amendment-note:1:42:2:86:21A",
+          "rank": 78,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 78,
+          "semantic_score": 0.40422531962394714,
+          "rrf_score": 0.007246376811594203,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 78
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:21A",
+        "score": 0.5747665166854858
+      },
+      {
+        "id": "constitution:1:30",
+        "score": 0.48618248105049133
+      },
+      {
+        "id": "constitution:1:15(6)",
+        "score": 0.4829471707344055
+      }
+    ]
+  },
+  {
+    "id": "probe-2",
+    "language": "kn",
+    "text": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ತರಲಾಯಿತು?",
+    "expected_evidence": [
+      "amendment-note:1:221:1:106:330A"
+    ],
+    "before_status": "insufficient_verified_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": [
+        "house of the people",
+        "house of the people"
+      ]
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8910012245178223,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [],
+      "rejected": []
+    },
+    "top_bm25": [
+      {
+        "id": "constitution:1:331",
+        "score": 8.76039996035044
+      },
+      {
+        "id": "constitution:1:93",
+        "score": 8.482316703860096
+      },
+      {
+        "id": "constitution:1:109",
+        "score": 8.331403771029002
+      }
+    ],
+    "top_semantic": [
+      {
+        "id": "constitution:1:334A",
+        "score": 0.5867571234703064
+      },
+      {
+        "id": "constitution:1:332A",
+        "score": 0.5509309768676758
+      },
+      {
+        "id": "constitution:1:334A(1)",
+        "score": 0.5447385311126709
+      }
+    ]
+  },
+  {
+    "id": "retrieval-113-en",
+    "group": "retrieval-113",
+    "language": "en",
+    "text": "Where does the Constitution abolish untouchability?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:17"
+    ],
+    "relevant_provisions": [
+      "17"
+    ],
+    "rationale": "Article heading and text refer to abolition.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8473173379898071,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [
+        {
+          "id": "constitution:1:17",
+          "score": 14.269516878194276,
+          "component_rank": 1
+        }
+      ],
+      "semantic": [
+        {
+          "id": "constitution:1:17",
+          "score": 0.584019660949707,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:17",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": 1,
+          "bm25_score": 14.269516878194276,
+          "semantic_rank": 1,
+          "semantic_score": 0.584019660949707,
+          "rrf_score": 0.03278688524590164,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [
+      {
+        "id": "constitution:1:17",
+        "score": 14.269516878194276
+      },
+      {
+        "id": "constitution:1:230(2)(a)",
+        "score": 8.643216444798306
+      },
+      {
+        "id": "constitution:1:371D(8)",
+        "score": 6.649219171337443
+      }
+    ],
+    "top_semantic": [
+      {
+        "id": "constitution:1:17",
+        "score": 0.584019660949707
+      },
+      {
+        "id": "constitution:1:363A",
+        "score": 0.4797965884208679
+      },
+      {
+        "id": "constitution:1:363A(b)",
+        "score": 0.47656404972076416
+      }
+    ]
+  },
+  {
+    "id": "retrieval-113-kn",
+    "group": "retrieval-113",
+    "language": "kn",
+    "text": "ಅಸ್ಪೃಶ್ಯತೆಯನ್ನು ರದ್ದುಪಡಿಸುವ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಎಲ್ಲಿ ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:17"
+    ],
+    "relevant_provisions": [
+      "17"
+    ],
+    "rationale": "Article heading and text refer to abolition.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8365766406059265,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:17",
+          "score": 0.46672505140304565,
+          "component_rank": 11
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:17",
+          "rank": 11,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 11,
+          "semantic_score": 0.46672505140304565,
+          "rrf_score": 0.014084507042253521,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 11
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:363A",
+        "score": 0.48389896750450134
+      },
+      {
+        "id": "constitution:1:51A",
+        "score": 0.4824981689453125
+      },
+      {
+        "id": "constitution:1:230(2)(a)",
+        "score": 0.4814355671405792
+      }
+    ]
+  },
+  {
+    "id": "retrieval-114-en",
+    "group": "retrieval-114",
+    "language": "en",
+    "text": "Can I find the constitutional wording on equality in government job opportunities?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:16"
+    ],
+    "relevant_provisions": [
+      "16"
+    ],
+    "rationale": "Public employment equality is more specific than general equality.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.9068469405174255,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [
+        {
+          "id": "constitution:1:16",
+          "score": 5.806001852065926,
+          "component_rank": 14
+        }
+      ],
+      "semantic": [
+        {
+          "id": "constitution:1:16",
+          "score": 0.6576724052429199,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:16",
+          "rank": 3,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": 14,
+          "bm25_score": 5.806001852065926,
+          "semantic_rank": 1,
+          "semantic_score": 0.6576724052429199,
+          "rrf_score": 0.029906956136464335,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 3
+        }
+      ]
+    },
+    "top_bm25": [
+      {
+        "id": "constitution:1:371(2)(c)",
+        "score": 8.917439728986405
+      },
+      {
+        "id": "constitution:1:14",
+        "score": 8.823211337003572
+      },
+      {
+        "id": "constitution:1:16(1)",
+        "score": 7.803596259678533
+      }
+    ],
+    "top_semantic": [
+      {
+        "id": "constitution:1:16",
+        "score": 0.6576724052429199
+      },
+      {
+        "id": "constitution:1:16(1)",
+        "score": 0.6311240792274475
+      },
+      {
+        "id": "constitution:1:371(2)(c)",
+        "score": 0.554206371307373
+      }
+    ]
+  },
+  {
+    "id": "retrieval-114-kn",
+    "group": "retrieval-114",
+    "language": "kn",
+    "text": "ಸರ್ಕಾರಿ ಉದ್ಯೋಗಾವಕಾಶಗಳಲ್ಲಿ ಸಮಾನತೆಯ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಮಾತುಗಳನ್ನು ಎಲ್ಲಿ ಓದಬಹುದು?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:16"
+    ],
+    "relevant_provisions": [
+      "16"
+    ],
+    "rationale": "Public employment equality is more specific than general equality.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8864403963088989,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:16",
+          "score": 0.5832381248474121,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:16",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 1,
+          "semantic_score": 0.5832381248474121,
+          "rrf_score": 0.01639344262295082,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:16",
+        "score": 0.5832381248474121
+      },
+      {
+        "id": "constitution:1:16(1)",
+        "score": 0.5583846569061279
+      },
+      {
+        "id": "constitution:1:371D",
+        "score": 0.5157825350761414
+      }
+    ]
+  },
+  {
+    "id": "retrieval-115-kn",
+    "group": "retrieval-115",
+    "language": "kn",
+    "text": "ಬಲವಂತದ ದುಡಿಮೆಯ ನಿಷೇಧದ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಏನು ಓದಬಹುದು?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:23"
+    ],
+    "relevant_provisions": [
+      "23"
+    ],
+    "rationale": "Article 23 is directly relevant by subject.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8466151356697083,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:23",
+          "score": 0.5098586082458496,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:23",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 1,
+          "semantic_score": 0.5098586082458496,
+          "rrf_score": 0.01639344262295082,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:23",
+        "score": 0.5098586082458496
+      },
+      {
+        "id": "constitution:1:359",
+        "score": 0.5039451718330383
+      },
+      {
+        "id": "constitution:1:358",
+        "score": 0.5034554600715637
+      }
+    ]
+  },
+  {
+    "id": "retrieval-116-kn",
+    "group": "retrieval-116",
+    "language": "kn",
+    "text": "ಕಾರ್ಖಾನೆಗಳಲ್ಲಿ ಮಕ್ಕಳು ಕೆಲಸ ಮಾಡುವ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಮಾತುಗಳನ್ನು ತೋರಿಸಿ.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:24"
+    ],
+    "relevant_provisions": [
+      "24"
+    ],
+    "rationale": "Article 24. Nearby exploitation provisions are plausible distractors.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8997029662132263,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:24",
+          "score": 0.5771662592887878,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:24",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 1,
+          "semantic_score": 0.5771662592887878,
+          "rrf_score": 0.01639344262295082,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:24",
+        "score": 0.5771662592887878
+      },
+      {
+        "id": "constitution:1:39(e)",
+        "score": 0.5158002972602844
+      },
+      {
+        "id": "constitution:1:43A",
+        "score": 0.5113319158554077
+      }
+    ]
+  },
+  {
+    "id": "retrieval-117-kn",
+    "group": "retrieval-117",
+    "language": "kn",
+    "text": "ಅಲ್ಪಸಂಖ್ಯಾತರ ಶಿಕ್ಷಣ ಸಂಸ್ಥೆಗಳ ಬಗ್ಗೆ ಸಂವಿಧಾನ ನೀಡುವ ರಕ್ಷಣೆಯನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇನೆ.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:30"
+    ],
+    "relevant_provisions": [
+      "30"
+    ],
+    "rationale": "Article 30 is more specific than the adjacent cultural-rights provision.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.9259488582611084,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:30",
+          "score": 0.5726817846298218,
+          "component_rank": 3
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:30",
+          "rank": 3,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 3,
+          "semantic_score": 0.5726817846298218,
+          "rrf_score": 0.015873015873015872,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 3
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:338B(5)(a)",
+        "score": 0.5813559293746948
+      },
+      {
+        "id": "constitution:1:338B(5)(b)",
+        "score": 0.5738626718521118
+      },
+      {
+        "id": "constitution:1:30",
+        "score": 0.5726817846298218
+      }
+    ]
+  },
+  {
+    "id": "retrieval-118-kn",
+    "group": "retrieval-118",
+    "language": "kn",
+    "text": "ಆತ್ಮಸಾಕ್ಷಿಯ ಸ್ವಾತಂತ್ರ್ಯ ಸೇರಿದಂತೆ ಧರ್ಮವನ್ನು ಆಚರಿಸುವ ಹಕ್ಕು ಎಲ್ಲಿ ಇದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:25"
+    ],
+    "relevant_provisions": [
+      "25"
+    ],
+    "rationale": "Freedom of conscience distinguishes the requested provision.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8427044749259949,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:25",
+          "score": 0.5704176425933838,
+          "component_rank": 2
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:25",
+          "rank": 2,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 2,
+          "semantic_score": 0.5704176425933838,
+          "rrf_score": 0.016129032258064516,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 2
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:25(1)",
+        "score": 0.572758674621582
+      },
+      {
+        "id": "constitution:1:25",
+        "score": 0.5704176425933838
+      },
+      {
+        "id": "constitution:1:28",
+        "score": 0.5168981552124023
+      }
+    ]
+  },
+  {
+    "id": "retrieval-119-kn",
+    "group": "retrieval-119",
+    "language": "kn",
+    "text": "ಏಕರೂಪ ನಾಗರಿಕ ಸಂಹಿತೆಯ ಬಗ್ಗೆ ಸಂವಿಧಾನದ ಯಾವ ವಿಧಿ ಹೇಳುತ್ತದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:44"
+    ],
+    "relevant_provisions": [
+      "44"
+    ],
+    "rationale": "The directive is indexed independently from family statutes.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8778789043426514,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:44",
+          "score": 0.48149746656417847,
+          "component_rank": 21
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:44",
+          "rank": 21,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 21,
+          "semantic_score": 0.48149746656417847,
+          "rrf_score": 0.012345679012345678,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 21
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "original-act:1:100:1",
+        "score": 0.516963005065918
+      },
+      {
+        "id": "constitution:1:Preamble",
+        "score": 0.5167495608329773
+      },
+      {
+        "id": "constitution:1:364(1)",
+        "score": 0.5159156918525696
+      }
+    ]
+  },
+  {
+    "id": "retrieval-120-kn",
+    "group": "retrieval-120",
+    "language": "kn",
+    "text": "ಸಮಾನ ನ್ಯಾಯ ಮತ್ತು ಉಚಿತ ಕಾನೂನು ನೆರವಿನ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಎಲ್ಲಿ ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:39A"
+    ],
+    "relevant_provisions": [
+      "39A"
+    ],
+    "rationale": "Article 39A is relevant to the reference query.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 13,
+        "score": 0.8707621097564697,
+        "key": "legal_aid"
+      },
+      {
+        "label_id": 0,
+        "score": 0.7050161361694336,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:39A",
+          "score": 0.6566731929779053,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:39A",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 1,
+          "semantic_score": 0.6566731929779053,
+          "rrf_score": 0.01639344262295082,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:39A",
+        "score": 0.6566731929779053
+      },
+      {
+        "id": "constitution:1:16",
+        "score": 0.5093164443969727
+      },
+      {
+        "id": "constitution:1:14",
+        "score": 0.506216287612915
+      }
+    ]
+  },
+  {
+    "id": "retrieval-121-kn",
+    "group": "retrieval-121",
+    "language": "kn",
+    "text": "ಗ್ರಾಮ ಪಂಚಾಯಿತಿಗಳನ್ನು ರಚಿಸುವ ಬಗ್ಗೆ ಇರುವ ಸಾಂವಿಧಾನಿಕ ನಿರ್ದೇಶನವನ್ನು ಓದಬೇಕು.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:40"
+    ],
+    "relevant_provisions": [
+      "40"
+    ],
+    "rationale": "The directive differs from the institutional provisions of Part IX.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.6895898580551147,
+        "key": "constitutional_rights"
+      },
+      {
+        "label_id": 12,
+        "score": 0.5367419123649597,
+        "key": "administrative_law"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:40",
+          "score": 0.5737951993942261,
+          "component_rank": 2
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:40",
+          "rank": 2,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 2,
+          "semantic_score": 0.5737951993942261,
+          "rrf_score": 0.016129032258064516,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 2
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:243B",
+        "score": 0.5820307731628418
+      },
+      {
+        "id": "constitution:1:40",
+        "score": 0.5737951993942261
+      },
+      {
+        "id": "constitution:1:243Q",
+        "score": 0.5687745809555054
+      }
+    ]
+  },
+  {
+    "id": "retrieval-122-en",
+    "group": "retrieval-122",
+    "language": "en",
+    "text": "Where does it say the State should protect forests and wildlife?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48A"
+    ],
+    "relevant_provisions": [
+      "48A"
+    ],
+    "rationale": "Article 48A concerns the State. The citizen duty is a nearby topic.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 9,
+        "score": 0.35506701469421387,
+        "key": "environmental_law"
+      }
+    ],
+    "matches": {
+      "bm25": [
+        {
+          "id": "constitution:1:48A",
+          "score": 18.327523579011277,
+          "component_rank": 1
+        }
+      ],
+      "semantic": [
+        {
+          "id": "constitution:1:48A",
+          "score": 0.7020244598388672,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:48A",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": 1,
+          "bm25_score": 18.327523579011277,
+          "semantic_rank": 1,
+          "semantic_score": 0.7020244598388672,
+          "rrf_score": 0.03278688524590164,
+          "domain_boost": 0.0,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [
+      {
+        "id": "constitution:1:48A",
+        "score": 18.327523579011277
+      },
+      {
+        "id": "constitution:1:51A(g)",
+        "score": 15.387498392377541
+      },
+      {
+        "id": "constitution:1:355",
+        "score": 11.017286449470806
+      }
+    ],
+    "top_semantic": [
+      {
+        "id": "constitution:1:48A",
+        "score": 0.7020244598388672
+      },
+      {
+        "id": "constitution:1:355",
+        "score": 0.5538468360900879
+      },
+      {
+        "id": "constitution:1:51A(g)",
+        "score": 0.5440406203269958
+      }
+    ]
+  },
+  {
+    "id": "retrieval-122-kn",
+    "group": "retrieval-122",
+    "language": "kn",
+    "text": "ರಾಜ್ಯವು ಕಾಡು ಮತ್ತು ವನ್ಯಜೀವಿಗಳನ್ನು ರಕ್ಷಿಸಬೇಕು ಎಂದು ಎಲ್ಲಿ ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:48A"
+    ],
+    "relevant_provisions": [
+      "48A"
+    ],
+    "rationale": "Article 48A concerns the State. The citizen duty is a nearby topic.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:48A",
+          "score": 0.6726937294006348,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:48A",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 1,
+          "semantic_score": 0.6726937294006348,
+          "rrf_score": 0.01639344262295082,
+          "domain_boost": 0.0,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:48A",
+        "score": 0.6726937294006348
+      },
+      {
+        "id": "constitution:1:51A(g)",
+        "score": 0.5460119247436523
+      },
+      {
+        "id": "constitution:1:49",
+        "score": 0.5211666822433472
+      }
+    ]
+  },
+  {
+    "id": "retrieval-123-kn",
+    "group": "retrieval-123",
+    "language": "kn",
+    "text": "ರಾಷ್ಟ್ರಪತಿಗಳು ಕ್ಷಮಾದಾನ ನೀಡುವ ಬಗ್ಗೆ ಇರುವ ಸಾಂವಿಧಾನಿಕ ವಿಧಿಯನ್ನು ತೋರಿಸಿ.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:72"
+    ],
+    "relevant_provisions": [
+      "72"
+    ],
+    "rationale": "The office distinguishes the provision from gubernatorial powers.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.9293531179428101,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:72",
+          "score": 0.569232702255249,
+          "component_rank": 1
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:72",
+          "rank": 1,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 1,
+          "semantic_score": 0.569232702255249,
+          "rrf_score": 0.01639344262295082,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 1
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:72",
+        "score": 0.569232702255249
+      },
+      {
+        "id": "constitution:1:72(1)",
+        "score": 0.5661935806274414
+      },
+      {
+        "id": "constitution:1:75(2)",
+        "score": 0.5293530821800232
+      }
+    ]
+  },
+  {
+    "id": "retrieval-124-kn",
+    "group": "retrieval-124",
+    "language": "kn",
+    "text": "ರಾಷ್ಟ್ರಪತಿಯ ಮಹಾಭಿಯೋಗದ ಬಗ್ಗೆ ಎಲ್ಲಿ ಓದಬಹುದು?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:61"
+    ],
+    "relevant_provisions": [
+      "61"
+    ],
+    "rationale": "The specific procedure is relevant.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.5492804646492004,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [],
+      "rejected": []
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:239AB",
+        "score": 0.4394562840461731
+      },
+      {
+        "id": "constitution:1:60",
+        "score": 0.43419069051742554
+      },
+      {
+        "id": "constitution:1:231(2)",
+        "score": 0.43255019187927246
+      }
+    ]
+  },
+  {
+    "id": "retrieval-125-kn",
+    "group": "retrieval-125",
+    "language": "kn",
+    "text": "ರಾಜ್ಯಗಳ ಭಾಷೆಗಳ ಬದಲು ಕೇಂದ್ರದ ಅಧಿಕೃತ ಭಾಷೆಯ ವಿಧಿಯನ್ನು ಓದಬೇಕು.",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:343"
+    ],
+    "relevant_provisions": [
+      "343"
+    ],
+    "rationale": "Union official language is the query focus.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.4947497248649597,
+        "key": "constitutional_rights"
+      },
+      {
+        "label_id": 12,
+        "score": 0.4769788384437561,
+        "key": "administrative_law"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:343",
+          "score": 0.5934456586837769,
+          "component_rank": 2
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:343",
+          "rank": 2,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 2,
+          "semantic_score": 0.5934456586837769,
+          "rrf_score": 0.016129032258064516,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 2
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:345",
+        "score": 0.6137976050376892
+      },
+      {
+        "id": "constitution:1:343",
+        "score": 0.5934456586837769
+      },
+      {
+        "id": "constitution:1:346",
+        "score": 0.5862823128700256
+      }
+    ]
+  },
+  {
+    "id": "retrieval-126-kn",
+    "group": "retrieval-126",
+    "language": "kn",
+    "text": "ನಿಯಂತ್ರಕ ಮತ್ತು ಮಹಾಲೆಕ್ಕಪರಿಶೋಧಕರ ಬಗ್ಗೆ ಸಂವಿಧಾನದಲ್ಲಿ ಏನು ಹೇಳಿದೆ?",
+    "partition": "frozen",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:148"
+    ],
+    "relevant_provisions": [
+      "148"
+    ],
+    "rationale": "Article 148 is the office provision; duties can also be relevant under a broader query.",
+    "review_status": "proposed_pending_independent_review",
+    "sources": [
+      "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf"
+    ],
+    "before_status": "no_relevant_evidence",
+    "selected": [],
+    "query_processing": {
+      "articles": [],
+      "amendments": [],
+      "sections": [],
+      "terminology_expansions": []
+    },
+    "classifier": [
+      {
+        "label_id": 0,
+        "score": 0.8599751591682434,
+        "key": "constitutional_rights"
+      }
+    ],
+    "matches": {
+      "bm25": [],
+      "semantic": [
+        {
+          "id": "constitution:1:148",
+          "score": 0.47510308027267456,
+          "component_rank": 5
+        }
+      ],
+      "rejected": [
+        {
+          "id": "constitution:1:148",
+          "rank": 5,
+          "reason": "insufficient_relevance_for_authoritative_selection",
+          "bm25_rank": null,
+          "bm25_score": null,
+          "semantic_rank": 5,
+          "semantic_score": 0.47510308027267456,
+          "rrf_score": 0.015384615384615385,
+          "domain_boost": 0.001,
+          "identifier_match": false,
+          "component_rank": 5
+        }
+      ]
+    },
+    "top_bm25": [],
+    "top_semantic": [
+      {
+        "id": "constitution:1:148(1)",
+        "score": 0.5052933692932129
+      },
+      {
+        "id": "constitution:1:324",
+        "score": 0.4873245358467102
+      },
+      {
+        "id": "constitution:1:305",
+        "score": 0.48570626974105835
+      }
+    ]
+  }
+]

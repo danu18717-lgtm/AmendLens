@@ -137,3 +137,44 @@ def test_corpus_omits_ineligible_units_and_detects_changed_source(tmp_path):
     archive.write_bytes(b"modified")
     with pytest.raises(ValueError, match="hash mismatch"):
         load_corpus(db_path, tmp_path)
+
+
+def test_inflected_kannada_uses_heading_and_reviewed_link_without_fixed_ids():
+    education = replace(article(), id="education", provision="901")
+    house = replace(article(), id="house", provision="902",
+                    heading="Reservation of seats for women in the House of the People")
+    assembly = replace(house, id="assembly", provision="903",
+                       heading="Reservation of seats for women in the Legislative Assemblies of the States")
+    notes = tuple(replace(item, id=f"note-{item.id}", kind="reviewed_amendment_note",
+                          excerpt=f"Original {item.id} footnote.", amendment=199,
+                          lifecycle="historical_change", verification="reviewed_mapping")
+                  for item in (education, house, assembly))
+    index = Retrieval(Corpus((education, house, assembly, *notes), "fixture", (), ()))
+    for text, expected in (
+        ("ಶಿಕ್ಷಣದ ಹಕ್ಕನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ಸೇರಿಸಲಾಯಿತು?", "note-education"),
+        ("ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ತರಲಾಯಿತು?", "note-house"),
+    ):
+        result = index.search(text, "kn", 5, mode="bm25", debug=True)
+        assert result["original_query"] == text
+        assert result["query_processing"]["semantic_reformulation"]
+        assert result["evidence"][0]["id"] == expected
+        assert all(item["id"] != "note-assembly" for item in result["evidence"])
+        assert result["evidence"][0]["excerpt"] == next(item.excerpt for item in notes if item.id == expected)
+
+
+def test_statutory_gap_blocks_incidental_constitutional_topic():
+    index = Retrieval(Corpus((article(),), "fixture", (), ()))
+    partial = index.search("Show Article 21A. My salary was withheld.", "en", 5)
+    assert partial["status"] == "partial_verified_evidence"
+    result = index.search("I teach the right to education. My employer did not pay me.", "en", 5)
+    assert result["status"] == "insufficient_verified_evidence"
+    assert not result["evidence"]
+    assert "employment statutory text" in result["coverage_limitations"][0]
+
+
+def test_dense_similarity_alone_does_not_certify_evidence():
+    dense = SimpleNamespace(version="fixture", rank=lambda *_: [(0, .99)])
+    index = Retrieval(Corpus((article(),), "fixture", (), ()), dense)
+    result = index.search("Could I repair my bicycle?", "en", 5, debug=True)
+    assert not result["evidence"]
+    assert result["diagnostics"]["rejected"][0]["reason"] == "insufficient_relevance_for_authoritative_selection"

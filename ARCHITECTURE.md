@@ -68,3 +68,7 @@ The future classifier boundary is a Python protocol accepting scenario text and 
 The optional local classifier reads a hash-pinned model installation once at FastAPI startup. ZIP installation rejects unapproved hashes, path traversal, symlinks, archived case collisions, unknown files and destination replacement. The runtime verifies the embedded manifest against its approved hash and the taxonomy label mapping against the application. Only local Safetensors and tokenizer files load. No remote model code is trusted.
 
 The CPU backend uses the exported 256-token truncation limit and global 0.35 sigmoid threshold. It serializes inference within a process to bound CPU contention and returns scores for the IDs that cross the threshold. No-label outputs take the localized clarification route. Missing or invalid model configuration leaves the constitutional, scenario and evidence endpoints available and makes the classifier endpoint return HTTP 503.
+
+## Phase 6.8 retrieval refinement
+
+The FastAPI retriever keeps original BM25 and dense candidate channels and may add a downweighted semantic reformulation for recognized Kannada concepts. Article headings and reviewed mappings determine evidence identity. The original query is available in developer diagnostics, and source excerpts and provenance come from the existing verified corpus. The Capacitor client remains a separate HTTPS API consumer. Android packaging is reserved for its dedicated phase.

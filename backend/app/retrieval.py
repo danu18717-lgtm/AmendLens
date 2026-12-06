@@ -5,6 +5,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from .retrieval_lexical import BM25, identifier_matches, normalize, prepare, tokens
+from .retrieval_terms import heading_anchors, semantic_reformulation
 
 CLARIFICATION = {
     "en": "What happened, who was involved, and what would you like to find out?",
@@ -14,16 +15,14 @@ VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 COVERAGE_RULES = (
     (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
-    (re.compile(r"\b(?:unpaid wages?|did not pay me|owed wages?|salary withheld)\b|ಸಂಬಳ.*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ)"), 4, "employment statutory text"),
+    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
 )
 RIGHTS_OVERVIEW = re.compile(
     r"^(?:what are (?:the )?)?fundamental rights[?! .]*$|^ಮೂಲಭೂತ ಹಕ್ಕುಗಳು(?: ಯಾವುವು)?[?! .]*$"
 )
 TOPICS = (
-    (re.compile(r"right to education|ಶಿಕ್ಷಣದ ಹಕ್ಕು"), "21a"),
     (re.compile(r"personal liberty|ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ"), "21"),
     (re.compile(r"(?:government|state).*(?:take|deprive|seize).*property|right to property|ಆಸ್ತಿಯ ಹಕ್ಕ[ುಿ]|ಸರ್ಕಾರ.*ಆಸ್ತಿ.*ಕಸಿದು"), "300a"),
-    (re.compile(r"^(?=.*(?:women.*reserv|reserv.*women|ಮಹಿಳಾ ಮೀಸಲಾತಿ))(?=.*(?:lok sabha|house of the people|ಲೋಕಸಭೆ))"), "330a"),
 )
 
 
@@ -41,6 +40,9 @@ class Retrieval:
         self.corpus = corpus
         self.lexical = BM25(corpus.evidence)
         self.semantic = semantic
+        self.article_headings = [(row.provision.casefold(), " ".join(tokens(row.heading)))
+                                 for row in corpus.evidence if row.kind == "article"
+                                 and row.document == "constitution-en"]
 
     def search(self, text, language, limit, classifier=None, *, mode="hybrid", debug=False):
         started = perf_counter()
@@ -50,6 +52,11 @@ class Retrieval:
         amendment_intent = bool(amendments) or bool(re.search(
             r"\bamend(?:ment|ed|ments)\b|ತಿದ್ದುಪಡಿ", normalized))
         topics = {article for pattern, article in TOPICS if pattern.search(normalized)}
+        for concept in heading_anchors(expansions):
+            phrases = [" ".join(tokens(phrase)) for phrase in concept]
+            topics.update(reference for reference, heading in self.article_headings
+                          if all(f" {phrase} " in f" {heading} " for phrase in phrases))
+        reformulation = semantic_reformulation(text, expansions)
         if RIGHTS_OVERVIEW.fullmatch(normalized):
             topics.update(("12", "13"))
         requested = [(domain, description) for pattern, domain, description in COVERAGE_RULES
@@ -61,7 +68,8 @@ class Retrieval:
             "api_version": "1", "request_id": uuid4().hex, "language": language, "status": outcome,
             "classifier_predictions": [], "classifier_status": "not_used",
             "query_processing": {"articles": sorted(articles), "amendments": sorted(amendments),
-                                 "sections": sorted(sections), "terminology_expansions": expansions},
+                                 "sections": sorted(sections), "terminology_expansions": expansions,
+                                 "semantic_reformulation": reformulation, "heading_targets": sorted(topics)},
             "evidence": [], "references": [], "coverage_limitations": list(self.corpus.exclusions),
             "clarification_question": CLARIFICATION[language] if outcome == "clarification_required" else None,
             "index_version": "evidence-v1:" + self.corpus.fingerprint,
@@ -83,7 +91,7 @@ class Retrieval:
                     result["classifier_status"] = "unavailable"
             elif mode == "hybrid_guided":
                 result["classifier_status"] = "unavailable"
-            self.rank(result, text, terms, articles, amendments, sections, topics,
+            self.rank(result, text, reformulation, terms, articles, amendments, sections, topics,
                       amendment_intent, requested, expected_domains, needs_reference, limit, mode, debug)
         if language == "kn" and any(item["language"] == "en" for item in result["evidence"]):
             result["coverage_limitations"].append(
@@ -94,7 +102,7 @@ class Retrieval:
         result["latency_ms"] = round((perf_counter() - started) * 1000, 2)
         return result
 
-    def rank(self, result, text, terms, articles, amendments, sections, topics, amendment_intent,
+    def rank(self, result, text, reformulation, terms, articles, amendments, sections, topics, amendment_intent,
              requested, expected_domains, needs_reference, limit, mode, debug):
         rows = self.corpus.evidence
         if not rows or (mode == "semantic" and self.semantic is None):
@@ -103,10 +111,18 @@ class Retrieval:
 
         lexical = self.lexical.rank(terms)[:80] if mode != "semantic" else []
         dense = []
+        reformulated = []
         if self.semantic is not None and mode != "bm25":
             try:
-                dense = self.semantic.rank(text, 80)
-                result["dense_rankings_used"] = bool(dense)
+                if reformulation:
+                    if hasattr(self.semantic, "rank_batch"):
+                        dense, reformulated = self.semantic.rank_batch([text, reformulation], 80)
+                    else:
+                        dense = self.semantic.rank(text, 80)
+                        reformulated = self.semantic.rank(reformulation, 80)
+                else:
+                    dense = self.semantic.rank(text, 80)
+                result["dense_rankings_used"] = bool(dense or reformulated)
             except (RuntimeError, ValueError):
                 result["semantic_status"] = "unavailable"
                 if mode == "semantic":
@@ -114,6 +130,7 @@ class Retrieval:
                     return
         lx = {idx: (rank, score) for rank, (idx, score) in enumerate(lexical, 1)}
         sem = {idx: (rank, score) for rank, (idx, score) in enumerate(dense, 1)}
+        bridge = {idx: (rank, score) for rank, (idx, score) in enumerate(reformulated, 1)}
         exact = {idx for idx, row in enumerate(rows) if identifier_matches(row, articles, amendments, sections)}
         topic_ids = {idx for idx, row in enumerate(rows)
                      if row.document == "constitution-en" and row.provision.casefold() in topics
@@ -133,7 +150,7 @@ class Retrieval:
         predictions = {item["label_id"] for item in result["classifier_predictions"]}
         ranked = []
         term_set = set(terms)
-        for idx in set(lx) | set(sem) | exact | topic_ids | target_notes:
+        for idx in set(lx) | set(sem) | set(bridge) | exact | topic_ids | target_notes:
             item = rows[idx]
             heading_terms = set(tokens(item.heading))
             heading_matches = term_set & heading_terms
@@ -142,11 +159,20 @@ class Retrieval:
                               and not (articles or amendments or sections))
             lex_rank, lex_score = lx.get(idx, (None, None))
             sem_rank, sem_score = sem.get(idx, (None, None))
+            bridge_rank, bridge_score = bridge.get(idx, (None, None))
             corroborated = (sem_rank is not None and sem_rank <= 5 and lex_rank is not None
                             and lex_rank <= 10 and len(heading_matches) >= 2
                             and not needs_reference and not missing)
-            support = idx in exact or idx in topic_ids or idx in target_notes or strong_heading or corroborated
+            distinctive_agreement = (
+                item.kind == "article" and lex_rank == sem_rank == 1
+                and not needs_reference and not missing
+                and any(self.lexical.distinctive(term) for term in heading_matches)
+            )
+            anchored = idx in exact or idx in topic_ids or idx in target_notes
+            support = anchored or strong_heading or corroborated or distinctive_agreement
             fused = sum(1 / (60 + rank) for rank in (lex_rank, sem_rank) if rank)
+            if bridge_rank is not None:
+                fused += 0.5 / (60 + bridge_rank)
             boost = 0.001 if fused and predictions.intersection(item.domain_ids) else 0.0
             priority = 3 if idx in target_notes else 2 if idx in exact else int(idx in topic_ids)
             reason = None
@@ -154,13 +180,17 @@ class Retrieval:
                 reason = "historical_note_not_requested"
             elif item.lifecycle in {"repealed", "superseded", "unassessed"}:
                 reason = "lifecycle_not_current"
-            elif missing and not support and not expected_domains.intersection(item.domain_ids):
+            elif missing and not expected_domains.intersection(item.domain_ids) and not (
+                anchored and (articles or amendments or amendment_intent or "constitution" in term_set
+                              or "ಸಂವಿಧಾನ" in term_set)
+            ):
                 reason = "different_domain_from_missing_evidence"
             elif not support:
                 reason = "insufficient_relevance_for_authoritative_selection"
             ranked.append((priority, fused + boost, item.id, item, reason, {
                 "bm25_rank": lex_rank, "bm25_score": lex_score, "semantic_rank": sem_rank,
-                "semantic_score": sem_score, "rrf_score": fused, "domain_boost": boost,
+                "semantic_score": sem_score, "bridge_rank": bridge_rank, "bridge_score": bridge_score,
+                "rrf_score": fused, "domain_boost": boost,
                 "identifier_match": idx in exact,
             }))
         ranked.sort(key=lambda value: (-value[0], -value[1], value[2]))
@@ -185,5 +215,6 @@ class Retrieval:
             result["diagnostics"] = {
                 "bm25": [{"id": rows[idx].id, "score": score} for idx, score in lexical],
                 "semantic": [{"id": rows[idx].id, "score": score} for idx, score in dense],
+                "semantic_reformulated": [{"id": rows[idx].id, "score": score} for idx, score in reformulated],
                 "rejected": rejected,
             }

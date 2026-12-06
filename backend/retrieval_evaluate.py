@@ -12,6 +12,8 @@ from types import SimpleNamespace
 from backend.app.database import DATA, default_database
 from backend.app.local_classifier import LocalDomainClassifier
 from backend.app.retrieval import Retrieval
+from backend.app.retrieval_lexical import prepare
+from backend.app.retrieval_terms import semantic_reformulation
 from backend.app.retrieval_corpus import load_corpus
 from backend.app.retrieval_vectors import BATCH, DenseEncoder, DenseIndex
 
@@ -142,6 +144,11 @@ def evaluate(service, cases, classifier, mode):
         expected = set(case["expected_evidence"])
         if expected:
             measured.update(scores(expected, actual))
+        if expected:
+            measured["incorrect_abstention"] = not actual
+            measured["unjudged_selection_fraction"] = sum(item not in expected for item in actual) / max(1, len(actual))
+        else:
+            measured["unsupported_selection_on_no_evidence_controls"] = bool(actual)
         for channel in ("bm25", "semantic"):
             enabled = (channel == "bm25" and mode != "semantic") or (
                 channel == "semantic" and service.semantic and mode != "bm25")
@@ -198,7 +205,9 @@ def main():
         dense_precompute = None
         if semantic:
             started = perf_counter()
-            queries = list(dict.fromkeys(case["text"] for case in cases))
+            originals = [case["text"] for case in cases]
+            reformulations = [semantic_reformulation(text, prepare(text)[4]) for text in originals]
+            queries = list(dict.fromkeys(originals + [value for value in reformulations if value]))
             cached = {}
             for offset in range(0, len(queries), BATCH):
                 batch = queries[offset:offset + BATCH]

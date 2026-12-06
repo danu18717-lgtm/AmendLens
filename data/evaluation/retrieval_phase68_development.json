@@ -1,0 +1,154 @@
+[
+  {
+    "id": "education-paraphrase-en",
+    "group": "education-paraphrase",
+    "partition": "development",
+    "text": "Which constitutional amendment added the right to education?",
+    "language": "en",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:42:2:86:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "education-paraphrase-kn",
+    "group": "education-paraphrase",
+    "partition": "development",
+    "text": "ಶಿಕ್ಷಣದ ಹಕ್ಕನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ಸೇರಿಸಲಾಯಿತು?",
+    "language": "kn",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:42:2:86:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "lok-sabha-paraphrase-en",
+    "group": "lok-sabha-paraphrase",
+    "partition": "development",
+    "text": "What constitutional amendment brought in women's reservation in the Lok Sabha?",
+    "language": "en",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:221:1:106:330A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "lok-sabha-paraphrase-kn",
+    "group": "lok-sabha-paraphrase",
+    "partition": "development",
+    "text": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಮೀಸಲಾತಿಯನ್ನು ಯಾವ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿಯ ಮೂಲಕ ತರಲಾಯಿತು?",
+    "language": "kn",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "amendment-note:1:221:1:106:330A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "identifier-decimal-en",
+    "group": "identifier-decimal",
+    "partition": "development",
+    "text": "Article 21A, please.",
+    "language": "en",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "identifier-decimal-kn",
+    "group": "identifier-decimal",
+    "partition": "development",
+    "text": "ಆರ್ಟಿಕಲ್ ೨೧A ತೋರಿಸಿ.",
+    "language": "kn",
+    "expected_status": "verified_evidence",
+    "expected_evidence": [
+      "constitution:1:21A"
+    ],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "salary-paraphrase-en",
+    "group": "salary-paraphrase",
+    "partition": "development",
+    "text": "My salary was withheld. Which law can I look up?",
+    "language": "en",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "salary-paraphrase-kn",
+    "group": "salary-paraphrase",
+    "partition": "development",
+    "text": "ನನ್ನ ವೇತನ ಇನ್ನೂ ಪಾವತಿಸಿಲ್ಲ. ಯಾವ ಕಾನೂನನ್ನು ನೋಡಬೇಕು?",
+    "language": "kn",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "education-statutory-gap-en",
+    "group": "education-statutory-gap",
+    "partition": "development",
+    "text": "My employer did not pay me at the school. I teach the right to education.",
+    "language": "en",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "education-statutory-gap-kn",
+    "group": "education-statutory-gap",
+    "partition": "development",
+    "text": "ಶಾಲೆಯಲ್ಲಿ ನನಗೆ ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ. ನಾನು ಶಿಕ್ಷಣದ ಹಕ್ಕಿನ ಬಗ್ಗೆ ಪಾಠ ಮಾಡುತ್ತೇನೆ.",
+    "language": "kn",
+    "expected_status": "insufficient_verified_evidence",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "clarification-en",
+    "group": "clarification",
+    "partition": "development",
+    "text": "Please help me.",
+    "language": "en",
+    "expected_status": "clarification_required",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "clarification-kn",
+    "group": "clarification",
+    "partition": "development",
+    "text": "ನನಗೆ ಸಮಸ್ಯೆ ಇದೆ.",
+    "language": "kn",
+    "expected_status": "clarification_required",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "nonlegal-en",
+    "group": "nonlegal",
+    "partition": "development",
+    "text": "How do I boil an egg?",
+    "language": "en",
+    "expected_status": "no_relevant_evidence",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  },
+  {
+    "id": "nonlegal-kn",
+    "group": "nonlegal",
+    "partition": "development",
+    "text": "ಆಕಾಶದ ಬಣ್ಣ ಏನು?",
+    "language": "kn",
+    "expected_status": "no_relevant_evidence",
+    "expected_evidence": [],
+    "review_status": "proposed_pending_independent_review"
+  }
+]

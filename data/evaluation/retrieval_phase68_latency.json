@@ -1,0 +1,1026 @@
+{
+  "bm25": {
+    "8000": {
+      "timing": {
+        "en": {
+          "median_ms": 29.33,
+          "p95_ms": 114.13,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 18.72,
+          "p95_ms": 38.75,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 114.13,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 34.52,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 30.51,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 38.75,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 21.74,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 19.13,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 29.33,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 17.64,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 19.51,
+          "status": "partial_verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 17.81,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 14.4,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 18.72,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 40.52,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 17.53,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    },
+    "8065": {
+      "timing": {
+        "en": {
+          "median_ms": 16.99,
+          "p95_ms": 32.53,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 15.97,
+          "p95_ms": 30.83,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 6.11,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 18.06,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 19.19,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 26.98,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 7.29,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 15.97,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 6.29,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 12.31,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 32.53,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 30.83,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 17.58,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 4.72,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 16.99,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 15.71,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "semantic": {
+    "8000": {
+      "timing": {
+        "en": {
+          "median_ms": 245.0,
+          "p95_ms": 1675.3,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 263.64,
+          "p95_ms": 392.0,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 1675.3,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 392.0,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 306.49,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 325.47,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 193.65,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 210.1,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 245.0,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 263.64,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 273.38,
+          "status": "partial_verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 281.06,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 4.55,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 4.71,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 3.66,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 3.96,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    },
+    "8065": {
+      "timing": {
+        "en": {
+          "median_ms": 174.6,
+          "p95_ms": 235.34,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 213.68,
+          "p95_ms": 407.54,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 218.88,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 330.07,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 235.34,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 407.54,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 151.45,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 169.27,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 174.6,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 213.68,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 221.82,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 348.04,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 4.09,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 3.71,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 3.52,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 16.73,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "hybrid": {
+    "8000": {
+      "timing": {
+        "en": {
+          "median_ms": 238.59,
+          "p95_ms": 302.98,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 245.58,
+          "p95_ms": 301.65,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 238.59,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 283.79,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 298.68,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 301.65,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 217.41,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 217.74,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 246.54,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 245.58,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 302.98,
+          "status": "partial_verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 294.96,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 4.21,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 22.1,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 3.84,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 16.07,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    },
+    "8065": {
+      "timing": {
+        "en": {
+          "median_ms": 206.35,
+          "p95_ms": 230.63,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 230.56,
+          "p95_ms": 497.69,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 206.35,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 370.51,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 230.63,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 497.69,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 178.21,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 183.91,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 209.56,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 230.56,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 216.71,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 364.79,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 3.88,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 4.03,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 25.09,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 17.09,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  "hybrid_guided": {
+    "8000": {
+      "timing": {
+        "en": {
+          "median_ms": 349.42,
+          "p95_ms": 871.63,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 348.95,
+          "p95_ms": 426.13,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 871.63,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 426.13,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 416.29,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 412.75,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 263.36,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 289.41,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 349.42,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 348.95,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 370.11,
+          "status": "partial_verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 382.82,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 4.12,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 16.82,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 3.95,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 5.22,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    },
+    "8065": {
+      "timing": {
+        "en": {
+          "median_ms": 258.33,
+          "p95_ms": 332.78,
+          "n": 7
+        },
+        "kn": {
+          "median_ms": 262.71,
+          "p95_ms": 522.86,
+          "n": 7
+        }
+      },
+      "queries": [
+        {
+          "id": "education-paraphrase-en",
+          "lang": "en",
+          "ms": 304.43,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "education-paraphrase-kn",
+          "lang": "kn",
+          "ms": 407.59,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:42:2:86:21A",
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-en",
+          "lang": "en",
+          "ms": 332.78,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "lok-sabha-paraphrase-kn",
+          "lang": "kn",
+          "ms": 522.86,
+          "status": "verified_evidence",
+          "evidence": [
+            "amendment-note:1:221:1:106:330A",
+            "constitution:1:330A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-en",
+          "lang": "en",
+          "ms": 232.86,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "identifier-decimal-kn",
+          "lang": "kn",
+          "ms": 231.73,
+          "status": "verified_evidence",
+          "evidence": [
+            "constitution:1:21A"
+          ]
+        },
+        {
+          "id": "salary-paraphrase-en",
+          "lang": "en",
+          "ms": 258.33,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "salary-paraphrase-kn",
+          "lang": "kn",
+          "ms": 262.71,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-en",
+          "lang": "en",
+          "ms": 315.87,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "education-statutory-gap-kn",
+          "lang": "kn",
+          "ms": 433.8,
+          "status": "insufficient_verified_evidence",
+          "evidence": []
+        },
+        {
+          "id": "clarification-en",
+          "lang": "en",
+          "ms": 28.5,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "clarification-kn",
+          "lang": "kn",
+          "ms": 3.82,
+          "status": "clarification_required",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-en",
+          "lang": "en",
+          "ms": 4.12,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        },
+        {
+          "id": "nonlegal-kn",
+          "lang": "kn",
+          "ms": 4.68,
+          "status": "no_relevant_evidence",
+          "evidence": []
+        }
+      ]
+    }
+  }
+}

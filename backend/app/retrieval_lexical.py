@@ -5,23 +5,12 @@ import re
 import unicodedata
 
 from .retrieval_corpus import Evidence
+from .retrieval_terms import terminology
 
-ARTICLE = re.compile(r"(?:\barticles?\s*|ಅನುಚ್ಛೇದ\s*|ವಿಧಿ\s*)(\d+[a-z]{0,3}(?:\([a-z0-9]+\)){0,4})(?!\w)", re.I)
+ARTICLE = re.compile(r"(?:\barticles?\s*|ಅನುಚ್ಛೇದ\s*|ವಿಧಿ\s*|ಆರ್ಟಿಕಲ್\s*)(\d+[a-z]{0,3}(?:\([a-z0-9]+\)){0,4})(?!\w)", re.I)
 AMENDMENT = re.compile(r"\b(\d+)(?:st|nd|rd|th)?\s*(?:constitutional\s+)?amendment\b|\bamendment\s+(\d+)\b|(?:ತಿದ್ದುಪಡಿ\s*(\d+)|(\d+)\s*(?:ನೇ\s*)?ತಿದ್ದುಪಡಿ)", re.I)
-SECTION = re.compile(r"(?:\bsections?\s*|ಸೆಕ್ಷನ್\s*)(\d+[a-z]{0,3}(?:\([a-z0-9]+\)){0,4})(?!\w)", re.I)
+SECTION = re.compile(r"(?:\bsections?\s*|ಸೆಕ್ಷನ್\s*|ಕಲಂ\s*)(\d+[a-z]{0,3}(?:\([a-z0-9]+\)){0,4})(?!\w)", re.I)
 
-# Small, inspectable query aliases. They affect search terms only, never source wording.
-ALIASES = {
-    "ಶಿಕ್ಷಣದ ಹಕ್ಕು": "right to education",
-    "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು": "fundamental rights",
-    "ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ": "personal liberty",
-    "ಆಸ್ತಿಯ ಹಕ್ಕು": "right to property",
-    "ಆಸ್ತಿಯ ಹಕ್ಕಿನ": "right to property",
-    "ಮಹಿಳಾ ಮೀಸಲಾತಿ": "reservation of seats for women",
-    "ಲೋಕಸಭೆ": "house of the people",
-    "ಲೋಕಸಭೆಯಲ್ಲಿ": "house of the people",
-    "lok sabha": "house of the people",
-}
 STOP = frozenset("a an the of in on what which how is was are by at to can do does my for and me i this that should under with who where it be".split())
 
 
@@ -46,8 +35,8 @@ def tokens(text):
 
 
 def prepare(text):
-    text = normalize(text)
-    expansions = [term for key, term in ALIASES.items() if key in text]
+    text = normalize(text).replace("\u200c", "").replace("\u200d", "")
+    expansions = terminology(text)
     articles = set(ARTICLE.findall(text))
     amendments = {int(next(value for value in groups if value)) for groups in AMENDMENT.findall(text)}
     sections = set(SECTION.findall(text))
@@ -79,6 +68,9 @@ class BM25:
             for term, frequency in counts.items():
                 self.postings[term].append((index, frequency))
         self.average = max(1, sum(self.lengths) / max(1, len(self.lengths)))
+
+    def distinctive(self, term):
+        return 0 < len(self.postings.get(term, ())) <= max(1, len(self.lengths) // 40)
 
     def rank(self, terms):
         scores = defaultdict(float)

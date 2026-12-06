@@ -1,0 +1,2132 @@
+{
+  "8065": {
+    "status": {
+      "api_version": "1",
+      "status": "ready",
+      "bm25": true,
+      "semantic": "ready",
+      "evidence_counts": {
+        "reviewed_amendment_note": 57,
+        "article": 470,
+        "clause": 876,
+        "subclause": 745,
+        "proviso": 179,
+        "explanation": 38,
+        "schedule": 12,
+        "preamble": 1,
+        "archived_amendment_act_section": 3
+      },
+      "reference_only_counts": {
+        "act": 13,
+        "judgment": 1,
+        "legal_aid": 1,
+        "amendment_act": 18
+      },
+      "corpus_fingerprint": "c0f93a370040d26c9f9b98552c0f5b0db6b8888a559bb0869cc629504198ff5f",
+      "embedding_model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "legacy": {
+      "status": "unavailable",
+      "reason": "knowledge_not_configured",
+      "language": "en",
+      "evidence": []
+    },
+    "modes": {
+      "bm25": {
+        "queries": [
+          {
+            "id": "education-paraphrase-en",
+            "lang": "en",
+            "ms": 32.84,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 2,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "education-paraphrase-kn",
+            "lang": "kn",
+            "ms": 20.73,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 4,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-en",
+            "lang": "en",
+            "ms": 32.22,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 2,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-kn",
+            "lang": "kn",
+            "ms": 34.77,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": "reservation of seats for women house of the people",
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 10,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-en",
+            "lang": "en",
+            "ms": 10.36,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-kn",
+            "lang": "kn",
+            "ms": 8.76,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "salary-paraphrase-en",
+            "lang": "en",
+            "ms": 12.38,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "salary-paraphrase-kn",
+            "lang": "kn",
+            "ms": 8.2,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-en",
+            "lang": "en",
+            "ms": 27.47,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-kn",
+            "lang": "kn",
+            "ms": 11.0,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-en",
+            "lang": "en",
+            "ms": 29.31,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-kn",
+            "lang": "kn",
+            "ms": 16.06,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-en",
+            "lang": "en",
+            "ms": 30.82,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-kn",
+            "lang": "kn",
+            "ms": 5.72,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          }
+        ],
+        "timing": {
+          "en": {
+            "count": 7,
+            "median_ms": 29.31,
+            "p95_ms": 32.84
+          },
+          "kn": {
+            "count": 7,
+            "median_ms": 11.0,
+            "p95_ms": 34.77
+          }
+        }
+      },
+      "semantic": {
+        "queries": [
+          {
+            "id": "education-paraphrase-en",
+            "lang": "en",
+            "ms": 328.37,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": null,
+                "semantic_rank": 75,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": null,
+                "semantic_rank": 1,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "education-paraphrase-kn",
+            "lang": "kn",
+            "ms": 350.6,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": null,
+                "semantic_rank": 78,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": null,
+                "semantic_rank": 1,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-en",
+            "lang": "en",
+            "ms": 254.03,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": null,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": null,
+                "semantic_rank": 12,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-kn",
+            "lang": "kn",
+            "ms": 499.95,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": "reservation of seats for women house of the people",
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": null,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": null,
+                "semantic_rank": 9,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-en",
+            "lang": "en",
+            "ms": 166.67,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": null,
+                "semantic_rank": 30,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-kn",
+            "lang": "kn",
+            "ms": 183.65,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": null,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "salary-paraphrase-en",
+            "lang": "en",
+            "ms": 245.82,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "salary-paraphrase-kn",
+            "lang": "kn",
+            "ms": 234.31,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-en",
+            "lang": "en",
+            "ms": 224.15,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-kn",
+            "lang": "kn",
+            "ms": 362.92,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-en",
+            "lang": "en",
+            "ms": 4.72,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-kn",
+            "lang": "kn",
+            "ms": 4.31,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-en",
+            "lang": "en",
+            "ms": 3.96,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-kn",
+            "lang": "kn",
+            "ms": 18.57,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          }
+        ],
+        "timing": {
+          "en": {
+            "count": 7,
+            "median_ms": 224.15,
+            "p95_ms": 328.37
+          },
+          "kn": {
+            "count": 7,
+            "median_ms": 234.31,
+            "p95_ms": 499.95
+          }
+        }
+      },
+      "hybrid": {
+        "queries": [
+          {
+            "id": "education-paraphrase-en",
+            "lang": "en",
+            "ms": 181.88,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 2,
+                "semantic_rank": 75,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 1,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "education-paraphrase-kn",
+            "lang": "kn",
+            "ms": 309.06,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 4,
+                "semantic_rank": 78,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 1,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-en",
+            "lang": "en",
+            "ms": 216.0,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 2,
+                "semantic_rank": 12,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-kn",
+            "lang": "kn",
+            "ms": 510.64,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": "reservation of seats for women house of the people",
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 10,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 9,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-en",
+            "lang": "en",
+            "ms": 165.27,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": 30,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-kn",
+            "lang": "kn",
+            "ms": 168.31,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "salary-paraphrase-en",
+            "lang": "en",
+            "ms": 187.76,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "salary-paraphrase-kn",
+            "lang": "kn",
+            "ms": 219.04,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-en",
+            "lang": "en",
+            "ms": 231.71,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-kn",
+            "lang": "kn",
+            "ms": 370.34,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-en",
+            "lang": "en",
+            "ms": 4.88,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-kn",
+            "lang": "kn",
+            "ms": 5.07,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-en",
+            "lang": "en",
+            "ms": 14.49,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-kn",
+            "lang": "kn",
+            "ms": 5.26,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          }
+        ],
+        "timing": {
+          "en": {
+            "count": 7,
+            "median_ms": 181.88,
+            "p95_ms": 231.71
+          },
+          "kn": {
+            "count": 7,
+            "median_ms": 219.04,
+            "p95_ms": 510.64
+          }
+        }
+      },
+      "hybrid_guided": {
+        "queries": [
+          {
+            "id": "education-paraphrase-en",
+            "lang": "en",
+            "ms": 261.86,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 2,
+                "semantic_rank": 75,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 1,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "education-paraphrase-kn",
+            "lang": "kn",
+            "ms": 391.65,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 4,
+                "semantic_rank": 78,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 1,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-en",
+            "lang": "en",
+            "ms": 301.49,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 2,
+                "semantic_rank": 12,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-kn",
+            "lang": "kn",
+            "ms": 555.81,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": "reservation of seats for women house of the people",
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 10,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 9,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-en",
+            "lang": "en",
+            "ms": 214.72,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": 30,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-kn",
+            "lang": "kn",
+            "ms": 211.88,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "salary-paraphrase-en",
+            "lang": "en",
+            "ms": 274.47,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "salary-paraphrase-kn",
+            "lang": "kn",
+            "ms": 242.04,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-en",
+            "lang": "en",
+            "ms": 279.43,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-kn",
+            "lang": "kn",
+            "ms": 439.64,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-en",
+            "lang": "en",
+            "ms": 4.9,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-kn",
+            "lang": "kn",
+            "ms": 4.18,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-en",
+            "lang": "en",
+            "ms": 3.98,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-kn",
+            "lang": "kn",
+            "ms": 3.88,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          }
+        ],
+        "timing": {
+          "en": {
+            "count": 7,
+            "median_ms": 261.86,
+            "p95_ms": 301.49
+          },
+          "kn": {
+            "count": 7,
+            "median_ms": 242.04,
+            "p95_ms": 555.81
+          }
+        }
+      }
+    }
+  },
+  "5165": {
+    "status": {
+      "api_version": "1",
+      "status": "ready",
+      "bm25": true,
+      "semantic": "ready",
+      "evidence_counts": {
+        "reviewed_amendment_note": 57,
+        "article": 470,
+        "clause": 876,
+        "subclause": 745,
+        "proviso": 179,
+        "explanation": 38,
+        "schedule": 12,
+        "preamble": 1,
+        "archived_amendment_act_section": 3
+      },
+      "reference_only_counts": {
+        "act": 13,
+        "judgment": 1,
+        "legal_aid": 1,
+        "amendment_act": 18
+      },
+      "corpus_fingerprint": "c0f93a370040d26c9f9b98552c0f5b0db6b8888a559bb0869cc629504198ff5f",
+      "embedding_model_version": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "legacy": {
+      "status": "unavailable",
+      "reason": "knowledge_not_configured",
+      "language": "en",
+      "evidence": []
+    },
+    "modes": {
+      "hybrid_guided": {
+        "queries": [
+          {
+            "id": "education-paraphrase-en",
+            "lang": "en",
+            "ms": 249.86,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 2,
+                "semantic_rank": 75,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 1,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "education-paraphrase-kn",
+            "lang": "kn",
+            "ms": 495.46,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:42:2:86:21A",
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:42:2:86:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 4,
+                "semantic_rank": 78,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 1,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-en",
+            "lang": "en",
+            "ms": 366.25,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 2,
+                "semantic_rank": 12,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "lok-sabha-paraphrase-kn",
+            "lang": "kn",
+            "ms": 641.91,
+            "status": "verified_evidence",
+            "ids": [
+              "amendment-note:1:221:1:106:330A",
+              "constitution:1:330A"
+            ],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "reservation of seats for women",
+                "house of the people"
+              ],
+              "semantic_reformulation": "reservation of seats for women house of the people",
+              "heading_targets": [
+                "330a"
+              ]
+            },
+            "source_evidence": [
+              {
+                "id": "amendment-note:1:221:1:106:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "reviewed_mapping",
+                "hybrid_rank": 1,
+                "bm25_rank": 10,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              },
+              {
+                "id": "constitution:1:330A",
+                "first_page": 221,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 2,
+                "bm25_rank": 1,
+                "semantic_rank": 9,
+                "bridge_rank": 1,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-en",
+            "lang": "en",
+            "ms": 247.91,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": 30,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "identifier-decimal-kn",
+            "lang": "kn",
+            "ms": 260.8,
+            "status": "verified_evidence",
+            "ids": [
+              "constitution:1:21A"
+            ],
+            "query_processing": {
+              "articles": [
+                "21a"
+              ],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": [
+              {
+                "id": "constitution:1:21A",
+                "first_page": 42,
+                "jurisdiction": "India",
+                "verification": "indexed_verified_edition",
+                "hybrid_rank": 1,
+                "bm25_rank": 1,
+                "semantic_rank": null,
+                "bridge_rank": null,
+                "url": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+                "source_hash": "c2e0f5f7a670d362038190d6792a688a37c25b3918b62f924cb7fe7444ae2608"
+              }
+            ]
+          },
+          {
+            "id": "salary-paraphrase-en",
+            "lang": "en",
+            "ms": 299.93,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "salary-paraphrase-kn",
+            "lang": "kn",
+            "ms": 291.44,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-en",
+            "lang": "en",
+            "ms": 335.77,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": null,
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "education-statutory-gap-kn",
+            "lang": "kn",
+            "ms": 504.77,
+            "status": "insufficient_verified_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [
+                "right to education"
+              ],
+              "semantic_reformulation": "right to education",
+              "heading_targets": [
+                "21a"
+              ]
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-en",
+            "lang": "en",
+            "ms": 13.05,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "clarification-kn",
+            "lang": "kn",
+            "ms": 6.01,
+            "status": "clarification_required",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-en",
+            "lang": "en",
+            "ms": 6.57,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          },
+          {
+            "id": "nonlegal-kn",
+            "lang": "kn",
+            "ms": 6.15,
+            "status": "no_relevant_evidence",
+            "ids": [],
+            "query_processing": {
+              "articles": [],
+              "amendments": [],
+              "sections": [],
+              "terminology_expansions": [],
+              "semantic_reformulation": null,
+              "heading_targets": []
+            },
+            "source_evidence": []
+          }
+        ],
+        "timing": {
+          "en": {
+            "count": 7,
+            "median_ms": 249.86,
+            "p95_ms": 366.25
+          },
+          "kn": {
+            "count": 7,
+            "median_ms": 291.44,
+            "p95_ms": 641.91
+          }
+        }
+      }
+    }
+  }
+}
