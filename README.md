@@ -15,7 +15,7 @@ py -3 -m venv .venv
 
 In a second terminal run `npm.cmd run dev` and open http://localhost:5173. The backend API reference is at http://localhost:8000/docs. See [.env.example](.env.example) for optional process variables. Keep the development server local.
 
-After installing the dependencies, double-click [START_AMENDLENS.bat](START_AMENDLENS.bat) from File Explorer. It starts Vite and FastAPI in separate windows, waits for the API to respond through Vite, and opens http://localhost:5173/ in the default browser. Keep both server windows open while using the app.
+After installing the dependencies, double-click [START_AMENDLENS.bat](START_AMENDLENS.bat) from File Explorer. It starts FastAPI and Vite, checks the API, model (when installed), frontend assets and proxy, then opens http://localhost:5173/ in the default browser. Logs and server PIDs are reported under the project's ignored artifacts/logs directory and in the startup console. The launcher automatically uses the extracted artifacts/models/AmendLens_XLMR_v0.1.0 directory or an explicit AMENDLENS_MODEL_DIR. If a port is in use by a previous manual launch, close that server from its own console before restarting.
 
 Open the localhost URL for development. Opening index.html as a file shows startup instructions because the browser needs Vite to serve and transform the React and TypeScript modules.
 

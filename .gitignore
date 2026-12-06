@@ -12,3 +12,4 @@ __pycache__/
 *.pth
 *.ckpt
 AmendLens_XLMR*.zip
+/artifacts/logs/

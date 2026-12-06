@@ -144,3 +144,5 @@ Checkpoint 38 completes the candidate corpus at 2,000 records across 1,000 bilin
 ## Phase 5.7 · Local trained model integration
 
 The verified XLM-RoBERTa export is configured as an optional, offline FastAPI classifier. The original label mapping, inputs, weights, and 0.35 threshold are preserved. The two language routes and clarification were exercised with actual weights through live loopback HTTP. Local replay reproduced 194 of 194 archived label sets. Existing reviewed evidence counts remained unchanged. See PHASE_5_7_LOCAL_ML_REPORT.md for timings, verification and deployment details. Phase 6 awaits approval.
+
+Phase 5.8 startup and frontend checks are recorded in [the Phase 5.8 report](PHASE_5_8_REPORT.md). The updated desktop acceptance run is pending.

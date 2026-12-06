@@ -68,6 +68,11 @@ def create_app(database_path: Path | None = None) -> FastAPI:
         status = knowledge_catalog(path)["status"]
         return HealthResponse(schema_version=schema_version(path), knowledge_status=status)
 
+    @app.get("/api/startup", include_in_schema=False)
+    def startup_identity() -> dict[str, str | None]:
+        return {"instance": os.getenv("AMENDLENS_STARTUP_ID")}
+
+
     @app.get("/api/knowledge")
     def knowledge() -> KnowledgeResponse:
         return KnowledgeResponse.model_validate(knowledge_catalog(path))
