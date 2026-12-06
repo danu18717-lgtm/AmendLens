@@ -1,6 +1,12 @@
 # Phase 5.8 frontend and startup verification
 
-**Status.** Recovery changes were implemented and exercised in the writable checkout. Phase 5.8 remains incomplete under the desktop acceptance criteria. The original desktop checkout was read-only in this session and still needs the update and a post-update run. The historical layout and console failure did not reproduce.
+**Status.** Phase 5.8 is accepted as an operational recovery checkpoint. The project owner synchronized the desktop checkout to `9903a0c1284b61d7075f07461f58ced6c0614016`, backed up the database and completed manual desktop acceptance. The historical layout and console failure did not reproduce during the investigation, and its root cause remains unconfirmed.
+
+## Desktop acceptance reported by the project owner
+
+- The updated Windows launcher worked, and the frontend layout and floating navigation rendered correctly.
+- The direct FastAPI endpoint and the Vite proxy both reported ML readiness. All six classification results reproduced the writable-checkout results below. Kannada API responses rendered correctly when decoded explicitly as UTF-8. The round-trip timings below were measured in the writable checkout.
+- Backend health was OK and the database schema version was 3. The desktop reported 502 Constitutional Articles, 63 verified mappings, 52 reviewed footnotes, 23 amendment numbers with verified links, 106 enacted amendment identities, 15 legal catalogue entries and zero persisted duplicate provision keys.
 
 ## Frontend diagnosis
 
@@ -46,6 +52,8 @@ The English assault request missed the expected criminal label. The vague Englis
 - ESLint, TypeScript and production Vite build passed. The generated CSS was 20.90 kB.
 - Live health, ML status, actual inference, scenario contract and legal catalogue worked both directly and through the proxy. Constitutional API results included 502 Articles, 704 detected footnotes, 480 explicit amendment references, 101 extracted amendment numbers, 63 verified mappings across 52 reviewed footnotes, 23 amendment numbers with verified links and 106 verified directory identities. The live legal catalogue returned 15 items.
 - Desktop SQLite opened read-only. `PRAGMA integrity_check` returned `ok`, with zero rows from `PRAGMA foreign_key_check`. Both archived Constitution PDF hashes matched their database values. The desktop and writable model installations passed the existing manifest validator with the original 14 labels, tokenizer, 256-token limit and 0.35 threshold. The original desktop ZIP hash was `e0aa63eef85b77761c9f0906e18916deb725bdbfe5f37e9d379234ca27fa93d2`.
-- The existing live desktop UI was observed before changes. A later attempt to call the desktop service on ports 8000 and 5173 received connection refused. All paired classification results above are from the updated writable checkout on separate ports with an actual desktop database snapshot. The updated desktop service still requires verification after fast-forwarding.
+- The early desktop UI inspection and a later connection refusal preceded the owner's successful post-synchronization acceptance. The paired classification measurements above came from the updated writable checkout on separate ports with a desktop database snapshot. The owner subsequently reproduced the classification results on the synchronized desktop.
 
-Phase 4 expansion and independent legal and Kannada annotation validation remain pending. The trained classifier remains experimental. Phase 6 is awaiting approval.
+## Phase 6 handoff
+
+Use the accepted Phase 5.8 desktop commit, schema version 3, verified constitutional evidence and the 15-entry catalogue as the starting baseline. The local classifier remains experimental and separate from the Scenario Analyzer. Phase 4 knowledge expansion and independent legal and Kannada annotation validation remain open. The historical frontend cause, default-browser handoff, native mobile keyboard, remote PDF loading, no-model startup and malformed-installation cases remain unverified. Phase 6 — Multilingual Hybrid RAG is queued for the owner's detailed implementation prompt.

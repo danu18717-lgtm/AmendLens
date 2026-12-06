@@ -145,4 +145,12 @@ Checkpoint 38 completes the candidate corpus at 2,000 records across 1,000 bilin
 
 The verified XLM-RoBERTa export is configured as an optional, offline FastAPI classifier. The original label mapping, inputs, weights, and 0.35 threshold are preserved. The two language routes and clarification were exercised with actual weights through live loopback HTTP. Local replay reproduced 194 of 194 archived label sets. Existing reviewed evidence counts remained unchanged. See PHASE_5_7_LOCAL_ML_REPORT.md for timings, verification and deployment details. Phase 6 awaits approval.
 
-Phase 5.8 startup and frontend checks are recorded in [the Phase 5.8 report](PHASE_5_8_REPORT.md). The updated desktop acceptance run is pending.
+## Phase 5.8 · Operational recovery accepted
+
+The project owner synchronized the desktop checkout to `9903a0c1284b61d7075f07461f58ced6c0614016`, backed up the database and accepted the checkpoint after manual testing. Desktop startup, the mobile-first layout and floating navigation, direct and proxied ML readiness, all six live classification results, explicit UTF-8 decoding of Kannada API responses and backend health were verified. Schema version 3 returned 502 Constitutional Articles, 63 verified mappings, 52 reviewed footnotes, 23 amendment numbers with verified links, 106 enacted amendment identities, 15 legal catalogue entries and zero persisted duplicate provision keys.
+
+The historical frontend failure's root cause remains unconfirmed. The experimental classifier missed the Criminal Law label on the English assault probe and returned Legal Aid on the vague English prompt. Default-browser handoff, native mobile keyboard behavior, remote PDF loading and the no-model and malformed-model startup cases remain unverified. See [the Phase 5.8 report](PHASE_5_8_REPORT.md) for the test scope and handoff baseline.
+
+## Phase 6 · Multilingual Hybrid RAG
+
+The accepted desktop commit and verified evidence are the starting baseline. Phase 4 knowledge expansion and independent legal and Kannada annotation validation remain open. Phase 6 development awaits the owner's detailed implementation prompt.
