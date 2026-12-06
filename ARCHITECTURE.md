@@ -72,3 +72,7 @@ The CPU backend uses the exported 256-token truncation limit and global 0.35 sig
 ## Phase 6.8 retrieval refinement
 
 The FastAPI retriever keeps original BM25 and dense candidate channels and may add a downweighted semantic reformulation for recognized Kannada concepts. Article headings and reviewed mappings determine evidence identity. The original query is available in developer diagnostics, and source excerpts and provenance come from the existing verified corpus. The Capacitor client remains a separate HTTPS API consumer. Android packaging is reserved for its dedicated phase.
+
+## Phase 7.2 awareness pilot
+
+The separate FastAPI awareness endpoint routes deterministic source lookups and evidence gaps locally. Optional explanation uses a server-configured provider protocol with explicit pilot authorization, fixed HTTPS provider endpoints, a bounded token reservation, structured output checks, and deterministic verified-source fallback. It sends eligible constitutional excerpts and a language choice without forwarding citizen input. The Android client remains a separate configurable HTTPS API consumer. See [the provider architecture report](PHASE_7_2_PROVIDER_ARCHITECTURE.md).

@@ -15,7 +15,7 @@ VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 COVERAGE_RULES = (
     (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
-    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
+    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
 )
 RIGHTS_OVERVIEW = re.compile(
     r"^(?:what are (?:the )?)?fundamental rights[?! .]*$|^ಮೂಲಭೂತ ಹಕ್ಕುಗಳು(?: ಯಾವುವು)?[?! .]*$"

@@ -178,3 +178,7 @@ Two Kannada amendment regressions now resolve through source headings and review
 ## Phase 7.1 · Generative model evaluation
 
 The provider evaluation, proposed server-only architecture and retrieval-backed dry run are recorded in [the Phase 7.1 report](PHASE_7_1_MODEL_EVALUATION.md). Twenty-four bilingual cases were captured from the verified desktop API. Eight were eligible for an offline explanation test packet and no generative model calls were made. Credentials, approved usage and independent legal and Kannada review remain open. Current retrieval limitations, including the English unpaid-salary status, remain visible. Phase 7.2 awaits approval.
+
+## Phase 7.2 · Provider-independent awareness backend
+
+The separate awareness pilot supports OpenAI, Anthropic, Gemini and deterministic mocks. Live bilingual routing confirmed the English salary coverage correction, with no statutory text added. Provider calls remain disabled by default and no billable requests were made. See [the implementation and verification report](PHASE_7_2_PROVIDER_ARCHITECTURE.md). The current Scenario Analyzer, Android architecture and offline retrieval stack remain in place. Phase 7.3 requires separate approval.

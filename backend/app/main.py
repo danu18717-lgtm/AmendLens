@@ -8,7 +8,10 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 
+from .awareness import Awareness, awareness_router
+from .llm_providers import Settings
 from .classifier_api import classifier_router
 from .local_classifier import LocalDomainClassifier
 from .constitution_api import constitution_router
@@ -29,6 +32,11 @@ def create_app(database_path: Path | None = None) -> FastAPI:
     async def lifespan(running_app: FastAPI):
         retrieval = RetrievalRuntime(path)
         running_app.state.retrieval = retrieval
+        try:
+            running_app.state.awareness = Awareness(Settings.from_env())
+        except ValidationError:
+            logging.getLogger(__name__).warning("Invalid LLM configuration. Awareness uses deterministic mode.")
+            running_app.state.awareness = Awareness(Settings())
         initialize(path)
         if database_path is None:
             seed_knowledge(path)
@@ -58,6 +66,7 @@ def create_app(database_path: Path | None = None) -> FastAPI:
     app.state.domain_classifier_reason = "model_not_configured"
     app.include_router(classifier_router())
     app.include_router(retrieval_router())
+    app.include_router(awareness_router())
     app.include_router(constitution_router(path))
     app.include_router(discovery_router(path))
     app.include_router(admin_router(path))
