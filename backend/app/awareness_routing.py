@@ -49,7 +49,8 @@ def article_root(provision):
 
 def reservation_context(request, rows, corpus):
     text = normalize(request.text)
-    matched = any(row.get("amendment") == 106 or row["provision"] in {"330A", "332A", "334A"} for row in rows)
+    matched = any(row.get("amendment") == 106 or article_root(row["provision"]).upper() in {"330A", "332A", "334A"}
+                  for row in rows)
     if not rows or not (matched or RESERVATION.search(text)):
         return rows, [], False
     conditions = {

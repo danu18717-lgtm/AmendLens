@@ -18,11 +18,13 @@ from .contracts import Language, ScenarioRequest
 from .awareness_context import amendment_support, input_estimate, provider_context, verified_rows
 from .awareness_grounding import hostile, qualification, validate_claim
 from .awareness_language import normalized_request
+from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING, reservation_context, route
-from .citizen_explanation import explain_citizen
+from .citizen_explanation import citizen_parts
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval_lexical import normalize
 from .scenario_context import prepare_scenario_context
+from .structured_awareness import StructuredAwarenessResponse, build_structure
 
 DECLARED_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -40,9 +42,6 @@ DECLARED_SCHEMA = {
 NUMBERS = re.compile(r"\d+[a-z]{0,3}(?:\([a-z0-9]+\))*", re.I)
 LINK = re.compile(r"\b[a-z][a-z0-9+.-]{1,20}\s*://|\bmailto:|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,63}\b", re.I)
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
-Status = Literal["verified_lookup", "verified_excerpt", "explained", "clarification_required",
-                 "insufficient_verified_evidence", "partial_verified_evidence", "no_relevant_evidence",
-                 "unsupported_legal_domain", "retrieval_unavailable", "provider_fallback"]
 COPY = {
     "en": {
         "verified_lookup": "See the official wording below.",
@@ -85,25 +84,6 @@ class Generated(BaseModel):
     claims: list[Claim] = Field(max_length=5)
 
 
-class EvidenceSource(BaseModel):
-    id: str
-    title: str
-    document: str
-    version: int
-    provision: str
-    kind: str
-    excerpt: str
-    language: Language
-    verification: str
-    url: str
-    source_hash: str
-    first_page: int
-    last_page: int
-    jurisdiction: str
-    amendment: int | None = None
-    effective_date: str | None = None
-
-
 class TokenUsage(BaseModel):
     input_tokens: int | None
     output_tokens: int | None
@@ -125,14 +105,8 @@ class AwarenessResponse(BaseModel):
     token_usage: TokenUsage | None = None
     estimated_generation_cost_usd: Decimal | None = None
     processing_ms: float
-    official_references: list["OfficialReference"] = Field(default_factory=list)
+    official_references: list[OfficialReference] = Field(default_factory=list)
     qualification_evidence_ids: list[str] = Field(default_factory=list)
-
-
-class OfficialReference(BaseModel):
-    title: str
-    official_url: str
-    status: Literal["reference_only"] = "reference_only"
 
 
 @dataclass
@@ -152,6 +126,7 @@ class Diagnostics:
     normalization_ms: float = 0
     explanation_ms: float = 0
     formatting_ms: float = 0
+    structure_ms: float = 0
 
 
 class TokenBudget:
@@ -205,7 +180,8 @@ def validate_generation(text, language, sources, required_ids=()):
         if source is None or claim.excerpt not in source.excerpt:
             raise ValueError("unverified evidence reference")
         allowed = normalize(f"{source.provision} {source.amendment or ''} {claim.excerpt}")
-        if LINK.search(normalize(claim.text)) or not set(NUMBERS.findall(normalize(claim.text))) <= set(NUMBERS.findall(allowed)):
+        if (any(key in claim.text for key in sources) or LINK.search(normalize(claim.text))
+                or not set(NUMBERS.findall(normalize(claim.text))) <= set(NUMBERS.findall(allowed))):
             raise ValueError("generated identifier outside source")
         validate_claim(claim, source, language)
     return result
@@ -255,7 +231,7 @@ class Awareness:
             return "spend_limit_required"
         return None
 
-    async def explain(self, request, result, corpus, token=None, *, prepared=None):
+    async def explain(self, request, result, corpus, token=None, *, prepared=None, structured=False):
         started = perf_counter()
         original = request
         request = prepared if prepared is not None else normalized_request(original)
@@ -343,8 +319,9 @@ class Awareness:
         generated_label = ("AI explanation based on the cited sources" if language == "en" else
                            "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
         format_start = perf_counter()
+        parts = [] if claims else citizen_parts(language, request.text, rows, state, COPY[language][state], reservation)
         content = ("\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
-                   explain_citizen(language, request.text, rows, state, COPY[language][state], reservation))
+                   "\n\n".join(part.text for part in parts))
         prepared_at = perf_counter()
         diag.explanation_ms = (prepared_at - format_start) * 1000
         public = AwarenessResponse(
@@ -364,6 +341,11 @@ class Awareness:
             qualification_evidence_ids=[source.id for source in sources if qualification(source)],
         )
         diag.formatting_ms = (perf_counter() - prepared_at) * 1000
+        if structured:
+            structure_start = perf_counter()
+            projected = build_structure(public, parts, request.text, reservation)
+            diag.structure_ms = (perf_counter() - structure_start) * 1000
+            return projected, diag
         return public, diag
 
     async def generate_once(self, packet, allowed, diag):
@@ -440,9 +422,7 @@ class Awareness:
 def awareness_router():
     router = APIRouter(prefix="/api/awareness", tags=["Legal awareness"])
 
-    @router.post("/explain", response_model=AwarenessResponse)
-    async def explain(params: ScenarioRequest, request: Request,
-                      x_amendlens_pilot: Annotated[str | None, Header(include_in_schema=False)] = None):
+    async def respond(params, request, token, *, structured):
         start = perf_counter()
         prepared = normalized_request(params)
         normalization_ms = (perf_counter() - start) * 1000
@@ -458,11 +438,25 @@ def awareness_router():
             except (HTTPException, TimeoutError):
                 pass
         response, diagnostics = await request.app.state.awareness.explain(
-            params, result, service.corpus.evidence if service else (), x_amendlens_pilot, prepared=prepared
+            params, result, service.corpus.evidence if service else (), token, prepared=prepared, structured=structured
         )
         diagnostics.normalization_ms = normalization_ms
         request.state.awareness_diagnostics = diagnostics
-        response.processing_ms = round((perf_counter() - start) * 1000, 2)
+        elapsed = round((perf_counter() - start) * 1000, 2)
+        if structured:
+            response.processing.elapsed_ms = elapsed
+        else:
+            response.processing_ms = elapsed
         return response
+
+    @router.post("/explain", response_model=AwarenessResponse)
+    async def explain(params: ScenarioRequest, request: Request,
+                      x_amendlens_pilot: Annotated[str | None, Header(include_in_schema=False)] = None):
+        return await respond(params, request, x_amendlens_pilot, structured=False)
+
+    @router.post("/structured", response_model=StructuredAwarenessResponse, response_model_exclude_none=True)
+    async def structured(params: ScenarioRequest, request: Request,
+                         x_amendlens_pilot: Annotated[str | None, Header(include_in_schema=False)] = None):
+        return await respond(params, request, x_amendlens_pilot, structured=True)
 
     return router

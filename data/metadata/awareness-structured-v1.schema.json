@@ -1,0 +1,493 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AmendmentReference": {
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "exclusiveMinimum": 0,
+          "title": "Number",
+          "type": "integer"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "number",
+        "evidence_ids"
+      ],
+      "title": "AmendmentReference",
+      "type": "object"
+    },
+    "EvidenceSource": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "provision": {
+          "title": "Provision",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "en",
+            "kn"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "verification": {
+          "title": "Verification",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "source_hash": {
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "first_page": {
+          "title": "First Page",
+          "type": "integer"
+        },
+        "last_page": {
+          "title": "Last Page",
+          "type": "integer"
+        },
+        "jurisdiction": {
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "amendment": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amendment"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "document",
+        "version",
+        "provision",
+        "kind",
+        "excerpt",
+        "language",
+        "verification",
+        "url",
+        "source_hash",
+        "first_page",
+        "last_page",
+        "jurisdiction"
+      ],
+      "title": "EvidenceSource",
+      "type": "object"
+    },
+    "OfficialReference": {
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "official_url": {
+          "title": "Official Url",
+          "type": "string"
+        },
+        "status": {
+          "const": "reference_only",
+          "default": "reference_only",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "official_url"
+      ],
+      "title": "OfficialReference",
+      "type": "object"
+    },
+    "Processing": {
+      "additionalProperties": false,
+      "properties": {
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "method": {
+          "enum": [
+            "verified_sources",
+            "generated",
+            "unavailable"
+          ],
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "elapsed_ms",
+        "method"
+      ],
+      "title": "Processing",
+      "type": "object"
+    },
+    "ProvisionReference": {
+      "additionalProperties": false,
+      "properties": {
+        "provision": {
+          "minLength": 1,
+          "title": "Provision",
+          "type": "string"
+        },
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provision",
+        "document",
+        "evidence_ids"
+      ],
+      "title": "ProvisionReference",
+      "type": "object"
+    },
+    "ResponseClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "deterministic",
+            "generated",
+            "qualification",
+            "source_label",
+            "unavailable",
+            "navigation",
+            "notice"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "support_span": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Support Span"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text"
+      ],
+      "title": "ResponseClaim",
+      "type": "object"
+    },
+    "ResponseSection": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "answer",
+            "explanation",
+            "comparison",
+            "situation",
+            "constitutional_provisions",
+            "statutory_provisions",
+            "amendments",
+            "qualifications",
+            "next_steps",
+            "official_quotations",
+            "official_references",
+            "coverage",
+            "clarification",
+            "disclaimer"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "claim_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "reference_indices": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Reference Indices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "title"
+      ],
+      "title": "ResponseSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "verified_lookup",
+        "verified_excerpt",
+        "explained",
+        "clarification_required",
+        "insufficient_verified_evidence",
+        "partial_verified_evidence",
+        "no_relevant_evidence",
+        "unsupported_legal_domain",
+        "retrieval_unavailable",
+        "provider_fallback"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "language": {
+      "enum": [
+        "en",
+        "kn"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "question_intent": {
+      "enum": [
+        "lookup",
+        "explanation",
+        "amendment",
+        "significance",
+        "comparison",
+        "legal_scenario",
+        "practical_effect",
+        "reservation_conditions",
+        "clarification",
+        "outside_scope"
+      ],
+      "title": "Question Intent",
+      "type": "string"
+    },
+    "summary_claim_id": {
+      "minLength": 1,
+      "title": "Summary Claim Id",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/ResponseSection"
+      },
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/ResponseClaim"
+      },
+      "minItems": 1,
+      "title": "Claims",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceSource"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "official_references": {
+      "items": {
+        "$ref": "#/$defs/OfficialReference"
+      },
+      "title": "Official References",
+      "type": "array"
+    },
+    "constitutional_articles": {
+      "items": {
+        "$ref": "#/$defs/ProvisionReference"
+      },
+      "title": "Constitutional Articles",
+      "type": "array"
+    },
+    "constitutional_amendments": {
+      "items": {
+        "$ref": "#/$defs/AmendmentReference"
+      },
+      "title": "Constitutional Amendments",
+      "type": "array"
+    },
+    "statutory_provisions": {
+      "items": {
+        "$ref": "#/$defs/ProvisionReference"
+      },
+      "title": "Statutory Provisions",
+      "type": "array"
+    },
+    "coverage_limitations": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Coverage Limitations",
+      "type": "array"
+    },
+    "clarification_question": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clarification Question"
+    },
+    "disclaimer": {
+      "minLength": 1,
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "processing": {
+      "$ref": "#/$defs/Processing"
+    }
+  },
+  "required": [
+    "status",
+    "language",
+    "question_intent",
+    "summary_claim_id",
+    "sections",
+    "claims",
+    "evidence",
+    "official_references",
+    "constitutional_articles",
+    "constitutional_amendments",
+    "statutory_provisions",
+    "coverage_limitations",
+    "disclaimer",
+    "processing"
+  ],
+  "title": "StructuredAwarenessResponse",
+  "type": "object"
+}

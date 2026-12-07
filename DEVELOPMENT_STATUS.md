@@ -198,3 +198,7 @@ Implemented versioned prompts, conservative structured-output checks, bilingual 
 Added versioned English and Kannada terminology, bounded Kannada spelling and Romanized aliases, deterministic explanations from verified amendment records and provisions, and separate plain-language and source fields. The evaluation and independent review rubric cover language quality, evidence, legal conditions and fallback. External providers remain disabled. [Phase 7.5 report](PHASE_7_5_REPORT.md)
 
 The final delivery target remains an installable Capacitor Android APK with a configurable HTTPS backend. Phase 7.6, Phase 8, full Ask integration and APK packaging remain separate work.
+
+## Phase 7.6 · Structured legal responses
+
+Implemented the opt-in structured awareness response with bilingual section titles, evidence-linked claims, source cards, statutory and constitutional groupings, conditional coverage and clarification, and safe source-navigation actions. The legacy routes remain available. The desktop layout investigation and offline benchmark results are in the [Phase 7.6 report](PHASE_7_6_REPORT.md). Independent language and legal review remain open. Phase 7.7, Phase 8, live paid generation and Android packaging await separate approval.

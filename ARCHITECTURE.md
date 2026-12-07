@@ -94,3 +94,9 @@ The backend validates JSON, language, source membership, exact quotations, requi
 The awareness endpoint prepares a single local query using versioned terminology and a bounded alias list. It preserves the selected language and retains the original input for safety checks. The classifier and retrieval run once. A reusable bilingual formatter uses verified amendment operation notes, edition-scoped linked provisions and whole-predicate patterns to prepare plain-language explanations. Unrecognized wording stays available as official evidence. Article 334A conditions and effective dates keep their separate provenance.
 
 `answer_text` contains citizen-facing prose. Official wording, source IDs, URLs, source hashes and recorded dates are in `evidence`. The legacy Scenario Analyzer remains separate. The installable Android client will consume the same FastAPI contract over HTTPS. [Phase 7.5 report](PHASE_7_5_REPORT.md)
+
+## Phase 7.6 structured response projection
+
+`POST /api/awareness/structured` applies the same single retrieval and evidence routing path as `/api/awareness/explain`. The presenter retains evidence IDs while composing bilingual prose, then projects only applicable sections and a summary pointer. Claims and official wording have separate canonical records. Citation links, source versions, statutory groupings, qualification notices and supported source-navigation actions are typed. Reference-only documents stay in a separate list. The legacy awareness and Scenario Analyzer routes retain their response shape. [Structured API contract](AWARENESS_STRUCTURED_API.md)
+
+No new client code consumes this endpoint yet. The eventual Capacitor APK uses the existing mobile design and configurable FastAPI HTTPS origin, with retrieval and generation remaining on the server.
