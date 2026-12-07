@@ -1,8 +1,10 @@
 """Read-only evidence snapshot. Search text and source excerpts have separate fields."""
 from contextlib import closing
 from dataclasses import asdict, dataclass, replace
+from functools import cached_property
 from hashlib import file_digest, sha256
 from pathlib import Path
+from types import MappingProxyType
 import json
 import sqlite3
 from urllib.parse import urlsplit
@@ -39,6 +41,10 @@ class Corpus:
     fingerprint: str
     references: tuple[dict, ...]
     exclusions: tuple[str, ...]
+
+    @cached_property
+    def evidence_by_id(self):
+        return MappingProxyType({item.id: item for item in self.evidence})
 
 
 def load_corpus(database: Path, data_root: Path) -> Corpus:

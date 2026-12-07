@@ -20,7 +20,8 @@ from .awareness_grounding import hostile, qualification, validate_claim
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING, reservation_context, route
-from .citizen_explanation import citizen_parts
+from .citation_validation import CitationOutcome, CitationValidation, CitationValidator
+from .citizen_explanation import CitizenPart, citizen_parts
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval_lexical import normalize
 from .scenario_context import prepare_scenario_context
@@ -127,6 +128,8 @@ class Diagnostics:
     explanation_ms: float = 0
     formatting_ms: float = 0
     structure_ms: float = 0
+    citation_validation: CitationValidation | None = None
+    citation_validation_ms: float = 0
 
 
 class TokenBudget:
@@ -231,7 +234,20 @@ class Awareness:
             return "spend_limit_required"
         return None
 
-    async def explain(self, request, result, corpus, token=None, *, prepared=None, structured=False):
+    async def deliver(self, request, result, corpus, token=None, *, prepared=None, structured=False):
+        started = perf_counter()
+        validator = CitationValidator(corpus.evidence_by_id if corpus is not None else {})
+        try:
+            return await self.explain(request, result, corpus.evidence if corpus is not None else (), token,
+                                      prepared=prepared, structured=structured, validator=validator)
+        except (KeyError, ValidationError):
+            # Missing or malformed source fields can prevent answer construction.
+            public, projected = self.citation_fallback(request.language, request.text, started, structured)
+            diag = Diagnostics(citation_validation=CitationValidation(
+                CitationOutcome.INVALID, ("malformed_answer_data",)))
+            return (projected if structured else public), diag
+
+    async def explain(self, request, result, corpus, token=None, *, prepared=None, structured=False, validator=None):
         started = perf_counter()
         original = request
         request = prepared if prepared is not None else normalized_request(original)
@@ -249,6 +265,7 @@ class Awareness:
         diag = Diagnostics()
         diag.normalization_ms = (normalized_at - started) * 1000
         claims = []
+        generated_sources = {}
         template = pilot_template(state, request.text, rows, self.settings.expanded_templates, reservation)
         if template and (hostile(original.text) or prepare_scenario_context(request.text, request.language).possible_issues):
             template = None
@@ -297,6 +314,7 @@ class Awareness:
             )):
                 diag.reason = "pilot_scope_unsupported"
             else:
+                generated_sources = allowed
                 claims, diag = await self.generate_once(packet, allowed, diag)
             wanted = {claim.source_id for claim in claims}
             wanted.update(key for key, source in allowed.items() if qualification(source) and not hostile(source.excerpt))
@@ -343,12 +361,39 @@ class Awareness:
             qualification_evidence_ids=[source.id for source in sources if qualification(source)],
         )
         diag.formatting_ms = (perf_counter() - prepared_at) * 1000
+        projected = None
         if structured:
             structure_start = perf_counter()
-            projected = build_structure(public, parts, request.text, reservation)
+            try:
+                projected = build_structure(public, parts, request.text, reservation)
+            except (ValueError, KeyError):
+                if validator is None:
+                    raise
             diag.structure_ms = (perf_counter() - structure_start) * 1000
-            return projected, diag
-        return public, diag
+        if validator is not None:
+            validation_start = perf_counter()
+            diag.citation_validation = (
+                CitationValidation(CitationOutcome.INVALID, ("projection_failed",))
+                if structured and projected is None else validator.validate(public, parts, rows, generated_sources, projected)
+            )
+            diag.citation_validation_ms = (perf_counter() - validation_start) * 1000
+            if diag.citation_validation.defects:
+                public, projected = self.citation_fallback(language, request.text, started, structured)
+        return (projected if structured else public), diag
+
+    @staticmethod
+    def citation_fallback(language, text, started, structured):
+        status = "insufficient_verified_evidence"
+        message = ("ಈ ಉತ್ತರಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಮೂಲ ಉಲ್ಲೇಖಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ." if language == "kn" else
+                   "I couldn't verify the sources needed to answer this question.")
+        public = AwarenessResponse(
+            status=status, language=language, answer_text=message, legal_domains=[],
+            evidence_ids=[], evidence=[], constitutional_articles=[], amendment_references=[],
+            coverage_limitations=[], clarification_question=None, disclaimer=COPY[language]["disclaimer"],
+            processing_ms=round((perf_counter() - started) * 1000, 2),
+        )
+        projected = build_structure(public, [CitizenPart(message, "notice")], text, False) if structured else None
+        return public, projected
 
     async def generate_once(self, packet, allowed, diag):
         # Authorization has already been checked for this caller. Only a digest
@@ -437,8 +482,8 @@ def awareness_router():
                 result = await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(future)), timeout=15)
             except (HTTPException, TimeoutError):
                 pass
-        response, diagnostics = await request.app.state.awareness.explain(
-            params, result, service.corpus.evidence if service else (), token, prepared=prepared, structured=structured
+        response, diagnostics = await request.app.state.awareness.deliver(
+            params, result, service.corpus if service else None, token, prepared=prepared, structured=structured
         )
         diagnostics.normalization_ms = normalization_ms
         request.state.awareness_diagnostics = diagnostics

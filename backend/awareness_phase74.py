@@ -51,7 +51,7 @@ async def evaluate(runtime, classifier, cases):
     mock = Awareness(Settings(daily_tokens=100000), BilingualFixture())
     disabled = Awareness(Settings())
     retrieval = runtime.service
-    corpus = retrieval.corpus.evidence
+    corpus = retrieval.corpus
     output = []
     for case in cases:
         request = ScenarioRequest(text=case["query"], language=case["language"])
@@ -60,18 +60,24 @@ async def evaluate(runtime, classifier, cases):
         result = retrieval.search(request.text, request.language, 5, classifier,
                                   mode="hybrid_guided", timings=stages)
         stages["retrieval_pipeline"] = (perf_counter() - started) * 1000
-        public, diag = await mock.explain(request, result, corpus)
+        public, diag = await mock.deliver(request, result, corpus)
         stages["total"] = (perf_counter() - started) * 1000
         stages["routing"], stages["prompt"], stages["validation"] = (
             diag.routing_ms, diag.prompt_ms, diag.validation_ms)
-        fallback, disabled_diag = await disabled.explain(request, result, corpus)
+        fallback, disabled_diag = await disabled.deliver(request, result, corpus)
+        structured, structured_diag = await disabled.deliver(request, result, corpus, structured=True)
+        stages["citation_delivery"] = structured_diag.citation_validation_ms
         assert disabled_diag.attempts == 0 and disabled_diag.prompt_ms == 0
         assert public.token_usage is None and fallback.token_usage is None
         required = set(case["required_evidence_ids"])
         output.append({
             "id": case["id"], "language": case["language"], "expected": EXPECTED[case["route"]],
             "status": public.status, "mock_attempts": diag.attempts, "reason": diag.reason,
-            "required_evidence_preserved": required <= set(public.evidence_ids) & set(fallback.evidence_ids),
+            "required_evidence_preserved": required <= set(public.evidence_ids) & set(fallback.evidence_ids)
+            & {source.id for source in structured.evidence},
+            "citation_defects": sorted({defect for diagnostic in (diag, disabled_diag, structured_diag)
+                                        for defect in diagnostic.citation_validation.defects}),
+            "structured_status": structured.status,
             "disabled_status": fallback.status, "answer": public.answer_text,
             "claims": [claim.model_dump() for claim in public.claims], "stages_ms": stages,
         })
@@ -103,7 +109,7 @@ def main():
             runtime.service.search(case["query"], case["language"], 5, classifier, mode="hybrid_guided")
         rows = asyncio.run(evaluate(runtime, classifier, cases))
         stages = {stage: timings(samples) for stage in
-                  ("classifier", "retrieval", "retrieval_pipeline", "routing", "prompt", "validation", "total")
+                  ("classifier", "retrieval", "retrieval_pipeline", "routing", "prompt", "validation", "citation_delivery", "total")
                   if len(samples := [row["stages_ms"][stage] for row in rows
                                      if row["stages_ms"].get(stage, 0) > 0]) > 1}
         result = {"frozen_sha256": digest, "external_provider_calls": 0, "torch_threads": threads,
@@ -124,7 +130,8 @@ def main():
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({key: value for key, value in result.items() if key != "rows"}, indent=2))
         failures = [row["id"] for row in rows if
-                    row["status"] != row["expected"] or not row["required_evidence_preserved"]]
+                    row["status"] != row["expected"] or not row["required_evidence_preserved"]
+                    or row["citation_defects"] or row["structured_status"] != row["disabled_status"]]
         print(f"{len(rows) - len(failures)}/{len(rows)} expected outcomes; failures: {failures}")
         if failures:
             raise SystemExit(1)
