@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, Compass, Landmark, Languages, Moon, ShieldCheck, Smartphone, Sparkles, Sun } from 'lucide-react'
-import { loadKnowledge, submitScenario } from './api'
+import { askAwareness, AwarenessRequestError, loadKnowledge } from './api'
+import { askCopy, type AwarenessAnswer, type AwarenessFailure } from './awareness'
+import { StructuredAnswer } from './awareness-answer'
 import { knowledgeCopy, KnowledgePanel, type KnowledgeCatalog } from './knowledge'
 import { Composer } from './composer'
 import { ConstitutionExplorer } from './constitution'
@@ -13,7 +15,9 @@ const provision = { id: 'provision', icon: BookOpen, en: 'Constitutional provisi
 const routes = [...directoryPages, ...navigation, explore, provision]
 const tabs = [navigation[0], explore, navigation[2], navigation[9], navigation[10]]
 type Route = (typeof routes)[number]['id']
-type Turn = { text: string; language: Language; status: 'pending' | 'unavailable' | 'error' }
+type Question = { id: number; text: string; language: Language }
+type Turn = Question & ({ status: 'pending' } | { status: 'answered'; answer: AwarenessAnswer } |
+  { status: 'error'; failure: AwarenessFailure })
 type SheetKind = 'evidence' | 'attach' | 'voice'
 
 function activeRoute() {
@@ -43,6 +47,10 @@ export function App() {
   const main = useRef<HTMLElement>(null)
   const field = useRef<HTMLTextAreaElement>(null)
   const thread = useRef<HTMLDivElement>(null)
+  const lastReply = useRef<HTMLElement>(null)
+  const scrollMode = useRef<'bottom' | 'answer' | null>(null)
+  const wasChat = useRef(false)
+  const nextTurn = useRef(0)
   const inFlight = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const t = copy[language]
@@ -64,8 +72,18 @@ export function App() {
     if (location.hash) main.current?.focus({ preventScroll: true })
   }, [route.id, route.detail])
 
-  useEffect(() => {
-    if (thread.current) thread.current.scrollTop = thread.current.scrollHeight
+  useLayoutEffect(() => {
+    const log = thread.current
+    const mode = scrollMode.current ?? (isChat && !wasChat.current ? 'answer' : null)
+    wasChat.current = isChat
+    if (!log || !mode) return
+    const reply = lastReply.current
+    if (mode === 'answer' && reply) {
+      log.scrollTop += reply.getBoundingClientRect().top - log.getBoundingClientRect().top - 8
+    } else {
+      log.scrollTop = log.scrollHeight
+    }
+    scrollMode.current = null
   }, [turns, isChat])
 
   useEffect(() => {
@@ -106,29 +124,45 @@ export function App() {
     setKnowledgeRequest(request => request + 1)
   }
 
-  async function analyze(event: FormEvent<HTMLFormElement>) {
+  async function ask(question: Question, retry = false) {
+    if (inFlight.current) return
+    inFlight.current = true
+    scrollMode.current = 'bottom'
+    const pendingTurn: Turn = { ...question, status: 'pending' }
+    setTurns(previous => retry
+      ? previous.map(turn => turn.id === question.id ? pendingTurn : turn)
+      : [...previous, pendingTurn])
+    setDraft(current => !retry || current.trim() === question.text ? '' : current)
+    if (!isChat) {
+      field.current?.blur()
+      location.hash = 'ask'
+    }
+    let completed: Turn
+    try {
+      const answer = await askAwareness(question.text, question.language)
+      completed = { ...question, status: 'answered', answer }
+    } catch (error) {
+      completed = { ...question, status: 'error',
+        failure: error instanceof AwarenessRequestError ? error.failure : 'unexpected' }
+      setDraft(current => current || question.text)
+    } finally {
+      inFlight.current = false
+    }
+    const log = thread.current
+    if (!log || log.scrollHeight - log.scrollTop - log.clientHeight < 64) scrollMode.current = 'answer'
+    setTurns(previous => previous.map(turn => turn.id === question.id ? completed : turn))
+  }
+
+  function analyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const text = draft.trim()
     if (!text || inFlight.current) return
-    inFlight.current = true
-    const turn: Turn = { text, language, status: 'pending' }
-    setTurns(previous => {
-      const last = previous.at(-1)
-      const retry = last?.status === 'error' && last.text === text && last.language === language
-      return [...(retry ? previous.slice(0, -1) : previous), turn]
-    })
-    setDraft('')
-    field.current?.blur()
-    if (!isChat) location.hash = 'ask'
-    let status: Turn['status'] = 'unavailable'
-    try {
-      await submitScenario(text, language)
-    } catch {
-      status = 'error'
-      setDraft(current => current || text)
-    } finally {
-      setTurns(previous => [...previous.slice(0, -1), { ...turn, status }])
-      inFlight.current = false
+    const last = turns.at(-1)
+    if (last && (last.status === 'error' || last.status === 'answered' && last.answer.status === 'retrieval_unavailable') &&
+      last.text === text && last.language === language) {
+      void ask({ id: last.id, text, language }, true)
+    } else {
+      void ask({ id: nextTurn.current++, text, language })
     }
   }
 
@@ -214,17 +248,28 @@ export function App() {
               </div>
               <div className="thread" ref={thread} role="log" aria-label={route[language]}>
                 {turns.length === 0 && <div className="chat-empty"><Sparkles size={24} /><p>{m.askIntro}</p></div>}
-                {turns.map((turn, index) => (
-                  <div className="turn" key={index}>
-                    <article className="message user-message">
-                      <strong>{m.you}</strong><p lang={turn.language}>{turn.text}</p>
+                {turns.map((turn, index) => {
+                  const responseCopy = askCopy[turn.language]
+                  const latest = index === turns.length - 1
+                  const canRetry = latest && (turn.status === 'error' ||
+                    turn.status === 'answered' && turn.answer.status === 'retrieval_unavailable')
+                  return <div className="turn" key={turn.id}>
+                    <article className="message user-message" lang={turn.language}>
+                      <strong>{mobile[turn.language].you}</strong><p>{turn.text}</p>
                     </article>
-                    <article className={`message service-message ${turn.status}`}>
-                      <strong><Landmark size={15} />{m.service}</strong>
-                      <p>{turn.status === 'pending' ? t.submitting : t[turn.status]}</p>
+                    <article className={`message service-message ${turn.status}`} ref={latest ? lastReply : undefined}
+                      lang={turn.language}>
+                      <strong><Landmark size={15} aria-hidden="true" />{m.service}</strong>
+                      {turn.status === 'pending' && <p className="answer-loading">{responseCopy.loading}</p>}
+                      {turn.status === 'error' && <p role="alert">{responseCopy[turn.failure]}</p>}
+                      {turn.status === 'answered' && <StructuredAnswer answer={turn.answer} />}
+                      {canRetry && <button type="button" className="answer-retry" disabled={pending}
+                        onClick={() => { void ask({ id: turn.id, text: turn.text, language: turn.language }, true) }}>
+                        {responseCopy.retry}
+                      </button>}
                     </article>
                   </div>
-                ))}
+                })}
               </div>
               <div className="chat-dock">{composer}</div>
             </div>

@@ -18,4 +18,4 @@ The structured route is opt-in. Both awareness routes use the same verified sear
 
 Structural validation checks associations, evidence eligibility, section completeness, source spans and the separation of reference-only links. It does not verify that a paraphrase is legally entailed by its citation. The API has no calibrated legal confidence score.
 
-The current frontend remains on its existing endpoints. The new route is designed for future Android clients using the configured FastAPI HTTPS origin. Any cards for next steps contain evidence navigation only. Filing instructions, deadlines, penalties and remedies require independently verified legal support.
+Ask AmendLens uses the structured route with the existing `VITE_API_URL` configuration. Other consumers can continue to use the legacy endpoints. Any cards for next steps contain evidence navigation only. Filing instructions, deadlines, penalties and remedies require independently verified legal support.

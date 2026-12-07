@@ -23,7 +23,15 @@ export function Composer({ language, conversation, value, pending, field, onChan
         {conversation ? m.question : t.describe}
       </label>
       <div className="input-panel">
-        <textarea id="scenario" rows={conversation ? 1 : 2} ref={field} value={value} maxLength={4000} readOnly={pending}
+        <textarea id="scenario" rows={conversation ? 1 : 2} ref={field} value={value} maxLength={4000}
+          enterKeyHint={conversation ? 'send' : undefined}
+          onKeyDown={event => {
+            if (conversation && event.key === 'Enter' && !event.shiftKey &&
+              !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
+              event.preventDefault()
+              if (!pending && value.trim()) event.currentTarget.form?.requestSubmit()
+            }
+          }}
           placeholder={conversation ? m.messagePlaceholder : t.placeholder} onChange={event => onChange(event.target.value)}
           aria-describedby={conversation ? undefined : 'character-count'} />
         <div className="composer-tools">
