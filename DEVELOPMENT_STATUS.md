@@ -202,3 +202,9 @@ The final delivery target remains an installable Capacitor Android APK with a co
 ## Phase 7.6 · Structured legal responses
 
 Implemented the opt-in structured awareness response with bilingual section titles, evidence-linked claims, source cards, statutory and constitutional groupings, conditional coverage and clarification, and safe source-navigation actions. The legacy routes remain available. The desktop layout investigation and offline benchmark results are in the [Phase 7.6 report](PHASE_7_6_REPORT.md). Independent language and legal review remain open. Phase 7.7, Phase 8, live paid generation and Android packaging await separate approval.
+
+## Phase 7.8 · Performance and safety
+
+Desktop acceptance passed. The Windows launcher rejects incompatible running backends and starts successfully with the simplified dependency probe. Identical concurrent requests share in-flight work. All 18 duplicate requests in the controlled run returned verified results, and the frozen bilingual replay matched 24/24 expected outcomes. The [Phase 7.8 report](PHASE_7_8_REPORT.md) records latency, startup, working sets, browser rendering and safety results.
+
+External providers remain disabled. Durable deployment controls, independent review and full claim-level citation validation remain open. The final delivery target remains an installable Capacitor Android APK with a FastAPI HTTPS backend.
