@@ -10,6 +10,7 @@ $ProgressPreference = 'SilentlyContinue'
 $root = $PSScriptRoot
 $api = "http://127.0.0.1:$ApiPort"
 $web = "http://127.0.0.1:$FrontendPort"
+$structuredAwareness = '1.0'
 $logs = Join-Path $root 'artifacts/logs'
 $run = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff') + "-$PID"
 $started = @()
@@ -72,12 +73,13 @@ function Read-ArtifactManifest($Path) {
     } catch { throw "Malformed artifact manifest at ${Path}: $($_.Exception.Message)" }
 }
 
-function Test-ExistingServer($Port, $IdentityUrl) {
+function Test-ExistingServer($Port, $IdentityUrl, $RequiredContract) {
     $listeners = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
     if ($Port -notin $listeners.Port) { return $false }
-    try { $owner = (Get-Json $IdentityUrl).instance } catch { $owner = $null }
-    if ($owner -ne $env:AMENDLENS_STARTUP_ID) {
-        throw "Port $Port is occupied by an unrelated listener or an AmendLens instance with different startup settings. Stop it from its original session or choose another port."
+    try { $owner = Get-Json $IdentityUrl } catch { $owner = $null }
+    if ($owner.instance -ne $env:AMENDLENS_STARTUP_ID -or
+        ($RequiredContract -and $owner.structured_awareness -cne $RequiredContract)) {
+        throw "Port $Port is occupied by an unrelated or outdated listener, or an AmendLens instance with different startup settings. Stop it from its original session or choose another port."
     }
     return $true
 }
@@ -145,15 +147,21 @@ try {
     $env:PYTHONUTF8 = '1'
     $env:AMENDLENS_DEV_PORT = "$FrontendPort"
     $env:AMENDLENS_DEV_API_PORT = "$ApiPort"
+    # A worker imports code once. Never reuse it after the local API implementation changes.
+    $apiFiles = @(Get-ChildItem -LiteralPath (Join-Path $root 'backend/app') -File |
+        Where-Object { $_.Extension -in '.py', '.sql' } | Sort-Object Name |
+        ForEach-Object { "$($_.Name):$(Get-ArtifactHash $_.FullName)" })
     $sha = [Security.Cryptography.SHA256]::Create()
     try {
         $identity = @($root, $ApiPort, $FrontendPort, $python, $model, $embedding, $embeddingHash,
-            $vector, $indexHash, $env:AMENDLENS_DB_PATH, (Get-ArtifactHash $PSCommandPath)) |
+            $vector, $indexHash, $env:AMENDLENS_DB_PATH, $env:AMENDLENS_CORS_ORIGINS, $env:VITE_API_URL,
+            $env:AMENDLENS_LLM_PROVIDER, $env:AMENDLENS_LLM_ALLOW_BILLABLE, $env:AMENDLENS_LLM_MODEL,
+            $structuredAwareness, $apiFiles, (Get-ArtifactHash $PSCommandPath)) |
             ConvertTo-Json -Compress
         $env:AMENDLENS_STARTUP_ID = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($identity))).Replace('-', '')
     } finally { $sha.Dispose() }
 
-    $existingApi = Test-ExistingServer $ApiPort "$api/api/startup"
+    $existingApi = Test-ExistingServer $ApiPort "$api/api/startup" $structuredAwareness
     $existingWeb = Test-ExistingServer $FrontendPort "$web/__amendlens_dev"
     if ($existingApi) {
         # The running encoder cannot detect a changed file on disk after loading.
@@ -169,12 +177,12 @@ try {
         }
     }
     if (-not $existingApi) {
-        $imports = 'import fastapi, pymupdf, uvicorn, torch, transformers, safetensors, numpy, faiss; faiss.IndexFlatIP(1024)'
-        & $python -c $imports
+        $checkModules = 'import sys; from importlib.util import find_spec; sys.exit(any(find_spec(m) is None for m in ("fastapi", "pymupdf", "uvicorn", "torch", "transformers", "safetensors", "numpy", "faiss")))'
+        & $python -c $checkModules
         if ($LASTEXITCODE -ne 0) { throw 'Install the backend, ML and FAISS dependencies from backend/requirements.txt, backend/requirements-ml.txt and backend/requirements-retrieval.txt in the project virtual environment.' }
         if ($model) { Write-Host "Loading offline model at $model" } else { Write-Host 'No extracted model found. Starting explorer without inference.' }
         Write-Host "Loading offline embedding model at $embedding with index $vector"
-        $apiProcess = Start-Server 'api' $python @('-m','uvicorn','backend.app.main:app','--host','127.0.0.1','--port',"$ApiPort")
+        $apiProcess = Start-Server 'api' $python @('-m','uvicorn','backend.app.main:app','--host','127.0.0.1','--port',"$ApiPort",'--no-access-log')
         $started += $apiProcess
     } else { Write-Host 'Reusing verified AmendLens API.' }
 
@@ -182,7 +190,8 @@ try {
     Wait-Ready 'AmendLens API' $apiProcess {
         $health = Get-Json "$api/api/health"
         $owner = Get-Json "$api/api/startup"
-        $health.status -eq 'ok' -and $health.schema_version -eq 3 -and $owner.instance -eq $env:AMENDLENS_STARTUP_ID
+        $health.status -eq 'ok' -and $health.schema_version -eq 3 -and $owner.instance -eq $env:AMENDLENS_STARTUP_ID -and
+            $owner.structured_awareness -ceq $structuredAwareness
     }
     $ml = Get-Json "$api/api/ml/status"
     if ($model) {
@@ -225,6 +234,7 @@ try {
         $refresh = Invoke-WebRequest -UseBasicParsing "$web/@react-refresh" -TimeoutSec 2
         $css = Invoke-WebRequest -UseBasicParsing "$web/frontend/style.css?direct" -TimeoutSec 2
         $owner.instance -eq $env:AMENDLENS_STARTUP_ID -and $proxyOwner.instance -eq $owner.instance -and
+            $proxyOwner.structured_awareness -ceq $structuredAwareness -and
             $proxyHealth.status -eq 'ok' -and $proxyHealth.schema_version -eq 3 -and
             ($proxyMl | ConvertTo-Json -Compress) -eq ($ml | ConvertTo-Json -Compress) -and
             ($proxyRetrieval | ConvertTo-Json -Depth 6 -Compress) -ceq ($retrieval | ConvertTo-Json -Depth 6 -Compress) -and

@@ -1,7 +1,8 @@
 """Versioned evidence retrieval endpoints, with bounded local inference concurrency."""
 import asyncio
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
+from hashlib import sha256
 import logging
 import os
 from pathlib import Path
@@ -31,6 +32,8 @@ class RetrievalRuntime:
         self.model_status = "not_configured"
         self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="retrieval")
         self.lock = Lock()
+        self._awareness_lock = Lock()
+        self._awareness_job: tuple[bytes, object, Future] | None = None
 
     def initialize(self):
         corpus = load_corpus(self.database, DATA)
@@ -57,6 +60,31 @@ class RetrievalRuntime:
             self.lock.release()
             raise
         future.add_done_callback(lambda _: self.lock.release())
+        return future
+
+    def submit_awareness(self, text, language, classifier):
+        """Share only currently running work for identical local awareness inputs."""
+        service = self.service
+        if service is None:
+            raise HTTPException(503, "Retrieval corpus unavailable")
+        key = sha256(f"{language}\0{text}".encode("utf-8")).digest()
+        with self._awareness_lock:
+            job = self._awareness_job
+            if job and job[0] == key and job[1] is classifier and not job[2].done():
+                return job[2]
+
+            def search():
+                return service.search(text, language, 5, classifier, mode="hybrid_guided")
+
+            future = self.submit(search)
+            self._awareness_job = (key, classifier, future)
+
+        def clear(completed):
+            with self._awareness_lock:
+                if self._awareness_job and self._awareness_job[2] is completed:
+                    self._awareness_job = None
+
+        future.add_done_callback(clear)
         return future
 
     def close(self):

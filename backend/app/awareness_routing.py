@@ -76,7 +76,11 @@ def route(request, result, corpus):
     rows = result["evidence"]
     if state == "retrieval_unavailable":
         return state, [], [], None
-    _, articles, amendments, sections, _ = prepare(text)
+    parsed = result.get("query_processing", {})
+    if {"articles", "amendments", "sections"} <= parsed.keys():
+        articles, amendments, sections = (set(parsed[key]) for key in ("articles", "amendments", "sections"))
+    else:
+        _, articles, amendments, sections, _ = prepare(text)
     if DUTIES.fullmatch(text):
         articles.update(item.provision.casefold() for item in corpus
                         if item.kind == "article" and item.verification == "indexed_verified_edition"

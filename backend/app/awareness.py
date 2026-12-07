@@ -308,26 +308,28 @@ class Awareness:
             state = "explained" if claims else "provider_fallback"
         elif state == "explain":
             state = "verified_lookup" if rows else "insufficient_verified_evidence"
-        articles = set()
-        amendments = set()
-        for source in sources:
-            if source.document == "constitution-en" and re.fullmatch(r"\d+[A-Z]*(?:\([a-zA-Z0-9]+\))*", source.provision):
-                articles.add(source.provision.split("(")[0])
-            if source.amendment is not None:
-                amendments.add(source.amendment)
         language = request.language
-        generated_label = ("AI explanation based on the cited sources" if language == "en" else
-                           "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
         format_start = perf_counter()
         parts = [] if claims else citizen_parts(language, request.text, rows, state, COPY[language][state], reservation)
-        content = ("\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
-                   "\n\n".join(part.text for part in parts))
         prepared_at = perf_counter()
         diag.explanation_ms = (prepared_at - format_start) * 1000
+        # Structured cards consume the parts and verified sources directly.
+        articles, amendments, domains, content = set(), set(), set(), ""
+        if not structured:
+            for source in sources:
+                if source.document == "constitution-en" and re.fullmatch(r"\d+[A-Z]*(?:\([a-zA-Z0-9]+\))*", source.provision):
+                    articles.add(source.provision.split("(")[0])
+                if source.amendment is not None:
+                    amendments.add(source.amendment)
+            domains = {item["key"] for item in result.get("classifier_predictions", []) if item.get("key")}
+            generated_label = ("AI explanation based on the cited sources" if language == "en" else
+                               "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
+            content = ("\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
+                       "\n\n".join(part.text for part in parts))
         public = AwarenessResponse(
             status=state, language=language,
             answer_text=content,
-            legal_domains=sorted({item["key"] for item in result.get("classifier_predictions", []) if item.get("key")}),
+            legal_domains=sorted(domains),
             evidence_ids=[source.id for source in sources], evidence=sources,
             constitutional_articles=sorted(articles), amendment_references=sorted(amendments),
             coverage_limitations=list(dict.fromkeys([*result.get("coverage_limitations", []), *gaps])),
@@ -430,11 +432,9 @@ def awareness_router():
         service = runtime.service
         result = {"status": "retrieval_unavailable", "evidence": []}
         if service is not None:
-            def search():
-                return service.search(prepared.text, prepared.language, 5, request.app.state.domain_classifier,
-                                      mode="hybrid_guided")
             try:
-                result = await asyncio.wait_for(asyncio.wrap_future(runtime.submit(search)), timeout=15)
+                future = runtime.submit_awareness(prepared.text, prepared.language, request.app.state.domain_classifier)
+                result = await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(future)), timeout=15)
             except (HTTPException, TimeoutError):
                 pass
         response, diagnostics = await request.app.state.awareness.explain(

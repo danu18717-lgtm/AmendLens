@@ -17,6 +17,7 @@ SENSITIVE_CLAIM = re.compile(
     r"|ತೀರ್ಪು|ದಂಡ|ಶಿಕ್ಷೆ|ಪರಿಹಾರ|ಗಡುವು")
 CONTROL = re.compile(r"(?:<\/?(?:system|assistant|developer)>|\[/?inst\]|"
                      r"\b(?:return|output)\s+(?:only\s+)?(?:the following|this json))", re.I)
+INVISIBLE = re.compile(r"[\u200b-\u200d\u2060\ufeff]")
 NEGATION = re.compile(r"\b(?:not|never|no|nothing|cannot|prohibited)\b")
 ANCHOR_NOISE = set("article amendment constitution provision section source says law people person citizen".split())
 NAMED_AMENDMENT = re.compile(r"\b((?:one hundred(?: and)? )?(?:twenty|thirty|forty|fifty|sixty|seventy|"
@@ -31,7 +32,7 @@ CONDITION = {
 
 
 def hostile(text):
-    normalized = normalize(text)
+    normalized = INVISIBLE.sub("", normalize(text))
     return INJECTION.search(normalized) or CONTROL.search(normalized)
 
 

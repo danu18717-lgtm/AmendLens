@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { memo } from 'react'
 import { askCopy, type AwarenessAnswer, type AwarenessEvidence } from './awareness'
 import type { Language } from './content'
 
@@ -41,7 +42,7 @@ function SourceCard({ source, language }: { source: AwarenessEvidence; language:
   </details>
 }
 
-export function StructuredAnswer({ answer }: { answer: AwarenessAnswer }) {
+export const StructuredAnswer = memo(function StructuredAnswer({ answer }: { answer: AwarenessAnswer }) {
   const t = askCopy[answer.language]
   const claims = new Map(answer.claims.map(claim => [claim.id, claim]))
   const evidence = new Map(answer.evidence.map(source => [source.id, source]))
@@ -103,4 +104,4 @@ export function StructuredAnswer({ answer }: { answer: AwarenessAnswer }) {
       </section>
     })}
   </div>
-}
+})

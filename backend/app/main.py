@@ -23,6 +23,7 @@ from .review_admin import admin_router
 from .retrieval_api import RetrievalRuntime, retrieval_router
 from .legal_catalogue import legal_router, seed_legal_catalogue
 from .knowledge import knowledge_catalog, seed_knowledge
+from .structured_awareness import StructuredAwarenessResponse
 
 
 def create_app(database_path: Path | None = None) -> FastAPI:
@@ -89,7 +90,8 @@ def create_app(database_path: Path | None = None) -> FastAPI:
 
     @app.get("/api/startup", include_in_schema=False)
     def startup_identity() -> dict[str, str | None]:
-        return {"instance": os.getenv("AMENDLENS_STARTUP_ID")}
+        return {"instance": os.getenv("AMENDLENS_STARTUP_ID"),
+                "structured_awareness": StructuredAwarenessResponse.model_fields["schema_version"].default}
 
 
     @app.get("/api/knowledge")
