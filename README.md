@@ -110,3 +110,5 @@ Phase 6 adds evidence-only search at GET /api/retrieval/status and POST /api/ret
 ## Awareness pilot
 
 `POST /api/awareness/explain` accepts `text` and `language` (`en` or `kn`). Providers are disabled by default. The API returns verified excerpts, source links and explicit evidence gaps. Entries in `official_references` are reference links. The legacy Scenario Analyzer uses `POST /api/scenarios`. See [Phase 7.3](PHASE_7_3_REPORT.md) for evaluation and synchronization.
+
+See [Phase 7.4](PHASE_7_4_REPORT.md) for the offline bilingual harness, provider pilot setup, grounding limitations and the incremental desktop bundle.

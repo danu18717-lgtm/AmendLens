@@ -15,7 +15,7 @@ VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 COVERAGE_RULES = (
     (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
-    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
+    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay|withheld) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
 )
 RIGHTS_OVERVIEW = re.compile(
     r"^(?:what are (?:the )?)?fundamental rights[?! .]*$|^ಮೂಲಭೂತ ಹಕ್ಕುಗಳು(?: ಯಾವುವು)?[?! .]*$"
@@ -44,7 +44,7 @@ class Retrieval:
                                  for row in corpus.evidence if row.kind == "article"
                                  and row.document == "constitution-en"]
 
-    def search(self, text, language, limit, classifier=None, *, mode="hybrid", debug=False):
+    def search(self, text, language, limit, classifier=None, *, mode="hybrid", debug=False, timings=None):
         started = perf_counter()
         terms, articles, amendments, sections, expansions = prepare(text)
         normalized = " ".join(normalize(text).split())
@@ -80,6 +80,7 @@ class Retrieval:
         }
         if outcome is None:
             if classifier is not None and mode == "hybrid_guided":
+                classifier_started = perf_counter()
                 try:
                     prediction = classifier.predict(text, language)
                     labels = getattr(classifier, "metadata", {}).get("id2label", {})
@@ -89,10 +90,16 @@ class Retrieval:
                     result["classifier_status"] = "available"
                 except (RuntimeError, ValueError):
                     result["classifier_status"] = "unavailable"
+                finally:
+                    if timings is not None:
+                        timings["classifier"] = (perf_counter() - classifier_started) * 1000
             elif mode == "hybrid_guided":
                 result["classifier_status"] = "unavailable"
+            rank_started = perf_counter()
             self.rank(result, text, reformulation, terms, articles, amendments, sections, topics,
                       amendment_intent, requested, expected_domains, needs_reference, limit, mode, debug)
+            if timings is not None:
+                timings["retrieval"] = (perf_counter() - rank_started) * 1000
         if language == "kn" and any(item["language"] == "en" for item in result["evidence"]):
             result["coverage_limitations"].append(
                 "Returned English source wording. The official Kannada Constitution text is not indexed."

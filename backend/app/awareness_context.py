@@ -3,6 +3,7 @@ import re
 from dataclasses import asdict
 
 from .awareness_routing import article_root
+from .awareness_prompts import instructions
 from .llm_providers import SYSTEM, wire
 
 VERIFIED = {"indexed_verified_edition", "reviewed_mapping", "archived_original_act", "verified_provision"}
@@ -42,10 +43,19 @@ def provider_context(sources, corpus):
     return kept
 
 
-def input_estimate(provider, packet, schema):
+def amendment_support(rows, corpus):
+    """Find indexed wording for each reviewed target in the same edition."""
+    targets = {(row["version"], row["provision"]) for row in rows if row["verification"] == "reviewed_mapping"}
+    return {item.id: asdict(item) for item in corpus
+            if item.document == "constitution-en" and item.verification == "indexed_verified_edition"
+            and (item.version, item.provision) in targets}
+
+
+def input_estimate(provider, packet, schema, *, versioned=False):
     """Byte-based local planning bound, with explicit adapter framing allowances."""
     framing = {"openai": 288, "anthropic": 320, "gemini": 352}.get(provider, 256)
-    return sum(len(wire(part).encode("utf-8")) for part in (packet, schema, SYSTEM)) + framing
+    system = instructions(packet) if versioned else SYSTEM
+    return sum(len(wire(part).encode("utf-8")) for part in (packet, schema, system)) + framing
 
 
 def answer_text(language, rows, status, summary):

@@ -188,3 +188,7 @@ The separate awareness pilot supports OpenAI, Anthropic, Gemini and deterministi
 The awareness endpoint now resolves both sides of explicit comparisons, checks recognized statutory gaps, renders bilingual source-grounded answers, and distinguishes reviewed amendment relationships from official reference links. The provider pilot retains full indexed qualifications within its input budget and coalesces identical authorized in-flight evidence packets. See the [implementation and verification report](PHASE_7_3_REPORT.md) for measured results and desktop synchronization.
 
 The frontend and Scenario Analyzer remain on their existing contracts. The final deliverable is an installable Capacitor Android APK backed by a deployed FastAPI HTTPS origin. Phase 7.4, Phase 8 and Android packaging await separate approval.
+
+## Phase 7.4 · Evidence-grounded generation
+
+Implemented versioned prompts, conservative structured-output checks, bilingual mock fixtures, local-only closed scenario context and controlled request and spend reservations. Women's reservation lookups distinguish constitutional insertion from implementation and surface the indexed Article 334A conditions. External model evaluation awaits separately approved credentials and pilot spend. See the [Phase 7.4 report](PHASE_7_4_REPORT.md) for benchmark measurements, caveats and desktop synchronization. Phase 7.5, Phase 8 and APK packaging remain separate work.

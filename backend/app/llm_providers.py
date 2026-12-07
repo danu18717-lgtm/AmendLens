@@ -7,6 +7,7 @@ from typing import Annotated, Literal, Protocol
 
 import httpx
 from pydantic import BaseModel, Field, SecretStr, StringConstraints, model_validator
+from .awareness_prompts import instructions
 
 ProviderName = Literal["disabled", "openai", "anthropic", "gemini"]
 ModelName = Annotated[str, StringConstraints(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$")]
@@ -34,6 +35,9 @@ class Settings(BaseModel):
     attempts: int = Field(default=1, ge=1, le=3)
     input_price: Rate | None = None
     output_price: Rate | None = None
+    daily_requests: int = Field(default=20, ge=1, le=10000)
+    daily_usd: Annotated[Decimal, Field(gt=0, le=1000, allow_inf_nan=False)] | None = None
+    expanded_templates: bool = False
 
     @model_validator(mode="after")
     def consistent_settings(self):
@@ -41,6 +45,8 @@ class Settings(BaseModel):
             raise ValueError("A configured provider requires an explicit model")
         if (self.input_price is None) != (self.output_price is None):
             raise ValueError("Set both pricing values or neither")
+        if self.daily_usd is not None and (not self.input_price or not self.output_price):
+            raise ValueError("A spend limit requires positive input and output rates")
         return self
 
     @classmethod
@@ -49,7 +55,9 @@ class Settings(BaseModel):
                 "allow_billable": "ALLOW_BILLABLE", "timeout": "TIMEOUT_SECONDS",
                 "max_input": "MAX_INPUT_TOKENS", "max_output": "MAX_OUTPUT_TOKENS",
                 "daily_tokens": "DAILY_TOKENS", "attempts": "MAX_ATTEMPTS",
-                "input_price": "INPUT_USD_PER_MTOK", "output_price": "OUTPUT_USD_PER_MTOK"}
+                "input_price": "INPUT_USD_PER_MTOK", "output_price": "OUTPUT_USD_PER_MTOK",
+                "daily_requests": "DAILY_REQUESTS", "daily_usd": "DAILY_USD",
+                "expanded_templates": "EXPANDED_TEMPLATES"}
         values = {field: value for field, suffix in keys.items()
                   if (value := os.getenv("AMENDLENS_LLM_" + suffix))}
         key = KEYS.get(values.get("provider"))
@@ -99,10 +107,15 @@ class HTTPProvider:
 
     def request(self, packet, schema, max_output):
         key = self.key.get_secret_value()
+        if set(packet) - {"language", "template", "required_ids", "evidence"}:
+            raise ValueError("Unexpected provider packet field")
+        if any(set(row) != {"id", "excerpt", "language"} for row in packet.get("evidence", ())):
+            raise ValueError("Unexpected provider evidence field")
         payload = wire(packet)
+        system = instructions(packet)
         if self.name == "openai":
             return ("https://api.openai.com/v1/responses", {"Authorization": f"Bearer {key}"}, {
-                "model": self.model, "store": False, "instructions": SYSTEM, "input": payload,
+                "model": self.model, "store": False, "instructions": system, "input": payload,
                 "max_output_tokens": max_output,
                 "text": {"format": {"type": "json_schema", "name": "explanation",
                                     "strict": True, "schema": schema}},
@@ -110,13 +123,13 @@ class HTTPProvider:
         if self.name == "anthropic":
             return ("https://api.anthropic.com/v1/messages",
                     {"x-api-key": key, "anthropic-version": "2023-06-01"}, {
-                "model": self.model, "system": SYSTEM,
+                "model": self.model, "system": system,
                 "messages": [{"role": "user", "content": payload}], "max_tokens": max_output,
                 "output_config": {"format": {"type": "json_schema", "schema": schema}},
             })
         return (f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent",
                 {"x-goog-api-key": key}, {
-            "systemInstruction": {"parts": [{"text": SYSTEM}]},
+            "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": payload}]}],
             "generationConfig": {"maxOutputTokens": max_output, "responseMimeType": "application/json",
                                  "responseJsonSchema": schema},
@@ -191,6 +204,7 @@ class MockProvider:
     async def complete(self, packet, schema, max_output):
         source = packet["evidence"][0]
         excerpt = source["excerpt"][:160].strip()
+        text = excerpt if packet["language"] == "en" else "ನಿಖರ ಪದಗಳಿಗಾಗಿ ಮೂಲದ ಉಲ್ಲೇಖವನ್ನು ನೋಡಿ."
         return Completion(wire({"status": "explained", "language": packet["language"],
-                                "claims": [{"text": excerpt, "source_id": source["id"],
+                                "claims": [{"text": text, "source_id": source["id"],
                                             "excerpt": excerpt}]}), 100, 40)

@@ -34,11 +34,35 @@ LIST_AMENDMENTS = re.compile(rf"(?:\bamendments?\s+|ತಿದ್ದುಪಡಿ(
 ARTICLE_TYPES = {"article", "clause", "subclause", "proviso", "explanation"}
 ARTICLE_ROOT = re.compile(r"^\d+[a-z]*", re.I)
 REFERENCE_LIMIT = 6
+RESERVATION = re.compile(r"\b(?:wom[ae]n.s reservation|reservation (?:of seats )?for women|"
+                         r"reserv\w+ seats for women)\b|ಮಹಿಳೆ\w*.*ಮೀಸಲಾತಿ")
 
 
 def article_root(provision):
     match = ARTICLE_ROOT.match(provision)
     return match[0] if match else provision
+
+
+def reservation_context(request, rows, corpus):
+    text = normalize(request.text)
+    matched = any(row.get("amendment") == 106 or row["provision"] in {"330A", "332A", "334A"} for row in rows)
+    if not rows or not (matched or RESERVATION.search(text)):
+        return rows, [], False
+    conditions = {
+        item.provision: asdict(item) for item in corpus
+        if item.document == "constitution-en" and item.verification == "indexed_verified_edition"
+        and item.kind == "clause" and re.fullmatch(r"334A\([1-4]\)", item.provision)
+        and "�" not in item.excerpt
+    }
+    seen = {row["id"] for row in rows}
+    expanded = [*rows, *(conditions[key] for key in sorted(conditions) if conditions[key]["id"] not in seen)]
+    if request.language == "kn":
+        distinction = "ತಿದ್ದುಪಡಿಯಿಂದ ಪಠ್ಯ ಸೇರಿಸಿದ್ದು ಮತ್ತು ಮೀಸಲಾತಿ ಪ್ರಾಯೋಗಿಕವಾಗಿ ಜಾರಿಗೆ ಬಂದಿರುವುದು ಪ್ರತ್ಯೇಕ ವಿಚಾರಗಳು."
+        missing = "ಅನುಚ್ಛೇದ 334A ಯ ಜಾರಿಗೆ ಸಂಬಂಧಿಸಿದ ಎಲ್ಲ ಪರಿಶೀಲಿತ ಷರತ್ತುಗಳು ಲಭ್ಯವಿಲ್ಲ."
+    else:
+        distinction = "Constitutional insertion and practical implementation are separate. This lookup does not verify practical implementation."
+        missing = "Complete verified implementation conditions under Article 334A are unavailable."
+    return expanded, [distinction] + ([missing] if len(conditions) != 4 else []), True
 
 
 def route(request, result, corpus):

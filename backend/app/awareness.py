@@ -15,10 +15,12 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from .contracts import Language, ScenarioRequest
-from .awareness_context import answer_text, input_estimate, provider_context, verified_rows
-from .awareness_routing import route
+from .awareness_context import amendment_support, answer_text, input_estimate, provider_context, verified_rows
+from .awareness_grounding import hostile, qualification, validate_claim
+from .awareness_routing import ACTION, COMPARE, EXPLANATION, QUOTE, TIMING, reservation_context, route
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval_lexical import normalize
+from .scenario_context import prepare_scenario_context
 
 DECLARED_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -121,6 +123,7 @@ class AwarenessResponse(BaseModel):
     estimated_generation_cost_usd: Decimal | None = None
     processing_ms: float
     official_references: list["OfficialReference"] = Field(default_factory=list)
+    qualification_evidence_ids: list[str] = Field(default_factory=list)
 
 
 class OfficialReference(BaseModel):
@@ -140,28 +143,40 @@ class Diagnostics:
     estimated_usd: Decimal | None = None
     estimated_input_tokens: int | None = None
     full_input_tokens: int | None = None
+    routing_ms: float = 0
+    prompt_ms: float = 0
+    validation_ms: float = 0
 
 
 class TokenBudget:
     """Per-worker UTC-day reservation. Unknown usage remains reserved."""
 
-    def __init__(self, limit):
-        self.limit = limit
+    def __init__(self, settings):
+        self.settings = settings
         self.used: dict = {}
+        self.requests: dict = {}
+        self.spend: dict = {}
         self.lock = Lock()
 
-    def reserve(self, amount):
+    def reserve(self, amount, cost):
         today = datetime.now(timezone.utc).date()
         with self.lock:
-            if self.used.get(today, 0) + amount > self.limit:
-                return None
+            if self.used.get(today, 0) + amount > self.settings.daily_tokens:
+                return None, "daily_budget_exhausted"
+            if self.requests.get(today, 0) >= self.settings.daily_requests:
+                return None, "daily_request_limit"
+            if self.settings.daily_usd is not None and self.spend.get(today, 0) + cost > self.settings.daily_usd:
+                return None, "daily_spend_limit"
             self.used = {today: self.used.get(today, 0) + amount}
-            return today
+            self.requests = {today: self.requests.get(today, 0) + 1}
+            self.spend = {today: self.spend.get(today, 0) + cost}
+            return today, None
 
-    def settle(self, day, reservation, actual):
+    def settle(self, day, reservation, actual, reserved_cost, actual_cost):
         with self.lock:
             if day in self.used:
                 self.used[day] += actual - reservation
+                self.spend[day] += actual_cost - reserved_cost
 
 
 def strict_object(pairs):
@@ -173,25 +188,45 @@ def strict_object(pairs):
     return result
 
 
-def validate_generation(text, language, sources):
+def validate_generation(text, language, sources, required_ids=()):
     result = Generated.model_validate(json.loads(text, object_pairs_hook=strict_object), strict=True)
     if result.language != language or (result.status == "explained") != bool(result.claims):
         raise ValueError("inconsistent generation")
+    if result.claims and not set(required_ids) <= {claim.source_id for claim in result.claims}:
+        raise ValueError("required source or qualification not addressed")
     for claim in result.claims:
         source = sources.get(claim.source_id)
         if source is None or claim.excerpt not in source.excerpt:
             raise ValueError("unverified evidence reference")
-        allowed = normalize(f"{source.provision} {source.amendment or ''} {source.excerpt}")
+        allowed = normalize(f"{source.provision} {source.amendment or ''} {claim.excerpt}")
         if LINK.search(normalize(claim.text)) or not set(NUMBERS.findall(normalize(claim.text))) <= set(NUMBERS.findall(allowed)):
             raise ValueError("generated identifier outside source")
+        validate_claim(claim, source, language)
     return result
+
+
+def pilot_template(state, text, rows, expanded, reservation):
+    if reservation or (state != "explain" and not (expanded and state == "verified_lookup")):
+        return None
+    if hostile(text):
+        return None
+    if state == "explain":
+        return "constitutional"
+    text = normalize(text)
+    if not EXPLANATION.search(text) or any(pattern.search(text) for pattern in (ACTION, QUOTE, TIMING)):
+        return None
+    if COMPARE.search(text) and len(rows) >= 2 and all(row["verification"] == "indexed_verified_edition" for row in rows):
+        return "comparison"
+    if any(row["verification"] in {"reviewed_mapping", "archived_original_act"} for row in rows):
+        return "amendment"
+    return None
 
 
 class Awareness:
     def __init__(self, settings: Settings, provider: Provider | None = None):
         self.settings = settings
         self.provider = provider
-        self.budget = TokenBudget(settings.daily_tokens)
+        self.budget = TokenBudget(settings)
         self.in_flight = {}
 
     def availability(self, token):
@@ -208,45 +243,79 @@ class Awareness:
             token.encode(), settings.pilot_token.get_secret_value().encode()
         ):
             return "pilot_not_authorized"
+        if settings.daily_usd is None:
+            return "spend_limit_required"
         return None
 
     async def explain(self, request, result, corpus, token=None):
         started = perf_counter()
         result = {**result, "evidence": list(verified_rows(result["evidence"]))}
         state, rows, gaps, clarification = route(request, result, corpus)
+        rows, reservation_gaps, reservation = reservation_context(request, rows, corpus)
+        gaps.extend(reservation_gaps)
         rows = list(verified_rows(rows))
         sources = [EvidenceSource.model_validate(item) for item in rows]
         diag = Diagnostics()
         claims = []
-        if state == "explain":
+        template = pilot_template(state, request.text, rows, self.settings.expanded_templates, reservation)
+        if template and prepare_scenario_context(request.text, request.language).possible_issues:
+            template = None
+        diag.routing_ms = (perf_counter() - started) * 1000
+        if template and (reason := self.availability(token)):
+            diag.reason = reason
+            if state == "explain":
+                state = "provider_fallback"
+        elif template:
+            prompt_start = perf_counter()
             constitutional = [row for row in rows if row["document"] == "constitution-en"
-                              and row["verification"] == "indexed_verified_edition"]
-            context = provider_context(constitutional, corpus)
+                              and (row["verification"] == "indexed_verified_edition" or template == "amendment")]
+            current = amendment_support(constitutional, corpus) if template == "amendment" else {}
+            indexed = [row for row in constitutional if row["verification"] == "indexed_verified_edition"]
+            context = provider_context([*indexed, *current.values()], corpus)
+            context.update(current)
+            context.update({row["id"]: row for row in constitutional
+                            if template == "comparison" or row["verification"] != "indexed_verified_edition"})
             # Only verified constitutional wording travels externally. The scenario never does.
             allowed = {key: EvidenceSource.model_validate(row) for key, row in context.items()}
+            selected_ids = {row["id"] for row in constitutional}
+            required = sorted(key for key, source in allowed.items() if qualification(source)
+                              or (template == "comparison" and key in selected_ids)
+                              or key in current or source.verification in {"reviewed_mapping", "archived_original_act"})
             packet = {"language": request.language,
                       "evidence": [{key: getattr(source, key) for key in ("id", "excerpt", "language")}
                                    for source in allowed.values()]}
+            if template != "constitutional":
+                packet["template"] = template
+            if required:
+                packet["required_ids"] = required
             provider_name = self.provider.name if self.provider else self.settings.provider
             diag.full_input_tokens = input_estimate(provider_name, {
                 "language": request.language, "evidence": [
                     {key: row[key] for key in ("id", "excerpt", "language")} for row in constitutional
                 ],
             }, DECLARED_SCHEMA)
-            diag.estimated_input_tokens = input_estimate(provider_name, packet, DECLARED_SCHEMA)
-            if not allowed or any("�" in source.excerpt for source in allowed.values()):
+            diag.estimated_input_tokens = input_estimate(provider_name, packet, DECLARED_SCHEMA, versioned=True)
+            diag.prompt_ms = (perf_counter() - prompt_start) * 1000
+            if diag.estimated_input_tokens > self.settings.max_input:
+                diag.reason = "input_budget_exceeded"
+            elif (not allowed or len(required) > 5 or any(
+                "�" in source.excerpt or hostile(source.excerpt) or
+                (source.id in required and len(source.excerpt.strip()) > 1200)
+                for source in allowed.values()
+            )):
                 diag.reason = "pilot_scope_unsupported"
-            elif reason := self.availability(token):
-                diag.reason = reason
             else:
                 claims, diag = await self.generate_once(packet, allowed, diag)
-            if claims:
-                cited = {claim.source_id for claim in claims}
-                returned = {source.id for source in sources}
-                for source in allowed.values():
-                    if source.id in cited - returned:
-                        sources.append(source)
+            wanted = {claim.source_id for claim in claims}
+            wanted.update(key for key, source in allowed.items() if qualification(source) and not hostile(source.excerpt))
+            returned = {source.id for source in sources}
+            for key, source in allowed.items():
+                if key in wanted - returned:
+                    rows.append(context[key])
+                    sources.append(source)
             state = "explained" if claims else "provider_fallback"
+        elif state == "explain":
+            state = "verified_lookup" if rows else "insufficient_verified_evidence"
         articles = set()
         amendments = set()
         for source in sources:
@@ -255,9 +324,11 @@ class Awareness:
             if source.amendment is not None:
                 amendments.add(source.amendment)
         language = request.language
+        generated_label = ("AI explanation based on the cited sources" if language == "en" else
+                           "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
         public = AwarenessResponse(
             status=state, language=language,
-            answer_text="\n".join(claim.text for claim in claims) if claims else
+            answer_text="\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
             answer_text(language, rows, state, COPY[language][state]),
             legal_domains=sorted({item["key"] for item in result.get("classifier_predictions", []) if item.get("key")}),
             evidence_ids=[source.id for source in sources], evidence=sources,
@@ -270,6 +341,7 @@ class Awareness:
             estimated_generation_cost_usd=diag.estimated_usd,
             processing_ms=round((perf_counter() - started) * 1000, 2),
             official_references=[OfficialReference.model_validate(row) for row in result.get("references", [])],
+            qualification_evidence_ids=[source.id for source in sources if qualification(source)],
         )
         return public, diag
 
@@ -298,12 +370,15 @@ class Awareness:
         provider = self.provider or HTTPProvider(settings)
         diag.provider, diag.model = provider.name, provider.model
         reservation = inbound + settings.max_output
+        rate_in = settings.input_price or Decimal(0)
+        rate_out = settings.output_price or Decimal(0)
+        max_cost = (settings.max_input * rate_in + settings.max_output * rate_out) / 1_000_000
         try:
             async with asyncio.timeout(settings.timeout):
                 for attempt in range(settings.attempts):
-                    day = self.budget.reserve(reservation)
+                    day, reason = self.budget.reserve(reservation, max_cost)
                     if day is None:
-                        diag.reason = "daily_budget_exhausted"
+                        diag.reason = reason
                         return []
                     diag.attempts += 1
                     try:
@@ -317,19 +392,23 @@ class Awareness:
                         return []
                     diag.input_tokens, diag.output_tokens = completion.input_tokens, completion.output_tokens
                     if diag.input_tokens is not None and diag.output_tokens is not None:
-                        self.budget.settle(day, reservation, diag.input_tokens + diag.output_tokens)
+                        actual_cost = (rate_in * diag.input_tokens + rate_out * diag.output_tokens) / 1_000_000
+                        self.budget.settle(day, reservation, diag.input_tokens + diag.output_tokens, max_cost, actual_cost)
                         if settings.input_price is not None:
-                            diag.estimated_usd = (settings.input_price * diag.input_tokens
-                                                  + settings.output_price * diag.output_tokens) / 1_000_000
+                            diag.estimated_usd = actual_cost
                     if ((diag.output_tokens or 0) > settings.max_output
                             or (diag.input_tokens or 0) > settings.max_input):
                         diag.reason = "provider_budget_exceeded"
                         return []
                     try:
-                        validated = validate_generation(completion.text, packet["language"], allowed)
+                        validation_started = perf_counter()
+                        validated = validate_generation(completion.text, packet["language"], allowed,
+                                                        packet.get("required_ids", ()))
                     except (ValidationError, ValueError, TypeError, RecursionError):
                         diag.reason = "invalid_structured_output"
                         return []
+                    finally:
+                        diag.validation_ms = (perf_counter() - validation_started) * 1000
                     diag.reason = "explained" if validated.claims else "provider_abstained"
                     return validated.claims
         except TimeoutError:
