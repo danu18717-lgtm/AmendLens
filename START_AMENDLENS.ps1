@@ -177,8 +177,9 @@ try {
         }
     }
     if (-not $existingApi) {
-        $checkModules = 'import sys; from importlib.util import find_spec; sys.exit(any(find_spec(m) is None for m in bytes.fromhex(''666173746170692070796d7570646620757669636f726e20746f726368207472616e73666f726d657273207361666574656e736f7273206e756d7079206661697373'').decode().split()))'
-        & $python -c $checkModules
+        $requiredModules = @('fastapi', 'pymupdf', 'uvicorn', 'torch', 'transformers', 'safetensors', 'numpy', 'faiss')
+        $checkModules = 'import sys; from importlib.util import find_spec; sys.exit(any(find_spec(module) is None for module in sys.argv[1:]))'
+        & $python -c $checkModules @requiredModules
         if ($LASTEXITCODE -ne 0) { throw 'Install the backend, ML and FAISS dependencies from backend/requirements.txt, backend/requirements-ml.txt and backend/requirements-retrieval.txt in the project virtual environment.' }
         if ($model) { Write-Host "Loading offline model at $model" } else { Write-Host 'No extracted model found. Starting explorer without inference.' }
         Write-Host "Loading offline embedding model at $embedding with index $vector"
