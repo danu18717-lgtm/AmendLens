@@ -5,7 +5,9 @@ from dataclasses import asdict
 from .retrieval import CLARIFICATION, COVERAGE_RULES
 from .retrieval_lexical import normalize, prepare
 
-EXPLANATION = re.compile(r"\b(?:explain|summari[sz]e|in simple words|what does .{1,100} mean)\b|ವಿವರಿಸಿ|ಸರಳವಾಗಿ")
+EXPLANATION = re.compile(r"\b(?:explain|summari[sz]e|in simple words|significance|what does .{1,100} mean)\b|ವಿವರಿಸಿ|ಸರಳವಾಗಿ|ಮಹತ್ವ|ಪ್ರಾಮುಖ್ಯ")
+SIGNIFICANCE = re.compile(r"\b(?:significance|importance|why (?:does|is|did) .{1,100} matter)\b|ಮಹತ್ವ|ಪ್ರಾಮುಖ್ಯ")
+PRACTICAL = re.compile(r"\b(?:practical (?:effect|implications?)|in practice|on the ground)\b|ಪ್ರಾಯೋಗಿಕವಾಗಿ|ನಿಜವಾಗಿ ಜಾರಿಗೆ")
 ACTION = re.compile(r"\b(?:deadline|remed(?:y|ies)|penalt(?:y|ies)|should i|what can i do|what should|file (?:a|an)|"
                     r"how (?:can|do) i|which section applies|can i (?:sue|claim)|"
                     r"(?:appl\w+|mean) (?:for|to|in) my (?:case|situation)|legal options)\b"
@@ -35,7 +37,9 @@ ARTICLE_TYPES = {"article", "clause", "subclause", "proviso", "explanation"}
 ARTICLE_ROOT = re.compile(r"^\d+[a-z]*", re.I)
 REFERENCE_LIMIT = 6
 RESERVATION = re.compile(r"\b(?:wom[ae]n.s reservation|reservation (?:of seats )?for women|"
-                         r"reserv\w+ seats for women)\b|ಮಹಿಳೆ\w*.*ಮೀಸಲಾತಿ")
+                         r"reserv\w+ seats for women)\b|ಮಹಿಳ(?:ೆ|ಾ).*ಮೀಸಲಾತಿ")
+DUTIES = re.compile(r"^(?:(?:what are (?:the )?|explain (?:the )?)?fundamental duties|"
+                    r"ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು(?: ಯಾವುವು| ವಿವರಿಸಿ)?)[?!. ]*$")
 
 
 def article_root(provision):
@@ -72,6 +76,10 @@ def route(request, result, corpus):
     if state == "retrieval_unavailable":
         return state, [], [], None
     _, articles, amendments, sections, _ = prepare(text)
+    if DUTIES.fullmatch(text):
+        articles.update(item.provision.casefold() for item in corpus
+                        if item.kind == "article" and item.verification == "indexed_verified_edition"
+                        and item.document == "constitution-en" and normalize(item.heading) == "fundamental duties")
     for group in LIST_ARTICLES.findall(text):
         articles.update(re.findall(PROVISION_NUMBER, group))
     for group in LIST_AMENDMENTS.findall(text):
@@ -148,7 +156,8 @@ def route(request, result, corpus):
                 else "insufficient_verified_evidence"), [], gaps, None
     if not evidence:
         return state if state in {"no_relevant_evidence", "insufficient_verified_evidence"} else "insufficient_verified_evidence", [], [], None
-    if (EXPLANATION.search(text) and not (history or comparison or sections or requested_domains or ACTION.search(text)
+    if ((EXPLANATION.search(text) or SIGNIFICANCE.search(text))
+            and not (history or comparison or sections or requested_domains or ACTION.search(text) or PRACTICAL.search(text)
                                          or QUOTE.search(text) or INJECTION.search(text))):
         # Scope the pilot to a single provision. A general scenario cannot be answered from excerpts alone.
         targets = {article_root(row["provision"]) for row in evidence

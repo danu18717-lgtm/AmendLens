@@ -15,9 +15,11 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from .contracts import Language, ScenarioRequest
-from .awareness_context import amendment_support, answer_text, input_estimate, provider_context, verified_rows
+from .awareness_context import amendment_support, input_estimate, provider_context, verified_rows
 from .awareness_grounding import hostile, qualification, validate_claim
-from .awareness_routing import ACTION, COMPARE, EXPLANATION, QUOTE, TIMING, reservation_context, route
+from .awareness_language import normalized_request
+from .awareness_routing import ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING, reservation_context, route
+from .citizen_explanation import explain_citizen
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval_lexical import normalize
 from .scenario_context import prepare_scenario_context
@@ -43,27 +45,27 @@ Status = Literal["verified_lookup", "verified_excerpt", "explained", "clarificat
                  "unsupported_legal_domain", "retrieval_unavailable", "provider_fallback"]
 COPY = {
     "en": {
-        "verified_lookup": "Here is the indexed official source.",
-        "verified_excerpt": "Here are the verified sources available for this question.",
-        "clarification_required": "More details are needed to find relevant evidence.",
-        "insufficient_verified_evidence": "The verified corpus does not cover the requested issue.",
-        "partial_verified_evidence": "The sources cover part of the question. Verified evidence is missing for the rest.",
-        "no_relevant_evidence": "No relevant verified evidence was found.",
-        "unsupported_legal_domain": "The current corpus has no verified statutory coverage for this legal domain.",
+        "verified_lookup": "See the official wording below.",
+        "verified_excerpt": "See the relevant official wording below.",
+        "clarification_required": "A little more detail would help me find the right source.",
+        "insufficient_verified_evidence": "I don't have verified legal text to answer this question.",
+        "partial_verified_evidence": "I can answer part of this question from the verified sources. The rest needs more evidence.",
+        "no_relevant_evidence": "I couldn't find a relevant constitutional or legal source for this question.",
+        "unsupported_legal_domain": "I don't have verified legislation for this area of law.",
         "retrieval_unavailable": "Evidence retrieval is temporarily unavailable.",
-        "provider_fallback": "An automated explanation is unavailable. The verified sources are shown below.",
+        "provider_fallback": "An AI explanation is unavailable right now. You can still read what the verified source says.",
         "disclaimer": "For legal awareness only. This is not legal advice.",
     },
     "kn": {
-        "verified_lookup": "ಸೂಚಿಯಲ್ಲಿ ಲಭ್ಯವಿರುವ ಅಧಿಕೃತ ಮೂಲ ಇಲ್ಲಿದೆ.",
-        "verified_excerpt": "ಈ ಪ್ರಶ್ನೆಗೆ ಲಭ್ಯವಿರುವ ಪರಿಶೀಲಿತ ಮೂಲಗಳು ಇಲ್ಲಿವೆ.",
-        "clarification_required": "ಸಂಬಂಧಿತ ಸಾಕ್ಷ್ಯ ಹುಡುಕಲು ಇನ್ನಷ್ಟು ವಿವರ ಬೇಕು.",
-        "insufficient_verified_evidence": "ಈ ವಿಷಯಕ್ಕೆ ಸಾಕಷ್ಟು ಪರಿಶೀಲಿತ ಕಾನೂನು ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
-        "partial_verified_evidence": "ಮೂಲಗಳು ಪ್ರಶ್ನೆಯ ಒಂದು ಭಾಗವನ್ನು ಒಳಗೊಂಡಿವೆ. ಉಳಿದ ಭಾಗಕ್ಕೆ ಪರಿಶೀಲಿತ ಸಾಕ್ಷ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
-        "no_relevant_evidence": "ಸಂಬಂಧಿತ ಪರಿಶೀಲಿತ ಸಾಕ್ಷ್ಯ ಸಿಗಲಿಲ್ಲ.",
-        "unsupported_legal_domain": "ಈ ಕಾನೂನು ಕ್ಷೇತ್ರಕ್ಕೆ ಪರಿಶೀಲಿತ ಶಾಸನ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
+        "verified_lookup": "ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಕೆಳಗೆ ನೋಡಿ.",
+        "verified_excerpt": "ಈ ಪ್ರಶ್ನೆಗೆ ಸಂಬಂಧಿಸಿದ ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಕೆಳಗೆ ನೋಡಿ.",
+        "clarification_required": "ಸೂಕ್ತ ಮೂಲವನ್ನು ಹುಡುಕಲು ಇನ್ನಷ್ಟು ವಿವರ ಬೇಕು.",
+        "insufficient_verified_evidence": "ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರ ನೀಡಲು ಬೇಕಾದ ಪರಿಶೀಲಿತ ಕಾನೂನು ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
+        "partial_verified_evidence": "ಪರಿಶೀಲಿತ ಮೂಲಗಳಿಂದ ಪ್ರಶ್ನೆಯ ಒಂದು ಭಾಗಕ್ಕೆ ಉತ್ತರ ನೀಡಬಹುದು. ಉಳಿದ ಭಾಗಕ್ಕೆ ಇನ್ನಷ್ಟು ಸಾಕ್ಷ್ಯ ಬೇಕು.",
+        "no_relevant_evidence": "ಈ ಪ್ರಶ್ನೆಗೆ ಸಂಬಂಧಿಸಿದ ಸಂವಿಧಾನ ಅಥವಾ ಕಾನೂನು ಮೂಲ ಸಿಗಲಿಲ್ಲ.",
+        "unsupported_legal_domain": "ಈ ಕಾನೂನು ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಪರಿಶೀಲಿತ ಶಾಸನ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
         "retrieval_unavailable": "ಸಾಕ್ಷ್ಯ ಹುಡುಕಾಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ.",
-        "provider_fallback": "ಸ್ವಯಂಚಾಲಿತ ವಿವರಣೆ ಲಭ್ಯವಿಲ್ಲ. ಪರಿಶೀಲಿತ ಮೂಲಗಳನ್ನು ಕೆಳಗೆ ನೀಡಲಾಗಿದೆ.",
+        "provider_fallback": "ಸದ್ಯಕ್ಕೆ AI ವಿವರಣೆ ಲಭ್ಯವಿಲ್ಲ. ಪರಿಶೀಲಿತ ಮೂಲ ಏನು ಹೇಳುತ್ತದೆ ಎಂಬುದನ್ನು ಕೆಳಗೆ ಓದಬಹುದು.",
         "disclaimer": "ಕಾನೂನು ಅರಿವಿಗಾಗಿ ಮಾತ್ರ. ಇದು ಕಾನೂನು ಸಲಹೆಯಲ್ಲ.",
     },
 }
@@ -99,6 +101,7 @@ class EvidenceSource(BaseModel):
     last_page: int
     jurisdiction: str
     amendment: int | None = None
+    effective_date: str | None = None
 
 
 class TokenUsage(BaseModel):
@@ -146,6 +149,9 @@ class Diagnostics:
     routing_ms: float = 0
     prompt_ms: float = 0
     validation_ms: float = 0
+    normalization_ms: float = 0
+    explanation_ms: float = 0
+    formatting_ms: float = 0
 
 
 class TokenBudget:
@@ -213,7 +219,9 @@ def pilot_template(state, text, rows, expanded, reservation):
     if state == "explain":
         return "constitutional"
     text = normalize(text)
-    if not EXPLANATION.search(text) or any(pattern.search(text) for pattern in (ACTION, QUOTE, TIMING)):
+    if not (EXPLANATION.search(text) or SIGNIFICANCE.search(text)) or any(
+        pattern.search(text) for pattern in (ACTION, QUOTE, TIMING, PRACTICAL)
+    ):
         return None
     if COMPARE.search(text) and len(rows) >= 2 and all(row["verification"] == "indexed_verified_edition" for row in rows):
         return "comparison"
@@ -247,20 +255,28 @@ class Awareness:
             return "spend_limit_required"
         return None
 
-    async def explain(self, request, result, corpus, token=None):
+    async def explain(self, request, result, corpus, token=None, *, prepared=None):
         started = perf_counter()
+        original = request
+        request = prepared if prepared is not None else normalized_request(original)
+        normalized_at = perf_counter()
         result = {**result, "evidence": list(verified_rows(result["evidence"]))}
         state, rows, gaps, clarification = route(request, result, corpus)
         rows, reservation_gaps, reservation = reservation_context(request, rows, corpus)
         gaps.extend(reservation_gaps)
+        linked = amendment_support(rows, corpus) if any(row["verification"] == "reviewed_mapping" for row in rows) else {}
+        if linked:
+            selected = {row["id"] for row in rows}
+            rows.extend(row for key, row in linked.items() if key not in selected)
         rows = list(verified_rows(rows))
         sources = [EvidenceSource.model_validate(item) for item in rows]
         diag = Diagnostics()
+        diag.normalization_ms = (normalized_at - started) * 1000
         claims = []
         template = pilot_template(state, request.text, rows, self.settings.expanded_templates, reservation)
-        if template and prepare_scenario_context(request.text, request.language).possible_issues:
+        if template and (hostile(original.text) or prepare_scenario_context(request.text, request.language).possible_issues):
             template = None
-        diag.routing_ms = (perf_counter() - started) * 1000
+        diag.routing_ms = (perf_counter() - normalized_at) * 1000
         if template and (reason := self.availability(token)):
             diag.reason = reason
             if state == "explain":
@@ -269,7 +285,7 @@ class Awareness:
             prompt_start = perf_counter()
             constitutional = [row for row in rows if row["document"] == "constitution-en"
                               and (row["verification"] == "indexed_verified_edition" or template == "amendment")]
-            current = amendment_support(constitutional, corpus) if template == "amendment" else {}
+            current = linked if template == "amendment" else {}
             indexed = [row for row in constitutional if row["verification"] == "indexed_verified_edition"]
             context = provider_context([*indexed, *current.values()], corpus)
             context.update(current)
@@ -326,10 +342,14 @@ class Awareness:
         language = request.language
         generated_label = ("AI explanation based on the cited sources" if language == "en" else
                            "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
+        format_start = perf_counter()
+        content = ("\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
+                   explain_citizen(language, request.text, rows, state, COPY[language][state], reservation))
+        prepared_at = perf_counter()
+        diag.explanation_ms = (prepared_at - format_start) * 1000
         public = AwarenessResponse(
             status=state, language=language,
-            answer_text="\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
-            answer_text(language, rows, state, COPY[language][state]),
+            answer_text=content,
             legal_domains=sorted({item["key"] for item in result.get("classifier_predictions", []) if item.get("key")}),
             evidence_ids=[source.id for source in sources], evidence=sources,
             constitutional_articles=sorted(articles), amendment_references=sorted(amendments),
@@ -343,6 +363,7 @@ class Awareness:
             official_references=[OfficialReference.model_validate(row) for row in result.get("references", [])],
             qualification_evidence_ids=[source.id for source in sources if qualification(source)],
         )
+        diag.formatting_ms = (perf_counter() - prepared_at) * 1000
         return public, diag
 
     async def generate_once(self, packet, allowed, diag):
@@ -423,20 +444,23 @@ def awareness_router():
     async def explain(params: ScenarioRequest, request: Request,
                       x_amendlens_pilot: Annotated[str | None, Header(include_in_schema=False)] = None):
         start = perf_counter()
+        prepared = normalized_request(params)
+        normalization_ms = (perf_counter() - start) * 1000
         runtime = request.app.state.retrieval
         service = runtime.service
         result = {"status": "retrieval_unavailable", "evidence": []}
         if service is not None:
             def search():
-                return service.search(params.text, params.language, 5, request.app.state.domain_classifier,
+                return service.search(prepared.text, prepared.language, 5, request.app.state.domain_classifier,
                                       mode="hybrid_guided")
             try:
                 result = await asyncio.wait_for(asyncio.wrap_future(runtime.submit(search)), timeout=15)
             except (HTTPException, TimeoutError):
                 pass
         response, diagnostics = await request.app.state.awareness.explain(
-            params, result, service.corpus.evidence if service else (), x_amendlens_pilot
+            params, result, service.corpus.evidence if service else (), x_amendlens_pilot, prepared=prepared
         )
+        diagnostics.normalization_ms = normalization_ms
         request.state.awareness_diagnostics = diagnostics
         response.processing_ms = round((perf_counter() - start) * 1000, 2)
         return response

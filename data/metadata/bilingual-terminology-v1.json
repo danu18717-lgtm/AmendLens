@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "review_status": "authored_pending_independent_review",
+  "labels": {
+    "article": {"en": "Article", "kn": "ಅನುಚ್ಛೇದ"},
+    "amendment": {"en": "Amendment", "kn": "ತಿದ್ದುಪಡಿ"},
+    "fundamental_rights": {"en": "Fundamental rights", "kn": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು"},
+    "fundamental_duties": {"en": "Fundamental duties", "kn": "ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು"},
+    "parliament": {"en": "Parliament", "kn": "ಸಂಸತ್ತು"},
+    "court": {"en": "Court", "kn": "ನ್ಯಾಯಾಲಯ"},
+    "reservation": {"en": "Reservation", "kn": "ಮೀಸಲಾತಿ"},
+    "delimitation": {"en": "Delimitation", "kn": "ಕ್ಷೇತ್ರ ಮರುವಿಂಗಡಣೆ"},
+    "remedies": {"en": "Legal remedies", "kn": "ಕಾನೂನು ಪರಿಹಾರಗಳು"},
+    "effective_date": {"en": "Effective date recorded in the official footnote", "kn": "ಅಧಿಕೃತ ಅಡಿಟಿಪ್ಪಣಿಯ ಪ್ರಕಾರ ಜಾರಿಗೆ ಬಂದ ದಿನ"},
+    "official_english": {"en": "Official English wording", "kn": "ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಮೂಲಪಾಠ"}
+  },
+  "headings": {
+    "equality before law": "ಕಾನೂನಿನ ಮುಂದೆ ಸಮಾನತೆ",
+    "abolition of untouchability": "ಅಸ್ಪೃಶ್ಯತೆಯ ನಿರ್ಮೂಲನೆ",
+    "right to education": "ಶಿಕ್ಷಣದ ಹಕ್ಕು",
+    "protection of life and personal liberty": "ಜೀವ ಮತ್ತು ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯದ ರಕ್ಷಣೆ",
+    "fundamental duties": "ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು",
+    "reservation of seats for women in the house of the people": "ಲೋಕಸಭೆಯಲ್ಲಿ ಮಹಿಳೆಯರಿಗೆ ಸ್ಥಾನ ಮೀಸಲಾತಿ"
+  },
+  "aliases": {
+    "ಅನುಚ್ಚೇದ": "ಅನುಚ್ಛೇದ",
+    "ಅನುಚೇದ": "ಅನುಚ್ಛೇದ",
+    "ಆರ್ಟಿಕಲ್": "ಅನುಚ್ಛೇದ",
+    "ಮೂಲಭೂತ ಹಕ್ಕುಗಳೇನು": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು ಯಾವುವು",
+    "ಮೂಲ ಭೂತ ಹಕ್ಕುಗಳು": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು",
+    "ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳೇನು": "ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು ಯಾವುವು",
+    "ಹೋಲಿಕೆ ಮಾಡಿ": "ಹೋಲಿಸಿ",
+    "ಅರ್ಥ ಏನು": "ಸರಳವಾಗಿ ವಿವರಿಸಿ",
+    "vivarisi": "ವಿವರಿಸಿ",
+    "vivarane kodi": "ವಿವರಿಸಿ",
+    "enu helutte": "ಸರಳವಾಗಿ ವಿವರಿಸಿ",
+    "artha enu": "ಸರಳವಾಗಿ ವಿವರಿಸಿ",
+    "samvidhana": "ಸಂವಿಧಾನ",
+    "anuchheda": "ಅನುಚ್ಛೇದ",
+    "anuchcheda": "ಅನುಚ್ಛೇದ",
+    "tidd upadi": "ತಿದ್ದುಪಡಿ",
+    "tiddupadi": "ತಿದ್ದುಪಡಿ",
+    "moolabhoota hakkugalu": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು",
+    "moolabhoota kartavyagalu": "ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು",
+    "shikshanada hakku": "ಶಿಕ್ಷಣದ ಹಕ್ಕು",
+    "mahila meesalati": "ಮಹಿಳಾ ಮೀಸಲಾತಿ",
+    "nanna sambala kottilla": "ನನ್ನ ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ",
+    "nanage samasye ide": "ನನಗೆ ಸಮಸ್ಯೆ ಇದೆ"
+  }
+}

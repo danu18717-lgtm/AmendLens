@@ -192,3 +192,9 @@ The frontend and Scenario Analyzer remain on their existing contracts. The final
 ## Phase 7.4 · Evidence-grounded generation
 
 Implemented versioned prompts, conservative structured-output checks, bilingual mock fixtures, local-only closed scenario context and controlled request and spend reservations. Women's reservation lookups distinguish constitutional insertion from implementation and surface the indexed Article 334A conditions. External model evaluation awaits separately approved credentials and pilot spend. See the [Phase 7.4 report](PHASE_7_4_REPORT.md) for benchmark measurements, caveats and desktop synchronization. Phase 7.5, Phase 8 and APK packaging remain separate work.
+
+## Phase 7.5 · Bilingual citizen explanations
+
+Added versioned English and Kannada terminology, bounded Kannada spelling and Romanized aliases, deterministic explanations from verified amendment records and provisions, and separate plain-language and source fields. The evaluation and independent review rubric cover language quality, evidence, legal conditions and fallback. External providers remain disabled. [Phase 7.5 report](PHASE_7_5_REPORT.md)
+
+The final delivery target remains an installable Capacitor Android APK with a configurable HTTPS backend. Phase 7.6, Phase 8, full Ask integration and APK packaging remain separate work.

@@ -206,7 +206,9 @@ def test_comparison_checks_both_references_and_keeps_full_excerpts():
     result = dict(RESULT, evidence=[SOURCE, opposite])
     public, diag = run(service, "Explain the difference between Articles 21A and 17.", result)
     assert public.status == "verified_lookup" and not diag.attempts
-    assert all(row["excerpt"] in public.answer_text and row["id"] in public.answer_text for row in (SOURCE, opposite))
+    assert all(row["excerpt"] not in public.answer_text and row["id"] not in public.answer_text for row in (SOURCE, opposite))
+    assert [(row.id, row.excerpt) for row in public.evidence] == [
+        (row["id"], row["excerpt"]) for row in (SOURCE, opposite)]
     public, diag = run(service, "Compare Articles 21A and 999.", result)
     assert public.status == "partial_verified_evidence" and not diag.attempts
     assert public.evidence_ids == [SOURCE["id"]]
@@ -294,5 +296,7 @@ def test_act_title_year_and_footnote_date_are_distinct_from_implementation(langu
     service = Awareness(Settings(), MockProvider())
     public, diag = asyncio.run(service.explain(request, RESULT, (note, record())))
     assert public.status == "partial_verified_evidence" and not diag.attempts
-    assert all(value in public.answer_text for value in (article_label, "86 (2002)", "2010-04-01", note.excerpt))
+    assert all(value in public.answer_text for value in (article_label, "86", "2002"))
+    assert any(row.effective_date == "2010-04-01" and row.excerpt == note.excerpt for row in public.evidence)
+    assert note.excerpt not in public.answer_text
     assert any("Practical implementation was not verified" in gap for gap in public.coverage_limitations)
