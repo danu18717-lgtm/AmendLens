@@ -207,12 +207,6 @@ export function App() {
         <main ref={main} id="main" tabIndex={-1} className={isChat ? 'main chat-main' : 'main'}>
           {isStart && (
             <div className="page home">
-              <section className="hero">
-                <Landmark className="hero-art" size={148} strokeWidth={0.75} aria-hidden="true" />
-                <p className="hero-label"><span />{t.workspace}</p>
-                <h1>{m.heroFirst}<br /><em>{m.heroSecond}</em></h1>
-                <p className="hero-intro">{m.heroIntro}</p>
-              </section>
               <div className="home-content">
                 <section className="intake">
                   {composer}

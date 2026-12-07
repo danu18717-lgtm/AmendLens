@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="165" y1="440" x2="532" y2="175" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8862B"/>
+      <stop offset=".46" stop-color="#D4AF37"/>
+      <stop offset=".72" stop-color="#F5D98B"/>
+      <stop offset="1" stop-color="#B8862B"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#gold)">
+    <g opacity=".4">
+      <circle cx="383" cy="307" r="239"/>
+      <circle cx="383" cy="307" r="266"/>
+      <circle cx="383" cy="307" r="292"/>
+    </g>
+    <g stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 281 383 151 606 281H160ZM188 272l195-112 195 112H188ZM180 283v19h406v-19M192 303v15h382v-15M193 482h380v13H193zM178 495h410v13H178zM163 508h440v14H163z"/>
+      <path d="M212 319h48v11h-48zM219 331v139h34V331m-36 139h38v12h-38zM284 319h48v11h-48zM291 331v139h34V331m-36 139h38v12h-38zM359 319h48v11h-48zM366 331v139h34V331m-36 139h38v12h-38zM434 319h48v11h-48zM441 331v139h34V331m-36 139h38v12h-38zM506 319h48v11h-48zM513 331v139h34V331m-36 139h38v12h-38z"/>
+      <path stroke-width="1.2" d="M227 342v117m9-117v117m9-117v117m54-117v117m9-117v117m9-117v117m57-117v117m9-117v117m9-117v117m57-117v117m9-117v117m9-117v117m54-117v117m9-117v117m9-117v117M135 536h496M155 549h456"/>
+      <circle cx="383" cy="230" r="18"/>
+    </g>
+  </g>
+</svg>

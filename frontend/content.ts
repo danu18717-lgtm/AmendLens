@@ -24,8 +24,6 @@ export const examples = [
 
 export const copy = {
   en: {
-    tagline: 'Understand your situation. Discover your constitutional rights.',
-    intro: 'Describe what happened in your own words. AmendLens is being built to connect everyday situations to the Indian Constitution and its amendments.',
     describe: 'Describe your situation', placeholder: 'What happened, and what would you like to understand?',
     submit: 'Analyze scenario', submitting: 'Submitting…', examples: 'Try an example',
     unavailable: 'Full legal analysis is not available yet. Find official documents in Explore.',
@@ -33,12 +31,10 @@ export const copy = {
     planned: 'Coming in a later phase', evidence: 'Official evidence', evidenceText: 'Verified articles, amendment footnotes and legal sources will appear here when available.',
     education: 'For legal education and constitutional awareness.', neutrality: 'Nonpartisan by design', theme: 'Appearance', language: 'Language',
     light: 'Light', dark: 'Dark', voice: 'Voice input', upload: 'Attach document', skip: 'Skip to content', menu: 'Navigation',
-    workspace: 'Constitutional Amendment Explorer', privacy: 'Scenario text is not saved by AmendLens.', settingsNote: 'Preferences are saved on this device.',
+    privacy: 'Scenario text is not saved by AmendLens.', settingsNote: 'Preferences are saved on this device.',
     voiceNotice: 'Voice input is planned. Type your scenario to get started.', uploadNotice: 'Document processing is planned. The app currently accepts typed scenarios.',
   },
   kn: {
-    tagline: 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ನಿಮ್ಮ ಸಂವಿಧಾನಿಕ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ.',
-    intro: 'ಏನಾಯಿತು ಎಂಬುದನ್ನು ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ವಿವರಿಸಿ. ದೈನಂದಿನ ಸಂದರ್ಭಗಳನ್ನು ಭಾರತದ ಸಂವಿಧಾನ ಮತ್ತು ಅದರ ತಿದ್ದುಪಡಿಗಳಿಗೆ ಸಂಪರ್ಕಿಸಲು AmendLens ಅನ್ನು ನಿರ್ಮಿಸಲಾಗುತ್ತಿದೆ.',
     describe: 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ', placeholder: 'ಏನಾಯಿತು? ನೀವು ಏನನ್ನು ತಿಳಿಯಲು ಬಯಸುತ್ತೀರಿ?',
     submit: 'ಸನ್ನಿವೇಶವನ್ನು ವಿಶ್ಲೇಷಿಸಿ', submitting: 'ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ…', examples: 'ಒಂದು ಉದಾಹರಣೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ',
     unavailable: 'ಸಂಪೂರ್ಣ ಕಾನೂನು ವಿಶ್ಲೇಷಣೆ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಅನ್ವೇಷಿಸಿ ವಿಭಾಗದಲ್ಲಿ ಅಧಿಕೃತ ದಾಖಲೆಗಳನ್ನು ನೋಡಿ.',
@@ -46,7 +42,7 @@ export const copy = {
     planned: 'ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಲಭ್ಯವಾಗಲಿದೆ', evidence: 'ಅಧಿಕೃತ ಆಧಾರಗಳು', evidenceText: 'ಪರಿಶೀಲಿತ ಅನುಚ್ಛೇದಗಳು, ತಿದ್ದುಪಡಿ ಅಡಿಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಕಾನೂನು ಮೂಲಗಳು ಲಭ್ಯವಾದಾಗ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.',
     education: 'ಕಾನೂನು ಶಿಕ್ಷಣ ಮತ್ತು ಸಂವಿಧಾನಿಕ ಜಾಗೃತಿಗಾಗಿ.', neutrality: 'ಪಕ್ಷಾತೀತ ವಿನ್ಯಾಸ', theme: 'ನೋಟ', language: 'ಭಾಷೆ',
     light: 'ಬೆಳಕು', dark: 'ಗಾಢ', voice: 'ಧ್ವನಿ ಇನ್‌ಪುಟ್', upload: 'ದಾಖಲೆ ಲಗತ್ತಿಸಿ', skip: 'ವಿಷಯಕ್ಕೆ ಹೋಗಿ', menu: 'ನ್ಯಾವಿಗೇಷನ್',
-    workspace: 'ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿ ಅನ್ವೇಷಕ', privacy: 'AmendLens ಸನ್ನಿವೇಶದ ಪಠ್ಯವನ್ನು ಉಳಿಸುವುದಿಲ್ಲ.', settingsNote: 'ಆದ್ಯತೆಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.',
+    privacy: 'AmendLens ಸನ್ನಿವೇಶದ ಪಠ್ಯವನ್ನು ಉಳಿಸುವುದಿಲ್ಲ.', settingsNote: 'ಆದ್ಯತೆಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.',
     voiceNotice: 'ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ. ಈಗ ನಿಮ್ಮ ಸನ್ನಿವೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ.', uploadNotice: 'ದಾಖಲೆ ಸಂಸ್ಕರಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ. ಸದ್ಯಕ್ಕೆ ಟೈಪ್ ಮಾಡಿದ ಸನ್ನಿವೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.',
   },
 }
@@ -57,8 +53,6 @@ export const mobile = {
   en: {
     explore: 'Explore', ask: 'Ask AI', back: 'Back', close: 'Close',
     preview: 'Mobile preview', exitPreview: 'Exit mobile preview',
-    heroFirst: 'Understand your situation.', heroSecond: 'Discover your constitutional rights.',
-    heroIntro: 'Start with your own words. Explore the Indian Constitution and its amendments.',
     askIntro: 'Describe a situation or ask a question about the Constitution.',
     question: 'Your message', messagePlaceholder: 'Ask about your situation…',
     you: 'You', service: 'AmendLens', nextMessage: 'Send message',
@@ -73,8 +67,6 @@ export const mobile = {
   kn: {
     explore: 'ಅನ್ವೇಷಿಸಿ', ask: 'AI ಕೇಳಿ', back: 'ಹಿಂದಕ್ಕೆ', close: 'ಮುಚ್ಚಿ',
     preview: 'ಮೊಬೈಲ್ ಮುನ್ನೋಟ', exitPreview: 'ಮುನ್ನೋಟ ಮುಚ್ಚಿ',
-    heroFirst: 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.', heroSecond: 'ನಿಮ್ಮ ಸಂವಿಧಾನಿಕ ಹಕ್ಕುಗಳನ್ನು ತಿಳಿಯಿರಿ.',
-    heroIntro: 'ನಿಮ್ಮದೇ ಮಾತುಗಳಲ್ಲಿ ಆರಂಭಿಸಿ. ಭಾರತದ ಸಂವಿಧಾನ ಮತ್ತು ಅದರ ತಿದ್ದುಪಡಿಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.',
     askIntro: 'ಒಂದು ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ ಅಥವಾ ಸಂವಿಧಾನದ ಬಗ್ಗೆ ಪ್ರಶ್ನೆ ಕೇಳಿ.',
     question: 'ನಿಮ್ಮ ಸಂದೇಶ', messagePlaceholder: 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯ ಬಗ್ಗೆ ಕೇಳಿ…',
     you: 'ನೀವು', service: 'AmendLens', nextMessage: 'ಸಂದೇಶ ಕಳುಹಿಸಿ',
