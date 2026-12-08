@@ -4,7 +4,7 @@ const statuses = ['verified_lookup', 'verified_excerpt', 'explained', 'clarifica
   'insufficient_verified_evidence', 'partial_verified_evidence', 'no_relevant_evidence',
   'unsupported_legal_domain', 'retrieval_unavailable', 'provider_fallback'] as const
 
-export type AwarenessFailure = 'timeout' | 'network' | 'unavailable' | 'unexpected'
+export type AwarenessFailure = 'timeout' | 'network' | 'unavailable' | 'backend' | 'unexpected'
 export type AwarenessClaim = { id: string; text: string; kind: string }
 export type AwarenessEvidence = {
   id: string; title: string; provision: string; document: string; kind: string; excerpt: string; language: Language
@@ -73,7 +73,8 @@ export const askCopy = {
     loading: 'Checking verified sources…', retry: 'Try again',
     timeout: 'The request took too long. Try again.',
     network: 'Could not connect. Check your connection and try again.',
-    unavailable: 'The awareness service is unavailable right now. Try again shortly.',
+    unavailable: 'This app cannot reach its legal awareness server right now. Try again when the server is available.',
+    backend: 'The server received your question but could not process it. Please try again.',
     unexpected: 'The response could not be displayed. Try again.',
     article: 'Article', amendment: 'Amendment', page: 'PDF page', pages: 'PDF pages',
     openSource: 'Open official source', referenceOnly: 'These official links are for reference.',
@@ -84,7 +85,8 @@ export const askCopy = {
     loading: 'ಪರಿಶೀಲಿತ ಮೂಲಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…', retry: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
     timeout: 'ಉತ್ತರ ಬರಲು ಹೆಚ್ಚು ಸಮಯ ಬೇಕಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     network: 'ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
-    unavailable: 'ಸದ್ಯಕ್ಕೆ ಕಾನೂನು ಅರಿವು ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    unavailable: 'ಸದ್ಯಕ್ಕೆ ಕಾನೂನು ಅರಿವು ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಸೇವೆ ಲಭ್ಯವಾದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    backend: 'ಸರ್ವರ್‌ಗೆ ನಿಮ್ಮ ಪ್ರಶ್ನೆ ತಲುಪಿದೆ, ಆದರೆ ಉತ್ತರ ಸಿದ್ಧಪಡಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     unexpected: 'ಉತ್ತರವನ್ನು ತೋರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     article: 'ಅನುಚ್ಛೇದ', amendment: 'ತಿದ್ದುಪಡಿ', page: 'PDF ಪುಟ', pages: 'PDF ಪುಟಗಳು',
     openSource: 'ಅಧಿಕೃತ ಮೂಲವನ್ನು ತೆರೆಯಿರಿ', referenceOnly: 'ಈ ಅಧಿಕೃತ ಕೊಂಡಿಗಳು ಉಲ್ಲೇಖಕ್ಕಾಗಿ ಮಾತ್ರ.',

@@ -15,7 +15,8 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from . import structured_awareness
-from .contracts import Language, ScenarioRequest
+from .contracts import AwarenessConversationRequest, Language, ScenarioRequest
+from .conversation import clean, language_request, resolve_question
 from .awareness_context import amendment_support, input_estimate, provider_context, verified_rows
 from .awareness_grounding import hostile, qualification, validate_claim
 from .awareness_language import normalized_request
@@ -685,10 +686,12 @@ def awareness_router():
 
     async def respond(params, request, token, *, structured):
         start = perf_counter()
-        params = params.model_copy(update={"language": input_language(params.text, params.language)})
-        if notice := emergency_message(params.text, params.language):
-            public, projected = Awareness.citation_fallback(params.language, "", start, structured, notice=notice)
+        language = language_request(clean(params.text)) or input_language(params.text, params.language)
+        if notice := emergency_message(params.text, language):
+            public, projected = Awareness.citation_fallback(language, "", start, structured, notice=notice)
             return projected if structured else public
+        text, language = resolve_question(params.text, params.language, getattr(params, "history", ()))
+        params = ScenarioRequest(text=text, language=language)
         prepared = normalized_request(params)
         normalization_ms = (perf_counter() - start) * 1000
         runtime = request.app.state.retrieval
@@ -718,8 +721,14 @@ def awareness_router():
         return await respond(params, request, x_amendlens_pilot, structured=False)
 
     @router.post("/structured", response_model=StructuredAwarenessResponse, response_model_exclude_none=True)
-    async def structured(params: ScenarioRequest, request: Request,
+    async def structured(params: AwarenessConversationRequest, request: Request,
                          x_amendlens_pilot: Annotated[str | None, Header(include_in_schema=False)] = None):
-        return await respond(params, request, x_amendlens_pilot, structured=True)
+        try:
+            return await respond(params, request, x_amendlens_pilot, structured=True)
+        except HTTPException:
+            raise
+        except Exception as error:
+            # An upstream proxy can also return 500. The stable code identifies this API.
+            raise HTTPException(status_code=500, detail="awareness_processing_failed") from error
 
     return router

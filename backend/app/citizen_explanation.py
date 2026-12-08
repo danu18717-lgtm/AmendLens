@@ -219,6 +219,8 @@ def citizen_parts(language, text, rows, state, summary, reservation, *, relation
                                  "Fundamental duties are responsibilities that the Constitution sets out for citizens.",
                                  "explanation", tuple(row["id"] for row in rows)))
     overview = overview_targets(text)
+    if re.fullmatch(r"article 16\(2\)[?.! ]*", text):
+        overview = {"16(2)"}
     overview_rows = [row for row in rows if row["provision"] in overview]
     groups = dict(grouped_rights(overview_rows, language))
     group_starts = {ids[0]: ids for ids in groups}

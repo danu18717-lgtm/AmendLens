@@ -51,6 +51,24 @@
         "text_sha256": "81da407024aea143e3f96fb94b26c5e213e0b57a5c9521c3e7a5e1a709afae48"
       },
       {
+        "reference": "Section 125",
+        "heading": "Act endangering life or personal safety of others",
+        "first_page": 53,
+        "last_page": 53,
+        "start_offset": 3212,
+        "end_offset": 3977,
+        "text_sha256": "955d79dce012b7878df2a23c1a66ff6eb5292dc5464c194a225a76de16c1da11"
+      },
+      {
+        "reference": "Section 281",
+        "heading": "Rash driving or riding on a public way",
+        "first_page": 84,
+        "last_page": 84,
+        "start_offset": 3819,
+        "end_offset": 4214,
+        "text_sha256": "bdfe905f0cc3e99ba94921e6efa3c7e1fdb692ae771870c036afb0477a85642e"
+      },
+      {
         "reference": "Section 318",
         "heading": "Cheating",
         "first_page": 95,
@@ -278,6 +296,60 @@
         "start_offset": 1785,
         "end_offset": 2122,
         "text_sha256": "dff80d76f1e3f6176b448d34ade4709149750a7a16efbe156bea11269e9fca37"
+      }
+    ]
+  },
+  {
+    "instrument": "motor-vehicles-act-1988",
+    "document": {
+      "document_key": "motor-vehicles-amendment-act-2019",
+      "source_id": "gazette-of-india",
+      "category": "legislation",
+      "title": "The Motor Vehicles (Amendment) Act, 2019",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://egazette.gov.in/WriteReadData/2019/210413.pdf",
+      "version": "gazette-2019-act-32",
+      "edition_as_of": "2019-08-09",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-08",
+      "verified_on": "2026-12-08",
+      "verification": "verified",
+      "verification_notes": "Act 32 of 2019, section 50 substitutes these principal Act provisions. S.O. 859(E) commences section 50 on 2022-04-01. Gazette Act 8 of 2026, schedule item 51, changes section 161(4)(b), outside the reviewed subsection. Section 166 has separate changes and is not indexed.",
+      "sha256": "488b7fc7b2051f4583501e6c06de8afb75a65a1de4f003cd8979f93c066b2b8d",
+      "raw_file": "raw/legislation/motor-vehicles-amendment-act-2019.pdf"
+    },
+    "commenced_on": "2022-04-01",
+    "official_notice": "https://egazette.gov.in/WriteReadData/2022/233754.pdf#page=2",
+    "provisions": [
+      {
+        "reference": "Section 159",
+        "heading": "Information to be given regarding accident",
+        "first_page": 27,
+        "last_page": 27,
+        "start_offset": 147,
+        "end_offset": 445,
+        "text_sha256": "9eea560a1963549ce6019bfa348853465bad8b236c9d704c70f2579b09b06f1a"
+      },
+      {
+        "reference": "Section 160",
+        "heading": "Duty to furnish particulars of vehicle involved in accident",
+        "first_page": 27,
+        "last_page": 27,
+        "start_offset": 445,
+        "end_offset": 1252,
+        "text_sha256": "3ff0c266299041fda33be3a58a2df8b0a5863654d8a0ae0f4d6a525cceae5987"
+      },
+      {
+        "reference": "Section 161(1)",
+        "heading": "Compensation in a hit and run motor accident",
+        "first_page": 27,
+        "last_page": 27,
+        "start_offset": 1252,
+        "end_offset": 1635,
+        "text_sha256": "f1d0a57c56aed27a9ae3a083e398b6faaa9315ef36676942a1fdaa4ae95215f8"
       }
     ]
   }

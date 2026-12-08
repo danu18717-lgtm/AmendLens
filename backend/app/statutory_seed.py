@@ -18,6 +18,7 @@ def seed_reviewed_statutes(database: Path, root: Path) -> None:
     hosts = [host for key in ("india-code", "gazette-of-india") for host in registry[key]["hosts"]]
     for entry in json.loads(manifest.read_text(encoding="utf-8")):
         spec = DocumentSpec.model_validate(entry["document"])
+        instrument = entry.get("instrument", spec.document_key)
         archive = raw_path(root, spec, spec.sha256)
         if not archive.is_file():
             continue
@@ -27,12 +28,12 @@ def seed_reviewed_statutes(database: Path, root: Path) -> None:
             "sha256": spec.sha256, "verified_on": spec.verified_on, "provisions": entry["provisions"],
         })
         ingest_pdf(database, root, spec, archive, registry)
-        link_verified_edition(database, spec.document_key, spec.document_key, spec.version)
-        index_reviewed_provisions(database, root, spec.document_key, spec.version, reviewed)
+        link_verified_edition(database, instrument, spec.document_key, spec.version)
+        index_reviewed_provisions(database, root, instrument, spec.version, reviewed)
         with closing(connect(database)) as db, db:
             db.executemany(
                 """INSERT OR IGNORE INTO reviewed_provision_commencement
                    VALUES (?, ?, ?, ?, ?)""",
-                [(spec.document_key, spec.version, provision.reference, commenced, notice)
+                [(instrument, spec.version, provision.reference, commenced, notice)
                  for provision in reviewed.provisions],
             )

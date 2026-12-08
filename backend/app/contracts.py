@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Language = Literal["en", "kn"]
 KnowledgeStatus = Literal["not_configured", "official_documents_available"]
@@ -12,6 +12,12 @@ class ScenarioRequest(BaseModel):
 
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
     language: Language
+
+
+class AwarenessConversationRequest(ScenarioRequest):
+    history: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]] = Field(
+        default_factory=list, max_length=6
+    )
 
 
 class ScenarioResponse(BaseModel):

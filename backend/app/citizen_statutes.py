@@ -1,6 +1,7 @@
 """Reviewed bilingual explanations for complete sets of pinned statutory sections."""
 from dataclasses import dataclass
 import json
+import re
 
 from .database import DATA
 from .retrieval import SCENARIO_REFERENCES
@@ -20,8 +21,23 @@ CORRUPTION = "prevention-of-corruption-act-1988"
 WAGES = "code-on-wages-2019"
 CONSUMER = "consumer-protection-act-2019"
 TECH = "information-technology-act-2000"
+MOTOR_AMENDMENT = "motor-vehicles-amendment-act-2019"
+NO_INJURY = ("no one was injured", "nobody was injured", "no injuries", "property damage only", "ಯಾರಿಗೂ ಗಾಯವಾಗಿಲ್ಲ")
+HIT_AND_RUN = re.compile(r"\bhit[- ]and[- ]run\b|\b(?:fled|drove away|rode away|did not stop)\b|ಗುದ್ದಿ ಓಡಿಹೋದ|ಡಿಕ್ಕಿ ಹೊಡೆದು ಓಡಿಹೋದ")
 
 GUIDES = (
+    Guide("road-accident", ((BNS, "281"), (BNSS, "173"), (BNSS, "174")),
+          "Section 281 of the Bharatiya Nyaya Sanhita concerns driving or riding so rashly or negligently on a public way that it endangers life or is likely to injure someone. A collision, each rider’s account and a demand for money do not by themselves establish fault or what anyone owes. Keep the time, location, vehicle details, scene photos, witness contacts and any messages you already have. If the other person complains, give police your own factual account and preserve the original records. Under Sections 173 and 174 of the Bharatiya Nagarik Suraksha Sanhita, police follow different procedures for cognizable and non-cognizable offences. Obtain any complaint or report reference and tell your insurer promptly if you plan to claim under your policy.",
+          "ಭಾರತೀಯ ನ್ಯಾಯ ಸಂಹಿತೆಯ ಸೆಕ್ಷನ್ 281 ಸಾರ್ವಜನಿಕ ರಸ್ತೆಯಲ್ಲಿ ಜೀವಕ್ಕೆ ಅಪಾಯ ಅಥವಾ ಮತ್ತೊಬ್ಬರಿಗೆ ಗಾಯವಾಗುವ ಸಾಧ್ಯತೆ ಉಂಟುಮಾಡುವಷ್ಟು ಅಜಾಗರೂಕತೆಯಿಂದ ವಾಹನ ಓಡಿಸುವುದಕ್ಕೆ ಸಂಬಂಧಿಸಿದೆ. ಡಿಕ್ಕಿ, ಇಬ್ಬರ ಹೇಳಿಕೆ ಅಥವಾ ಹಣದ ಬೇಡಿಕೆ ಮಾತ್ರದಿಂದ ತಪ್ಪು ಯಾರದು ಅಥವಾ ಎಷ್ಟು ಹಣ ಕೊಡಬೇಕು ಎಂದು ನಿರ್ಧರಿಸಲಾಗದು. ಸಮಯ, ಸ್ಥಳ, ವಾಹನದ ವಿವರಗಳು, ಘಟನೆಯ ಚಿತ್ರಗಳು, ಸಾಕ್ಷಿಗಳ ಸಂಪರ್ಕ ಮತ್ತು ನಿಮ್ಮಲ್ಲಿರುವ ಸಂದೇಶಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ. ಇನ್ನೊಬ್ಬರು ದೂರು ಕೊಟ್ಟರೆ ಪೊಲೀಸರಿಗೆ ನಡೆದದ್ದನ್ನು ನಿಮ್ಮ ದೃಷ್ಟಿಯಿಂದ ತಿಳಿಸಿ ಮತ್ತು ಮೂಲ ದಾಖಲೆಗಳನ್ನು ಉಳಿಸಿ. ಭಾರತೀಯ ನಾಗರಿಕ ಸುರಕ್ಷಾ ಸಂಹಿತೆಯ ಸೆಕ್ಷನ್ 173 ಮತ್ತು 174ರಲ್ಲಿ ಸಂಜ್ಞೇಯ ಮತ್ತು ಅಸಂಜ್ಞೇಯ ಅಪರಾಧಗಳಿಗೆ ಬೇರೆ ವಿಧಾನಗಳಿವೆ. ದೂರು ಅಥವಾ ವರದಿಯ ಸಂಖ್ಯೆ ಲಭ್ಯವಿದ್ದರೆ ಪಡೆಯಿರಿ. ವಿಮೆ ಕೋರಬೇಕಿದ್ದರೆ ವಿಮಾ ಸಂಸ್ಥೆಗೆ ಬೇಗ ತಿಳಿಸಿ."),
+    Guide("road-injury", ((BNS, "125"),),
+          "Seek medical care if anyone may be injured and keep medical records. Section 125 of the Bharatiya Nyaya Sanhita addresses rash or negligent acts that endanger life or personal safety, with separate treatment when hurt or grievous hurt is caused. The injury and the conduct both matter.",
+          "ಯಾರಿಗಾದರೂ ಗಾಯವಾಗಿರಬಹುದು ಎಂದರೆ ವೈದ್ಯಕೀಯ ನೆರವು ಪಡೆಯಿರಿ ಮತ್ತು ಚಿಕಿತ್ಸೆಯ ದಾಖಲೆಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ. ಜೀವಕ್ಕೆ ಅಥವಾ ವೈಯಕ್ತಿಕ ಸುರಕ್ಷತೆಗೆ ಅಪಾಯ ಉಂಟುಮಾಡುವ ಅಜಾಗರೂಕ ಕೃತ್ಯಗಳಿಗೆ ಭಾರತೀಯ ನ್ಯಾಯ ಸಂಹಿತೆಯ ಸೆಕ್ಷನ್ 125 ಅನ್ವಯಿಸಬಹುದು. ಗಾಯ ಮತ್ತು ಗಂಭೀರ ಗಾಯಕ್ಕೆ ಬೇರೆ ನಿಯಮಗಳಿವೆ. ಗಾಯದ ಸ್ವರೂಪ ಮತ್ತು ನಡೆದಿರುವ ಕೃತ್ಯ ಎರಡೂ ಮುಖ್ಯ."),
+    Guide("road-accident", ((MOTOR_AMENDMENT, "159"), (MOTOR_AMENDMENT, "160")),
+          "Under Section 159 of the Motor Vehicles Act, the investigating police officer prepares an accident information report to help settle claims and submits it to the Claims Tribunal and other prescribed recipients. Section 160 provides a way for someone who claims entitlement to accident compensation, or for a qualifying insurer, to request vehicle particulars from the registering authority or police, subject to the prescribed procedure and fee. Ask about the report and what records your insurer requires. A police report does not guarantee an insurance payment or compensation.",
+          "ಮೋಟಾರು ವಾಹನಗಳ ಕಾಯ್ದೆಯ ಸೆಕ್ಷನ್ 159ರ ಪ್ರಕಾರ ತನಿಖೆ ನಡೆಸುವ ಪೊಲೀಸ್ ಅಧಿಕಾರಿ ಪರಿಹಾರದ ದಾವೆಗೆ ನೆರವಾಗಲು ಅಪಘಾತ ಮಾಹಿತಿ ವರದಿ ಸಿದ್ಧಪಡಿಸಿ ದಾವೆ ನ್ಯಾಯಮಂಡಳಿ ಮತ್ತು ನಿಯಮದಲ್ಲಿ ತಿಳಿಸಿದ ಇತರ ಸಂಸ್ಥೆಗಳಿಗೆ ಸಲ್ಲಿಸುತ್ತಾರೆ. ಸೆಕ್ಷನ್ 160ರಡಿ ಪರಿಹಾರಕ್ಕೆ ಅರ್ಹರೆಂದು ಹೇಳುವವರು ಅಥವಾ ಅನ್ವಯಿಸುವ ವಿಮಾ ಸಂಸ್ಥೆ, ನಿಗದಿತ ವಿಧಾನ ಮತ್ತು ಶುಲ್ಕಕ್ಕೆ ಒಳಪಟ್ಟು ನೋಂದಣಿ ಪ್ರಾಧಿಕಾರ ಅಥವಾ ಪೊಲೀಸರಿಂದ ವಾಹನದ ವಿವರ ಕೇಳಬಹುದು. ವರದಿ ಮತ್ತು ವಿಮೆಗೆ ಬೇಕಾದ ದಾಖಲೆಗಳ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ. ವರದಿ ಮಾತ್ರದಿಂದ ವಿಮಾ ಹಣ ಅಥವಾ ಪರಿಹಾರ ಖಚಿತವಾಗುವುದಿಲ್ಲ."),
+    Guide("road-hit-run", ((MOTOR_AMENDMENT, "161(1)"),),
+          "Section 161(1) of the Motor Vehicles Act provides for compensation under the applicable scheme for death or grievous hurt resulting from a qualifying hit-and-run motor accident. The other rider leaving the scene does not by itself establish eligibility. Report the collision and any known vehicle details to police and check the scheme requirements before relying on compensation.",
+          "ಮೋಟಾರು ವಾಹನಗಳ ಕಾಯ್ದೆಯ ಸೆಕ್ಷನ್ 161(1) ಅನ್ವಯಿಸುವ ಯೋಜನೆಯಡಿ ಅರ್ಹ ಹಿಟ್ ಅಂಡ್ ರನ್ ಅಪಘಾತದಿಂದ ಸಾವು ಅಥವಾ ಗಂಭೀರ ಗಾಯವಾದರೆ ಪರಿಹಾರಕ್ಕೆ ಅವಕಾಶ ನೀಡುತ್ತದೆ. ಮತ್ತೊಬ್ಬ ಚಾಲಕ ಸ್ಥಳದಿಂದ ಹೋದ ಮಾತ್ರಕ್ಕೆ ಅರ್ಹತೆ ಸಾಬೀತಾಗುವುದಿಲ್ಲ. ಡಿಕ್ಕಿ ಮತ್ತು ತಿಳಿದಿರುವ ವಾಹನದ ವಿವರಗಳನ್ನು ಪೊಲೀಸರಿಗೆ ನೀಡಿ. ಪರಿಹಾರವನ್ನು ನಿರೀಕ್ಷಿಸುವ ಮೊದಲು ಯೋಜನೆಯ ಷರತ್ತುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."),
     Guide(BNSS, ((BNS, "114"), (BNS, "115"), (BNS, "116"), (BNSS, "173"), (BNSS, "174")),
           "The Bharatiya Nyaya Sanhita defines hurt to include bodily pain. Voluntarily causing hurt requires intention or knowledge of likely hurt and actual hurt. Section 116 lists specific injuries that count as grievous hurt, including a fracture or dislocation of a bone or tooth. The facts, including injuries and how they occurred, affect the legal classification. Seek medical care if needed and tell the police what happened, including any injuries and what is known about the person. The Bharatiya Nagarik Suraksha Sanhita sets different procedures for cognizable and non-cognizable offences. In a non-cognizable case the police record the information and refer the informant to a Magistrate. A Magistrate’s order is needed to investigate such a case.",
           "ಭಾರತೀಯ ನ್ಯಾಯ ಸಂಹಿತೆಯಲ್ಲಿ ದೈಹಿಕ ನೋವು ಕೂಡ ಗಾಯದ ವ್ಯಾಪ್ತಿಗೆ ಬರುತ್ತದೆ. ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ಗಾಯ ಮಾಡುವುದು ಎಂದರೆ ಗಾಯ ಮಾಡುವ ಉದ್ದೇಶ ಅಥವಾ ಗಾಯವಾಗುವ ಸಾಧ್ಯತೆಯ ಅರಿವು ಇದ್ದು, ನಿಜವಾಗಿಯೂ ಗಾಯವಾಗಿರಬೇಕು. ಮೂಳೆ ಅಥವಾ ಹಲ್ಲು ಮುರಿಯುವುದು ಅಥವಾ ಕೀಲು ತಪ್ಪುವುದು ಸೇರಿದಂತೆ ಗಂಭೀರ ಗಾಯಗಳ ನಿರ್ದಿಷ್ಟ ಪಟ್ಟಿಯನ್ನು ಸೆಕ್ಷನ್ 116 ನೀಡುತ್ತದೆ. ಗಾಯ ಮತ್ತು ಅದು ಹೇಗೆ ಸಂಭವಿಸಿತು ಎಂಬ ಸಂಗತಿಗಳ ಮೇಲೆ ಕಾನೂನಿನ ವರ್ಗೀಕರಣ ಅವಲಂಬಿಸಿದೆ. ಅಗತ್ಯವಿದ್ದರೆ ವೈದ್ಯಕೀಯ ನೆರವು ಪಡೆಯಿರಿ. ಘಟನೆ, ಗಾಯಗಳು ಮತ್ತು ಆ ವ್ಯಕ್ತಿಯ ಬಗ್ಗೆ ತಿಳಿದಿರುವ ಮಾಹಿತಿಯನ್ನು ಪೊಲೀಸರಿಗೆ ತಿಳಿಸಿ. ಭಾರತೀಯ ನಾಗರಿಕ ಸುರಕ್ಷಾ ಸಂಹಿತೆಯಲ್ಲಿ ಸಂಜ್ಞೇಯ ಮತ್ತು ಅಸಂಜ್ಞೇಯ ಅಪರಾಧಗಳಿಗೆ ಬೇರೆ ವಿಧಾನಗಳಿವೆ. ಅಸಂಜ್ಞೇಯ ಪ್ರಕರಣದಲ್ಲಿ ಪೊಲೀಸರು ಮಾಹಿತಿ ದಾಖಲಿಸಿ, ಮಾಹಿತಿ ನೀಡಿದವರನ್ನು ಮ್ಯಾಜಿಸ್ಟ್ರೇಟ್ ಬಳಿಗೆ ಕಳುಹಿಸುತ್ತಾರೆ. ತನಿಖೆಗೆ ಮ್ಯಾಜಿಸ್ಟ್ರೇಟ್ ಆದೇಶ ಬೇಕು."),
@@ -47,6 +63,12 @@ PINNED = {entry["document"]["document_key"]: entry["document"]["sha256"]
 def guides_for(text):
     topics = {key for pattern, _, _, instruments in SCENARIO_REFERENCES if pattern.search(text)
               for key in instruments}
+    if "road-accident" in topics:
+        topics.difference_update({BNSS})
+        if not any(term in text for term in NO_INJURY):
+            topics.add("road-injury")
+        if HIT_AND_RUN.search(text):
+            topics.add("road-hit-run")
     return (guide for guide in GUIDES if guide.topic in topics)
 
 

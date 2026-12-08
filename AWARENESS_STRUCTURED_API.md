@@ -3,12 +3,14 @@
 | Endpoint | Request | Response |
 | --- | --- | --- |
 | `POST /api/awareness/explain` | `text` and `language` (`en` or `kn`) | Existing awareness contract, including `answer_text`, evidence, claims, status and timing |
-| `POST /api/awareness/structured` | Same input and validation | Version 1.0 card-oriented contract |
+| `POST /api/awareness/structured` | Same input plus optional `history` | Version 1.0 card-oriented contract |
 | `POST /api/scenarios` | Existing Scenario Analyzer request | Existing Scenario Analyzer contract |
 
 The structured route is opt-in. Both awareness routes use the same verified search and policy. The internal server-side provider gate applies to both. Public clients use the same FastAPI base URL and should omit internal pilot credentials. The [versioned JSON Schema](data/metadata/awareness-structured-v1.schema.json) and the FastAPI OpenAPI document describe the structured shape.
 
 Both awareness routes infer the reply language from the question. The request's `language` field supplies the fallback when the question has no detectable English or Kannada script. Clients should use the response's `language` for answer text and each evidence item's `language` for its original quotation.
+
+Send up to six previous user questions in chronological order as `history`, each with at most 4,000 characters. Use only questions from the current conversation. The browser keeps separate transcripts in tab memory. The server resolves context per request and uses topic cues and selected user-reported facts for retrieval. Citations still come exclusively from verified corpus records. Immediate-harm routing checks the current question before reading history. A structured API execution error returns HTTP 500 with `detail: awareness_processing_failed`.
 
 ## Rendering
 

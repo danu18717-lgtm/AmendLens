@@ -14,6 +14,12 @@ CLARIFICATION = {
 }
 VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(?: me)?[.! ]*|what should i do[? ]*|ನನಗೆ (?:ಒಂದು )?ಸಮಸ್ಯೆ ಇದೆ[.! ]*|ಏನು ಮಾಡಲಿ[? ]*)+$")
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
+ROAD = re.compile(
+    r"\b(?:road|traffic|motor(?:cycle)?|bike|car|vehicle)\s+(?:accident|collision|crash)\b"
+    r"|\bhit[- ]and[- ]run\b|\b(?:rash|negligent|dangerous) driving\b"
+    r"|(?=.*\b(?:bike|motorcycle|scooter|car|vehicle|riding|driving)\b)(?=.*\b(?:hit(?:ted)?|crash\w*|collid\w*|accident)\b)"
+    r"|ರಸ್ತೆ ಅಪಘಾತ|ವಾಹನ ಅಪಘಾತ|ಬೈಕ್.{0,100}(?:ಅಪಘಾತ|ಡಿಕ್ಕಿ|ಗುದ್ದಿ)|ಡಿಕ್ಕಿ.{0,100}(?:ಬೈಕ್|ವಾಹನ)"
+)
 COVERAGE_RULES = (
     (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹೊಡೆತ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
     (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay|not paying|withheld) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
@@ -27,6 +33,7 @@ SCENARIO_REFERENCES = (
      3, "consumer statutory text", {"consumer-protection-act-2019"}),
     (re.compile(r"\b(?:cybercrime|online fraud|phishing|cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,35}ವಂಚನೆ"),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
+    (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
 )
 EDUCATION_FEES = re.compile(
     r"(?=.*\b(?:college|university|institute)\b)(?=.*\bfees?\b)(?=.*\b(?:drop\s*out|withdraw\w*|leave|discontinu\w*)\b)"

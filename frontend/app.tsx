@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowRight, BookOpen, ChevronDown, Landmark, Languages, MessageSquareMore, Moon, Paperclip, Search, Smartphone, Sparkles, Sun } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, Landmark, Languages, MessageSquareMore, Moon, Paperclip, Plus, Search, Smartphone, Sparkles, Sun } from 'lucide-react'
 import { askAwareness, AwarenessRequestError, loadKnowledge } from './api'
 import { askCopy, inputLanguage, type AwarenessAnswer, type AwarenessFailure } from './awareness'
 import { StructuredAnswer } from './awareness-answer'
@@ -17,7 +17,7 @@ const provision = { id: 'provision', icon: BookOpen, en: 'Constitutional provisi
 const routes = [...directoryPages, ...navigation, explore, provision]
 const tabs = [navigation[0], explore, navigation[2], navigation[9], navigation[10]]
 type Route = (typeof routes)[number]['id']
-type Question = { id: number; text: string; language: Language }
+type Question = { id: number; conversation: number; text: string; language: Language }
 type Turn = Question & ({ status: 'pending' } | { status: 'answered'; answer: AwarenessAnswer } |
   { status: 'error'; failure: AwarenessFailure })
 type SheetKind = 'evidence' | 'attach' | 'voice'
@@ -40,7 +40,10 @@ export function App() {
   const [preview, setPreview] = useState(() => new URLSearchParams(location.search).get('preview') === 'mobile')
   const [route, setRoute] = useState(activeRoute)
   const [draft, setDraft] = useState('')
-  const [turns, setTurns] = useState<Turn[]>([])
+  const [transcript, setTurns] = useState<Turn[]>([])
+  const [conversation, setConversation] = useState(0)
+  const nextConversation = useRef(1)
+  const turns = transcript.filter(turn => turn.conversation === conversation)
   const [sheet, setSheet] = useState<SheetKind | null>(null)
   const [fileName, setFileName] = useState('')
   const [catalog, setCatalog] = useState<KnowledgeCatalog | null>(null)
@@ -97,7 +100,7 @@ export function App() {
       log.scrollTop = log.scrollHeight
     }
     scrollMode.current = null
-  }, [turns, isChat])
+  }, [transcript, conversation, isChat])
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -152,7 +155,10 @@ export function App() {
     }
     let completed: Turn
     try {
-      const answer = await askAwareness(question.text, question.language)
+      const history = transcript.filter(turn => turn.conversation === question.conversation &&
+          turn.id < question.id && turn.status === 'answered')
+        .slice(-6).map(turn => turn.text)
+      const answer = await askAwareness(question.text, question.language, history)
       completed = { ...question, language: answer.language, status: 'answered', answer }
     } catch (error) {
       completed = { ...question, status: 'error',
@@ -174,9 +180,9 @@ export function App() {
     const last = turns.at(-1)
     if (last && (last.status === 'error' || last.status === 'answered' && last.answer.status === 'retrieval_unavailable') &&
       last.text === text && last.language === replyLanguage) {
-      void ask({ id: last.id, text, language: replyLanguage }, true)
+      void ask({ id: last.id, conversation, text, language: replyLanguage }, true)
     } else {
-      void ask({ id: nextTurn.current++, text, language: replyLanguage })
+      void ask({ id: nextTurn.current++, conversation, text, language: replyLanguage })
     }
   }
 
@@ -223,12 +229,16 @@ export function App() {
 
         <main ref={main} id="main" tabIndex={-1} className={isChat ? 'main chat-main' : 'main'}>
           {isStart && <HomeScreen language={language} composer={composer} pending={pending}
-            onSuggestion={text => { void ask({ id: nextTurn.current++, text, language: inputLanguage(text, language) }) }}
+            onSuggestion={text => { void ask({ id: nextTurn.current++, conversation, text, language: inputLanguage(text, language) }) }}
             onEvidence={() => openSheet('evidence')} />}
           {isChat && (
             <div className="chat">
               <div className="chat-header">
                 <div><h1>{route[language]}</h1><p>{m.scope}</p></div>
+                <button className="icon-button" type="button" aria-label={m.newConversation} title={m.newConversation}
+                  disabled={pending} onClick={() => { setConversation(nextConversation.current++); setDraft(''); field.current?.focus() }}>
+                  <Plus size={20} />
+                </button>
                 <button className="icon-button sources-button" aria-label={t.evidence} type="button" onClick={() => openSheet('evidence')}>
                   <BookOpen size={20} />
                 </button>
@@ -259,7 +269,7 @@ export function App() {
                         {m.reuseQuestion}
                       </button>}
                       {canRetry && <button type="button" className="answer-retry" disabled={pending}
-                        onClick={() => { void ask({ id: turn.id, text: turn.text, language: turn.language }, true) }}>
+                        onClick={() => { void ask(turn, true) }}>
                         {responseCopy.retry}
                       </button>}
                     </article>
@@ -274,10 +284,10 @@ export function App() {
           {isExplorer && route.id !== 'articles' && <DirectoryPage key={route.id} route={route.id} detail={route.detail} language={language} />}
           {route.id === 'history' && <section className="page module">
             <h1>{route[language]}</h1><p>{m.history}</p>
-            {!turns.length && <p>{m.emptyHistory}</p>}
-            {!!turns.length && <ul className="explorer-list">
-              {[...turns].reverse().map(turn => <li key={turn.id}>
-                <a className="list-link" href="#ask" onClick={() => { selectedTurn.current = turn.id }}>
+            {!transcript.length && <p>{m.emptyHistory}</p>}
+            {!!transcript.length && <ul className="explorer-list">
+              {[...transcript].reverse().map(turn => <li key={turn.id}>
+                <a className="list-link" href="#ask" onClick={() => { setConversation(turn.conversation); setDraft(''); selectedTurn.current = turn.id }}>
                   <span lang={turn.language}>{turn.text}</span>
                   <ArrowRight className="tile-arrow" size={17} aria-hidden="true" />
                 </a>

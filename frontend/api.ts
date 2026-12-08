@@ -13,7 +13,7 @@ export class AwarenessRequestError extends Error {
   }
 }
 
-export async function askAwareness(text: string, language: Language): Promise<AwarenessAnswer> {
+export async function askAwareness(text: string, language: Language, history: string[] = []): Promise<AwarenessAnswer> {
   const controller = new AbortController()
   // Retrieval can take up to 15 seconds on the local backend.
   const timeout = window.setTimeout(() => controller.abort(), 20_000)
@@ -21,11 +21,15 @@ export async function askAwareness(text: string, language: Language): Promise<Aw
     const response = await fetch(`${apiBase}/api/awareness/structured`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, language }),
+      body: JSON.stringify({ text, language, ...(history.length ? { history } : {}) }),
       signal: controller.signal,
     })
     if (!response.ok) {
-      throw new AwarenessRequestError(response.status >= 500 || response.status === 404 ? 'unavailable' : 'unexpected')
+      if (response.status >= 500) {
+        const error = await response.json().catch(() => null)
+        throw new AwarenessRequestError(error?.detail === 'awareness_processing_failed' ? 'backend' : 'unavailable')
+      }
+      throw new AwarenessRequestError([404, 405].includes(response.status) ? 'unavailable' : 'unexpected')
     }
     const result: unknown = await response.json()
     if (!isAwarenessAnswer(result)) throw new AwarenessRequestError('unexpected')

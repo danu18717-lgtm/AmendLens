@@ -1,0 +1,123 @@
+"""Request-scoped user context. Prior assistant output is never accepted."""
+import re
+
+from .input_language import input_language
+from .retrieval import EDUCATION_FEES, ROAD, SCENARIO_REFERENCES
+from .retrieval_lexical import normalize, prepare
+from .rights_overview import overview_targets
+
+LANGUAGE = re.compile(
+    r"\b(?:in|use|switch to)\s+(english|kannada)\b|\b(english|kannada)\s+(?:please|version)\b"
+    r"|(?P<kn>ಕನ್ನಡದಲ್ಲಿ)|(?P<en>ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ)"
+)
+FOLLOW_UP = re.compile(
+    r"^(?:and\b|also\b|actually\b|correction\b|then\b|but\b|same\b|what (?:if|about|should|can|do|evidence|documents|remedies)"
+    r"|how (?:do|can|should)|(?:which|applicable) (?:provisions|sections|documents)|"
+    r"(?:what are )?(?:my |the )?(?:next steps|available remedies|reporting requirements|required documents|employment equality)"
+    r"|(?:i|he|she|they|we|it|the other (?:person|party|driver)|opposite party) (?:already|actually|did|is|was|were|paid|demand|file|broke|fractured|has|have|said|wants)"
+    r"|(?:first|second|three|two|[0-9]+) (?:academic |years?|months?|days?)|fractur\w+"
+    r"|(?:his|her|my|their) (?:leg|arm) (?:was |is )?(?:fractured|broken)|"
+    r"ಆದರೆ|ಹಾಗಾದರೆ|ಮುಂದೆ|ಏನು|ಯಾವ|ಅವನು|ಅವರು|ನಾನು ಈಗಾಗಲೇ|ತಿದ್ದುಪಡಿ|ಕಾಲು ಮುರಿದ)"
+)
+EMPLOYMENT_EQUALITY = re.compile(r"employment equality|equal(?:ity)? in (?:public |government )?employment|ಉದ್ಯೋಗದಲ್ಲಿ ಸಮಾನತೆ")
+COLLEGE_EXIT = re.compile(
+    r"(?=.*\b(?:college|university|institute)\b)(?=.*\b(?:drop\s*out|withdraw\w*|leave)\b)"
+    r"|ಕಾಲೇಜು.*(?:ಬಿಡ|ಹಿಂತೆಗೆ)"
+)
+NEW_SUBJECT = re.compile(
+    r"\b(?:divorce|inheritance|eviction|landlord|citizenship|tax|right to education|right to privacy|reservation)\b"
+    r"|ವಿಚ್ಛೇದನ|ವಾರಸುದಾರಿಕೆ|ಪೌರತ್ವ|ಮೀಸಲಾತಿ|ಶಿಕ್ಷಣದ ಹಕ್ಕು"
+)
+INJURY_FACT = re.compile(
+    r"(?P<none>no one (?:was |got )?injured|nobody (?:was |got )?injured|no injuries|"
+    r"property damage only|ಯಾರಿಗೂ ಗಾಯವಾಗಿಲ್ಲ)"
+    r"|\b(?:was injured|got injured|broke (?:my|his|her) leg|fractured|bleeding)\b|ಗಾಯವಾಗಿದೆ"
+)
+ANCHORS = {
+    "assault": "assault",
+    "wages": "unpaid salary",
+    "corruption": "police demanding money",
+    "education": "college withdrawal fees",
+    "road": "road accident",
+    "consumer": "defective product refund",
+    "cyber": "online fraud",
+    "rights": "women rights",
+    "employment_equality": "Article 16(2)",
+}
+GUIDE_TOPICS = ("assault", "corruption", "wages", "consumer", "cyber")
+
+
+def clean(text):
+    return " ".join(normalize(text).split())
+
+
+def language_request(text):
+    match = LANGUAGE.search(text)
+    if match:
+        return "kn" if match.group("kn") or "kannada" in match.group(0) else "en"
+
+
+def topic(text):
+    if ROAD.search(text):
+        return "road"
+    if EDUCATION_FEES.search(text) or COLLEGE_EXIT.search(text):
+        return "education"
+    if EMPLOYMENT_EQUALITY.search(text):
+        return "employment_equality"
+    if overview_targets(text):
+        return "rights"
+    for key, (pattern, *_rest) in zip(GUIDE_TOPICS, SCENARIO_REFERENCES):
+        if pattern.search(text):
+            return key
+    _, articles, amendments, sections, _ = prepare(text)
+    if articles or amendments or sections:
+        return text
+
+
+def resolve_question(text, hint, history):
+    current = clean(text)
+    requested = language_request(current)
+    if requested:
+        current = LANGUAGE.sub("", current).strip(" ,.!?")
+    explicit = topic(current)
+    language = requested or input_language(text, hint)
+    if not history:
+        if explicit == "education" and not EDUCATION_FEES.search(current):
+            return f"{ANCHORS[explicit]}. {current}"[:4000], language
+        if explicit == "employment_equality":
+            return ANCHORS[explicit], language
+        return (current or text) if requested else text, language
+    recent_topic, previous_language, requested_language = None, hint, None
+    road_damage_only = False
+    for entry in history:
+        previous = clean(entry)
+        selection = language_request(previous)
+        if detected := topic(LANGUAGE.sub("", previous).strip(" ,.!?")):
+            if detected != recent_topic:
+                requested_language, road_damage_only = None, False
+            recent_topic = detected
+            previous_language = input_language(entry, hint)
+        elif not FOLLOW_UP.match(previous) and not language_request(previous):
+            recent_topic, requested_language = None, None
+        if selection:
+            requested_language = selection
+        if recent_topic == "road" and (injuries := list(INJURY_FACT.finditer(previous))):
+            road_damage_only = injuries[-1].group("none") is not None
+    if explicit:
+        if explicit == "employment_equality":
+            return ANCHORS[explicit], language
+        if explicit == "education" and not EDUCATION_FEES.search(current):
+            return f"{ANCHORS[explicit]}. {current}"[:4000], language
+        return (current or text) if requested else text, language
+    if recent_topic and not NEW_SUBJECT.search(current) and (FOLLOW_UP.match(current) or requested):
+        language = requested or requested_language or previous_language
+        anchor = ANCHORS.get(recent_topic, recent_topic)
+        if recent_topic in {"rights", "employment_equality"} or recent_topic not in ANCHORS:
+            return anchor, language
+        if recent_topic == "road":
+            if injuries := list(INJURY_FACT.finditer(current)):
+                road_damage_only = injuries[-1].group("none") is not None
+            if road_damage_only:
+                anchor += ". property damage only"
+        return f"{anchor}. {current}"[:4000], language
+    return text, language
