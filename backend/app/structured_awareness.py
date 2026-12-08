@@ -211,7 +211,7 @@ def build_structure(public, parts, text, reservation):
         if source.verification == "verified_provision":
             statutes[source.document, source.provision].append(source.id)
         elif (source.document == "constitution-en" and re.match(r"^\d", source.provision)
-              and source.verification != "archived_original_act"):
+              and source.verification == "indexed_verified_edition"):
             articles[source.document, source.provision].append(source.id)
         if source.amendment is not None:
             amendments[source.amendment].append(source.id)

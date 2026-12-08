@@ -1,9 +1,11 @@
 """Read-only evidence snapshot. Search text and source excerpts have separate fields."""
 from contextlib import closing
-from dataclasses import asdict, dataclass, replace
+from collections import defaultdict
+from dataclasses import asdict, dataclass, field, replace
 from functools import cached_property
 from hashlib import file_digest, sha256
 from pathlib import Path
+from time import perf_counter
 from types import MappingProxyType
 import json
 import sqlite3
@@ -36,15 +38,83 @@ class Evidence:
 
 
 @dataclass(frozen=True)
+class ReviewedChange:
+    source: Evidence
+    operation: str | None
+    title_year: int
+    target_kind: str
+    parent: str | None
+    historical_only: bool = False
+
+
+def reviewed_lookup(changes):
+    groups = defaultdict(list)
+    for change in changes:
+        source = change.source
+        groups[source.version, source.provision, source.amendment].append(change)
+    allowed = {"insertion", "substitution", "modification", "omission", "repeal", "renumbering"}
+    return MappingProxyType({
+        change.source.id: change
+        for group in groups.values()
+        if len({(item.operation, item.source.effective_date, item.title_year, item.source.heading)
+                for item in group}) == 1 and group[0].operation in allowed | {None}
+        for change in group
+    })
+
+
+def inactive_units(evidence, relationships, reviewed_changes):
+    """Suppress current wording when reviewed removal has no clear later restoration."""
+    events = defaultdict(list)
+    removals_by_unit = defaultdict(list)
+    for change in relationships.values():
+        events[change.source.version, change.source.provision].append(change)
+    for change in reviewed_changes:
+        if change.operation in {"omission", "repeal"}:
+            removals_by_unit[change.source.version, change.source.provision].append(change)
+    inactive = set()
+    for key, removals in removals_by_unit.items():
+        if not any(
+            item.operation in {"insertion", "substitution"}
+            and item.source.effective_date
+            and all(removed.source.effective_date and item.source.effective_date > removed.source.effective_date
+                    for removed in removals)
+            for item in events.get(key, ())
+        ):
+            inactive.add(key)
+
+    children = defaultdict(set)
+    for item in evidence:
+        if item.verification == "indexed_verified_edition" and item.parent:
+            children[item.version, item.parent].add((item.version, item.provision))
+    pending = list(inactive)
+    while pending:
+        descendants = children[pending.pop()] - inactive
+        inactive.update(descendants)
+        pending.extend(descendants)
+    return frozenset(inactive)
+
+
+@dataclass(frozen=True)
 class Corpus:
     evidence: tuple[Evidence, ...]
     fingerprint: str
     references: tuple[dict, ...]
     exclusions: tuple[str, ...]
+    relationships: MappingProxyType = field(default_factory=lambda: MappingProxyType({}))
+    relationship_snapshot_ms: float = 0
+    inactive_constitution_units: frozenset[tuple[int, str]] = frozenset()
+
+    @cached_property
+    def awareness_evidence(self):
+        return tuple(item for item in self.evidence if item.verification != "indexed_verified_edition"
+                     or (item.version, item.provision) not in self.inactive_constitution_units)
 
     @cached_property
     def evidence_by_id(self):
-        return MappingProxyType({item.id: item for item in self.evidence})
+        return MappingProxyType({
+            **{item.id: item for item in self.awareness_evidence},
+            **{key: change.source for key, change in self.relationships.items() if change.historical_only},
+        })
 
 
 def load_corpus(database: Path, data_root: Path) -> Corpus:
@@ -104,23 +174,37 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
             ))
 
         admitted = {(item.version, item.provision) for item in evidence}
+        started = perf_counter()
+        changes = []
+        legacy_notes = set()
         for row in db.execute("""
             SELECT DISTINCT n.source_version_id, n.page, n.last_page, n.printed_page, n.ordinal,
-                   n.original_text, c.amendment_number, c.target, c.act_name, c.effective_date
+                   n.original_text, c.amendment_number, c.target, c.act_name, c.effective_date,
+                   c.operation, c.amendment_year, u.kind AS target_kind, u.parent AS target_parent
             FROM constitution_changes c JOIN constitution_notes n ON n.id=c.note_id
-            WHERE c.status='verified' AND n.status='reviewed' AND c.target IS NOT NULL
+            JOIN constitution_units u ON u.source_version_id=n.source_version_id AND u.reference=c.target
+            WHERE c.status='verified' AND n.status='reviewed'
         """):
             source = version_by_id.get(row["source_version_id"])
-            if source is None or (source["id"], row["target"]) not in admitted:
+            if source is None or source["document_key"] != "constitution-en":
                 continue
             identity = (f"amendment-note:{source['id']}:{row['page']}:{row['ordinal']}:"
                         f"{row['amendment_number']}:{row['target']}")
-            evidence.append(make_evidence(
+            note = make_evidence(
                 source, identity, row["target"], "reviewed_amendment_note", row["original_text"],
                 row["target"], row["act_name"], row["page"], row["last_page"], "en",
                 "historical_change", "reviewed_mapping", (0,), row["amendment_number"],
                 row["printed_page"], row["effective_date"],
-            ))
+            )
+            historical_only = (source["id"], row["target"]) not in admitted
+            if not historical_only and note not in legacy_notes:
+                legacy_notes.add(note)
+                evidence.append(note)
+            changes.append(ReviewedChange(note, row["operation"], row["amendment_year"],
+                                          row["target_kind"], row["target_parent"], historical_only))
+        relationships = reviewed_lookup(changes)
+        inactive = inactive_units(evidence, relationships, changes)
+        relationship_snapshot_ms = (perf_counter() - started) * 1000
 
         for source in version_by_id.values():
             if source["document_key"] == "constitution-en":
@@ -169,7 +253,8 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
 
     ordered = tuple(sorted(evidence, key=lambda item: item.id))
     encoded = json.dumps([asdict(item) for item in ordered], sort_keys=True, ensure_ascii=False)
-    return Corpus(ordered, sha256(encoded.encode()).hexdigest(), tuple(references), tuple(excluded))
+    return Corpus(ordered, sha256(encoded.encode()).hexdigest(), tuple(references), tuple(excluded),
+                  relationships, relationship_snapshot_ms, inactive)
 
 
 def make_evidence(source, identity, provision, kind, excerpt, parent, heading, first_page,

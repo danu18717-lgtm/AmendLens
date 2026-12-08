@@ -9,7 +9,7 @@ from backend.app.citation_validation import CitationOutcome, CitationValidator
 from backend.app.citizen_explanation import CitizenPart
 from backend.app.contracts import ScenarioRequest
 from backend.app.llm_providers import Settings
-from backend.app.retrieval_corpus import Corpus
+from backend.app.retrieval_corpus import Corpus, ReviewedChange, reviewed_lookup
 from backend.tests.test_awareness import record
 
 ARTICLE = record(
@@ -21,7 +21,8 @@ NOTE = record(
     verification="reviewed_mapping", heading="The Constitution (Eighty-sixth Amendment) Act, 2002",
     effective_date="2010-04-01", excerpt="Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002.",
 )
-CORPUS = Corpus((ARTICLE, NOTE), "test", (), ())
+NOTE_CHANGE = ReviewedChange(NOTE, "insertion", 2002, "article", None)
+CORPUS = Corpus((ARTICLE, NOTE), "test", (), (), reviewed_lookup((NOTE_CHANGE,)))
 VALIDATOR = CitationValidator(CORPUS.evidence_by_id)
 
 

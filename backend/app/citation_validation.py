@@ -55,6 +55,12 @@ def dates(text):
     return set(DATE.findall(text)) | set(KANNADA_DATE.findall(text))
 
 
+def current_article_numbers(evidence):
+    return {source.provision.split("(")[0] for source in evidence
+            if source.document == "constitution-en" and source.verification == "indexed_verified_edition"
+            and PROVISION.fullmatch(source.provision)}
+
+
 class CitationValidator:
     def __init__(self, records):
         self.records = records
@@ -173,9 +179,7 @@ class CitationValidator:
                 structured.validate_links()
             except ValueError:
                 defects.add("broken_citation_links")
-        elif (set(public.constitutional_articles) != {
-                  source.provision.split("(")[0] for source in evidence.values()
-                  if source.document == "constitution-en" and PROVISION.fullmatch(source.provision)}
+        elif (set(public.constitutional_articles) != current_article_numbers(evidence.values())
               or set(public.amendment_references) != {
                   source.amendment for source in evidence.values() if source.amendment is not None}):
             defects.add("legacy_metadata_mismatch")

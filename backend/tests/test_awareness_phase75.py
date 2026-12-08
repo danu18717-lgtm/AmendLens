@@ -8,6 +8,7 @@ from backend.app.awareness_language import normalized_request
 from backend.app.citizen_explanation import plain_provision
 from backend.app.contracts import ScenarioRequest
 from backend.app.llm_providers import Settings
+from backend.app.retrieval_corpus import Corpus, ReviewedChange, reviewed_lookup
 from backend.tests.test_awareness import SOURCE, record
 
 
@@ -31,8 +32,10 @@ def test_significance_uses_live_values_from_the_linked_provision(language, promp
                   amendment=91, heading="Fixture Act, 2042", excerpt="Ins. by the Fixture Act.",
                   effective_date="2043-05-06")
     request = ScenarioRequest(text=prompt, language=language)
-    response, diag = asyncio.run(Awareness(Settings()).explain(
-        request, {"status": "verified_evidence", "evidence": [asdict(note)]}, (article, note)))
+    corpus = Corpus((article, note), "fixture", (), (), reviewed_lookup(
+        (ReviewedChange(note, "insertion", 2042, "article", None),)))
+    response, diag = asyncio.run(Awareness(Settings()).deliver(
+        request, {"status": "verified_evidence", "evidence": [asdict(note)]}, corpus))
     assert response.status == "verified_lookup" and diag.attempts == 0
     assert answer in response.answer_text
     assert "2042" in response.answer_text and "2043" in response.answer_text

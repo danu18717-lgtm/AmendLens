@@ -15,7 +15,7 @@ from backend.app.contracts import ScenarioRequest
 from backend.app.llm_providers import Completion, HTTPProvider, MockProvider, ProviderError, Settings
 from backend.app.main import create_app
 from backend.app.retrieval import Retrieval
-from backend.app.retrieval_corpus import Corpus, Evidence
+from backend.app.retrieval_corpus import Corpus, Evidence, ReviewedChange, reviewed_lookup
 
 SOURCE = {
     "id": "constitution:1:21A", "title": "Constitution of India", "document": "constitution-en",
@@ -294,9 +294,12 @@ def test_act_title_year_and_footnote_date_are_distinct_from_implementation(langu
                   excerpt="Fixture reviewed change wording.")
     request = ScenarioRequest(text=prompt, language=language)
     service = Awareness(Settings(), MockProvider())
-    public, diag = asyncio.run(service.explain(request, RESULT, (note, record())))
+    corpus = Corpus((note, record()), "fixture", (), (), reviewed_lookup(
+        (ReviewedChange(note, "insertion", 2002, "article", None),)))
+    public, diag = asyncio.run(service.deliver(request, RESULT, corpus))
     assert public.status == "partial_verified_evidence" and not diag.attempts
     assert all(value in public.answer_text for value in (article_label, "86", "2002"))
     assert any(row.effective_date == "2010-04-01" and row.excerpt == note.excerpt for row in public.evidence)
     assert note.excerpt not in public.answer_text
-    assert any("Practical implementation was not verified" in gap for gap in public.coverage_limitations)
+    limit = "Practical implementation was not verified" if language == "en" else "ಪ್ರಾಯೋಗಿಕ ಅನುಷ್ಠಾನವನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ"
+    assert any(limit in gap for gap in public.coverage_limitations)

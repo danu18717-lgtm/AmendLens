@@ -129,11 +129,21 @@ def test_corpus_omits_ineligible_units_and_detects_changed_source(tmp_path):
                 (note_id,amendment_number,act_name,amendment_year,target,status)
                 VALUES (?,86,'Fixture amendment',2002,'21',?)
             """, (note_id, "verified" if note_id == 1 else "extracted"))
+        db.execute("INSERT INTO constitution_notes VALUES(3,1,1,1,NULL,3,'3','fixture change','[]','reviewed')")
+        db.execute("""
+            INSERT INTO constitution_changes
+            (note_id,amendment_number,act_name,amendment_year,target,operation,status)
+            VALUES (3,44,'Fixture amendment, 1978',1978,'22','omission','verified')
+        """)
 
     corpus = load_corpus(db_path, tmp_path)
     assert [(item.kind, item.provision) for item in corpus.evidence] == [
         ("reviewed_amendment_note", "21"), ("article", "21")
     ]
+    assert "amendment-note:1:1:2:86:21" not in corpus.relationships
+    historical = corpus.relationships["amendment-note:1:1:3:44:22"]
+    assert historical.historical_only and historical.operation == "omission"
+    assert corpus.evidence_by_id[historical.source.id] == historical.source
     archive.write_bytes(b"modified")
     with pytest.raises(ValueError, match="hash mismatch"):
         load_corpus(db_path, tmp_path)

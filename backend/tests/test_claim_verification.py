@@ -9,9 +9,9 @@ from backend.app.citizen_explanation import CitizenPart, plain_provision, reserv
 from backend.app.claim_verification import ClaimOutcome as Outcome, ClaimVerifier
 from backend.app.contracts import ScenarioRequest
 from backend.app.llm_providers import Settings
-from backend.app.retrieval_corpus import Corpus
+from backend.app.retrieval_corpus import Corpus, reviewed_lookup
 from backend.tests.test_awareness import record
-from backend.tests.test_citation_validation import NOTE
+from backend.tests.test_citation_validation import NOTE, NOTE_CHANGE
 
 
 EDUCATION = record(excerpt="The State shall provide free and compulsory education to all children of the age of six to "
@@ -25,7 +25,7 @@ CONDITIONS = tuple(record(id=f"condition:{i}", provision=f"334A({i})", kind="cla
     "Rotation of seats follows each subsequent exercise of delimitation as the Parliament may by law determine.",
     "Nothing in this article shall affect any representation until the dissolution.",
 ), 1))
-CORPUS = Corpus((EDUCATION, NOTE, *CONDITIONS), "phase82-fixture", (), ())
+CORPUS = Corpus((EDUCATION, NOTE, *CONDITIONS), "phase82-fixture", (), (), reviewed_lookup((NOTE_CHANGE,)))
 
 
 @pytest.mark.parametrize("language,text,outcome", [
@@ -53,7 +53,7 @@ def test_education_claims(language, text, outcome):
     ("kn", "ಅಧಿಕೃತ ಅಡಿಟಿಪ್ಪಣಿಯ ಪ್ರಕಾರ ಈ ಬದಲಾವಣೆ 2 ಏಪ್ರಿಲ್ 2010ರಂದು ಜಾರಿಗೆ ಬಂತು."),
 ])
 def test_wrong_date_with_real_citation(language, text):
-    verifier = ClaimVerifier(CORPUS.evidence_by_id, language)
+    verifier = ClaimVerifier(CORPUS.evidence_by_id, language, CORPUS.relationships)
     assert verifier.check_part(CitizenPart(text, "amendment", (NOTE.id,)), {NOTE.id}) == (Outcome.CONTRADICTED, None)
 
 
@@ -81,8 +81,8 @@ def test_reservation_distinguishes_conditions_from_implementation(language, imme
 def test_only_independently_supported_claims_reach_api(monkeypatch, language, question, bad, structured):
     original = awareness.citizen_parts
 
-    def mixed(*args):
-        return [*original(*args), CitizenPart(bad, "explanation", (EDUCATION.id,))]
+    def mixed(*args, **kwargs):
+        return [*original(*args, **kwargs), CitizenPart(bad, "explanation", (EDUCATION.id,))]
 
     monkeypatch.setattr(awareness, "citizen_parts", mixed)
     result = {"status": "verified_evidence", "evidence": [asdict(EDUCATION)]}

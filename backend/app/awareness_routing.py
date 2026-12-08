@@ -1,9 +1,10 @@
 """Awareness intent and evidence policy, separate from the frozen retriever."""
 import re
 from dataclasses import asdict
+from time import perf_counter
 
 from .retrieval import CLARIFICATION, COVERAGE_RULES
-from .retrieval_lexical import normalize, prepare
+from .retrieval_lexical import identifier_matches, normalize, prepare
 
 EXPLANATION = re.compile(r"\b(?:explain|summari[sz]e|in simple words|significance|what does .{1,100} mean)\b|ವಿವರಿಸಿ|ಸರಳವಾಗಿ|ಮಹತ್ವ|ಪ್ರಾಮುಖ್ಯ")
 SIGNIFICANCE = re.compile(r"\b(?:significance|importance|why (?:does|is|did) .{1,100} matter)\b|ಮಹತ್ವ|ಪ್ರಾಮುಖ್ಯ")
@@ -40,6 +41,17 @@ RESERVATION = re.compile(r"\b(?:wom[ae]n.s reservation|reservation (?:of seats )
                          r"reserv\w+ seats for women)\b|ಮಹಿಳ(?:ೆ|ಾ).*ಮೀಸಲಾತಿ")
 DUTIES = re.compile(r"^(?:(?:what are (?:the )?|explain (?:the )?)?fundamental duties|"
                     r"ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು(?: ಯಾವುವು| ವಿವರಿಸಿ)?)[?!. ]*$")
+SCHEDULE_ORDINALS = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split()
+SCHEDULE_REFERENCE = re.compile(
+    r"\b(" + "|".join(SCHEDULE_ORDINALS) + r") schedule\b|\bschedule\s+(\d+)(?!\w)|ಅನುಸೂಚಿ\s*(\d+)(?!\d)"
+)
+CHANGE_QUERY = re.compile(
+    r"\b(?:substitut\w*|repeal\w*|omit(?:s|ted|ting)?|omission of|modifi\w*)\b|ತೆಗೆದುಹಾಕ|ರದ್ದುಪಡ|ಬದಲಿಸಲ"
+)
+STATUTE_LINK = re.compile(r"\b(?:implement\w*|giv\w* effect|pursuant|under|relat\w*|link\w*)\b|ಅಡಿಯಲ್ಲಿ|ಸಂಬಂಧ|ಅನುಷ್ಠಾನ")
+STATUTE_NAME = re.compile(r"\b(?:act|statute)\b|ಕಾಯ್ದೆ|ಶಾಸನ")
+STATUTE_LIMIT = "No reviewed link between the constitutional reference and statutory provision is available."
+RELATIONSHIP_LIMIT = "No reviewed amendment relationship found for the requested exact constitutional reference."
 
 
 def article_root(provision):
@@ -70,7 +82,7 @@ def reservation_context(request, rows, corpus):
     return expanded, [distinction] + ([missing] if len(conditions) != 4 else []), True
 
 
-def route(request, result, corpus):
+def route(request, result, corpus, relationships=None, relationship_timings=None, *, inactive_units=frozenset()):
     text = " ".join(normalize(request.text).split())
     state = result["status"]
     rows = result["evidence"]
@@ -89,9 +101,14 @@ def route(request, result, corpus):
         articles.update(re.findall(PROVISION_NUMBER, group))
     for group in LIST_AMENDMENTS.findall(text):
         amendments.update(int(number) for number in re.findall(r"\d+", group))
-    history = bool(HISTORY.search(text) or amendments)
+    schedules = set()
+    for ordinal, english, kannada in SCHEDULE_REFERENCE.findall(text):
+        number = SCHEDULE_ORDINALS.index(ordinal) + 1 if ordinal else int(english or kannada)
+        schedules.add(f"{SCHEDULE_ORDINALS[number - 1]} schedule" if 1 <= number <= 12 else f"schedule {number}")
+    targets = articles | schedules
+    history = bool(HISTORY.search(text) or amendments or CHANGE_QUERY.search(text))
     comparison = bool(COMPARE.search(text))
-    references = len(articles) + len(amendments)
+    references = len(targets) + len(amendments)
     if (state == "clarification_required" or INCOMPLETE.fullmatch(text)
             or (comparison and references == 1)
             or (not comparison and references > 1 and re.search(r"\bor\b|ಅಥವಾ", text))
@@ -109,48 +126,108 @@ def route(request, result, corpus):
     # Exact references can be missing from the ranked top five. Recover only indexed identities.
     # Keep the retriever's safeguards for topic-based and statutory matches.
     selected = {}
+    explicit_statute = relationships is not None and sections and not (targets or amendments)
+    statutory_ids = set()
+    if explicit_statute:
+        statutory = [item for item in corpus if item.verification == "verified_provision"
+                     and item.lifecycle == "current" and identifier_matches(item, (), (), sections)]
+        if STATUTE_NAME.search(text):
+            statutory = [item for item in statutory if normalize(item.title) in text]
+        editions = {(item.document, item.version) for item in statutory}
+        if len(editions) > 1:
+            focus = ("ಯಾವ ಕಾಯ್ದೆಯ ಕಲಂ ಅನ್ನು ಹುಡುಕಬೇಕು?" if request.language == "kn" else
+                     "Which Act should I look up for that section?")
+            return "clarification_required", [], [], focus
+        statutory_ids = {item.id for item in statutory}
+        selected.update((item.id, asdict(item)) for item in statutory)
+    if relationships is not None and history and references:
+        started = perf_counter()
+        for key, change in relationships.items():
+            note = change.source
+            if ((not amendments or note.amendment in amendments)
+                    and (not targets or note.provision.casefold() in targets)):
+                selected[key] = asdict(note)
+        if relationship_timings is not None:
+            relationship_timings.append((perf_counter() - started) * 1000)
     for item in corpus if references else ():
         if item.document != "constitution-en":
             continue
-        if ((item.kind in ARTICLE_TYPES and item.provision.casefold() in articles)
-                or (item.kind == "reviewed_amendment_note" and history
+        if item.verification == "indexed_verified_edition" and (item.version, item.provision) in inactive_units:
+            continue
+        if ((item.kind in ARTICLE_TYPES | {"schedule"} and item.provision.casefold() in targets)
+                or (relationships is None and item.kind == "reviewed_amendment_note" and history
                     and (not amendments or item.amendment in amendments)
                     and (not articles or item.provision.casefold() in articles
                          or article_root(item.provision).casefold() in articles))
                 or (item.kind == "archived_amendment_act_section" and item.amendment in amendments
+                    and (relationships is None or not targets)
                     and (not sections or item.provision.casefold().removeprefix("section ") in sections))):
             selected[item.id] = asdict(item)
 
     for row in rows:
         if row["id"] in selected:
             continue
-        if articles or amendments:
+        if explicit_statute:
+            continue
+        if (row["verification"] == "indexed_verified_edition"
+                and (row["version"], row["provision"]) in inactive_units):
+            continue
+        if relationships is not None and row["kind"] == "reviewed_amendment_note":
+            change = relationships.get(row["id"])
+            if change is None or (targets and (not history or change.source.provision.casefold() not in targets)):
+                continue
+        if relationships is not None and targets and row["kind"] == "archived_amendment_act_section":
+            continue
+        if targets or amendments:
             if not (row["document"] == "constitution-en"
-                    and (row["provision"].casefold() in articles or row.get("amendment") in amendments)):
+                    and (row["provision"].casefold() in targets or row.get("amendment") in amendments)):
                 continue
         if articles and amendments and row.get("amendment") is not None and (
-            row["amendment"] not in amendments or article_root(row["provision"]).casefold() not in articles
+            row["amendment"] not in amendments or (
+                row["provision"].casefold() if relationships is not None else article_root(row["provision"]).casefold()
+            ) not in articles
         ):
             continue
-        if missing_domains and not (articles or amendments or row.get("identifier_match")):
+        if missing_domains and not (targets or amendments or row.get("identifier_match")):
             continue
         selected[row["id"]] = row
 
     evidence = list(selected.values())
-    if not evidence and not missing_domains and state in {"no_relevant_evidence", "partial_verified_evidence"}:
+    if not evidence and not missing_domains and not explicit_statute and state in {"no_relevant_evidence", "partial_verified_evidence"}:
         return state, [], [], None
     if history and not comparison:
         evidence.sort(key=lambda row: row.get("amendment") is None)
     found_articles = {row["provision"].casefold() for row in evidence if row["kind"] in ARTICLE_TYPES}
     found_amendments = {row.get("amendment") for row in evidence}
     gaps = [f"No verified current {description} in this index." for _, description in missing_domains]
+    if explicit_statute:
+        found_sections = {re.sub(r"^section\s+", "", row["provision"].casefold())
+                          for row in evidence if row["id"] in statutory_ids}
+        if sections - found_sections:
+            gaps.append("ಕೇಳಿದ ನಿಖರ ಕಲಂಗೆ ಪರಿಶೀಲಿತ ಶಾಸನ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ." if request.language == "kn" else
+                        "No verified statutory text for the requested exact section is available.")
     gaps.extend(f"Article {number.upper()}: indexed wording unavailable." for number in sorted(articles - found_articles))
+    found_schedules = {row["provision"].casefold() for row in evidence if row["kind"] == "schedule"}
+    gaps.extend(f"{schedule.title()}: indexed wording unavailable." for schedule in sorted(schedules - found_schedules))
     gaps.extend(f"Amendment {number}: indexed evidence unavailable." for number in sorted(amendments - found_amendments))
-    if history and articles and not any(row["kind"] == "reviewed_amendment_note" for row in evidence):
+    if relationships is not None and history and targets:
+        found_targets = {row["provision"].casefold() for row in evidence if row["kind"] == "reviewed_amendment_note"}
+        if targets - found_targets:
+            gaps.append("ಕೇಳಿದ ನಿಖರ ಸಂವಿಧಾನ ವಿಧಿಗೆ ಪರಿಶೀಲಿತ ತಿದ್ದುಪಡಿ ಸಂಬಂಧ ಲಭ್ಯವಿಲ್ಲ."
+                        if request.language == "kn" else RELATIONSHIP_LIMIT)
+    elif history and articles and not any(row["kind"] == "reviewed_amendment_note" for row in evidence):
         gaps.append("No reviewed amendment relationship found for the requested Article reference.")
+    if relationships is not None and targets and STATUTE_LINK.search(text) and (
+            STATUTE_NAME.search(text) and (sections or not amendments)):
+        gaps.append("ಸಂವಿಧಾನದ ಉಲ್ಲೇಖ ಮತ್ತು ಶಾಸನದ ವಿಧಿಯ ನಡುವೆ ಪರಿಶೀಲಿತ ಸಂಬಂಧ ಲಭ್ಯವಿಲ್ಲ."
+                    if request.language == "kn" else STATUTE_LIMIT)
     if history and TIMING.search(text) and evidence:
-        gaps.append("Act title years, dates recorded in footnotes, and practical implementation are distinct. "
-                    "Practical implementation was not verified by this lookup.")
+        gaps.append(
+            "ಕಾಯ್ದೆಯ ಶೀರ್ಷಿಕೆಯ ವರ್ಷ, ಶಾಸನದ ಅಂಗೀಕಾರ, ಜಾರಿಗೆ ಬರುವುದು, ಅಡಿಟಿಪ್ಪಣಿಯಲ್ಲಿ ದಾಖಲಿಸಿದ ದಿನಾಂಕ ಮತ್ತು "
+            "ಪ್ರಾಯೋಗಿಕ ಅನುಷ್ಠಾನ ಬೇರೆ. ಈ ಹುಡುಕಾಟವು ಪ್ರಾಯೋಗಿಕ ಅನುಷ್ಠಾನವನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ."
+            if request.language == "kn" else
+            "Act title years, enactment, commencement, recorded effective dates, and practical implementation are distinct. "
+            "Practical implementation was not verified by this lookup.")
     if state == "partial_verified_evidence" and not gaps:
         return state, evidence, [], None
     if gaps:
@@ -169,5 +246,5 @@ def route(request, result, corpus):
                    if row["document"] == "constitution-en" and row["kind"] in ARTICLE_TYPES}
         if len(targets) == 1 and all(row["kind"] in ARTICLE_TYPES for row in evidence):
             return "explain", evidence, [], None
-    lookup = articles or amendments or history or any(row.get("identifier_match") for row in evidence)
+    lookup = targets or amendments or explicit_statute or history or any(row.get("identifier_match") for row in evidence)
     return ("verified_lookup" if lookup else "verified_excerpt"), evidence, [], None

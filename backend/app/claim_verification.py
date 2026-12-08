@@ -39,9 +39,10 @@ IMMEDIATE_RESERVATION = re.compile(
 
 
 class ClaimVerifier:
-    def __init__(self, records, language):
+    def __init__(self, records, language, relationships=None):
         self.records = records
         self.language = language
+        self.relationships = relationships if relationships is not None else {}
 
     def provision(self, text, row):
         expected = plain_provision(row, self.language)
@@ -85,8 +86,11 @@ class ClaimVerifier:
             return ClaimOutcome.UNVERIFIABLE, None
         row = rows[0]
         if part.kind == "amendment" and row["verification"] == "reviewed_mapping":
-            expected = plain_note(row, self.language)
-            variants = {wording(plain_note(row, self.language, repeated=repeated, show_date=show_date))
+            change = self.relationships.get(row["id"])
+            if change is None or change.source != records[0]:
+                return ClaimOutcome.UNVERIFIABLE, None
+            expected = plain_note(row, self.language, change=change)
+            variants = {wording(plain_note(row, self.language, change=change, repeated=repeated, show_date=show_date))
                         for repeated in (False, True) for show_date in (False, True)}
             if text in variants:
                 return ClaimOutcome.SUPPORTED, replace(part, text=expected, topic=None)

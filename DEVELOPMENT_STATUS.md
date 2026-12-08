@@ -212,3 +212,7 @@ External providers remain disabled. Durable deployment controls, independent rev
 ## Phase 8.2 · Claim-level evidence verification
 
 The awareness APIs verify reviewed bilingual claims before rendering, then apply the Phase 8.1 citation gate. Unsupported prose falls back to separately verified information or official wording. The frozen bilingual replay preserved required evidence in all 24 cases. See the [Phase 8.2 report](PHASE_8_2_REPORT.md) for measurements and scope limits. External providers remain disabled.
+
+## Phase 8.3 · Legal reference and relationship validation
+
+Both awareness APIs use reviewed SQLite records to verify exact constitutional targets, amendment operations and the role of recorded dates. Historical notes remain citable under the existing provenance gate and removed provisions are withheld from current-text answers. The [Phase 8.3 report](PHASE_8_3_REPORT.md) records 177 passing tests, preserved evidence and routing across all 24 frozen cases, and the measured request and snapshot timings. External providers remain disabled.

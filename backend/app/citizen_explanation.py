@@ -5,7 +5,7 @@ import re
 from typing import Literal
 
 from .awareness_language import TERMINOLOGY, label
-from .awareness_routing import COMPARE, DUTIES, PRACTICAL, SIGNIFICANCE
+from .awareness_routing import COMPARE, DUTIES, PRACTICAL, SCHEDULE_ORDINALS, SIGNIFICANCE
 from .retrieval import RIGHTS_OVERVIEW
 from .retrieval_lexical import normalize
 
@@ -89,6 +89,11 @@ def source_label(row, language):
         if heading := provision_heading(row, language):
             return f"{prefix} — {heading}"
         return prefix + (". ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ನೋಡಿ." if language == "kn" else ". See the official wording.")
+    if row["verification"] == "verified_provision":
+        reference = row["provision"]
+        if language == "kn" and reference.casefold().startswith("section "):
+            reference = "ಕಲಂ " + reference.split(maxsplit=1)[1]
+        return f"{row['title']} — {reference}"
     return row["title"] if language == "en" else ""
 
 
@@ -102,29 +107,40 @@ def recorded_date(value, language):
     return f"{day.day} {MONTHS[language][day.month - 1]} {day.year}"
 
 
-def plain_note(row, language, *, repeated=False, show_date=True):
+OPERATIONS = {
+    "insertion": ("added", "ಸೇರಿಸಲಾಯಿತು"),
+    "substitution": ("replaced the earlier wording of", "ಹಿಂದಿನ ಪಠ್ಯವನ್ನು ಬದಲಿಸಲಾಯಿತು"),
+    "modification": ("modified", "ಮಾರ್ಪಡಿಸಲಾಯಿತು"),
+    "omission": ("omitted", "ತೆಗೆದುಹಾಕಲಾಯಿತು"),
+    "repeal": ("repealed", "ರದ್ದುಪಡಿಸಲಾಯಿತು"),
+    "renumbering": ("renumbered", "ಸಂಖ್ಯೆಯನ್ನು ಬದಲಿಸಲಾಯಿತು"),
+}
+
+
+def plain_note(row, language, *, change=None, repeated=False, show_date=True):
     number, target = row["amendment"], row["provision"]
-    year = re.search(r",\s*(\d{4})\b", row.get("heading", ""))
+    year = change.title_year if change is not None else None
     if repeated:
         act = "ಇದೇ ತಿದ್ದುಪಡಿ" if language == "kn" else "The same amendment"
     elif year and number is not None:
         suffix = ("th" if 11 <= number % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(number % 10, "th"))
-        act = (f"{year[1]}ರ {number}ನೇ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿ ಕಾಯ್ದೆ" if language == "kn" else
-               f"The {number}{suffix} Constitutional Amendment Act, {year[1]},")
+        act = (f"{year}ರ {number}ನೇ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿ ಕಾಯ್ದೆ" if language == "kn" else
+               f"The {number}{suffix} Constitutional Amendment Act, {year},")
     else:
         act = f"{label('amendment', language)} {number}" if number is not None else label("amendment", language)
-    article = f"{label('article', language)} {target}" if re.match(r"^\d", target) else target
-    excerpt = normalize(row["excerpt"])
-    if re.search(r"\b(?:ins\.|inserted|added)\s+by\b", excerpt):
-        words = (f"{act} ಮೂಲಕ {article} ಸೇರಿಸಲಾಯಿತು." if language == "kn" else f"{act} added {article}.")
-    elif re.search(r"\b(?:subs\.|substituted)\s+by\b", excerpt):
-        words = (f"{act} ಮೂಲಕ {article}ರ ಹಿಂದಿನ ಪಠ್ಯವನ್ನು ಬದಲಿಸಲಾಯಿತು." if language == "kn"
-                 else f"{act} replaced the earlier wording of {article}.")
+    provision = f"{label('article', language)} {target}" if re.match(r"^\d", target) else target
+    if language == "kn" and change is not None and change.target_kind == "schedule":
+        ordinal = target.casefold().removesuffix(" schedule")
+        if ordinal in SCHEDULE_ORDINALS:
+            provision = f"ಅನುಸೂಚಿ {SCHEDULE_ORDINALS.index(ordinal) + 1}"
+    if change is not None and change.operation in OPERATIONS:
+        english, kannada = OPERATIONS[change.operation]
+        words = f"{act} ಮೂಲಕ {provision} {kannada}." if language == "kn" else f"{act} {english} {provision}."
     else:
-        words = (f"{act} ಮತ್ತು {article} ನಡುವಿನ ಸಂಬಂಧವನ್ನು ಅಧಿಕೃತ ಅಡಿಟಿಪ್ಪಣಿ ದಾಖಲಿಸಿದೆ." if language == "kn"
-                 else f"The official footnote links {act} to {article}.")
-    if day := recorded_date(row.get("effective_date"), language) if show_date else None:
-        words = (f"{words} ಅಧಿಕೃತ ಅಡಿಟಿಪ್ಪಣಿಯ ಪ್ರಕಾರ ಈ ಬದಲಾವಣೆ {day}ರಂದು ಜಾರಿಗೆ ಬಂತು." if language == "kn"
+        words = (f"{act} ಮತ್ತು {provision} ನಡುವಿನ ಸಂಬಂಧವನ್ನು ಅಧಿಕೃತ ಅಡಿಟಿಪ್ಪಣಿ ದಾಖಲಿಸಿದೆ." if language == "kn"
+                 else f"The official footnote links {act} to {provision}.")
+    if day := recorded_date(row.get("effective_date"), language) if show_date and change is not None else None:
+        words = (f"{words} ಅಧಿಕೃತ ಅಡಿಟಿಪ್ಪಣಿ {day} ಅನ್ನು ಈ ಬದಲಾವಣೆಯ ಜಾರಿಗೆ ಬಂದ ದಿನಾಂಕವೆಂದು ದಾಖಲಿಸಿದೆ." if language == "kn"
                  else f"{words} The official footnote records {day} as the effective date of this change.")
     return words
 
@@ -168,7 +184,7 @@ def reservation_summary(rows, language):
     return CitizenPart(text, "qualification", tuple(records[key]["id"] for key in framework))
 
 
-def citizen_parts(language, text, rows, state, summary, reservation):
+def citizen_parts(language, text, rows, state, summary, reservation, *, relationships=None):
     text = normalize(text)
     significance, practical, compare = (pattern.search(text) for pattern in (SIGNIFICANCE, PRACTICAL, COMPARE))
     notes = [row for row in rows if row["verification"] == "reviewed_mapping"]
@@ -224,7 +240,9 @@ def citizen_parts(language, text, rows, state, summary, reservation):
             kind = "amendment"
             number = row["amendment"]
             change_date = (number, row.get("effective_date"))
-            words = plain_note(row, language, repeated=number in amendments_seen, show_date=change_date not in dates_seen)
+            change = relationships.get(row["id"]) if relationships is not None else None
+            words = plain_note(row, language, change=change, repeated=number in amendments_seen,
+                               show_date=change_date not in dates_seen)
             amendments_seen.add(number)
             dates_seen.add(change_date)
         elif row["id"] in meanings:

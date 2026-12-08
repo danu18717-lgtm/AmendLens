@@ -20,7 +20,7 @@ from .awareness_grounding import hostile, qualification, validate_claim
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING, reservation_context, route
-from .citation_validation import CitationOutcome, CitationValidation, CitationValidator
+from .citation_validation import CitationOutcome, CitationValidation, CitationValidator, current_article_numbers
 from .claim_verification import ClaimOutcome, ClaimVerifier
 from .citizen_explanation import CitizenPart, citizen_parts
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
@@ -133,6 +133,7 @@ class Diagnostics:
     citation_validation_ms: float = 0
     claim_verification_ms: float = 0
     claim_outcomes: tuple[str, ...] = ()
+    relationship_validation_ms: float = 0
 
 
 class TokenBudget:
@@ -241,8 +242,10 @@ class Awareness:
         started = perf_counter()
         validator = CitationValidator(corpus.evidence_by_id if corpus is not None else {})
         try:
-            return await self.explain(request, result, corpus.evidence if corpus is not None else (), token,
-                                      prepared=prepared, structured=structured, validator=validator)
+            return await self.explain(request, result, corpus.awareness_evidence if corpus is not None else (), token,
+                                      prepared=prepared, structured=structured, validator=validator,
+                                      relationships=corpus.relationships if corpus is not None else {},
+                                      inactive_units=corpus.inactive_constitution_units if corpus is not None else frozenset())
         except (KeyError, ValidationError):
             # Missing or malformed source fields can prevent answer construction.
             public, projected = self.citation_fallback(request.language, request.text, started, structured)
@@ -250,13 +253,16 @@ class Awareness:
                 CitationOutcome.INVALID, ("malformed_answer_data",)))
             return (projected if structured else public), diag
 
-    async def explain(self, request, result, corpus, token=None, *, prepared=None, structured=False, validator=None):
+    async def explain(self, request, result, corpus, token=None, *, prepared=None, structured=False,
+                      validator=None, relationships=None, inactive_units=frozenset()):
         started = perf_counter()
         original = request
         request = prepared if prepared is not None else normalized_request(original)
         normalized_at = perf_counter()
         result = {**result, "evidence": list(verified_rows(result["evidence"]))}
-        state, rows, gaps, clarification = route(request, result, corpus)
+        relationship_timings = []
+        state, rows, gaps, clarification = route(
+            request, result, corpus, relationships, relationship_timings, inactive_units=inactive_units)
         rows, reservation_gaps, reservation = reservation_context(request, rows, corpus)
         gaps.extend(reservation_gaps)
         linked = amendment_support(rows, corpus) if any(row["verification"] == "reviewed_mapping" for row in rows) else {}
@@ -344,12 +350,20 @@ class Awareness:
                 diag.reason = "claim_verification_fallback"
                 gaps.append(self.claim_limit(language))
             verification_ms = (perf_counter() - verify_start) * 1000
-        parts = [] if claims else citizen_parts(language, request.text, rows, state, COPY[language][state], reservation)
+        parts = [] if claims else citizen_parts(
+            language, request.text, rows, state, COPY[language][state], reservation, relationships=relationships)
         if validator is not None and parts:
             verify_start = perf_counter()
-            verifier = ClaimVerifier(validator.records, language)
+            verifier = ClaimVerifier(validator.records, language, relationships)
             selected = {row["id"] for row in rows}
-            checked_parts = [verifier.check_part(part, selected) for part in parts]
+            checked_parts = []
+            for part in parts:
+                if part.kind == "amendment":
+                    relationship_start = perf_counter()
+                    checked_parts.append(verifier.check_part(part, selected))
+                    relationship_timings.append((perf_counter() - relationship_start) * 1000)
+                else:
+                    checked_parts.append(verifier.check_part(part, selected))
             outcomes.extend(outcome for outcome, _ in checked_parts)
             parts = [part for _, part in checked_parts if part is not None]
             if any(part is None for _, part in checked_parts):
@@ -360,14 +374,14 @@ class Awareness:
             verification_ms += (perf_counter() - verify_start) * 1000
         diag.claim_verification_ms = verification_ms
         diag.claim_outcomes = tuple(outcome.value for outcome in outcomes)
+        diag.relationship_validation_ms = sum(relationship_timings)
         prepared_at = perf_counter()
         diag.explanation_ms = (prepared_at - format_start) * 1000
         # Structured cards consume the parts and verified sources directly.
         articles, amendments, domains, content = set(), set(), set(), ""
         if not structured:
+            articles = current_article_numbers(sources)
             for source in sources:
-                if source.document == "constitution-en" and re.fullmatch(r"\d+[A-Z]*(?:\([a-zA-Z0-9]+\))*", source.provision):
-                    articles.add(source.provision.split("(")[0])
                 if source.amendment is not None:
                     amendments.add(source.amendment)
             domains = {item["key"] for item in result.get("classifier_predictions", []) if item.get("key")}
