@@ -39,9 +39,14 @@ RULES = {
 
 
 def overview_targets(text):
-    if WOMEN.fullmatch(text):
+    if WOMEN.fullmatch(text) or (
+        WOMEN.search(text) and not re.search(r"\barticles?\s+\d|\bamendment\b|\breservation\b|ಮೀಸಲಾತಿ", text)
+    ):
         return {"14", "15(1)", "15(3)", "16(2)", "39(d)", "42"}
-    if GENERAL.fullmatch(text):
+    if GENERAL.fullmatch(text) or (
+        re.search(r"\bfundamental rights\b|ಮೂಲಭೂತ ಹಕ್ಕುಗಳು", text)
+        and not re.search(r"\barticles?\s+\d|\bamendment\b|\breservation\b|ಮೀಸಲಾತಿ|women|ಮಹಿಳೆ", text)
+    ):
         return {"14", "15(1)", "16(2)", "21"}
     return set()
 

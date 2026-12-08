@@ -5,7 +5,7 @@ import re
 from time import perf_counter
 
 from .awareness_context import VERIFIED
-from .awareness_grounding import DATE, validate_claim
+from .awareness_grounding import DATE, validate_claim, validate_conversational_claim
 from .awareness_models import EvidenceSource
 from .awareness_routing import LIST_AMENDMENTS, LIST_ARTICLES, PROVISION_NUMBER
 from .citizen_explanation import MONTHS, recorded_date
@@ -116,7 +116,8 @@ class CitationValidator:
                             for record in records) for first, last in PDF_PAGES.findall(prose))
                 and set(YEAR.findall(date_free)) <= act_years)
 
-    def validate(self, public, parts, supplied_rows, generated_sources, structured=None, claim_projection=None):
+    def validate(self, public, parts, supplied_rows, generated_sources, structured=None, claim_projection=None,
+                 *, conversational=False, headings=None):
         defects = set()
         publication_ms = 0
         rows = {row["id"]: row for row in supplied_rows}
@@ -169,7 +170,10 @@ class CitationValidator:
                 defects.add("quotation_not_supplied")
             else:
                 try:
-                    validate_claim(claim, supplied, public.language)
+                    if conversational:
+                        validate_conversational_claim(claim, supplied, public.language, headings)
+                    else:
+                        validate_claim(claim, supplied, public.language)
                 except ValueError:
                     defects.add("unsupported_generated_claim")
 

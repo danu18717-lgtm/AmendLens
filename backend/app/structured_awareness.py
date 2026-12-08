@@ -237,6 +237,8 @@ def build_structure(public, parts, text, reservation, claim_projection=None):
             kept_source_label = True
         if part.kind == "notice":
             items.append(("coverage", "unavailable", part.text, [], None))
+        elif part.kind == "explanation" and part.topic == "summary":
+            items.insert(0, ("answer", "deterministic", part.text, list(part.evidence_ids), None))
         else:
             kind = {"explanation": "deterministic", "statute": "deterministic",
                     "amendment": "deterministic"}.get(part.kind, part.kind)

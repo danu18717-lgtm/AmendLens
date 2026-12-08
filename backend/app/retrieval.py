@@ -15,23 +15,41 @@ CLARIFICATION = {
 VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(?: me)?[.! ]*|what should i do[? ]*|ನನಗೆ (?:ಒಂದು )?ಸಮಸ್ಯೆ ಇದೆ[.! ]*|ಏನು ಮಾಡಲಿ[? ]*)+$")
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 ROAD = re.compile(
-    r"\b(?:road|traffic|motor(?:cycle)?|bike|car|vehicle)\s+(?:accident|collision|crash)\b"
+    r"\b(?:road|traffic|motor(?:cycle)?|bike|scooty|two[- ]?wheeler|moped|car|vehicle)\s+(?:accident|collision|crash)\b"
     r"|\bhit[- ]and[- ]run\b|\b(?:rash|negligent|dangerous) driving\b"
-    r"|(?=.*\b(?:bike|motorcycle|scooter|car|vehicle|riding|driving)\b)(?=.*\b(?:hit(?:ted)?|crash\w*|collid\w*|accident)\b)"
+    r"|(?=.*\b(?:bike|motorcycle|scooter|scooty|two[- ]?wheeler|moped|car|vehicle|riding|driving)\b)"
+    r"(?=.*\b(?:hit(?:ted)?|crash\w*|collid\w*|dash(?:ed)?|ram(?:med)?|accident)\b)"
     r"|ರಸ್ತೆ ಅಪಘಾತ|ವಾಹನ ಅಪಘಾತ|ಬೈಕ್.{0,100}(?:ಅಪಘಾತ|ಡಿಕ್ಕಿ|ಗುದ್ದಿ)|ಡಿಕ್ಕಿ.{0,100}(?:ಬೈಕ್|ವಾಹನ)"
 )
 COVERAGE_RULES = (
-    (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹೊಡೆತ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
-    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay|not paying|withheld) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
+    (re.compile(r"\b(?:assault|assalt|asault|beaten|beat up|punched|slapped|attacked)\b"
+                r"|\bbeat(?:ing)?\s+(?:me|him|her|them)\b|ಹೊಡೆದ|ಹೊಡೆತ|ಹಲ್ಲೆ|ಏಟು"),
+     1, "criminal statutory text"),
+    (re.compile(r"\b(?:unpaid (?:wages?|salar(?:y|ay)|salry)|did ?n[o']?t pay(?: me)?|owed wages?|"
+                r"(?:(?:has not|have not|had not|hasn.t|haven.t|didn.?t) paid?|did not pay|not paying|not giving|withheld) "
+                r"(?:me |my |our |the )?(?:salar(?:y|ay)|salry|wages?)|"
+                r"(?:salar(?:y|ay)|salry|wages?) (?:was |is |has been )?(?:withheld|not paid|pending|unpaid)|"
+                r"paycheque (?:missing|late)|"
+                r"(?:employer|boss|company|manager).{0,50}\b(?:not|never|refus\w*|stop\w*).{0,25}\b(?:pay\w*|giv\w*).{0,25}\b(?:salar(?:y|ay)|salry|wages?|pay)\b)"
+                r"|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"),
+     4, "employment statutory text"),
 )
 SCENARIO_REFERENCES = (
     (*COVERAGE_RULES[0], {"bharatiya-nyaya-sanhita-2023", "bharatiya-nagarik-suraksha-sanhita-2023"}),
-    (re.compile(r"\b(?:police|officer|official)\b.{0,80}\b(?:bribe|demand(?:s|ed|ing)? money)\b|ಪೊಲೀಸ್.{0,50}(?:ಲಂಚ|ಹಣ)"), 1,
+    (re.compile(r"\b(?:police|cop|constable|inspector|officer|official)\b.{0,80}\b(?:brib\w*|(?:demand|ask)(?:s|ed|ing)?\s+(?:for\s+)?(?:money|cash|bribe))\b"
+                r"|\bbrib\w*\b.{0,50}\b(?:police|cop|constable|inspector|officer|official)\b"
+                r"|ಪೊಲೀಸ್.{0,50}(?:ಲಂಚ|ಹಣ)"), 1,
      "criminal statutory text", {"prevention-of-corruption-act-1988"}),
     (*COVERAGE_RULES[1], {"code-on-wages-2019"}),
-    (re.compile(r"\b(?:consumer complaint|consumer refund|defective product|(?:shopkeeper|seller|store).{0,60}\brefund)\b|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}ಮರುಪಾವತಿ"),
+    (re.compile(r"\b(?:consumer (?:complaint|refund|dispute)|defective product|"
+                r"(?:shopkeeper|seller|store|merchant|dealer|vendor).{0,60}\b(?:refund|return\w*|defective|faulty|damaged|broken)\b|"
+                r"(?:defective|faulty|damaged|broken)\s+(?:product|item|goods|phone|laptop|mixer|tv|appliance).{0,60}\b(?:refund|money back|return)\b)"
+                r"|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}(?:ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ದೋಷ.{0,50}(?:ಮರುಪಾವತಿ|ಸರಕು)"),
      3, "consumer statutory text", {"consumer-protection-act-2019"}),
-    (re.compile(r"\b(?:cybercrime|online fraud|phishing|cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,35}ವಂಚನೆ"),
+    (re.compile(r"\b(?:cyber\s*(?:crime|fraud|scam)|online\s+(?:financial\s+)?(?:fraud|scam)|"
+                r"(?:upi|gpay|phonepe|paytm|bank|otp)\s+(?:fraud|scam)|phishing|"
+                r"cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b"
+                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,35}(?:ವಂಚನೆ|ಮೋಸ)"),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
     (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
 )

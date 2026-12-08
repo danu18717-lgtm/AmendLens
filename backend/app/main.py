@@ -23,19 +23,26 @@ from .review_admin import admin_router
 from .retrieval_api import RetrievalRuntime, retrieval_router
 from .legal_catalogue import legal_router, seed_legal_catalogue
 from .knowledge import knowledge_catalog, seed_knowledge
+from .public_deployment import PublicAPILimits, PublicDeployment
 from .statutory_seed import seed_reviewed_statutes
 from .structured_awareness import StructuredAwarenessResponse
 
 
 def create_app(database_path: Path | None = None) -> FastAPI:
     path = database_path if database_path is not None else default_database()
+    origins = [origin.strip() for origin in os.getenv("AMENDLENS_CORS_ORIGINS", "").split(",") if origin.strip()]
+    deployment = PublicDeployment.from_env(origins)
 
     @asynccontextmanager
     async def lifespan(running_app: FastAPI):
         retrieval = RetrievalRuntime(path)
         running_app.state.retrieval = retrieval
         try:
-            running_app.state.awareness = Awareness(Settings.from_env())
+            if deployment:
+                loaded = Settings.from_env() if deployment.allow_groq else Settings()
+                running_app.state.awareness = Awareness(loaded if loaded.provider == "groq" else Settings())
+            else:
+                running_app.state.awareness = Awareness(Settings.from_env())
         except ValidationError:
             logging.getLogger(__name__).warning("Invalid LLM configuration. Awareness uses deterministic mode.")
             running_app.state.awareness = Awareness(Settings())
@@ -64,17 +71,20 @@ def create_app(database_path: Path | None = None) -> FastAPI:
             retrieval.close()
             running_app.state.domain_classifier = None
 
-    app = FastAPI(title="AmendLens", version="0.3.0", lifespan=lifespan)
+    app = FastAPI(title="AmendLens", version="0.3.0", lifespan=lifespan,
+                  **({"docs_url": None, "redoc_url": None, "openapi_url": None} if deployment else {}))
     app.state.domain_classifier = None
     app.state.domain_classifier_reason = "model_not_configured"
-    app.include_router(classifier_router())
-    app.include_router(retrieval_router())
+    if deployment:
+        app.add_middleware(PublicAPILimits, deployment=deployment)
+    else:
+        app.include_router(classifier_router())
+        app.include_router(retrieval_router())
+        app.include_router(admin_router(path))
     app.include_router(awareness_router())
     app.include_router(constitution_router(path))
     app.include_router(discovery_router(path))
-    app.include_router(admin_router(path))
     app.include_router(legal_router(path))
-    origins = [origin.strip() for origin in os.getenv("AMENDLENS_CORS_ORIGINS", "").split(",") if origin.strip()]
     if origins:
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"],
                            allow_headers=["Content-Type"])
@@ -90,10 +100,11 @@ def create_app(database_path: Path | None = None) -> FastAPI:
         status = knowledge_catalog(path)["status"]
         return HealthResponse(schema_version=schema_version(path), knowledge_status=status)
 
-    @app.get("/api/startup", include_in_schema=False)
-    def startup_identity() -> dict[str, str | None]:
-        return {"instance": os.getenv("AMENDLENS_STARTUP_ID"),
-                "structured_awareness": StructuredAwarenessResponse.model_fields["schema_version"].default}
+    if not deployment:
+        @app.get("/api/startup", include_in_schema=False)
+        def startup_identity() -> dict[str, str | None]:
+            return {"instance": os.getenv("AMENDLENS_STARTUP_ID"),
+                    "structured_awareness": StructuredAwarenessResponse.model_fields["schema_version"].default}
 
 
     @app.get("/api/knowledge")

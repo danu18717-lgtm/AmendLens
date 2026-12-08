@@ -3,7 +3,7 @@ import re
 from dataclasses import asdict
 
 from .awareness_routing import article_root
-from .awareness_prompts import instructions
+from .awareness_prompts import conversational_instructions, instructions, normalization_instructions
 from .llm_providers import SYSTEM, wire
 
 VERIFIED = {"indexed_verified_edition", "reviewed_mapping", "archived_original_act", "verified_provision"}
@@ -52,10 +52,18 @@ def amendment_support(rows, corpus):
 
 
 def input_estimate(provider, packet, schema, *, versioned=False):
-    """Byte-based local planning bound, with explicit adapter framing allowances."""
-    framing = {"openai": 288, "anthropic": 320, "gemini": 352}.get(provider, 256)
-    system = instructions(packet) if versioned else SYSTEM
-    return sum(len(wire(part).encode("utf-8")) for part in (packet, schema, system)) + framing
+    """Conservative local input estimate (token-scaled for Groq, UTF-8 byte bound for pilot adapters)."""
+    framing = {"openai": 288, "anthropic": 320, "gemini": 352, "groq": 320}.get(provider, 256)
+    if packet.get("query_normalization"):
+        system = normalization_instructions()
+    elif "question" in packet:
+        system = conversational_instructions()
+    else:
+        system = instructions(packet) if versioned else SYSTEM
+    total_bytes = sum(len(wire(part).encode("utf-8")) for part in (packet, schema, system))
+    if provider == "groq":
+        return (total_bytes + 2) // 3 + framing
+    return total_bytes + framing
 
 
 def answer_text(language, rows, status, summary):

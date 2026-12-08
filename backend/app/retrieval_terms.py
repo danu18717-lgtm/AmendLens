@@ -5,7 +5,7 @@ import re
 # Kannada variants are authored search aids pending independent Kannada review.
 # Neither archive is modified and no rule encodes an Article or amendment number.
 RULES = (
-    (r"ಶಿಕ್ಷಣದ\s+ಹಕ್ಕ(?:ು|ನ್ನು|ಿನ|ಿಗೆ)|ವಿದ್ಯಾಭ್ಯಾಸದ\s+ಹಕ್ಕ(?:ು|ನ್ನು)|\bright\s+to\s+education\b",
+    (r"ಶಿಕ್ಷಣದ\s+ಹಕ್ಕ(?:ು|ನ್ನು|ಿನ|ಿಗೆ)|ವಿದ್ಯಾಭ್ಯಾಸದ\s+ಹಕ್ಕ(?:ು|ನ್ನು)|\bright\s+to\s+educat(?:ion|on)\b",
      "right to education"),
     (r"ಮಹಿಳಾ\s+ಮೀಸಲಾತಿ|ಮಹಿಳೆಯರ(?:ಿಗೆ|\s+)?\s+ಮೀಸಲಾತಿ|women[’']s\s+reservation|reservation\s+for\s+women",
      "reservation of seats for women"),

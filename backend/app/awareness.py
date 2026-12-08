@@ -16,9 +16,10 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, Validation
 
 from . import structured_awareness
 from .contracts import AwarenessConversationRequest, Language, ScenarioRequest
-from .conversation import clean, language_request, resolve_question
+from .conversation import clean, is_active_followup, language_request, resolve_question
 from .awareness_context import amendment_support, input_estimate, provider_context, verified_rows
-from .awareness_grounding import hostile, qualification, validate_claim
+from .awareness_grounding import (hostile, qualification, validate_claim,
+                                  validate_conversational_claim, validate_conversational_summary)
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import (ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING,
@@ -28,9 +29,10 @@ from .claim_verification import ClaimOutcome, ClaimVerifier, related_qualificati
 from .database import ROOT
 from .emergency import emergency_message
 from .input_language import input_language
-from .citizen_explanation import CitizenPart, citizen_parts
+from .citizen_explanation import CitizenPart, citizen_parts, reservation_summary
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
-from .retrieval import CLARIFICATION
+from .pii_redaction import minimal_history_context, redact_pii
+from .retrieval import CLARIFICATION, UNRELATED, VAGUE, statutory_domains
 from .retrieval_lexical import normalize
 from .scenario_context import prepare_scenario_context
 from .structured_awareness import (TITLES, Processing, ResponseClaim, ResponseSection,
@@ -48,6 +50,29 @@ DECLARED_SCHEMA = {
         }},
     },
     "required": ["status", "language", "claims"],
+}
+CONVERSATIONAL_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "status": {"type": "string", "enum": ["explained", "abstain"]},
+        "language": {"type": "string", "enum": ["en", "kn"]},
+        "summary": {"type": "string"},
+        "claims": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "properties": {field: {"type": "string"} for field in ("text", "source_id", "excerpt")},
+            "required": ["text", "source_id", "excerpt"],
+        }},
+        "gap_note": {"type": "string"},
+    },
+    "required": ["status", "language", "summary", "claims", "gap_note"],
+}
+NORMALIZATION_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "intent": {"type": "string", "enum": ["legal_query", "clarification_needed", "unrelated"]},
+        "search_query": {"type": "string"},
+    },
+    "required": ["intent", "search_query"],
 }
 NUMBERS = re.compile(r"\d+[a-z]{0,3}(?:\([a-z0-9]+\))*", re.I)
 LINK = re.compile(r"\b[a-z][a-z0-9+.-]{1,20}\s*://|\bmailto:|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,63}\b", re.I)
@@ -94,6 +119,21 @@ class Generated(BaseModel):
     status: Literal["explained", "abstain"]
     language: Language
     claims: list[Claim] = Field(max_length=5)
+
+
+class ConversationalGenerated(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: Literal["explained", "abstain"]
+    language: Language
+    summary: str = Field(max_length=1200)
+    claims: list[Claim] = Field(max_length=6)
+    gap_note: str = Field(default="", max_length=600)
+
+
+class QueryNormalization(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    intent: Literal["legal_query", "clarification_needed", "unrelated"]
+    search_query: str = Field(default="", max_length=200)
 
 
 class TokenUsage(BaseModel):
@@ -196,6 +236,15 @@ def parse_generation(text, language):
     return result
 
 
+def parse_conversational_generation(text, language):
+    result = ConversationalGenerated.model_validate(json.loads(text, object_pairs_hook=strict_object), strict=True)
+    if result.language != language or (result.status == "explained" and not result.claims):
+        raise ValueError("inconsistent conversational generation")
+    if result.status == "abstain" and result.claims:
+        raise ValueError("abstain must not return claims")
+    return result
+
+
 def validate_generated_claim(claim, language, sources):
     source = sources.get(claim.source_id)
     if source is None or claim.excerpt not in source.excerpt:
@@ -261,6 +310,9 @@ class Awareness:
         self.budget = TokenBudget(settings)
         self.in_flight = {}
 
+    def is_conversational(self) -> bool:
+        return self.settings.provider == "groq"
+
     def availability(self, token):
         if self.provider is not None:
             return None
@@ -269,6 +321,12 @@ class Awareness:
             return "provider_disabled"
         if not settings.api_key:
             return "missing_credentials"
+        if settings.provider == "groq":
+            if settings.pilot_token and (not token or not compare_digest(
+                token.encode(), settings.pilot_token.get_secret_value().encode()
+            )):
+                return "pilot_not_authorized"
+            return None
         if not settings.allow_billable:
             return "billable_usage_disabled"
         if not settings.pilot_token or not token or not compare_digest(
@@ -279,7 +337,8 @@ class Awareness:
             return "spend_limit_required"
         return None
 
-    async def deliver(self, request, result, corpus, token=None, *, prepared=None, structured=False):
+    async def deliver(self, request, result, corpus, token=None, *, prepared=None, structured=False,
+                      raw_question=None, history_context=()):
         started = perf_counter()
         validator = CitationValidator(corpus.evidence_by_id if corpus is not None else {})
         try:
@@ -288,7 +347,8 @@ class Awareness:
                                       relationships=corpus.relationships if corpus is not None else {},
                                       inactive_units=corpus.inactive_constitution_units if corpus is not None else frozenset(),
                                       official_keys=corpus.official_reference_keys if corpus is not None else frozenset(),
-                                      qualification_children=corpus.qualification_children if corpus is not None else None)
+                                      qualification_children=corpus.qualification_children if corpus is not None else None,
+                                      raw_question=raw_question, history_context=history_context)
         except (KeyError, ValidationError):
             # Missing or malformed source fields can prevent answer construction.
             public, projected = self.citation_fallback(request.language, request.text, started, structured)
@@ -298,7 +358,7 @@ class Awareness:
 
     async def explain(self, request, result, corpus, token=None, *, prepared=None, structured=False,
                       validator=None, relationships=None, inactive_units=frozenset(), official_keys=frozenset(),
-                      qualification_children=None):
+                      qualification_children=None, raw_question=None, history_context=()):
         started = perf_counter()
         original = request
         request = prepared if prepared is not None else normalized_request(original)
@@ -372,11 +432,136 @@ class Awareness:
         claims = []
         required = ()
         generated_sources = {}
-        template = pilot_template(state, request.text, rows, self.settings.expanded_templates, reservation)
+        generated_summary = None
+        generated_gap = None
+        conversational = self.is_conversational()
+        eligible_conversational = conversational and bool(rows) and state in {
+            "explain", "verified_lookup", "verified_excerpt", "partial_verified_evidence"
+        }
+        template = None if conversational else pilot_template(
+            state, request.text, rows, self.settings.expanded_templates, reservation)
         if template and (hostile(original.text) or prepare_scenario_context(request.text, request.language).possible_issues):
             template = None
         diag.routing_ms = (perf_counter() - normalized_at) * 1000
-        if template and (reason := self.availability(token)):
+        if eligible_conversational and hostile(original.text):
+            diag.reason = "pilot_scope_unsupported"
+            if state == "explain":
+                state = "verified_lookup" if rows else "insufficient_verified_evidence"
+        elif eligible_conversational and (reason := self.availability(token)):
+            diag.reason = reason
+            state = "provider_fallback"
+        elif eligible_conversational:
+            prompt_start = perf_counter()
+            selected_rows = []
+            seen_ids = set()
+            for row in rows:
+                if row["id"] in seen_ids:
+                    continue
+                if len(selected_rows) < 6 or row["verification"] in {"reviewed_mapping", "archived_original_act"} or row["kind"] in {"proviso", "explanation"}:
+                    selected_rows.append(row)
+                    seen_ids.add(row["id"])
+                if len(selected_rows) >= 8:
+                    break
+            headings = {row["id"]: row.get("heading", "") for row in selected_rows}
+            allowed = {row["id"]: EvidenceSource.model_validate(row) for row in selected_rows}
+            present_articles = {
+                (source.document, source.version, article_root(source.provision))
+                for source in allowed.values() if source.document == "constitution-en"
+            }
+            required = sorted(
+                key for key, source in allowed.items()
+                if source.verification in {"reviewed_mapping", "archived_original_act"}
+                or (source.kind in {"proviso", "explanation"}
+                    and (source.document, source.version, article_root(source.provision)) in present_articles)
+                or (reservation and source.document == "constitution-en" and source.provision.startswith("334A("))
+                or (COMPARE.search(normalize(request.text)) and source.verification == "indexed_verified_edition")
+            )[:5]
+            question_text = redact_pii(raw_question or original.text)
+            def _outbound_excerpt(src):
+                text_val = src.excerpt
+                if src.verification == "verified_provision" and len(text_val) > 1500:
+                    cut = text_val[:1500].rsplit(" ", 1)[0]
+                    return cut if len(cut) >= 200 else text_val[:1500]
+                return text_val
+
+            packet = {
+                "language": request.language,
+                "question": question_text,
+                "evidence": [
+                    {
+                        "id": source.id,
+                        "title": source.title,
+                        "provision": source.provision,
+                        "kind": source.kind,
+                        "excerpt": _outbound_excerpt(source),
+                        "language": source.language,
+                        **({"amendment": source.amendment} if source.amendment is not None else {}),
+                        **({"effective_date": source.effective_date} if source.effective_date else {}),
+                    }
+                    for source in allowed.values()
+                ],
+            }
+            if history_context:
+                packet["context"] = list(history_context)
+            if gaps:
+                packet["coverage_limitations"] = list(dict.fromkeys(gaps))
+            if required:
+                packet["required_ids"] = required
+            provider_name = self.provider.name if self.provider else self.settings.provider
+            diag.full_input_tokens = input_estimate(provider_name, packet, CONVERSATIONAL_SCHEMA)
+            diag.estimated_input_tokens = diag.full_input_tokens
+            diag.prompt_ms = (perf_counter() - prompt_start) * 1000
+            if diag.estimated_input_tokens > self.settings.max_input:
+                diag.reason = "input_budget_exceeded"
+            elif not allowed or any("\ufffd" in source.excerpt or hostile(source.excerpt) for source in allowed.values()):
+                diag.reason = "pilot_scope_unsupported"
+            else:
+                generated_sources = allowed
+                claims, generated_summary, generated_gap, diag = await self.generate_conversational_once(
+                    packet, allowed, headings, diag
+                )
+                if claims and validator is not None:
+                    verified_claims = []
+                    for claim in claims:
+                        record = validator.records.get(claim.source_id)
+                        source = allowed.get(claim.source_id)
+                        if (record is not None and source is not None
+                                and source.excerpt == record.excerpt and claim.excerpt in record.excerpt):
+                            verified_claims.append(claim)
+                        else:
+                            diag.rejected_claims += 1
+                    claims = verified_claims
+                if claims and required:
+                    recognized = {claim.source_id for claim in claims}
+                    for key in set(required) - recognized:
+                        req_source = allowed[key]
+                        if req_source.kind in {"proviso", "explanation"}:
+                            claims = [claim for claim in claims if not related_qualification(
+                                allowed[claim.source_id], req_source)]
+                if claims and generated_summary:
+                    try:
+                        validate_conversational_summary(
+                            generated_summary, [allowed[claim.source_id] for claim in claims],
+                            request.language, headings,
+                        )
+                    except ValueError:
+                        generated_summary = None
+                if generated_gap:
+                    try:
+                        validate_conversational_summary(
+                            generated_gap, list(allowed.values()), request.language, headings,
+                        )
+                    except ValueError:
+                        generated_gap = None
+            if claims:
+                if generated_gap:
+                    gaps.append(generated_gap)
+                if diag.rejected_claims:
+                    gaps.append(self.claim_limit(request.language))
+                state = "partial_verified_evidence" if (gaps or diag.rejected_claims) else "explained"
+            else:
+                state = "provider_fallback"
+        elif template and (reason := self.availability(token)):
             diag.reason = reason
             if state == "explain":
                 state = "provider_fallback"
@@ -439,7 +624,7 @@ class Awareness:
         format_start = perf_counter()
         outcomes = []
         verification_ms = 0.0
-        if validator is not None and (claims or diag.rejected_claims):
+        if validator is not None and not conversational and (claims or diag.rejected_claims):
             verify_start = perf_counter()
             verifier = ClaimVerifier(validator.records, language)
             checked = [(claim, verifier.check_generated(claim, generated_sources)) for claim in claims]
@@ -458,9 +643,19 @@ class Awareness:
             verification_ms = (perf_counter() - verify_start) * 1000
             if diag.recovered_mixed:
                 sanitization_ms += verification_ms
-        parts = [] if claims else citizen_parts(
-            language, request.text, rows, state, COPY[language][state], reservation, relationships=relationships)
-        if validator is not None and parts:
+        if claims and conversational:
+            parts = []
+            if reservation:
+                parts.append(reservation_summary(rows, language))
+            elif generated_summary:
+                parts.append(CitizenPart(
+                    generated_summary, "explanation",
+                    tuple(dict.fromkeys(claim.source_id for claim in claims)), topic="summary",
+                ))
+        else:
+            parts = [] if claims else citizen_parts(
+                language, request.text, rows, state, COPY[language][state], reservation, relationships=relationships)
+        if validator is not None and parts and not (claims and conversational and not reservation):
             verify_start = perf_counter()
             verifier = ClaimVerifier(validator.records, language, relationships)
             selected = {row["id"] for row in rows}
@@ -496,8 +691,14 @@ class Awareness:
                        if isinstance(item.get("key"), str) and item["key"] in DOMAIN_KEYS}
             generated_label = ("AI explanation based on the cited sources" if language == "en" else
                                "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
-            content = ("\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
-                       "\n\n".join(part.text for part in parts))
+            if claims:
+                lines = [generated_label]
+                if generated_summary and not reservation:
+                    lines.append(generated_summary)
+                lines.extend(claim.text for claim in claims)
+                content = "\n".join(lines)
+            else:
+                content = "\n\n".join(part.text for part in parts)
         if validator is not None and not structured and language == "kn" and any(
                 source.document == "constitution-en" and source.language == "en" for source in sources):
             gaps.append("ಉಲ್ಲೇಖಗಳು ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಮೂಲಪಾಠದಿಂದ ಬಂದಿವೆ. ಕನ್ನಡ ಸಂವಿಧಾನದ ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಇಲ್ಲಿ ಹುಡುಕಲು ಸಾಧ್ಯವಿಲ್ಲ.")
@@ -530,10 +731,12 @@ class Awareness:
             diag.structure_ms = (perf_counter() - structure_start) * 1000
         if validator is not None:
             validation_start = perf_counter()
+            row_headings = {row["id"]: row.get("heading", "") for row in rows}
             diag.citation_validation = (
                 CitationValidation(CitationOutcome.INVALID, ("projection_failed",))
                 if structured and projected is None else validator.validate(
-                    public, parts, rows, generated_sources, projected, claim_projection)
+                    public, parts, rows, generated_sources, projected, claim_projection,
+                    conversational=conversational, headings=row_headings)
             )
             diag.citation_validation_ms = (perf_counter() - validation_start) * 1000
             sanitization_ms += diag.citation_validation.publication_ms
@@ -600,6 +803,69 @@ class Awareness:
             )
         return public, projected
 
+    async def _call_provider(self, packet, schema, max_output, inbound, diag):
+        settings = self.settings
+        if inbound > settings.max_input:
+            diag.reason = "input_budget_exceeded"
+            return None
+        provider = self.provider or HTTPProvider(settings)
+        diag.provider, diag.model = provider.name, provider.model
+        reservation = inbound + max_output
+        rate_in = settings.input_price or Decimal(0)
+        rate_out = settings.output_price or Decimal(0)
+        max_cost = (settings.max_input * rate_in + max_output * rate_out) / 1_000_000
+        try:
+            async with asyncio.timeout(settings.timeout):
+                for attempt in range(settings.attempts):
+                    day, reason = self.budget.reserve(reservation, max_cost)
+                    if day is None:
+                        diag.reason = reason
+                        return None
+                    diag.attempts += 1
+                    try:
+                        completion = await provider.complete(packet, schema, max_output)
+                    except ProviderError as error:
+                        diag.reason = error.reason
+                        if (error.reason == "rate_limited" and error.retry_after is not None
+                                and attempt + 1 < settings.attempts):
+                            await asyncio.sleep(error.retry_after)
+                            continue
+                        return None
+                    diag.input_tokens, diag.output_tokens = completion.input_tokens, completion.output_tokens
+                    if diag.input_tokens is not None and diag.output_tokens is not None:
+                        actual_cost = (rate_in * diag.input_tokens + rate_out * diag.output_tokens) / 1_000_000
+                        self.budget.settle(day, reservation, diag.input_tokens + diag.output_tokens, max_cost, actual_cost)
+                        if settings.input_price is not None:
+                            diag.estimated_usd = actual_cost
+                    if ((diag.output_tokens or 0) > max_output
+                            or (diag.input_tokens or 0) > settings.max_input):
+                        diag.reason = "provider_budget_exceeded"
+                        return None
+                    return completion
+        except TimeoutError:
+            diag.reason = "provider_timeout"
+        return None
+
+    async def normalize_query_with_groq(self, text, language, history, token):
+        if not self.is_conversational() or self.availability(token) is not None:
+            return None, ""
+        packet = {"language": language, "question": redact_pii(text), "query_normalization": True}
+        if history:
+            packet["context"] = list(history)
+        diag = Diagnostics()
+        provider_name = self.provider.name if self.provider else self.settings.provider
+        inbound = input_estimate(provider_name, packet, NORMALIZATION_SCHEMA)
+        completion = await self._call_provider(packet, NORMALIZATION_SCHEMA, 120, inbound, diag)
+        if completion is None:
+            return None, ""
+        try:
+            parsed = QueryNormalization.model_validate(
+                json.loads(completion.text, object_pairs_hook=strict_object), strict=True
+            )
+            return parsed.intent, " ".join(parsed.search_query.split())
+        except (ValidationError, ValueError, TypeError):
+            return None, ""
+
     async def generate_once(self, packet, allowed, diag):
         # Authorization has already been checked for this caller. Only a digest
         # of public evidence and the requested language keys an in-flight task.
@@ -619,66 +885,79 @@ class Awareness:
         return await asyncio.shield(pending), diag
 
     async def generate(self, packet, allowed, diag):
-        settings = self.settings
-        inbound = diag.estimated_input_tokens
-        if inbound > settings.max_input:
-            diag.reason = "input_budget_exceeded"
+        completion = await self._call_provider(
+            packet, DECLARED_SCHEMA, self.settings.max_output, diag.estimated_input_tokens, diag
+        )
+        if completion is None:
             return []
-        provider = self.provider or HTTPProvider(settings)
-        diag.provider, diag.model = provider.name, provider.model
-        reservation = inbound + settings.max_output
-        rate_in = settings.input_price or Decimal(0)
-        rate_out = settings.output_price or Decimal(0)
-        max_cost = (settings.max_input * rate_in + settings.max_output * rate_out) / 1_000_000
+        validation_started = perf_counter()
         try:
-            async with asyncio.timeout(settings.timeout):
-                for attempt in range(settings.attempts):
-                    day, reason = self.budget.reserve(reservation, max_cost)
-                    if day is None:
-                        diag.reason = reason
-                        return []
-                    diag.attempts += 1
-                    try:
-                        completion = await provider.complete(packet, DECLARED_SCHEMA, settings.max_output)
-                    except ProviderError as error:
-                        diag.reason = error.reason
-                        if (error.reason == "rate_limited" and error.retry_after is not None
-                                and attempt + 1 < settings.attempts):
-                            await asyncio.sleep(error.retry_after)
-                            continue
-                        return []
-                    diag.input_tokens, diag.output_tokens = completion.input_tokens, completion.output_tokens
-                    if diag.input_tokens is not None and diag.output_tokens is not None:
-                        actual_cost = (rate_in * diag.input_tokens + rate_out * diag.output_tokens) / 1_000_000
-                        self.budget.settle(day, reservation, diag.input_tokens + diag.output_tokens, max_cost, actual_cost)
-                        if settings.input_price is not None:
-                            diag.estimated_usd = actual_cost
-                    if ((diag.output_tokens or 0) > settings.max_output
-                            or (diag.input_tokens or 0) > settings.max_input):
-                        diag.reason = "provider_budget_exceeded"
-                        return []
-                    try:
-                        validation_started = perf_counter()
-                        validated = parse_generation(completion.text, packet["language"])
-                        accepted = []
-                        for claim in validated.claims:
-                            try:
-                                validate_generated_claim(claim, packet["language"], allowed)
-                            except ValueError:
-                                diag.rejected_claims += 1
-                            else:
-                                accepted.append(claim)
-                    except (ValidationError, ValueError, TypeError, RecursionError):
-                        diag.reason = "invalid_structured_output"
-                        return []
-                    finally:
-                        diag.validation_ms = (perf_counter() - validation_started) * 1000
-                    diag.reason = ("invalid_structured_output" if diag.rejected_claims else
-                                   "explained" if accepted else "provider_abstained")
-                    return accepted
-        except TimeoutError:
-            diag.reason = "provider_timeout"
-        return []
+            validated = parse_generation(completion.text, packet["language"])
+            accepted = []
+            for claim in validated.claims:
+                try:
+                    validate_generated_claim(claim, packet["language"], allowed)
+                except ValueError:
+                    diag.rejected_claims += 1
+                else:
+                    accepted.append(claim)
+        except (ValidationError, ValueError, TypeError, RecursionError):
+            diag.reason = "invalid_structured_output"
+            return []
+        finally:
+            diag.validation_ms = (perf_counter() - validation_started) * 1000
+        diag.reason = ("invalid_structured_output" if diag.rejected_claims else
+                       "explained" if accepted else "provider_abstained")
+        return accepted
+
+    async def generate_conversational_once(self, packet, allowed, headings, diag):
+        key = sha256(wire(packet).encode()).digest()
+        if running := self.in_flight.get(key):
+            pending, owner = running
+            claims, summary, gap_note = await asyncio.shield(pending)
+            diag.rejected_claims = owner.rejected_claims
+            diag.reason = "duplicate_coalesced"
+            return claims, summary, gap_note, diag
+        if len(self.in_flight) >= 32:
+            diag.reason = "provider_busy"
+            return [], None, None, diag
+        pending = asyncio.create_task(self.generate_conversational(packet, allowed, headings, diag))
+        self.in_flight[key] = pending, diag
+        pending.add_done_callback(lambda _: self.in_flight.pop(key, None))
+        claims, summary, gap_note = await asyncio.shield(pending)
+        return claims, summary, gap_note, diag
+
+    async def generate_conversational(self, packet, allowed, headings, diag):
+        completion = await self._call_provider(
+            packet, CONVERSATIONAL_SCHEMA, self.settings.max_output, diag.estimated_input_tokens, diag
+        )
+        if completion is None:
+            return [], None, None
+        validation_started = perf_counter()
+        try:
+            validated = parse_conversational_generation(completion.text, packet["language"])
+            accepted = []
+            for claim in validated.claims:
+                source = allowed.get(claim.source_id)
+                if source is None or any(key in claim.text for key in allowed):
+                    diag.rejected_claims += 1
+                    continue
+                try:
+                    exact_excerpt = validate_conversational_claim(claim, source, packet["language"], headings)
+                except ValueError:
+                    diag.rejected_claims += 1
+                else:
+                    accepted.append(claim.model_copy(update={"excerpt": exact_excerpt}))
+        except (ValidationError, ValueError, TypeError, RecursionError):
+            diag.reason = "invalid_structured_output"
+            return [], None, None
+        finally:
+            diag.validation_ms = (perf_counter() - validation_started) * 1000
+        diag.reason = ("invalid_structured_output" if diag.rejected_claims else
+                       "explained" if accepted else "provider_abstained")
+        summary = validated.summary.strip() or None
+        gap_note = validated.gap_note.strip() or None
+        return accepted, summary, gap_note
 
 
 def awareness_router():
@@ -686,16 +965,21 @@ def awareness_router():
 
     async def respond(params, request, token, *, structured):
         start = perf_counter()
-        language = language_request(clean(params.text)) or input_language(params.text, params.language)
-        if notice := emergency_message(params.text, language):
+        original_text = params.text
+        history = getattr(params, "history", ())
+        language = language_request(clean(original_text)) or input_language(original_text, params.language)
+        if notice := emergency_message(original_text, language):
             public, projected = Awareness.citation_fallback(language, "", start, structured, notice=notice)
             return projected if structured else public
-        text, language = resolve_question(params.text, params.language, getattr(params, "history", ()))
+        active_followup = is_active_followup(original_text, history)
+        history_context = minimal_history_context(history) if active_followup else ()
+        text, language = resolve_question(original_text, params.language, history)
         params = ScenarioRequest(text=text, language=language)
         prepared = normalized_request(params)
         normalization_ms = (perf_counter() - start) * 1000
         runtime = request.app.state.retrieval
         service = runtime.service
+        awareness_svc = request.app.state.awareness
         result = {"status": "retrieval_unavailable", "evidence": []}
         if service is not None:
             try:
@@ -703,8 +987,35 @@ def awareness_router():
                 result = await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(future)), timeout=15)
             except (HTTPException, TimeoutError):
                 pass
-        response, diagnostics = await request.app.state.awareness.deliver(
-            params, result, service.corpus if service else None, token, prepared=prepared, structured=structured
+            cleaned_original = clean(original_text)
+            if (result.get("status") in {"no_relevant_evidence", "clarification_required"}
+                    and not result.get("evidence") and not result.get("coverage_limitations")
+                    and not result.get("references") and not statutory_domains(cleaned_original)
+                    and awareness_svc.is_conversational() and not hostile(original_text)
+                    and not VAGUE.fullmatch(cleaned_original) and not UNRELATED.fullmatch(cleaned_original)
+                    and len(cleaned_original) >= 6):
+                intent_kind, normalized_query = await awareness_svc.normalize_query_with_groq(
+                    original_text, language, history_context, token
+                )
+                if (intent_kind == "legal_query" and normalized_query
+                        and normalized_query.casefold() != prepared.text.casefold()):
+                    rescued_params = ScenarioRequest(text=normalized_query, language=language)
+                    rescued_prepared = normalized_request(rescued_params)
+                    try:
+                        future = runtime.submit_awareness(
+                            rescued_prepared.text, rescued_prepared.language, request.app.state.domain_classifier
+                        )
+                        rescued = await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(future)), timeout=15)
+                        result = rescued
+                        params = rescued_params
+                        prepared = rescued_prepared
+                    except (HTTPException, TimeoutError):
+                        pass
+                elif intent_kind == "clarification_needed":
+                    result = {**result, "status": "clarification_required", "evidence": []}
+        response, diagnostics = await awareness_svc.deliver(
+            params, result, service.corpus if service else None, token, prepared=prepared, structured=structured,
+            raw_question=original_text, history_context=history_context,
         )
         diagnostics.normalization_ms = normalization_ms
         request.state.awareness_diagnostics = diagnostics
