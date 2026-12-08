@@ -34,6 +34,7 @@ from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .pii_redaction import minimal_history_context, redact_pii
 from .retrieval import CLARIFICATION, UNRELATED, VAGUE, statutory_domains
 from .retrieval_lexical import normalize
+from .rights_overview import overview_targets
 from .scenario_context import prepare_scenario_context
 from .structured_awareness import (TITLES, Processing, ResponseClaim, ResponseSection,
                                    StructuredAwarenessResponse, build_structure)
@@ -452,15 +453,23 @@ class Awareness:
             state = "provider_fallback"
         elif eligible_conversational:
             prompt_start = perf_counter()
+            pre_gen_state = "verified_lookup" if state == "explain" else state
+            is_amendment_lookup = any(row["verification"] == "reviewed_mapping" for row in rows) and not COMPARE.search(
+                normalize(request.text)
+            )
+            is_rights_overview = bool(overview_targets(normalize(request.text)))
             selected_rows = []
             seen_ids = set()
+            max_rows = 10 if (reservation or is_amendment_lookup) else 8
             for row in rows:
                 if row["id"] in seen_ids:
                     continue
-                if len(selected_rows) < 6 or row["verification"] in {"reviewed_mapping", "archived_original_act"} or row["kind"] in {"proviso", "explanation"}:
+                if (len(selected_rows) < 6 or row["verification"] in {"reviewed_mapping", "archived_original_act"}
+                        or row["kind"] in {"proviso", "explanation"}
+                        or (reservation and row["document"] == "constitution-en" and row["provision"].startswith("334A("))):
                     selected_rows.append(row)
                     seen_ids.add(row["id"])
-                if len(selected_rows) >= 8:
+                if len(selected_rows) >= max_rows:
                     break
             headings = {row["id"]: row.get("heading", "") for row in selected_rows}
             allowed = {row["id"]: EvidenceSource.model_validate(row) for row in selected_rows}
@@ -477,12 +486,26 @@ class Awareness:
                 or (COMPARE.search(normalize(request.text)) and source.verification == "indexed_verified_edition")
             )[:5]
             question_text = redact_pii(raw_question or original.text)
+
             def _outbound_excerpt(src):
                 text_val = src.excerpt
                 if src.verification == "verified_provision" and len(text_val) > 1500:
                     cut = text_val[:1500].rsplit(" ", 1)[0]
                     return cut if len(cut) >= 200 else text_val[:1500]
                 return text_val
+
+            def _constitution_part(src):
+                if src.document != "constitution-en":
+                    return None
+                root = article_root(src.provision)
+                num = int(m[0]) if (m := re.match(r"^\d+", root)) else None
+                if num is None:
+                    return None
+                if 12 <= num <= 35:
+                    return "Part III: Fundamental Right"
+                if 36 <= num <= 51:
+                    return "Part IV: Directive Principle of State Policy"
+                return None
 
             packet = {
                 "language": request.language,
@@ -495,6 +518,7 @@ class Awareness:
                         "kind": source.kind,
                         "excerpt": _outbound_excerpt(source),
                         "language": source.language,
+                        **({"part": part_label} if (part_label := _constitution_part(source)) else {}),
                         **({"amendment": source.amendment} if source.amendment is not None else {}),
                         **({"effective_date": source.effective_date} if source.effective_date else {}),
                     }
@@ -553,7 +577,15 @@ class Awareness:
                         )
                     except ValueError:
                         generated_gap = None
-            if claims:
+            if (is_amendment_lookup or is_rights_overview or reservation) and (
+                not claims or diag.rejected_claims > 0 or (is_rights_overview and generated_summary is None)
+            ):
+                # Deterministic amendment, reservation, and rights-overview guides are fully
+                # verified; prefer them cleanly without contradictory fallback notices.
+                claims = []
+                generated_summary = None
+                state = pre_gen_state
+            elif claims:
                 if generated_gap:
                     gaps.append(generated_gap)
                 if diag.rejected_claims:

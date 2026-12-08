@@ -11,11 +11,16 @@ LANGUAGE = re.compile(
     r"|(?P<kn>ಕನ್ನಡದಲ್ಲಿ|kannada\s+alli)|(?P<en>ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ|english\s+alli)"
 )
 FOLLOW_UP = re.compile(
-    r"^(?:and\b|also\b|actually\b|correction\b|then\b|but\b|same\b|what (?:if|about|should|can|do|happens|else|evidence|documents|remedies|is|are)"
-    r"|how (?:do|can|should|to|long)|(?:which|applicable) (?:provisions|sections|documents|law|act)|"
-    r"(?:can|do|should|will|would|could|does|is|are) (?:i|he|she|they|we|it|this|that|there)\b|"
+    r"^(?:and\b|also\b|actually\b|correction\b|then\b|but\b|same\b|"
+    r"what (?:if|about|should|can|do|happens|else|evidence|documents|remedies|"
+    r"is (?:the |my )?(?:punishment|penalty|fine|remedy|law|section|article|time limit|deadline|procedure|fee|rule|compensation))|"
+    r"how (?:do|can|should|to|long)|(?:which|applicable) (?:provisions|sections|documents|law|act)|"
+    r"(?:can|do|should|will|would|could|does) (?:i|he|she|they|we) "
+    r"(?:file|report|get|claim|ask|pay|appeal|go|complain|apply|withdraw|sue|recover|refuse)\b|"
+    r"(?:does|is) (?:this|it|that) (?:apply|valid|legal|illegal|punishable|covered|cognizable)\b|"
     r"(?:what are )?(?:my |the )?(?:next steps|available remedies|reporting requirements|required documents|employment equality|time limit|deadline)|"
-    r"(?:i|he|she|they|we|it|the other (?:person|party|driver)|opposite party) (?:already|actually|did|is|was|were|paid|demand|file|broke|fractured|has|have|said|wants|denies|refuses)"
+    r"(?:i|he|she|they|we|it|the other (?:person|party|driver)|opposite party) "
+    r"(?:already|actually|did|is|was|were|paid|demand|file|broke|fractured|has|have|said|wants|denies|refuses)"
     r"|(?:first|second|three|two|[0-9]+) (?:academic |years?|months?|days?)|fractur\w+"
     r"|(?:his|her|my|their) (?:leg|arm) (?:was |is )?(?:fractured|broken)|tell me more|explain (?:more|simply|again)|"
     r"ಆದರೆ|ಹಾಗಾದರೆ|ಮುಂದೆ|ಏನು|ಯಾವ|ಹೇಗೆ|ಇದಕ್ಕೆ|ಅವನು|ಅವರು|ನಾನು ಈಗಾಗಲೇ|ತಿದ್ದುಪಡಿ|ಕಾಲು ಮುರಿದ|ಕನ್ನಡದಲ್ಲಿ|ಸರಳವಾಗಿ)"
@@ -28,6 +33,12 @@ COLLEGE_EXIT = re.compile(
 NEW_SUBJECT = re.compile(
     r"\b(?:divorce|inheritance|eviction|landlord|citizenship|tax|right to education|right to privacy|reservation)\b"
     r"|ವಿಚ್ಛೇದನ|ವಾರಸುದಾರಿಕೆ|ಪೌರತ್ವ|ಮೀಸಲಾತಿ|ಶಿಕ್ಷಣದ ಹಕ್ಕು"
+)
+NON_LEGAL_UNRELATED = re.compile(
+    r"\b(?:weather|rain(?:ing)?|temperature|forecast|cricket|football|score|movie|song|music|"
+    r"recipe|cook(?:ing)?|bake|boil an egg|joke|poem|story|capital of|prime minister|president of|"
+    r"python|javascript|coding|homework|algebra|calculus)\b"
+    r"|ಹವಾಮಾನ|ಮಳೆ|ಕ್ರಿಕೆಟ್|ಸಿನಿಮಾ|ಹಾಡು|ಅಡುಗೆ|ಜೋಕ್"
 )
 INJURY_FACT = re.compile(
     r"(?P<none>no one (?:was |got )?injured|nobody (?:was |got )?injured|no injuries|"
@@ -75,6 +86,29 @@ def topic(text):
         return text
 
 
+def _analyze_history(history, hint):
+    recent_topic, previous_language, requested_language = None, hint, None
+    road_damage_only = False
+    for entry in history:
+        previous = clean(entry)
+        selection = language_request(previous)
+        stripped = LANGUAGE.sub("", previous).strip(" ,.!?")
+        if NON_LEGAL_UNRELATED.search(stripped) or UNRELATED.fullmatch(stripped) or NEW_SUBJECT.search(stripped):
+            recent_topic, requested_language, road_damage_only = None, None, False
+        if detected := topic(stripped):
+            if detected != recent_topic:
+                requested_language, road_damage_only = None, False
+            recent_topic = detected
+            previous_language = input_language(entry, hint)
+        elif not FOLLOW_UP.match(previous) and not language_request(previous):
+            recent_topic, requested_language = None, None
+        if selection:
+            requested_language = selection
+        if recent_topic == "road" and (injuries := list(INJURY_FACT.finditer(previous))):
+            road_damage_only = injuries[-1].group("none") is not None
+    return recent_topic, previous_language, requested_language, road_damage_only
+
+
 def resolve_question(text, hint, history):
     current = clean(text)
     requested = language_request(current)
@@ -88,32 +122,16 @@ def resolve_question(text, hint, history):
         if explicit == "employment_equality":
             return ANCHORS[explicit], language
         return (current or text) if requested else text, language
-    recent_topic, previous_language, requested_language = None, hint, None
-    road_damage_only = False
-    for entry in history:
-        previous = clean(entry)
-        selection = language_request(previous)
-        if detected := topic(LANGUAGE.sub("", previous).strip(" ,.!?")):
-            if detected != recent_topic:
-                requested_language, road_damage_only = None, False
-            recent_topic = detected
-            previous_language = input_language(entry, hint)
-        elif not FOLLOW_UP.match(previous) and not language_request(previous):
-            recent_topic, requested_language = None, None
-        if selection:
-            requested_language = selection
-        if recent_topic == "road" and (injuries := list(INJURY_FACT.finditer(previous))):
-            road_damage_only = injuries[-1].group("none") is not None
+    recent_topic, previous_language, requested_language, road_damage_only = _analyze_history(history, hint)
     if explicit:
         if explicit == "employment_equality":
             return ANCHORS[explicit], language
         if explicit == "education" and not EDUCATION_FEES.search(current):
             return f"{ANCHORS[explicit]}. {current}"[:4000], language
         return (current or text) if requested else text, language
-    if recent_topic and not NEW_SUBJECT.search(current) and not UNRELATED.fullmatch(current) and (
-        FOLLOW_UP.match(current) or requested
-        or (not VAGUE.fullmatch(current) and 1 <= len(current.split()) <= 10)
-    ):
+    if (recent_topic and not NEW_SUBJECT.search(current)
+            and not UNRELATED.fullmatch(current) and not NON_LEGAL_UNRELATED.search(current)
+            and (FOLLOW_UP.match(current) or (requested and current in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}))):
         language = requested or requested_language or previous_language
         anchor = ANCHORS.get(recent_topic, recent_topic)
         if recent_topic in {"rights", "employment_equality"} or recent_topic not in ANCHORS:
@@ -134,6 +152,11 @@ def is_active_followup(text, history):
     current = clean(text)
     requested = language_request(current)
     stripped = LANGUAGE.sub("", current).strip(" ,.!?") if requested else current
-    if topic(stripped) or NEW_SUBJECT.search(stripped) or UNRELATED.fullmatch(stripped):
+    if topic(stripped) or NEW_SUBJECT.search(stripped) or UNRELATED.fullmatch(stripped) or NON_LEGAL_UNRELATED.search(stripped):
         return False
-    return bool(FOLLOW_UP.match(stripped) or requested or (not VAGUE.fullmatch(stripped) and 1 <= len(stripped.split()) <= 10))
+    recent_topic, *_ = _analyze_history(history, "en")
+    if not recent_topic:
+        return False
+    return bool(FOLLOW_UP.match(stripped) or (
+        requested and stripped in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}
+    ))

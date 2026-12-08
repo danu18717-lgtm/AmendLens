@@ -285,6 +285,132 @@ def test_groq_conversational_end_to_end_and_fallbacks(groq_client):
         assert d6["status"] == "provider_fallback"
         assert len(d6["evidence"]) >= 2
         assert not any(c["kind"] == "generated" for c in d6["claims"])
+
+        # 7. Unrelated topic after legal history must NOT contaminate context
+        r7 = groq_client.post("/api/awareness/structured", json={
+            "text": "What is the weather today?",
+            "language": "en",
+            "history": ["while travelling bike opposite guy hit me"],
+        })
+        assert r7.status_code == 200
+        d7 = r7.json()
+        assert d7["status"] == "no_relevant_evidence"
+        assert not d7["evidence"]
+
+        # 8. Direct constitutional amendment fallback returns verified_lookup without contradictory fallback copy
+        r8 = groq_client.post("/api/awareness/structured", json={
+            "text": "What did the 86th Amendment do?",
+            "language": "en",
+        })
+        assert r8.status_code == 200
+        d8 = r8.json()
+        assert d8["status"] == "verified_lookup"
+        assert "couldn't provide an explanation" not in json.dumps(d8)
+        assert "1 April 2010" in json.dumps(d8)
+
+        # 9. Women's rights conflation of Directive Principles triggers clean deterministic distinction
+        class ConflatingWomenProvider:
+            name = "groq"
+            model = "openai/gpt-oss-120b"
+
+            async def complete(self, packet, schema, max_output):
+                ev = packet["evidence"][-1]
+                return Completion(json.dumps({
+                    "status": "explained",
+                    "language": "en",
+                    "summary": "Women have a guaranteed right to equal pay for equal work.",
+                    "claims": [{
+                        "text": "Women have a right to equal pay for equal work.",
+                        "source_id": ev["id"],
+                        "excerpt": ev["excerpt"].strip()[:120],
+                    }],
+                    "gap_note": "",
+                }), 200, 50)
+
+        groq_client.app.state.awareness = Awareness(settings, ConflatingWomenProvider())
+        r9 = groq_client.post("/api/awareness/structured", json={
+            "text": "What constitutional rights do women have in India?",
+            "language": "en",
+        })
+        assert r9.status_code == 200
+        d9 = r9.json()
+        assert d9["status"] == "verified_lookup"
+        assert "Directive Principle" in json.dumps(d9)
+        assert "couldn't provide an explanation" not in json.dumps(d9)
     finally:
         groq_client.app.state.awareness = original_awareness
+
+
+def test_assault_classification_and_dpsp_guards_and_retrieval(groq_client):
+    from backend.app.awareness import Claim
+    from backend.app.awareness_grounding import validate_conversational_summary
+    from backend.app.conversation import is_active_followup, resolve_question
+    from backend.app.retrieval import Retrieval
+
+    # Context isolation unit checks
+    hist = ["I had a bike accident and the other rider demands money."]
+    for q in ("What is the weather today?", "Tell me a joke in Kannada", "How do I bake a cake?"):
+        rq, _ = resolve_question(q, "en", hist)
+        assert "road accident" not in rq.lower()
+        assert is_active_followup(q, hist) is False
+
+    # Assault guards: block unsupported cognizable classification & Section 116 punishment
+    sec116 = EvidenceSource.model_validate(dict(
+        SOURCE, id="statute:bns:116", document="bharatiya-nyaya-sanhita-2023",
+        provision="Section 116", kind="legal_section", verification="verified_provision",
+        excerpt="116. Grievous hurt.—The following kinds of hurt only are designated as “grievous”, namely:— (g) Fracture or dislocation of a bone or tooth;",
+    ))
+    sec173 = EvidenceSource.model_validate(dict(
+        SOURCE, id="statute:bnss:173", document="bharatiya-nagarik-suraksha-sanhita-2023",
+        provision="Section 173", kind="legal_section", verification="verified_provision",
+        excerpt="173. Information in cognizable cases.—(1) Every information relating to the commission of a cognizable offence may be given orally.",
+    ))
+    with pytest.raises(ValueError, match="punishment"):
+        validate_conversational_claim(
+            Claim(text="Section 116 prescribes imprisonment and fine for grievous hurt.", source_id=sec116.id,
+                  excerpt="Fracture or dislocation of a bone or tooth"),
+            sec116, "en",
+        )
+    with pytest.raises(ValueError, match="classification"):
+        validate_conversational_claim(
+            Claim(text="Information about a cognizable offence, such as grievous hurt, may be given orally.",
+                  source_id=sec173.id, excerpt="Every information relating to the commission of a cognizable offence may be given orally."),
+            sec173, "en",
+        )
+    sec115 = EvidenceSource.model_validate(dict(
+        SOURCE, id="statute:bns:115", document="bharatiya-nyaya-sanhita-2023",
+        provision="Section 115", kind="legal_section", verification="verified_provision",
+        excerpt="115. Voluntarily causing hurt.—(2) Whoever voluntarily causes hurt shall be punished with imprisonment up to one year.",
+    ))
+    with pytest.raises(ValueError, match="grievous hurt punishment"):
+        validate_conversational_summary(
+            "Grievous hurt is punishable with up to seven years imprisonment.", (sec115, sec116), "en",
+        )
+
+    # Directive principle distinction check
+    art39d = EvidenceSource.model_validate(dict(
+        SOURCE, id="constitution:1:39(d)", provision="39(d)",
+        excerpt="39. Certain principles of policy to be followed by the State.—(d) that there is equal pay for equal work for both men and women;",
+    ))
+    with pytest.raises(ValueError, match="directive principle"):
+        validate_conversational_claim(
+            Claim(text="Women have a right to equal pay for equal work.", source_id=art39d.id,
+                  excerpt="equal pay for equal work for both men and women"),
+            art39d, "en",
+        )
+    assert validate_conversational_claim(
+        Claim(text="Article 39(d) is a Directive Principle calling for equal pay for equal work for both men and women.",
+              source_id=art39d.id, excerpt="equal pay for equal work for both men and women"),
+        art39d, "en",
+    )
+
+    # Direct Retrieval.search for bribery and online fraud
+    corpus = groq_client.app.state.retrieval.service.corpus
+    ret = Retrieval(corpus)
+    bribe_res = ret.search("police bribery", "en", 5)
+    assert bribe_res["status"] == "verified_evidence"
+    assert {"Section 7", "Section 8"} <= {r["provision"] for r in bribe_res["evidence"]}
+    fraud_res = ret.search("online financial fraud", "en", 5)
+    assert fraud_res["status"] == "verified_evidence"
+    assert {"Section 318", "Section 66D"} <= {r["provision"] for r in fraud_res["evidence"]}
 

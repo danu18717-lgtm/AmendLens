@@ -1,4 +1,5 @@
 """Preliminary checks on claims and packet sufficiency. No entailment inference."""
+from datetime import date as _date
 import re
 
 from .awareness_routing import INJECTION
@@ -92,6 +93,39 @@ UNGROUNDED_COMMENCEMENT = re.compile(
 ACT_YEAR_RE = re.compile(r",\s*(\d{4})\b")
 FOUR_DIGIT_YEAR = re.compile(r"(?<!\d)(?:1[789]|20|21)\d{2}(?!\d)")
 LINK_RE = re.compile(r"\b[a-z][a-z0-9+.-]{1,20}\s*://|\bmailto:|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,63}\b", re.I)
+_MONTHS = {
+    "en": "january february march april may june july august september october november december".split(),
+    "kn": "ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್ ಅಕ್ಟೋಬರ್ ನವೆಂಬರ್ ಡಿಸೆಂಬರ್".split(),
+}
+KANNADA_DATE = re.compile(r"\b\d{1,2}\s+(?:" + "|".join(_MONTHS["kn"]) + r")\s+\d{4}(?!\d)")
+OFFENCE_CLASSIFICATION = re.compile(
+    r"(?:(?:hurt|grievous hurt|assault|rash driving|briber?y|cheating|114|115|116|281|318|"
+    r"ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|ವಂಚನೆ|ಲಂಚ).{0,50}\b(?:is|are|classified as|treated as|counts as|ಆಗಿರುತ್ತದೆ|ಎಂದು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ)\s+(?:a\s+)?(?:non-?)?cognizable|"
+    r"\b(?:non-?)?cognizable\s+offence\b.{0,40}\b(?:such as|like|including|namely)\b.{0,40}"
+    r"(?:hurt|grievous hurt|assault|rash driving|briber?y|cheating|114|115|116|281|318)|"
+    r"(?:ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ).{0,35}(?:ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|114|115|116)|"
+    r"(?:ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|114|115|116).{0,35}(?:ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ))",
+    re.I,
+)
+PUNISHMENT_WORD = re.compile(
+    r"\b(?:punish\w*|imprison\w*|jail|fine|penalt\w*|sentence)\b|ಶಿಕ್ಷೆ|ಜೈಲು|ದಂಡ", re.I
+)
+GRIEVOUS_PUNISHMENT = re.compile(
+    r"(?:(?:grievous hurt|section\s*116|ಸೆಕ್ಷನ್\s*116|ಕಲಂ\s*116|ಗಂಭೀರ ಗಾಯ).{0,70}"
+    r"(?:\b(?:punish\w*|imprison\w*|jail|fine|penalt\w*|sentence)\b|ಶಿಕ್ಷೆ|ಜೈಲು|ದಂಡ)|"
+    r"(?:\b(?:punish\w*|imprison\w*|jail|fine|penalt\w*|sentence)\b|ಶಿಕ್ಷೆ|ಜೈಲು|ದಂಡ).{0,45}"
+    r"(?:grievous hurt|section\s*116|ಸೆಕ್ಷನ್\s*116|ಕಲಂ\s*116|ಗಂಭೀರ ಗಾಯ))",
+    re.I,
+)
+DIRECTIVE_CONTENT = re.compile(
+    r"equal pay for equal work|maternity relief|just and humane conditions|ಸಮಾನ ವೇತನ|ಹೆರಿಗೆ ನೆರವ|ಮಾನವೀಯ ಕೆಲಸ", re.I
+)
+DIRECTIVE_LABEL = re.compile(r"\bdirective principles?\b|\bpart\s*iv\b|ನಿರ್ದೇಶಕ ತತ್ವ", re.I)
+RIGHT_CONFLATION = re.compile(
+    r"\b(?:fundamental rights?|constitutional right to equal|right to equal pay|right to just|"
+    r"guarantees?.{0,35}(?:equal pay|maternity|just work))\b|ಮೂಲಭೂತ ಹಕ್ಕು|ಸಮಾನ ವೇತನ.*ಹಕ್ಕು",
+    re.I,
+)
 
 
 CONVERSATIONAL_CONDITION = {
@@ -212,8 +246,15 @@ def _check_conversational_prose(text: str, sources, language: str, headings=None
             amendment_ids.add(source.amendment)
         section_ids.update(SECTION.findall(f"{identity} {quote}"))
         date_pool.update(DATE.findall(quote))
+        date_pool.update(KANNADA_DATE.findall(quote))
         if source.effective_date:
             date_pool.add(source.effective_date)
+            try:
+                parsed_date = _date.fromisoformat(source.effective_date)
+                for lang_key in ("en", "kn"):
+                    date_pool.add(f"{parsed_date.day} {_MONTHS[lang_key][parsed_date.month - 1]} {parsed_date.year}")
+            except ValueError:
+                pass
         named_amendments.update(NAMED_AMENDMENT.findall(quote))
 
     if not set(ARTICLE.findall(prose)) <= article_ids:
@@ -222,19 +263,32 @@ def _check_conversational_prose(text: str, sources, language: str, headings=None
         raise ValueError("amendment identifier outside supplied evidence")
     if not set(SECTION.findall(prose)) <= section_ids:
         raise ValueError("section identifier outside supplied evidence")
-    if not set(DATE.findall(prose)) <= date_pool:
+    if not (set(DATE.findall(prose)) | set(KANNADA_DATE.findall(prose))) <= date_pool:
         raise ValueError("date outside supplied evidence")
     if not set(NAMED_AMENDMENT.findall(prose)) <= named_amendments:
         raise ValueError("named amendment outside supplied evidence")
-    if not set(FOUR_DIGIT_YEAR.findall(DATE.sub("", prose))) <= _allowed_years(sources, headings):
+    if not set(FOUR_DIGIT_YEAR.findall(KANNADA_DATE.sub("", DATE.sub("", prose)))) <= _allowed_years(sources, headings):
         raise ValueError("year outside supplied evidence")
-    if UNGROUNDED_RULING.search(prose) and not UNGROUNDED_RULING.search(combined_quote):
+    source_quotes = [normalize(source.excerpt) for source in sources]
+    if UNGROUNDED_RULING.search(prose) and not any(UNGROUNDED_RULING.search(q) for q in source_quotes):
         raise ValueError("ungrounded court ruling or outcome guarantee")
     if (
-        set(UNGROUNDED_COMMENCEMENT.findall(prose)) - set(UNGROUNDED_COMMENCEMENT.findall(combined_quote))
+        set(UNGROUNDED_COMMENCEMENT.findall(prose)) - {w for q in source_quotes for w in UNGROUNDED_COMMENCEMENT.findall(q)}
         and not any(source.effective_date for source in sources)
     ):
         raise ValueError("ungrounded commencement or judgment claim")
+    if OFFENCE_CLASSIFICATION.search(prose) and not any(OFFENCE_CLASSIFICATION.search(q) for q in source_quotes):
+        raise ValueError("unsupported offence classification")
+    if all(source.provision in {"Section 114", "Section 116"} for source in sources) and PUNISHMENT_WORD.search(prose):
+        raise ValueError("unsupported punishment claim for non-punishment section")
+    if GRIEVOUS_PUNISHMENT.search(prose) and not any(GRIEVOUS_PUNISHMENT.search(q) for q in source_quotes):
+        raise ValueError("unsupported grievous hurt punishment claim")
+    has_dpsp_source = any(
+        source.document == "constitution-en" and source.provision in {"39(d)", "42"} for source in sources
+    )
+    if has_dpsp_source and DIRECTIVE_CONTENT.search(prose):
+        if not DIRECTIVE_LABEL.search(prose) or RIGHT_CONFLATION.search(prose):
+            raise ValueError("directive principle must be distinguished from fundamental rights")
 
 
 def validate_conversational_claim(claim, source, language: str, headings=None) -> str:

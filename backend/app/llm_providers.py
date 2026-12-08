@@ -20,7 +20,7 @@ DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_PACKET_KEYS = {"language", "template", "required_ids", "evidence", "question", "context",
                     "coverage_limitations", "query_normalization"}
-GROQ_EVIDENCE_KEYS = {"id", "title", "provision", "kind", "excerpt", "language", "amendment", "effective_date"}
+GROQ_EVIDENCE_KEYS = {"id", "title", "provision", "kind", "excerpt", "language", "amendment", "effective_date", "part"}
 STRICT_SCHEMA_FAMILIES = ("gpt-oss", "kimi-k2", "qwen", "llama-4")
 SYSTEM = (
     "Explain only the supplied constitutional source wording in the requested language. "

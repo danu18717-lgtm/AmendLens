@@ -36,9 +36,9 @@ COVERAGE_RULES = (
 )
 SCENARIO_REFERENCES = (
     (*COVERAGE_RULES[0], {"bharatiya-nyaya-sanhita-2023", "bharatiya-nagarik-suraksha-sanhita-2023"}),
-    (re.compile(r"\b(?:police|cop|constable|inspector|officer|official)\b.{0,80}\b(?:brib\w*|(?:demand|ask)(?:s|ed|ing)?\s+(?:for\s+)?(?:money|cash|bribe))\b"
-                r"|\bbrib\w*\b.{0,50}\b(?:police|cop|constable|inspector|officer|official)\b"
-                r"|ಪೊಲೀಸ್.{0,50}(?:ಲಂಚ|ಹಣ)"), 1,
+    (re.compile(r"\b(?:police|cop|constable|inspector|officer|official|traffic)\b.{0,80}\b(?:brib\w*|(?:demand|ask)(?:s|ed|ing)?\s+(?:for\s+)?(?:money|cash|bribe))\b"
+                r"|\bpolice\s+briber?y\b|\bbrib\w*\b"
+                r"|ಪೊಲೀಸ್.{0,50}(?:ಲಂಚ|ಹಣ)|ಲಂಚ"), 1,
      "criminal statutory text", {"prevention-of-corruption-act-1988"}),
     (*COVERAGE_RULES[1], {"code-on-wages-2019"}),
     (re.compile(r"\b(?:consumer (?:complaint|refund|dispute)|defective product|"
@@ -46,13 +46,46 @@ SCENARIO_REFERENCES = (
                 r"(?:defective|faulty|damaged|broken)\s+(?:product|item|goods|phone|laptop|mixer|tv|appliance).{0,60}\b(?:refund|money back|return)\b)"
                 r"|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}(?:ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ದೋಷ.{0,50}(?:ಮರುಪಾವತಿ|ಸರಕು)"),
      3, "consumer statutory text", {"consumer-protection-act-2019"}),
-    (re.compile(r"\b(?:cyber\s*(?:crime|fraud|scam)|online\s+(?:financial\s+)?(?:fraud|scam)|"
-                r"(?:upi|gpay|phonepe|paytm|bank|otp)\s+(?:fraud|scam)|phishing|"
+    (re.compile(r"\b(?:cyber\s*(?:crime|fraud|scam)|online\s+(?:financial\s+)?(?:fraud|scam)|financial\s+fraud|"
+                r"(?:upi|gpay|phonepe|paytm|bank|otp|card|kyc)\s+(?:fraud|scam)|phishing|"
                 r"cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b"
-                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,35}(?:ವಂಚನೆ|ಮೋಸ)"),
+                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,40}(?:ವಂಚನೆ|ಮೋಸ)"),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
     (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
 )
+SCENARIO_PROVISIONS = {
+    "prevention-of-corruption-act-1988": {
+        ("prevention-of-corruption-act-1988", "Section 7"),
+        ("prevention-of-corruption-act-1988", "Section 8"),
+    },
+    "information-technology-act-2000": {
+        ("information-technology-act-2000", "Section 66D"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 318"),
+    },
+    "code-on-wages-2019": {
+        ("code-on-wages-2019", "Section 17"),
+        ("code-on-wages-2019", "Section 25"),
+        ("code-on-wages-2019", "Section 45"),
+    },
+    "consumer-protection-act-2019": {
+        ("consumer-protection-act-2019", "Section 35"),
+        ("consumer-protection-act-2019", "Section 39"),
+    },
+    "bharatiya-nagarik-suraksha-sanhita-2023": {
+        ("bharatiya-nyaya-sanhita-2023", "Section 114"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 115"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 116"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 173"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 174"),
+    },
+    "road-accident": {
+        ("bharatiya-nyaya-sanhita-2023", "Section 281"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 173"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 174"),
+        ("motor-vehicles-amendment-act-2019", "Section 159"),
+        ("motor-vehicles-amendment-act-2019", "Section 160"),
+    },
+}
 EDUCATION_FEES = re.compile(
     r"(?=.*\b(?:college|university|institute)\b)(?=.*\bfees?\b)(?=.*\b(?:drop\s*out|withdraw\w*|leave|discontinu\w*)\b)"
     r"|(?=.*(?:ಕಾಲೇಜು|ವಿಶ್ವವಿದ್ಯಾಲಯ))(?=.*ಶುಲ್ಕ)(?=.*(?:ಬಿಡ|ಹಿಂತೆಗೆ|ನಿಲ್ಲಿಸ))"
@@ -195,18 +228,25 @@ class Retrieval:
         if missing:
             result["coverage_limitations"].extend(f"No verified current {description} in this index."
                                                   for _, description in missing)
-        related_ids = {key for pattern, _, _, identities in SCENARIO_REFERENCES if pattern.search(" ".join(normalize(text).split()))
-                       for key in identities}
-        if EDUCATION_FEES.search(" ".join(normalize(text).split())):
+        normalized = " ".join(normalize(text).split())
+        matched_instruments = {key for pattern, _, _, identities in SCENARIO_REFERENCES
+                               if pattern.search(normalized) for key in identities}
+        related_ids = set(matched_instruments)
+        if EDUCATION_FEES.search(normalized):
             related_ids.add("ugc-fee-refund-policy-2025-26")
         result["references"] = [dict(ref, status="reference_only") for ref in self.corpus.references
                                 if ref.get("id") in related_ids or ref.get("amendment") in amendments
                                 or (not related_ids and ref["domain_id"] in expected_domains)][:5]
+        anchored_pairs = {pair for key in matched_instruments for pair in SCENARIO_PROVISIONS.get(key, ())}
+        statute_anchors = {idx for idx, row in enumerate(rows)
+                           if anchored_pairs and not needs_reference and not missing
+                           and row.verification == "verified_provision" and row.lifecycle == "current"
+                           and (row.document, row.provision) in anchored_pairs} if anchored_pairs else set()
 
         predictions = {item["label_id"] for item in result["classifier_predictions"]}
         ranked = []
         term_set = set(terms)
-        for idx in set(lx) | set(sem) | set(bridge) | exact | topic_ids | target_notes:
+        for idx in set(lx) | set(sem) | set(bridge) | exact | topic_ids | target_notes | statute_anchors:
             item = rows[idx]
             heading_terms = set(tokens(item.heading))
             heading_matches = term_set & heading_terms
@@ -224,7 +264,7 @@ class Retrieval:
                 and not needs_reference and not missing
                 and any(self.lexical.distinctive(term) for term in heading_matches)
             )
-            anchored = idx in exact or idx in topic_ids or idx in target_notes
+            anchored = idx in exact or idx in topic_ids or idx in target_notes or idx in statute_anchors
             support = anchored or strong_heading or corroborated or distinctive_agreement
             fused = sum(1 / (60 + rank) for rank in (lex_rank, sem_rank) if rank)
             if bridge_rank is not None:
