@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from enum import Enum
 import re
+from time import perf_counter
 
 from .awareness_context import VERIFIED
 from .awareness_grounding import DATE, validate_claim
@@ -9,6 +10,7 @@ from .awareness_models import EvidenceSource
 from .awareness_routing import LIST_AMENDMENTS, LIST_ARTICLES, PROVISION_NUMBER
 from .citizen_explanation import MONTHS, recorded_date
 from .retrieval_lexical import AMENDMENT, normalize
+from .structured_awareness import TITLES, claim_content, localized_limit
 
 
 class CitationOutcome(str, Enum):
@@ -24,6 +26,7 @@ class CitationValidation:
     defects: tuple[str, ...] = ()
     # Citation checks establish provenance, not entailment or legal correctness.
     semantic_correctness_verified: bool = False
+    publication_ms: float = 0
 
 
 ACT_YEAR = re.compile(r",\s*(\d{4})\b")
@@ -65,6 +68,19 @@ class CitationValidator:
     def __init__(self, records):
         self.records = records
 
+    def row_error(self, row):
+        record = self.records.get(row.get("id"))
+        if record is None or record.verification not in VERIFIED:
+            return "unknown_or_unverified_evidence"
+        if any(field not in row and EvidenceSource.model_fields[field].is_required()
+               for field in EvidenceSource.model_fields):
+            return "malformed_answer_data"
+        if (any(row.get(field) != getattr(record, field) for field in EvidenceSource.model_fields)
+                or row.get("heading", "") != record.heading
+                or not 1 <= record.first_page <= record.last_page):
+            return "source_metadata_mismatch"
+        return None
+
     def check_text(self, text, records):
         if len(records) == 1 and text == records[0].title:
             return True
@@ -99,22 +115,20 @@ class CitationValidator:
                             for record in records) for first, last in PDF_PAGES.findall(prose))
                 and set(YEAR.findall(date_free)) <= act_years)
 
-    def validate(self, public, parts, supplied_rows, generated_sources, structured=None):
+    def validate(self, public, parts, supplied_rows, generated_sources, structured=None, claim_projection=None):
         defects = set()
+        publication_ms = 0
         rows = {row["id"]: row for row in supplied_rows}
         evidence = {source.id: source for source in public.evidence}
         trusted = {}
         for key, source in evidence.items():
             record = self.records.get(key)
             row = rows.get(key)
-            if record is None or record.verification not in VERIFIED:
-                defects.add("unknown_or_unverified_evidence")
-            elif row is None:
+            if row is None:
                 defects.add("evidence_not_supplied")
-            elif (any(value != getattr(record, name) for name, value in source.model_dump().items())
-                  or any(row.get(field) != getattr(record, field) for field in EvidenceSource.model_fields)
-                  or row.get("heading", "") != record.heading
-                  or not 1 <= record.first_page <= record.last_page):
+            elif error := self.row_error(row):
+                defects.add(error)
+            elif any(value != getattr(record, name) for name, value in source.model_dump().items()):
                 defects.add("source_metadata_mismatch")
             else:
                 trusted[key] = record
@@ -161,6 +175,17 @@ class CitationValidator:
         if structured is not None:
             if structured.evidence != public.evidence:
                 defects.add("projected_source_mismatch")
+            publication_start = perf_counter()
+            if (structured.official_references != public.official_references
+                    or structured.clarification_question != public.clarification_question
+                    or structured.disclaimer != public.disclaimer
+                    or structured.coverage_limitations != list(dict.fromkeys(
+                        localized_limit(value, public.language) for value in public.coverage_limitations))
+                    or any(section.title != TITLES[section.kind][public.language == "kn"] for section in structured.sections)
+                    or (claim_projection is not None
+                        and list(map(claim_content, structured.claims)) != claim_projection)):
+                defects.add("projected_content_mismatch")
+            publication_ms = (perf_counter() - publication_start) * 1000
             expected_claims = {(claim.text, claim.source_id, claim.excerpt) for claim in public.claims}
             projected_claims = set()
             for claim in structured.claims:
@@ -188,4 +213,4 @@ class CitationValidator:
             outcome = CitationOutcome.PARTIALLY_VALID if trusted else CitationOutcome.INVALID
         else:
             outcome = CitationOutcome.VALID if evidence else CitationOutcome.UNVERIFIABLE
-        return CitationValidation(outcome, tuple(sorted(defects)))
+        return CitationValidation(outcome, tuple(sorted(defects)), publication_ms=publication_ms)

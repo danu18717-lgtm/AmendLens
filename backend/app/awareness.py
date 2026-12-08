@@ -2,7 +2,7 @@
 import asyncio
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
 from hashlib import sha256
@@ -14,19 +14,24 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
+from . import structured_awareness
 from .contracts import Language, ScenarioRequest
 from .awareness_context import amendment_support, input_estimate, provider_context, verified_rows
 from .awareness_grounding import hostile, qualification, validate_claim
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
-from .awareness_routing import ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING, reservation_context, route
+from .awareness_routing import (ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING,
+                                article_root, reservation_context, route)
 from .citation_validation import CitationOutcome, CitationValidation, CitationValidator, current_article_numbers
-from .claim_verification import ClaimOutcome, ClaimVerifier
+from .claim_verification import ClaimOutcome, ClaimVerifier, related_qualification
+from .database import ROOT
 from .citizen_explanation import CitizenPart, citizen_parts
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
+from .retrieval import CLARIFICATION
 from .retrieval_lexical import normalize
 from .scenario_context import prepare_scenario_context
-from .structured_awareness import StructuredAwarenessResponse, build_structure
+from .structured_awareness import (TITLES, Processing, ResponseClaim, ResponseSection,
+                                   StructuredAwarenessResponse, build_structure)
 
 DECLARED_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -44,6 +49,8 @@ DECLARED_SCHEMA = {
 NUMBERS = re.compile(r"\d+[a-z]{0,3}(?:\([a-z0-9]+\))*", re.I)
 LINK = re.compile(r"\b[a-z][a-z0-9+.-]{1,20}\s*://|\bmailto:|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,63}\b", re.I)
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
+DOMAIN_KEYS = frozenset(item["key"] for item in json.loads(
+    (ROOT / "legal_domains.json").read_text(encoding="utf-8"))["domains"])
 COPY = {
     "en": {
         "verified_lookup": "See the official wording below.",
@@ -54,7 +61,7 @@ COPY = {
         "no_relevant_evidence": "I couldn't find a relevant constitutional or legal source for this question.",
         "unsupported_legal_domain": "I don't have verified legislation for this area of law.",
         "retrieval_unavailable": "Evidence retrieval is temporarily unavailable.",
-        "provider_fallback": "An AI explanation is unavailable right now. You can still read what the verified source says.",
+        "provider_fallback": "I couldn't provide an explanation. You can still read the official wording below.",
         "disclaimer": "For legal awareness only. This is not legal advice.",
     },
     "kn": {
@@ -66,7 +73,7 @@ COPY = {
         "no_relevant_evidence": "ಈ ಪ್ರಶ್ನೆಗೆ ಸಂಬಂಧಿಸಿದ ಸಂವಿಧಾನ ಅಥವಾ ಕಾನೂನು ಮೂಲ ಸಿಗಲಿಲ್ಲ.",
         "unsupported_legal_domain": "ಈ ಕಾನೂನು ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಪರಿಶೀಲಿತ ಶಾಸನ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ.",
         "retrieval_unavailable": "ಸಾಕ್ಷ್ಯ ಹುಡುಕಾಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ.",
-        "provider_fallback": "ಸದ್ಯಕ್ಕೆ AI ವಿವರಣೆ ಲಭ್ಯವಿಲ್ಲ. ಪರಿಶೀಲಿತ ಮೂಲ ಏನು ಹೇಳುತ್ತದೆ ಎಂಬುದನ್ನು ಕೆಳಗೆ ಓದಬಹುದು.",
+        "provider_fallback": "ವಿವರಣೆ ನೀಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಕೆಳಗೆ ಓದಬಹುದು.",
         "disclaimer": "ಕಾನೂನು ಅರಿವಿಗಾಗಿ ಮಾತ್ರ. ಇದು ಕಾನೂನು ಸಲಹೆಯಲ್ಲ.",
     },
 }
@@ -134,6 +141,9 @@ class Diagnostics:
     claim_verification_ms: float = 0
     claim_outcomes: tuple[str, ...] = ()
     relationship_validation_ms: float = 0
+    rejected_claims: int = 0
+    safe_delivery_ms: float = 0
+    recovered_mixed: bool = False
 
 
 class TokenBudget:
@@ -176,21 +186,30 @@ def strict_object(pairs):
     return result
 
 
-def validate_generation(text, language, sources, required_ids=()):
+def parse_generation(text, language):
     result = Generated.model_validate(json.loads(text, object_pairs_hook=strict_object), strict=True)
     if result.language != language or (result.status == "explained") != bool(result.claims):
         raise ValueError("inconsistent generation")
+    return result
+
+
+def validate_generated_claim(claim, language, sources):
+    source = sources.get(claim.source_id)
+    if source is None or claim.excerpt not in source.excerpt:
+        raise ValueError("unverified evidence reference")
+    allowed = normalize(f"{source.provision} {source.amendment or ''} {claim.excerpt}")
+    if (any(key in claim.text for key in sources) or LINK.search(normalize(claim.text))
+            or not set(NUMBERS.findall(normalize(claim.text))) <= set(NUMBERS.findall(allowed))):
+        raise ValueError("generated identifier outside source")
+    validate_claim(claim, source, language)
+
+
+def validate_generation(text, language, sources, required_ids=()):
+    result = parse_generation(text, language)
     if result.claims and not set(required_ids) <= {claim.source_id for claim in result.claims}:
         raise ValueError("required source or qualification not addressed")
     for claim in result.claims:
-        source = sources.get(claim.source_id)
-        if source is None or claim.excerpt not in source.excerpt:
-            raise ValueError("unverified evidence reference")
-        allowed = normalize(f"{source.provision} {source.amendment or ''} {claim.excerpt}")
-        if (any(key in claim.text for key in sources) or LINK.search(normalize(claim.text))
-                or not set(NUMBERS.findall(normalize(claim.text))) <= set(NUMBERS.findall(allowed))):
-            raise ValueError("generated identifier outside source")
-        validate_claim(claim, source, language)
+        validate_generated_claim(claim, language, sources)
     return result
 
 
@@ -211,6 +230,25 @@ def pilot_template(state, text, rows, expanded, reservation):
     if any(row["verification"] in {"reviewed_mapping", "archived_original_act"} for row in rows):
         return "amendment"
     return None
+
+
+def independent_rows(rows):
+    """Isolate disagreements about current text without comparing historical notes to it."""
+    identities = {}
+    conflicts = set()
+    for row in rows:
+        if row["verification"] not in {"indexed_verified_edition", "verified_provision"}:
+            continue
+        identity = row["document"], row["provision"], row["kind"], row["language"]
+        excerpt = " ".join(row["excerpt"].split())
+        if identities.setdefault(identity, excerpt) != excerpt:
+            provision = article_root(row["provision"]) if row["document"] == "constitution-en" else row["provision"]
+            conflicts.add((row["document"], provision))
+    if not conflicts:
+        return rows, False
+    return [row for row in rows if row["verification"] in {"reviewed_mapping", "archived_original_act"}
+            or (row["document"], article_root(row["provision"]) if row["document"] == "constitution-en"
+                else row["provision"]) not in conflicts], True
 
 
 class Awareness:
@@ -245,7 +283,9 @@ class Awareness:
             return await self.explain(request, result, corpus.awareness_evidence if corpus is not None else (), token,
                                       prepared=prepared, structured=structured, validator=validator,
                                       relationships=corpus.relationships if corpus is not None else {},
-                                      inactive_units=corpus.inactive_constitution_units if corpus is not None else frozenset())
+                                      inactive_units=corpus.inactive_constitution_units if corpus is not None else frozenset(),
+                                      official_keys=corpus.official_reference_keys if corpus is not None else frozenset(),
+                                      qualification_children=corpus.qualification_children if corpus is not None else None)
         except (KeyError, ValidationError):
             # Missing or malformed source fields can prevent answer construction.
             public, projected = self.citation_fallback(request.language, request.text, started, structured)
@@ -254,12 +294,41 @@ class Awareness:
             return (projected if structured else public), diag
 
     async def explain(self, request, result, corpus, token=None, *, prepared=None, structured=False,
-                      validator=None, relationships=None, inactive_units=frozenset()):
+                      validator=None, relationships=None, inactive_units=frozenset(), official_keys=frozenset(),
+                      qualification_children=None):
         started = perf_counter()
         original = request
         request = prepared if prepared is not None else normalized_request(original)
         normalized_at = perf_counter()
-        result = {**result, "evidence": list(verified_rows(result["evidence"]))}
+        safety_start = perf_counter()
+        rejected_sources = set()
+        incoming = result["evidence"]
+        if validator is not None:
+            trusted_rows = []
+            for row in incoming:
+                if (row.get("verification") == "indexed_verified_edition"
+                        and (row.get("version"), row.get("provision")) in inactive_units):
+                    continue
+                if error := validator.row_error(row):
+                    rejected_sources.add(error)
+                else:
+                    trusted_rows.append(row)
+            incoming = trusted_rows
+            result = {
+                **result,
+                "clarification_question": (CLARIFICATION[request.language]
+                                           if result.get("status") == "clarification_required" else None),
+                # Retrieval coverage is recalculated by routing and static copy.
+                # Never pass arbitrary diagnostic strings into citizen-facing fields.
+                "coverage_limitations": [],
+                "references": [
+                    {"title": row["title"], "official_url": row["official_url"]}
+                    for row in result.get("references", ())
+                    if (row.get("title"), row.get("official_url")) in official_keys
+                ],
+            }
+        sanitization_ms = (perf_counter() - safety_start) * 1000
+        result = {**result, "evidence": list(verified_rows(incoming))}
         relationship_timings = []
         state, rows, gaps, clarification = route(
             request, result, corpus, relationships, relationship_timings, inactive_units=inactive_units)
@@ -270,10 +339,35 @@ class Awareness:
             selected = {row["id"] for row in rows}
             rows.extend(row for key, row in linked.items() if key not in selected)
         rows = list(verified_rows(rows))
+        safety_start = perf_counter()
+        if validator is not None:
+            if qualification_children:
+                selected = {row["id"] for row in rows}
+                attached = {}
+                for row in rows:
+                    if row["verification"] != "indexed_verified_edition":
+                        continue
+                    for child in qualification_children.get((row["document"], row["version"], row["provision"]), ()):
+                        if child.id not in selected and child.excerpt not in row["excerpt"]:
+                            attached[child.id] = asdict(child)
+                rows.extend(attached.values())
+            rows, conflict = independent_rows(rows)
+            if conflict:
+                gaps.append("The available sources disagree on part of this question. That part has been left out."
+                            if request.language == "en" else
+                            "ಈ ಪ್ರಶ್ನೆಯ ಒಂದು ಭಾಗಕ್ಕೆ ಮೂಲಗಳಲ್ಲಿ ಬೇರೆ ಬೇರೆ ಪಠ್ಯವಿದೆ. ಆ ಭಾಗವನ್ನು ಉತ್ತರದಲ್ಲಿ ಬಿಟ್ಟಿದ್ದೇವೆ.")
+            if rejected_sources:
+                gaps.append(self.claim_limit(request.language))
+            if conflict or rejected_sources:
+                if state not in {"clarification_required", "no_relevant_evidence", "unsupported_legal_domain",
+                                 "retrieval_unavailable"}:
+                    state = "partial_verified_evidence" if rows else "insufficient_verified_evidence"
+        sanitization_ms += (perf_counter() - safety_start) * 1000
         sources = [EvidenceSource.model_validate(item) for item in rows]
         diag = Diagnostics()
         diag.normalization_ms = (normalized_at - started) * 1000
         claims = []
+        required = ()
         generated_sources = {}
         template = pilot_template(state, request.text, rows, self.settings.expanded_templates, reservation)
         if template and (hostile(original.text) or prepare_scenario_context(request.text, request.language).possible_issues):
@@ -325,6 +419,9 @@ class Awareness:
             else:
                 generated_sources = allowed
                 claims, diag = await self.generate_once(packet, allowed, diag)
+                if validator is None and claims and not set(required) <= {claim.source_id for claim in claims}:
+                    claims = []
+                    diag.reason = "invalid_structured_output"
             wanted = {claim.source_id for claim in claims}
             wanted.update(key for key, source in allowed.items() if qualification(source) and not hostile(source.excerpt))
             returned = {source.id for source in sources}
@@ -339,17 +436,25 @@ class Awareness:
         format_start = perf_counter()
         outcomes = []
         verification_ms = 0.0
-        if validator is not None and claims:
+        if validator is not None and (claims or diag.rejected_claims):
             verify_start = perf_counter()
             verifier = ClaimVerifier(validator.records, language)
             checked = [(claim, verifier.check_generated(claim, generated_sources)) for claim in claims]
             outcomes.extend(outcome for _, outcome in checked)
             claims = [claim for claim, outcome in checked if outcome == ClaimOutcome.SUPPORTED]
-            if len(claims) != len(checked):
+            recognized = {claim.source_id for claim in claims}
+            for key in set(required) - recognized:
+                required_source = generated_sources[key]
+                claims = [claim for claim in claims if not related_qualification(
+                    generated_sources[claim.source_id], required_source)]
+            if len(claims) != len(checked) or diag.rejected_claims:
                 state = "partial_verified_evidence" if claims else "provider_fallback"
                 diag.reason = "claim_verification_fallback"
+                diag.recovered_mixed = bool(claims)
                 gaps.append(self.claim_limit(language))
             verification_ms = (perf_counter() - verify_start) * 1000
+            if diag.recovered_mixed:
+                sanitization_ms += verification_ms
         parts = [] if claims else citizen_parts(
             language, request.text, rows, state, COPY[language][state], reservation, relationships=relationships)
         if validator is not None and parts:
@@ -384,11 +489,14 @@ class Awareness:
             for source in sources:
                 if source.amendment is not None:
                     amendments.add(source.amendment)
-            domains = {item["key"] for item in result.get("classifier_predictions", []) if item.get("key")}
+            domains = {item["key"] for item in result.get("classifier_predictions", [])
+                       if isinstance(item.get("key"), str) and item["key"] in DOMAIN_KEYS}
             generated_label = ("AI explanation based on the cited sources" if language == "en" else
                                "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
             content = ("\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
                        "\n\n".join(part.text for part in parts))
+        if validator is not None and language == "kn" and any(source.language == "en" for source in sources):
+            gaps.append("ಉಲ್ಲೇಖಗಳು ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಮೂಲಪಾಠದಿಂದ ಬಂದಿವೆ. ಕನ್ನಡ ಸಂವಿಧಾನದ ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಇಲ್ಲಿ ಹುಡುಕಲು ಸಾಧ್ಯವಿಲ್ಲ.")
         public = AwarenessResponse(
             status=state, language=language,
             answer_text=content,
@@ -407,10 +515,11 @@ class Awareness:
         )
         diag.formatting_ms = (perf_counter() - prepared_at) * 1000
         projected = None
+        claim_projection = []
         if structured:
             structure_start = perf_counter()
             try:
-                projected = build_structure(public, parts, request.text, reservation)
+                projected = build_structure(public, parts, request.text, reservation, claim_projection)
             except (ValueError, KeyError):
                 if validator is None:
                     raise
@@ -419,11 +528,42 @@ class Awareness:
             validation_start = perf_counter()
             diag.citation_validation = (
                 CitationValidation(CitationOutcome.INVALID, ("projection_failed",))
-                if structured and projected is None else validator.validate(public, parts, rows, generated_sources, projected)
+                if structured and projected is None else validator.validate(
+                    public, parts, rows, generated_sources, projected, claim_projection)
             )
             diag.citation_validation_ms = (perf_counter() - validation_start) * 1000
+            sanitization_ms += diag.citation_validation.publication_ms
             if diag.citation_validation.defects:
-                public, projected = self.citation_fallback(language, request.text, started, structured)
+                recovery_start = perf_counter()
+                recovered = None
+                if structured and sources and all(
+                    defect.startswith("project") or defect == "broken_citation_links"
+                    for defect in diag.citation_validation.defects
+                ):
+                    # Rebuild from accepted content, then apply the same release checks.
+                    notice = self.claim_limit(language)
+                    safe_parts = [CitizenPart(notice, "notice"), *parts]
+                    candidate = public.model_copy(update={
+                        "status": "partial_verified_evidence", "coverage_limitations": [notice],
+                        "clarification_question": None,
+                    })
+                    try:
+                        safe_projection = []
+                        replacement = structured_awareness.build_structure(
+                            candidate, safe_parts, request.text, False, safe_projection)
+                        if not validator.validate(candidate, safe_parts, rows, generated_sources,
+                                                  replacement, safe_projection).defects:
+                            recovered = candidate, replacement
+                    except (ValueError, KeyError):
+                        pass
+                public, projected = recovered or self.citation_fallback(language, request.text, started, structured)
+                sanitization_ms += (perf_counter() - recovery_start) * 1000
+            elif rejected_sources:
+                diag.citation_validation = CitationValidation(
+                    CitationOutcome.PARTIALLY_VALID if sources else CitationOutcome.INVALID,
+                    tuple(sorted(rejected_sources)),
+                )
+            diag.safe_delivery_ms = sanitization_ms
         return (projected if structured else public), diag
 
     @staticmethod
@@ -443,22 +583,34 @@ class Awareness:
             coverage_limitations=[], clarification_question=None, disclaimer=COPY[language]["disclaimer"],
             processing_ms=round((perf_counter() - started) * 1000, 2),
         )
-        projected = build_structure(public, [CitizenPart(message, "notice")], text, False) if structured else None
+        projected = None
+        if structured:
+            projected = StructuredAwarenessResponse(
+                status=status, language=language, question_intent="legal_scenario", summary_claim_id="c1",
+                sections=[ResponseSection(kind="answer", title=TITLES["answer"][language == "kn"], claim_ids=["c1"]),
+                          ResponseSection(kind="disclaimer", title=TITLES["disclaimer"][language == "kn"])],
+                claims=[ResponseClaim(id="c1", kind="unavailable", text=message)],
+                evidence=[], official_references=[], constitutional_articles=[], constitutional_amendments=[],
+                statutory_provisions=[], coverage_limitations=[], disclaimer=public.disclaimer,
+                processing=Processing(elapsed_ms=public.processing_ms, method="unavailable"),
+            )
         return public, projected
 
     async def generate_once(self, packet, allowed, diag):
         # Authorization has already been checked for this caller. Only a digest
         # of public evidence and the requested language keys an in-flight task.
         key = sha256(wire(packet).encode()).digest()
-        if pending := self.in_flight.get(key):
+        if running := self.in_flight.get(key):
+            pending, owner = running
             claims = await asyncio.shield(pending)
+            diag.rejected_claims = owner.rejected_claims
             diag.reason = "duplicate_coalesced"
             return claims, diag
         if len(self.in_flight) >= 32:
             diag.reason = "provider_busy"
             return [], diag
         pending = asyncio.create_task(self.generate(packet, allowed, diag))
-        self.in_flight[key] = pending
+        self.in_flight[key] = pending, diag
         pending.add_done_callback(lambda _: self.in_flight.pop(key, None))
         return await asyncio.shield(pending), diag
 
@@ -503,15 +655,23 @@ class Awareness:
                         return []
                     try:
                         validation_started = perf_counter()
-                        validated = validate_generation(completion.text, packet["language"], allowed,
-                                                        packet.get("required_ids", ()))
+                        validated = parse_generation(completion.text, packet["language"])
+                        accepted = []
+                        for claim in validated.claims:
+                            try:
+                                validate_generated_claim(claim, packet["language"], allowed)
+                            except ValueError:
+                                diag.rejected_claims += 1
+                            else:
+                                accepted.append(claim)
                     except (ValidationError, ValueError, TypeError, RecursionError):
                         diag.reason = "invalid_structured_output"
                         return []
                     finally:
                         diag.validation_ms = (perf_counter() - validation_started) * 1000
-                    diag.reason = "explained" if validated.claims else "provider_abstained"
-                    return validated.claims
+                    diag.reason = ("invalid_structured_output" if diag.rejected_claims else
+                                   "explained" if accepted else "provider_abstained")
+                    return accepted
         except TimeoutError:
             diag.reason = "provider_timeout"
         return []

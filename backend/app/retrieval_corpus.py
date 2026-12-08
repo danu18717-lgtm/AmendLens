@@ -110,6 +110,18 @@ class Corpus:
                      or (item.version, item.provision) not in self.inactive_constitution_units)
 
     @cached_property
+    def official_reference_keys(self):
+        return frozenset((row["title"], row["official_url"]) for row in self.references)
+
+    @cached_property
+    def qualification_children(self):
+        children = defaultdict(list)
+        for item in self.awareness_evidence:
+            if item.kind in {"proviso", "explanation"} and item.verification == "indexed_verified_edition":
+                children[item.document, item.version, item.parent].append(item)
+        return MappingProxyType({key: tuple(value) for key, value in children.items()})
+
+    @cached_property
     def evidence_by_id(self):
         return MappingProxyType({
             **{item.id: item for item in self.awareness_evidence},

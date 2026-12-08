@@ -69,6 +69,7 @@ async def evaluate(runtime, classifier, cases):
         stages["citation_delivery"] = structured_diag.citation_validation_ms
         stages["claim_verification"] = structured_diag.claim_verification_ms
         stages["relationship_validation"] = structured_diag.relationship_validation_ms
+        stages["safe_delivery"] = structured_diag.safe_delivery_ms
         assert disabled_diag.attempts == 0 and disabled_diag.prompt_ms == 0
         assert public.token_usage is None and fallback.token_usage is None
         required = set(case["required_evidence_ids"])
@@ -113,7 +114,7 @@ def main():
         rows = asyncio.run(evaluate(runtime, classifier, cases))
         stages = {stage: timings(samples) for stage in
                   ("classifier", "retrieval", "retrieval_pipeline", "routing", "prompt", "validation",
-                   "citation_delivery", "claim_verification", "relationship_validation", "total")
+                   "citation_delivery", "claim_verification", "relationship_validation", "safe_delivery", "total")
                   if len(samples := [row["stages_ms"][stage] for row in rows
                                      if stage in row["stages_ms"] and
                                      (stage == "relationship_validation" or row["stages_ms"][stage] > 0)]) > 1}

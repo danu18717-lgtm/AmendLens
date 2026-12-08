@@ -22,7 +22,9 @@ NOTE = record(
     effective_date="2010-04-01", excerpt="Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002.",
 )
 NOTE_CHANGE = ReviewedChange(NOTE, "insertion", 2002, "article", None)
-CORPUS = Corpus((ARTICLE, NOTE), "test", (), (), reviewed_lookup((NOTE_CHANGE,)))
+CORPUS = Corpus((ARTICLE, NOTE), "test",
+                ({"title": "Official reference", "official_url": "https://example.gov.in/act"},),
+                (), reviewed_lookup((NOTE_CHANGE,)))
 VALIDATOR = CitationValidator(CORPUS.evidence_by_id)
 
 
@@ -129,9 +131,9 @@ def test_structured_projection_failure_delivers_localized_abstention(monkeypatch
 
     monkeypatch.setattr(awareness, "build_structure", incorrect_projection)
     answer, diagnostics = deliver(asdict(ARTICLE), language="kn")
-    assert answer.status == "insufficient_verified_evidence"
-    assert not answer.evidence
-    assert "ಉಲ್ಲೇಖಗಳನ್ನು" in answer.claims[0].text
+    assert answer.status == "partial_verified_evidence"
+    assert [source.first_page for source in answer.evidence] == [ARTICLE.first_page]
+    assert "ಉಲ್ಲೇಖಿತ ಪಠ್ಯದಿಂದ" in answer.claims[0].text
     assert "projected_source_mismatch" in diagnostics.citation_validation.defects
 
 

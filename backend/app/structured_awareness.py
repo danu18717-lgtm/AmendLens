@@ -202,7 +202,11 @@ def localized_limit(value, language):
     return "ಈ ಉತ್ತರಕ್ಕೆ ಲಭ್ಯವಿರುವ ಪರಿಶೀಲಿತ ಮೂಲಗಳು ಸೀಮಿತವಾಗಿವೆ."
 
 
-def build_structure(public, parts, text, reservation):
+def claim_content(claim):
+    return claim.kind, claim.text, tuple(claim.evidence_ids), claim.support_span
+
+
+def build_structure(public, parts, text, reservation, claim_projection=None):
     language = public.language
     intent = classify_intent(text, public.status, reservation)
     evidence = {source.id: source for source in public.evidence}
@@ -247,7 +251,7 @@ def build_structure(public, parts, text, reservation):
         summary = ("ಅನುಚ್ಛೇದ 334A ಪ್ರಕಾರ ಮೀಸಲಾತಿ ಜಾರಿಗೆ ಬರಲು ಕೆಲವು ಷರತ್ತುಗಳು ಪೂರ್ತಿಯಾಗಬೇಕು." if language == "kn" else
                    "Article 334A sets conditions that must be met before the reservation takes effect.")
         items.insert(0, ("answer", "deterministic", summary, list(dict.fromkeys(qualified)), None))
-    elif intent == "comparison":
+    elif intent == "comparison" and public.status in {"verified_lookup", "verified_excerpt"}:
         topics = [part for part in parts if part.topic]
         if len(topics) == 2:
             items = [item for item in items if item[1] != "unavailable" or public.status == "partial_verified_evidence"]
@@ -288,6 +292,8 @@ def build_structure(public, parts, text, reservation):
         claims.append(ResponseClaim(id=key, kind=kind, text=content, evidence_ids=ids, support_span=span))
         claim_groups[group].append(key)
         section_evidence[group].extend(ids)
+    if claim_projection is not None:
+        claim_projection.extend(map(claim_content, claims))
 
     if len(articles) > 1 or intent in {"amendment", "significance", "reservation_conditions"}:
         section_evidence["constitutional_provisions"].extend(key for ids in articles.values() for key in ids)

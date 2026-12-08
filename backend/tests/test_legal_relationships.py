@@ -156,9 +156,9 @@ def test_recorded_effective_date_is_not_proof_of_another_event(language, text):
 ])
 def test_statutory_co_retrieval_and_reference_link_do_not_verify_a_relationship(language, query):
     statute = record(id="statute", document="statute-edition", provision="Section 4", verification="verified_provision")
-    snapshot = replace(corpus(), evidence=(*corpus().evidence, statute))
-    answer = deliver(query, language, snapshot=snapshot, rows=(statute,), references=(
-        {"title": "Example Act", "official_url": "https://example.gov.in/act"},))
+    refs = ({"title": "Example Act", "official_url": "https://example.gov.in/act"},)
+    snapshot = replace(corpus(), evidence=(*corpus().evidence, statute), references=refs)
+    answer = deliver(query, language, snapshot=snapshot, rows=(statute,), references=refs)
     assert answer.status == "partial_verified_evidence"
     assert answer.evidence[0].id == EDUCATION.id
     assert answer.official_references[0].status == "reference_only"

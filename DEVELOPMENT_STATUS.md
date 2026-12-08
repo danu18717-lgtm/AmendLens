@@ -216,3 +216,7 @@ The awareness APIs verify reviewed bilingual claims before rendering, then apply
 ## Phase 8.3 · Legal reference and relationship validation
 
 Both awareness APIs use reviewed SQLite records to verify exact constitutional targets, amendment operations and the role of recorded dates. Historical notes remain citable under the existing provenance gate and removed provisions are withheld from current-text answers. The [Phase 8.3 report](PHASE_8_3_REPORT.md) records 177 passing tests, preserved evidence and routing across all 24 frozen cases, and the measured request and snapshot timings. External providers remain disabled.
+
+## Phase 8.4 · Hallucination detection and safe fallback
+
+Both awareness APIs isolate unsupported claims and conflicting current evidence, preserve independently supported content and its qualifications, and resolve official reference cards against the trusted registry. The [Phase 8.4 report](PHASE_8_4_REPORT.md) records 229 passing tests, preserved evidence and routing in all 24 frozen cases, and separate normal-path and mixed-recovery timings. External providers remain disabled.

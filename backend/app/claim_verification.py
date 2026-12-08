@@ -4,6 +4,7 @@ from enum import Enum
 import re
 
 from .awareness_language import label
+from .awareness_routing import article_root
 from .citation_validation import dates
 from .citizen_explanation import (
     AGES, CitizenPart, plain_note, plain_provision, provision_heading,
@@ -21,6 +22,11 @@ class ClaimOutcome(str, Enum):
 
 def wording(text):
     return " ".join(normalize(text).split())
+
+
+def related_qualification(source, qualifier):
+    return (source.document, source.version, article_root(source.provision)) == (
+        qualifier.document, qualifier.version, article_root(qualifier.provision))
 
 
 # These patterns diagnose a few explicit conflicts. They cannot establish support.
@@ -101,6 +107,12 @@ class ClaimVerifier:
         if part.kind == "source_label" and text == wording(source_label(row, self.language)):
             return ClaimOutcome.SUPPORTED, replace(part, topic=None)
         if part.kind == "explanation":
+            if any(key not in part.evidence_ids
+                   and (qualifier := self.records.get(key)) is not None
+                   and qualifier.verification == "indexed_verified_edition"
+                   and qualifier.kind in {"proviso", "explanation"}
+                   and related_qualification(records[0], qualifier) for key in selected):
+                return ClaimOutcome.UNVERIFIABLE, None
             outcome = self.provision(part.text, row)
             if outcome in {ClaimOutcome.SUPPORTED, ClaimOutcome.PARTIAL}:
                 prefix = f"{label('article', self.language)} {row['provision']}"
