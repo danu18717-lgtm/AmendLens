@@ -5,6 +5,8 @@ import re
 
 from .awareness_language import label
 from .awareness_routing import article_root
+from .citizen_statutes import GUIDES, guide_rows
+from .rights_overview import rights_explanation
 from .citation_validation import dates
 from .citizen_explanation import (
     AGES, CitizenPart, plain_note, plain_provision, provision_heading,
@@ -78,6 +80,14 @@ class ClaimVerifier:
         records = [self.records.get(key) for key in part.evidence_ids]
         if any(record is None for record in records):
             return ClaimOutcome.UNVERIFIABLE, None
+        if part.kind == "statute":
+            for guide in GUIDES:
+                matched = guide_rows(guide, records, getattr)
+                if (len(matched) == len(guide.provisions)
+                        and tuple(record.id for record in matched) == part.evidence_ids
+                        and part.text == getattr(guide, self.language)):
+                    return ClaimOutcome.SUPPORTED, part
+            return ClaimOutcome.UNVERIFIABLE, None
         rows = [asdict(record) for record in records]
         text = wording(part.text)
         if part.kind == "qualification":
@@ -107,6 +117,9 @@ class ClaimVerifier:
         if part.kind == "source_label" and text == wording(source_label(row, self.language)):
             return ClaimOutcome.SUPPORTED, replace(part, topic=None)
         if part.kind == "explanation":
+            meaning = rights_explanation(row, self.language)
+            if meaning and part.text == meaning:
+                return ClaimOutcome.SUPPORTED, replace(part, topic=None)
             if any(key not in part.evidence_ids
                    and (qualifier := self.records.get(key)) is not None
                    and qualifier.verification == "indexed_verified_edition"

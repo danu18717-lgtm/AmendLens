@@ -101,7 +101,7 @@ def main():
         raise ValueError("Frozen benchmark hash mismatch")
     runtime = RetrievalRuntime(default_database())
     try:
-        runtime.initialize()
+        runtime.initialize(constitution_only=True)
         classifier = LocalDomainClassifier(Path(os.environ["AMENDLENS_MODEL_DIR"]))
         if runtime.model_status != "ready" or len(runtime.service.corpus.evidence) != 2381:
             raise ValueError("Verified 2,381-chunk semantic index required")

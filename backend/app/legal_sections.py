@@ -1,5 +1,6 @@
 from contextlib import closing
 from datetime import date
+from hashlib import sha256 as hash_text
 import json
 from pathlib import Path
 from typing import Annotated
@@ -21,6 +22,7 @@ class ReviewedProvision(BaseModel):
     last_page: int = Field(ge=1, strict=True)
     start_offset: int = Field(ge=0, strict=True)
     end_offset: int = Field(ge=1, strict=True)
+    text_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
 
 class ProvisionManifest(BaseModel):
@@ -30,9 +32,11 @@ class ProvisionManifest(BaseModel):
     provisions: list[ReviewedProvision] = Field(min_length=1)
 
 
-def index_reviewed_provisions(database: Path, dataset: Path, instrument: str, edition: str, manifest_file: Path) -> int:
+def index_reviewed_provisions(database: Path, dataset: Path, instrument: str, edition: str,
+                              manifest_file: Path | ProvisionManifest) -> int:
     """Index operator-reviewed slices of the preserved page text without changing the archive."""
-    manifest = ProvisionManifest.model_validate(json.loads(manifest_file.read_text(encoding="utf-8")))
+    manifest = (manifest_file if isinstance(manifest_file, ProvisionManifest) else
+                ProvisionManifest.model_validate(json.loads(manifest_file.read_text(encoding="utf-8"))))
     with closing(connect(database)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         source = db.execute(
@@ -71,6 +75,8 @@ def index_reviewed_provisions(database: Path, dataset: Path, instrument: str, ed
                 exact_text = "\n".join(slices)
             if not exact_text.strip():
                 raise ValueError(f"Empty text slice for {item.reference}")
+            if item.text_sha256 and hash_text(exact_text.encode("utf-8")).hexdigest() != item.text_sha256:
+                raise ValueError(f"Extraction differs from the reviewed text for {item.reference}")
             values = (instrument, edition, item.reference, item.parent_reference, item.heading, exact_text,
                       item.first_page, item.last_page, manifest.verified_on.isoformat())
             existing = db.execute(

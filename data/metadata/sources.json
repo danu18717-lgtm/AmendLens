@@ -1,5 +1,13 @@
 [
   {
+    "id": "ugc",
+    "name": "University Grants Commission",
+    "url": "https://www.ugc.gov.in/",
+    "hosts": ["www.ugc.gov.in", "ugc.gov.in"],
+    "verification": "verified",
+    "checked_on": "2026-12-08"
+  },
+  {
     "id": "legislative-department",
     "name": "Legislative Department, Ministry of Law and Justice",
     "url": "https://www.legislative.gov.in/",
@@ -16,7 +24,8 @@
     "url": "https://www.indiacode.nic.in/",
     "hosts": [
       "www.indiacode.nic.in",
-      "indiacode.nic.in"
+      "indiacode.nic.in",
+      "indiacode.gov.in"
     ],
     "verification": "verified",
     "checked_on": "2026-12-04"

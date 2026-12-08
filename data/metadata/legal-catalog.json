@@ -1,5 +1,15 @@
 [
   {
+    "id": "ugc-fee-refund-policy-2025-26",
+    "kind": "rule",
+    "title": "UGC Fee Refund Policy for Academic Session 2025–26",
+    "domain_id": 8,
+    "jurisdiction": "India",
+    "source_id": "ugc",
+    "official_url": "https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf",
+    "verified_on": "2026-12-08"
+  },
+  {
     "id": "bharatiya-nagarik-suraksha-sanhita-2023",
     "kind": "act",
     "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",

@@ -9,6 +9,7 @@ from .awareness_context import VERIFIED
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import ACTION, COMPARE, EXPLANATION, HISTORY, PRACTICAL, SIGNIFICANCE
 from .contracts import Language
+from .retrieval import statutory_domains
 from .retrieval_lexical import normalize
 
 Nonempty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -168,7 +169,8 @@ def classify_intent(text, status, reservation):
         return "significance"
     if PRACTICAL.search(text):
         return "practical_effect"
-    if (ACTION.search(text) or re.search(r"\bmy (?:property|land|employer|child|salary)\b|ನನ್ನ (?:ಆಸ್ತಿ|ಸಂಬಳ|ಮಗು)", text)
+    if (ACTION.search(text) or statutory_domains(text)
+            or re.search(r"\bmy (?:property|land|employer|child|salary)\b|ನನ್ನ (?:ಆಸ್ತಿ|ಸಂಬಳ|ಮಗು)", text)
             or status in {"unsupported_legal_domain", "insufficient_verified_evidence"}):
         return "legal_scenario"
     if status == "no_relevant_evidence":
@@ -221,7 +223,7 @@ def build_structure(public, parts, text, reservation, claim_projection=None):
             amendments[source.amendment].append(source.id)
 
     items = []
-    has_explanation = bool(public.claims) or any(part.kind in {"explanation", "amendment", "qualification"} for part in parts)
+    has_explanation = bool(public.claims) or any(part.kind in {"explanation", "statute", "amendment", "qualification"} for part in parts)
     kept_source_label = False
     for claim in public.claims:
         start = evidence[claim.source_id].excerpt.index(claim.excerpt)
@@ -236,9 +238,10 @@ def build_structure(public, parts, text, reservation, claim_projection=None):
         if part.kind == "notice":
             items.append(("coverage", "unavailable", part.text, [], None))
         else:
-            kind = {"explanation": "deterministic", "amendment": "deterministic"}.get(part.kind, part.kind)
+            kind = {"explanation": "deterministic", "statute": "deterministic",
+                    "amendment": "deterministic"}.get(part.kind, part.kind)
             presentation = {"qualification": "qualifications", "amendment": "amendments",
-                            "source_label": "explanation", "explanation": "explanation"}[part.kind]
+                            "source_label": "explanation", "explanation": "explanation", "statute": "explanation"}[part.kind]
             items.append((presentation, kind, part.text, list(part.evidence_ids), None))
 
     explained_whole = {part.evidence_ids[0] for part in parts if part.kind == "explanation" and part.topic}

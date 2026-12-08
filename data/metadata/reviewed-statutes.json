@@ -1,0 +1,284 @@
+[
+  {
+    "document": {
+      "document_key": "bharatiya-nyaya-sanhita-2023",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Bharatiya Nyaya Sanhita, 2023",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content",
+      "version": "india-code-2025-10-06",
+      "edition_as_of": "2025-10-06",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-08",
+      "verified_on": "2026-12-08",
+      "verification": "verified",
+      "verification_notes": "Supplied official India Code edition matched by Act identity, edition and section text. Integration review only; no independent legal review.",
+      "sha256": "d4449e9995b21fd52627811d08f9d21feda6a3678b7e5355b651242d152167f5",
+      "raw_file": "raw/legislation/bharatiya-nyaya-sanhita-2023.pdf"
+    },
+    "commenced_on": "2024-07-01",
+    "official_notice": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a202345.pdf#page=16",
+    "provisions": [
+      {
+        "reference": "Section 114",
+        "heading": "Hurt",
+        "first_page": 51,
+        "last_page": 51,
+        "start_offset": 15,
+        "end_offset": 113,
+        "text_sha256": "04ddaf8578d28f8878448a8389ae981626570f0b3cf532aa30e23054409fd46a"
+      },
+      {
+        "reference": "Section 115",
+        "heading": "Voluntarily causing hurt",
+        "first_page": 51,
+        "last_page": 51,
+        "start_offset": 113,
+        "end_offset": 661,
+        "text_sha256": "ff14a94d5fa02d84a87bffe9f8886e39afb4c3076bb82d940ee59470fadad6b6"
+      },
+      {
+        "reference": "Section 116",
+        "heading": "Grievous hurt",
+        "first_page": 51,
+        "last_page": 51,
+        "start_offset": 661,
+        "end_offset": 1267,
+        "text_sha256": "81da407024aea143e3f96fb94b26c5e213e0b57a5c9521c3e7a5e1a709afae48"
+      },
+      {
+        "reference": "Section 318",
+        "heading": "Cheating",
+        "first_page": 95,
+        "last_page": 96,
+        "start_offset": 2120,
+        "end_offset": 1894,
+        "text_sha256": "2ad7907658a40a208f94c3a4a29dba97f56ce5b008021e7be6e0d1fd1240dcd3"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "bharatiya-nagarik-suraksha-sanhita-2023",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content",
+      "version": "india-code-2025-10-06",
+      "edition_as_of": "2025-10-06",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-08",
+      "verified_on": "2026-12-08",
+      "verification": "verified",
+      "verification_notes": "Supplied official India Code edition matched by Act identity, edition and section text. Integration review only; no independent legal review.",
+      "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562",
+      "raw_file": "raw/legislation/bharatiya-nagarik-suraksha-sanhita-2023.pdf"
+    },
+    "commenced_on": "2024-07-01",
+    "official_notice": "https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf#page=16",
+    "provisions": [
+      {
+        "reference": "Section 173",
+        "heading": "Information in cognizable cases",
+        "first_page": 69,
+        "last_page": 70,
+        "start_offset": 386,
+        "end_offset": 404,
+        "text_sha256": "720e99b16409bbceb887abd33436d86f7108d8915de67bcb3a4fe14ff20bc76f"
+      },
+      {
+        "reference": "Section 174",
+        "heading": "Information as to non-cognizable cases",
+        "first_page": 70,
+        "last_page": 70,
+        "start_offset": 404,
+        "end_offset": 1550,
+        "text_sha256": "2f9b46d3d6cb5666f256958bd2f90297b869b6404f309d85c7cff5eb7dc2e1eb"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "prevention-of-corruption-act-1988",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Prevention of Corruption Act, 1988",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/54dfd58e-7946-4041-b25d-5e0c85ba9aca/content",
+      "version": "india-code-2025-05-21",
+      "edition_as_of": "2025-05-21",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-08",
+      "verified_on": "2026-12-08",
+      "verification": "verified",
+      "verification_notes": "Supplied official India Code edition matched by Act identity, edition and section text. Integration review only; no independent legal review.",
+      "sha256": "7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7",
+      "raw_file": "raw/legislation/prevention-of-corruption-act-1988.pdf"
+    },
+    "commenced_on": "2018-07-26",
+    "official_notice": "https://indiacode.nic.in/bitstream/123456789/9317/1/corruptiona1988-49.pdf#page=6",
+    "provisions": [
+      {
+        "reference": "Section 7",
+        "heading": "Offence relating to public servant being bribed",
+        "first_page": 8,
+        "last_page": 8,
+        "start_offset": 1240,
+        "end_offset": 3297,
+        "text_sha256": "a77d8a62b541e3ec2a0c17601a6a936b2b1736a547a77ab8de60eef32bc33460"
+      },
+      {
+        "reference": "Section 8",
+        "heading": "Offence relating to bribing of a public servant",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 5,
+        "end_offset": 1844,
+        "text_sha256": "ccb36f44c276b1c3648059dbef1a9e28f483a5f59e535ceaa33b6510c920f007"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "code-on-wages-2019",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Code on Wages, 2019",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/7e3863af-0263-4c95-a42a-1bdd0a55a5fc/content",
+      "version": "india-code-2025-11-21",
+      "edition_as_of": "2025-11-21",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-08",
+      "verified_on": "2026-12-08",
+      "verification": "verified",
+      "verification_notes": "Supplied official India Code edition matched by Act identity, edition and section text. Integration review only; no independent legal review.",
+      "sha256": "23b93fe0426b540ca833d3348f58c7564efcf33c30dfaac61ff1ec36cb2cb687",
+      "raw_file": "raw/legislation/code-on-wages-2019.pdf"
+    },
+    "commenced_on": "2025-11-21",
+    "official_notice": "https://egazette.gov.in/WriteReadData/2025/267885.pdf#page=2",
+    "provisions": [
+      {
+        "reference": "Section 17",
+        "heading": "Time limit for payment of wages",
+        "first_page": 12,
+        "last_page": 12,
+        "start_offset": 324,
+        "end_offset": 1524,
+        "text_sha256": "ff070b439b2b05391dc5e0d01fc520a7275084b32a39c4f3bd696a79537b17c3"
+      },
+      {
+        "reference": "Section 25",
+        "heading": "Chapter not to apply to Government establishments",
+        "first_page": 15,
+        "last_page": 15,
+        "start_offset": 558,
+        "end_offset": 841,
+        "text_sha256": "dc6235131a2b12217c233db84a9ce1212afca02f1a94d4c47f38b8e6529efc9d"
+      },
+      {
+        "reference": "Section 45",
+        "heading": "Claims under Code and procedure thereof",
+        "first_page": 21,
+        "last_page": 22,
+        "start_offset": 3565,
+        "end_offset": 2128,
+        "text_sha256": "c202f4638455fcf374458892a8c1d277afbf036e5d2dfbda925b59f0b74cbc7f"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "consumer-protection-act-2019",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Consumer Protection Act, 2019",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/0fafbf84-a511-49f7-a923-9bc4f5c54e68/content",
+      "version": "india-code-2026-09-01",
+      "edition_as_of": "2026-09-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-08",
+      "verified_on": "2026-12-08",
+      "verification": "verified",
+      "verification_notes": "Supplied official India Code edition matched by Act identity, edition and section text. Integration review only; no independent legal review.",
+      "sha256": "07b12658d5927324b472c3f20034b204950471c362b2cd0453427b174f17da7a",
+      "raw_file": "raw/legislation/consumer-protection-act-2019.pdf"
+    },
+    "commenced_on": "2020-07-20",
+    "official_notice": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf#page=44",
+    "provisions": [
+      {
+        "reference": "Section 35",
+        "heading": "Manner in which complaint shall be made",
+        "first_page": 21,
+        "last_page": 21,
+        "start_offset": 340,
+        "end_offset": 1886,
+        "text_sha256": "c354a4a82742c79aab80e8622a353d01ea1e730d68bde0f8b6575e7a49f04674"
+      },
+      {
+        "reference": "Section 39",
+        "heading": "Findings of District Commission",
+        "first_page": 24,
+        "last_page": 25,
+        "start_offset": 620,
+        "end_offset": 296,
+        "text_sha256": "b749388745c1e540c187f15434ef669654d0b510a5c2560655a2dfa0a83b9cdb"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "information-technology-act-2000",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Information Technology Act, 2000",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content",
+      "version": "india-code-2025-06-27",
+      "edition_as_of": "2025-06-27",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-08",
+      "verified_on": "2026-12-08",
+      "verification": "verified",
+      "verification_notes": "Supplied official India Code edition matched by Act identity, edition and section text. Integration review only; no independent legal review.",
+      "sha256": "003b3218fe399b293c73f6aef9ca52e5c1d080388c43fb0523572c1dc5f3d529",
+      "raw_file": "raw/legislation/information-technology-act-2000.pdf"
+    },
+    "commenced_on": "2009-10-27",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content#page=26",
+    "provisions": [
+      {
+        "reference": "Section 66D",
+        "heading": "Punishment for cheating by personation by using computer resource",
+        "first_page": 26,
+        "last_page": 26,
+        "start_offset": 1785,
+        "end_offset": 2122,
+        "text_sha256": "dff80d76f1e3f6176b448d34ade4709149750a7a16efbe156bea11269e9fca37"
+      }
+    ]
+  }
+]

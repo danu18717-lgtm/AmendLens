@@ -37,6 +37,15 @@ CREATE TABLE IF NOT EXISTS legal_provisions (
     FOREIGN KEY (instrument_id, edition) REFERENCES legal_source_editions(instrument_id, edition),
     FOREIGN KEY (instrument_id, edition, parent_reference) REFERENCES legal_provisions(instrument_id, edition, reference)
 );
+CREATE TABLE IF NOT EXISTS reviewed_provision_commencement (
+    instrument_id TEXT NOT NULL,
+    edition TEXT NOT NULL,
+    reference TEXT NOT NULL,
+    commenced_on TEXT NOT NULL,
+    official_notice TEXT NOT NULL,
+    PRIMARY KEY (instrument_id, edition, reference),
+    FOREIGN KEY (instrument_id, edition, reference) REFERENCES legal_provisions(instrument_id, edition, reference)
+);
 CREATE TABLE IF NOT EXISTS legal_provision_relationships (
     instrument_id TEXT NOT NULL,
     edition TEXT NOT NULL,

@@ -35,8 +35,11 @@ class RetrievalRuntime:
         self._awareness_lock = Lock()
         self._awareness_job: tuple[bytes, object, Future] | None = None
 
-    def initialize(self):
+    def initialize(self, *, constitution_only=False):
         corpus = load_corpus(self.database, DATA)
+        indexed_corpus = corpus
+        if constitution_only:
+            corpus = corpus.constitutional_snapshot()
         self.service = Retrieval(corpus)
         model = os.getenv("AMENDLENS_EMBEDDING_DIR")
         if model and corpus.evidence:
@@ -45,7 +48,8 @@ class RetrievalRuntime:
                 index = Path(os.getenv("AMENDLENS_VECTOR_DIR", str(DATA.parent / "artifacts" / "retrieval")))
                 if not (index / "manifest.json").is_file() or not (index / "vectors.f32").is_file():
                     raise ValueError("Build the semantic index offline before enabling it")
-                self.service = Retrieval(corpus, DenseIndex(corpus, DenseEncoder(Path(model)), index))
+                self.service = Retrieval(corpus, DenseIndex(indexed_corpus, DenseEncoder(Path(model)), index,
+                                                            constitution_only=constitution_only))
                 self.model_status = "ready"
             except (OSError, ValueError, KeyError, RuntimeError, ImportError, TypeError):
                 LOGGER.warning("Configured semantic index could not be loaded. BM25 remains available.")

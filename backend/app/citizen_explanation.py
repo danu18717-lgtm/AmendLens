@@ -6,7 +6,8 @@ from typing import Literal
 
 from .awareness_language import TERMINOLOGY, label
 from .awareness_routing import COMPARE, DUTIES, PRACTICAL, SCHEDULE_ORDINALS, SIGNIFICANCE
-from .retrieval import RIGHTS_OVERVIEW
+from .citizen_statutes import guide_rows, guides_for
+from .rights_overview import overview_targets, rights_explanation
 from .retrieval_lexical import normalize
 
 MONTHS = {
@@ -21,7 +22,7 @@ AGES = {word: str(n) for n, word in enumerate(
 @dataclass(frozen=True)
 class CitizenPart:
     text: str
-    kind: Literal["notice", "explanation", "amendment", "qualification", "source_label", "source_language"]
+    kind: Literal["notice", "explanation", "statute", "amendment", "qualification", "source_label", "source_language"]
     evidence_ids: tuple[str, ...] = ()
     topic: str | None = None
 
@@ -190,6 +191,10 @@ def citizen_parts(language, text, rows, state, summary, reservation, *, relation
     notes = [row for row in rows if row["verification"] == "reviewed_mapping"]
     meanings = {row["id"]: meaning for row in rows if (meaning := plain_provision(row, language))}
     parts = [CitizenPart(summary, "notice")] if state not in {"verified_lookup", "verified_excerpt"} else []
+    for guide in guides_for(text):
+        support = guide_rows(guide, rows, dict.get)
+        if len(support) == len(guide.provisions):
+            parts.append(CitizenPart(getattr(guide, language), "statute", tuple(row["id"] for row in support)))
     reservation_ids = set()
     if reservation:
         condition = reservation_summary(rows, language)
@@ -213,11 +218,7 @@ def citizen_parts(language, text, rows, state, summary, reservation, *, relation
         parts.append(CitizenPart("ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು ನಾಗರಿಕರಿಗೆ ಸಂವಿಧಾನ ತಿಳಿಸುವ ಹೊಣೆಗಾರಿಕೆಗಳು." if language == "kn" else
                                  "Fundamental duties are responsibilities that the Constitution sets out for citizens.",
                                  "explanation", tuple(row["id"] for row in rows)))
-    if RIGHTS_OVERVIEW.fullmatch(text) and rows:
-        parts.append(CitizenPart(
-            "ಸಂವಿಧಾನದ ಭಾಗ III ಮೂಲಭೂತ ಹಕ್ಕುಗಳನ್ನು ಒಳಗೊಂಡಿದೆ. ಇಲ್ಲಿ ಸಂಬಂಧಿತ ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ನೋಡಬಹುದು."
-            if language == "kn" else "Part III of the Constitution covers fundamental rights. The evidence shows relevant provisions from that part.",
-            "explanation", tuple(row["id"] for row in rows)))
+    overview = overview_targets(text)
     if practical and not reservation:
         parts.append(CitizenPart("ಈ ಪಠ್ಯದಿಂದ ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯ ಫಲಿತಾಂಶವನ್ನು ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ." if language == "kn" else
                                  "The verified text can explain the rule. It does not establish what will happen in a particular situation.",
@@ -245,6 +246,8 @@ def citizen_parts(language, text, rows, state, summary, reservation, *, relation
                                show_date=change_date not in dates_seen)
             amendments_seen.add(number)
             dates_seen.add(change_date)
+        elif row["provision"] in overview and (meaning := rights_explanation(row, language)):
+            kind, words = "explanation", meaning
         elif row["id"] in meanings:
             kind = "explanation"
             words = f"{label('article', language)} {row['provision']}. {meanings[row['id']]}"

@@ -157,7 +157,7 @@ def test_catalog_excludes_pending_and_reports_real_metadata(dataset, sample, tmp
         assert result["status"] == "official_documents_available"
         assert result["analysis_available"] is False
         assert result["last_verified_update"] == "2026-12-04"
-        assert len(result["sources"]) == 5
+        assert len(result["sources"]) == 6
         [public] = result["documents"]
         assert public["official_url"] == verified.official_url
         assert public["publication_date"] is None

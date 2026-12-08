@@ -6,6 +6,7 @@ from uuid import uuid4
 
 from .retrieval_lexical import BM25, identifier_matches, normalize, prepare, tokens
 from .retrieval_terms import heading_anchors, semantic_reformulation
+from .rights_overview import overview_targets
 
 CLARIFICATION = {
     "en": "What happened, who was involved, and what would you like to find out?",
@@ -14,7 +15,7 @@ CLARIFICATION = {
 VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(?: me)?[.! ]*|what should i do[? ]*|ನನಗೆ (?:ಒಂದು )?ಸಮಸ್ಯೆ ಇದೆ[.! ]*|ಏನು ಮಾಡಲಿ[? ]*)+$")
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 COVERAGE_RULES = (
-    (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
+    (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹೊಡೆತ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
     (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay|not paying|withheld) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
 )
 SCENARIO_REFERENCES = (
@@ -26,6 +27,10 @@ SCENARIO_REFERENCES = (
      3, "consumer statutory text", {"consumer-protection-act-2019"}),
     (re.compile(r"\b(?:cybercrime|online fraud|phishing|cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,35}ವಂಚನೆ"),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
+)
+EDUCATION_FEES = re.compile(
+    r"(?=.*\b(?:college|university|institute)\b)(?=.*\bfees?\b)(?=.*\b(?:drop\s*out|withdraw\w*|leave|discontinu\w*)\b)"
+    r"|(?=.*(?:ಕಾಲೇಜು|ವಿಶ್ವವಿದ್ಯಾಲಯ))(?=.*ಶುಲ್ಕ)(?=.*(?:ಬಿಡ|ಹಿಂತೆಗೆ|ನಿಲ್ಲಿಸ))"
 )
 
 
@@ -73,6 +78,7 @@ class Retrieval:
         reformulation = semantic_reformulation(text, expansions)
         if RIGHTS_OVERVIEW.fullmatch(normalized):
             topics.update(("12", "13"))
+        topics.update(overview_targets(normalized))
         requested = sorted(statutory_domains(normalized))
         expected_domains = {domain for domain, _ in requested}
         needs_reference = bool(articles or amendments or sections or topics or amendment_intent)
@@ -166,6 +172,8 @@ class Retrieval:
                                                   for _, description in missing)
         related_ids = {key for pattern, _, _, identities in SCENARIO_REFERENCES if pattern.search(" ".join(normalize(text).split()))
                        for key in identities}
+        if EDUCATION_FEES.search(" ".join(normalize(text).split())):
+            related_ids.add("ugc-fee-refund-policy-2025-26")
         result["references"] = [dict(ref, status="reference_only") for ref in self.corpus.references
                                 if ref.get("id") in related_ids or ref.get("amendment") in amendments
                                 or (not related_ids and ref["domain_id"] in expected_domains)][:5]

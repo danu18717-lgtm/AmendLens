@@ -25,6 +25,7 @@ from .awareness_routing import (ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, 
 from .citation_validation import CitationOutcome, CitationValidation, CitationValidator, current_article_numbers
 from .claim_verification import ClaimOutcome, ClaimVerifier, related_qualification
 from .database import ROOT
+from .emergency import emergency_message
 from .citizen_explanation import CitizenPart, citizen_parts
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval import CLARIFICATION
@@ -495,7 +496,8 @@ class Awareness:
                                "ಉಲ್ಲೇಖಿತ ಇಂಗ್ಲಿಷ್ ಮೂಲಗಳ ಆಧಾರದ ಮೇಲೆ AI ವಿವರಣೆ. ಇದು ಅಧಿಕೃತ ಅನುವಾದವಲ್ಲ.")
             content = ("\n".join([generated_label, *(claim.text for claim in claims)]) if claims else
                        "\n\n".join(part.text for part in parts))
-        if validator is not None and language == "kn" and any(source.language == "en" for source in sources):
+        if validator is not None and not structured and language == "kn" and any(
+                source.document == "constitution-en" and source.language == "en" for source in sources):
             gaps.append("ಉಲ್ಲೇಖಗಳು ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಮೂಲಪಾಠದಿಂದ ಬಂದಿವೆ. ಕನ್ನಡ ಸಂವಿಧಾನದ ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಇಲ್ಲಿ ಹುಡುಕಲು ಸಾಧ್ಯವಿಲ್ಲ.")
         public = AwarenessResponse(
             status=state, language=language,
@@ -573,9 +575,9 @@ class Awareness:
                 "Some explanations could not be verified from the cited text. See the official wording where available.")
 
     @staticmethod
-    def citation_fallback(language, text, started, structured):
+    def citation_fallback(language, text, started, structured, *, notice=None):
         status = "insufficient_verified_evidence"
-        message = ("ಈ ಉತ್ತರಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಮೂಲ ಉಲ್ಲೇಖಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ." if language == "kn" else
+        message = notice or ("ಈ ಉತ್ತರಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಮೂಲ ಉಲ್ಲೇಖಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ." if language == "kn" else
                    "I couldn't verify the sources needed to answer this question.")
         public = AwarenessResponse(
             status=status, language=language, answer_text=message, legal_domains=[],
@@ -682,6 +684,9 @@ def awareness_router():
 
     async def respond(params, request, token, *, structured):
         start = perf_counter()
+        if notice := emergency_message(params.text, params.language):
+            public, projected = Awareness.citation_fallback(params.language, "", start, structured, notice=notice)
+            return projected if structured else public
         prepared = normalized_request(params)
         normalization_ms = (perf_counter() - start) * 1000
         runtime = request.app.state.retrieval

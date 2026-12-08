@@ -98,6 +98,7 @@ class CitationValidator:
                 articles.update({provision, provision.split("(")[0]})
             if record.amendment is not None:
                 amendments.add(record.amendment)
+            if record.amendment is not None or record.verification == "verified_provision":
                 title = record.heading if record.verification == "reviewed_mapping" else record.title
                 if match := ACT_YEAR.search(title):
                     act_years.add(match[1])

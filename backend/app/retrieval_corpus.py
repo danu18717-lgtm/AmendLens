@@ -2,6 +2,7 @@
 from contextlib import closing
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field, replace
+from datetime import date
 from functools import cached_property
 from hashlib import file_digest, sha256
 from pathlib import Path
@@ -121,6 +122,11 @@ class Corpus:
                 children[item.document, item.version, item.parent].append(item)
         return MappingProxyType({key: tuple(value) for key, value in children.items()})
 
+    def constitutional_snapshot(self):
+        rows = tuple(item for item in self.evidence if item.verification != "verified_provision")
+        return self if len(rows) == len(self.evidence) else replace(
+            self, evidence=rows, fingerprint=evidence_fingerprint(rows))
+
     @cached_property
     def evidence_by_id(self):
         return MappingProxyType({
@@ -129,16 +135,25 @@ class Corpus:
         })
 
 
+def evidence_fingerprint(evidence):
+    encoded = json.dumps([asdict(item) for item in evidence], sort_keys=True, ensure_ascii=False)
+    return sha256(encoded.encode()).hexdigest()
+
+
 def load_corpus(database: Path, data_root: Path) -> Corpus:
     """Refresh from a consistent read transaction. A changed archive fails closed."""
     data_root = data_root.resolve()
     evidence = []
     excluded = []
+    registry_file = data_root / "metadata" / "sources.json"
+    aliases = {entry["id"]: set(entry["hosts"]) for entry in
+               json.loads(registry_file.read_text(encoding="utf-8"))} if registry_file.is_file() else {}
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
         versions = db.execute("""
-            SELECT v.*, d.raw_file, d.sha256 AS archive_hash, d.languages_json, s.url AS registry_url
+            SELECT v.*, d.raw_file, d.sha256 AS archive_hash, d.languages_json, s.url AS registry_url,
+                   s.id AS official_source
             FROM source_versions v JOIN ingested_documents d ON d.source_version_id=v.id
             JOIN official_sources s ON s.id=d.source_id
             WHERE v.verification='verified' AND s.verification='verified'
@@ -149,7 +164,8 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
             url = urlsplit(row["official_url"])
             registry_host = urlsplit(row["registry_url"]).hostname
             if (url.scheme != "https" or not url.hostname or not registry_host
-                    or url.hostname.removeprefix("www.") != registry_host.removeprefix("www.")
+                    or (url.hostname.removeprefix("www.") != registry_host.removeprefix("www.")
+                        and url.hostname not in aliases.get(row["official_source"], ()))
                     or url.username or url.password):
                 excluded.append(f"Source {row['id']}: invalid official URL")
                 continue
@@ -231,10 +247,20 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
                 WHERE e.source_status='official_reference' AND s.verification='verified'
                 ORDER BY i.id,e.edition
             """)]
-            for row in db.execute("""
-                SELECT p.*,i.kind,i.domain_id,i.lifecycle,i.operation,e.document_version_id,e.sha256
+            has_commencement = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='reviewed_provision_commencement'"
+            ).fetchone()
+            commencement = "c.commenced_on" if has_commencement else "NULL AS commenced_on"
+            commencement_join = (
+                "LEFT JOIN reviewed_provision_commencement c USING(instrument_id,edition,reference)"
+                if has_commencement else ""
+            )
+            for row in db.execute(f"""
+                SELECT p.*,i.kind,i.domain_id,i.lifecycle,i.operation,e.document_version_id,e.sha256,
+                       {commencement}
                 FROM legal_provisions p JOIN legal_source_editions e USING(instrument_id,edition)
                 JOIN legal_instruments i ON i.id=p.instrument_id
+                {commencement_join}
                 WHERE p.verified_on IS NOT NULL AND e.source_status='verified_document'
                   AND e.verified_on IS NOT NULL
             """):
@@ -244,12 +270,18 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
                 languages = json.loads(source["languages_json"])
                 if languages not in (["en"], ["kn"]):
                     continue
+                lifecycle = row["lifecycle"] if row["operation"] == "in_force" else "unassessed"
+                if row["lifecycle"] in {"repealed", "superseded"}:
+                    lifecycle = row["lifecycle"]
+                elif row["commenced_on"] and row["commenced_on"] <= date.today().isoformat():
+                    lifecycle = "current"
                 evidence.append(make_evidence(
                     source, f"legal:{source['id']}:{row['instrument_id']}:{row['edition']}:{row['reference']}",
                     row["reference"], row["kind"], row["exact_text"], row["parent_reference"],
                     row["heading"] or "", row["first_page"], row["last_page"], languages[0],
-                    row["lifecycle"] if row["operation"] == "in_force" else "unassessed",
+                    lifecycle,
                     "verified_provision", (row["domain_id"],),
+                    effective_date=row["commenced_on"],
                 ))
 
     amendment_registry = data_root / "metadata" / "amendment-acts.json"
@@ -264,8 +296,7 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
                                    "domain_id": 0})
 
     ordered = tuple(sorted(evidence, key=lambda item: item.id))
-    encoded = json.dumps([asdict(item) for item in ordered], sort_keys=True, ensure_ascii=False)
-    return Corpus(ordered, sha256(encoded.encode()).hexdigest(), tuple(references), tuple(excluded),
+    return Corpus(ordered, evidence_fingerprint(ordered), tuple(references), tuple(excluded),
                   relationships, relationship_snapshot_ms, inactive)
 
 

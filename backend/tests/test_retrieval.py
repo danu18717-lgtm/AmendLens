@@ -72,6 +72,38 @@ def test_vector_payload_integrity(tmp_path):
     payload.write_bytes(b"\x01" + payload.read_bytes()[1:])
     with pytest.raises(ValueError, match="integrity"):
         load_matrix(tmp_path, expected)
+
+
+def test_incremental_index_reuses_unchanged_vectors_after_reordering(tmp_path):
+    np = pytest.importorskip("numpy")
+    from backend.app.retrieval_corpus import evidence_fingerprint
+    from backend.app.retrieval_vectors import build_index, descriptor, load_matrix
+
+    first = article()
+    second = replace(first, id="second", excerpt="Original evidence")
+    rows = (first, second)
+    corpus = Corpus(rows, evidence_fingerprint(rows), (), ())
+    encoded = []
+
+    def encode(texts):
+        encoded.extend(texts)
+        matrix = np.zeros((len(texts), 1024), dtype=np.float32)
+        matrix[:, len(encoded)] = 1
+        return matrix
+
+    encoder = SimpleNamespace(fingerprint="fixture", encode=encode)
+    build_index(corpus, encoder, tmp_path)
+    old = load_matrix(tmp_path, descriptor(corpus, encoder))
+    new = replace(first, id="new", excerpt="New evidence")
+    changed = replace(second, excerpt="Changed evidence")
+    rows = (changed, new, first)
+    updated = Corpus(rows, evidence_fingerprint(rows), (), ())
+    encoded.clear()
+    build_index(updated, encoder, tmp_path)
+    assert {text.splitlines()[-1] for text in encoded} == {"Changed evidence", "New evidence"}
+    assert load_matrix(tmp_path, descriptor(updated, encoder))[2].tobytes() == old[0].tobytes()
+
+
 def test_real_faiss_exact_index_with_fixture(tmp_path):
     np = pytest.importorskip("numpy")
     pytest.importorskip("faiss")

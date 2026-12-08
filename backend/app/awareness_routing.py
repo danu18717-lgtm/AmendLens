@@ -3,8 +3,10 @@ import re
 from dataclasses import asdict
 from time import perf_counter
 
-from .retrieval import CLARIFICATION, statutory_domains
+from .citizen_statutes import guide_rows, guides_for
+from .retrieval import CLARIFICATION, EDUCATION_FEES, statutory_domains
 from .retrieval_lexical import identifier_matches, normalize, prepare
+from .rights_overview import overview_targets, rights_explanation
 
 EXPLANATION = re.compile(r"\b(?:explain|summari[sz]e|in simple words|significance|what does .{1,100} mean)\b|ವಿವರಿಸಿ|ಸರಳವಾಗಿ|ಮಹತ್ವ|ಪ್ರಾಮುಖ್ಯ")
 SIGNIFICANCE = re.compile(r"\b(?:significance|importance|why (?:does|is|did) .{1,100} matter)\b|ಮಹತ್ವ|ಪ್ರಾಮುಖ್ಯ")
@@ -86,6 +88,17 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
     rows = result["evidence"]
     if state == "retrieval_unavailable":
         return state, [], [], None
+    if EDUCATION_FEES.search(text):
+        gap = ("Ask the college for the written fee demand and the withdrawal rule it relies on. Keep the prospectus, "
+               "fee receipts and a dated copy of your withdrawal request. Check the institution’s affiliation or regulator, "
+               "the relevant academic year and the withdrawal date with its grievance office. "
+               "The UGC policy link is a starting point. Whether it applies and what you owe are unverified here."
+               if request.language == "en" else
+               "ಕಾಲೇಜಿನಿಂದ ಶುಲ್ಕದ ಲಿಖಿತ ಬೇಡಿಕೆ ಮತ್ತು ಕೋರ್ಸ್ ಬಿಡಲು ಅನ್ವಯಿಸುವ ನಿಯಮದ ಪ್ರತಿಯನ್ನು ಕೇಳಿ. "
+               "ಪ್ರವೇಶ ವಿವರಪುಸ್ತಕ, ಶುಲ್ಕದ ರಸೀದಿಗಳು ಮತ್ತು ದಿನಾಂಕವಿರುವ ಕೋರ್ಸ್ ಬಿಡುವ ಅರ್ಜಿಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ. "
+               "ಸಂಸ್ಥೆಯ ಮಾನ್ಯತೆ ಅಥವಾ ನಿಯಂತ್ರಕ ಸಂಸ್ಥೆ, ಶೈಕ್ಷಣಿಕ ವರ್ಷ ಮತ್ತು ಕೋರ್ಸ್ ಬಿಡುವ ದಿನಾಂಕವನ್ನು ದೂರು ಪರಿಹಾರ ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ. "
+               "ಯುಜಿಸಿ ನೀತಿಯ ಕೊಂಡಿ ಪರಿಶೀಲನೆಗೆ ಆರಂಭಿಕ ಮಾಹಿತಿ. ಅದು ಅನ್ವಯಿಸುತ್ತದೆಯೇ ಅಥವಾ ಎಷ್ಟು ಶುಲ್ಕ ಕೊಡಬೇಕು ಎಂಬುದನ್ನು ಇಲ್ಲಿ ಖಚಿತಪಡಿಸಿಲ್ಲ.")
+        return "insufficient_verified_evidence", [], [gap], None
     parsed = result.get("query_processing", {})
     if {"articles", "amendments", "sections"} <= parsed.keys():
         articles, amendments, sections = (set(parsed[key]) for key in ("articles", "amendments", "sections"))
@@ -104,6 +117,10 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
         number = SCHEDULE_ORDINALS.index(ordinal) + 1 if ordinal else int(english or kannada)
         schedules.add(f"{SCHEDULE_ORDINALS[number - 1]} schedule" if 1 <= number <= 12 else f"schedule {number}")
     targets = articles | schedules
+    broad_rights = overview_targets(text) if not (targets or amendments or sections) else set()
+    if broad_rights:
+        rows = []
+        targets = broad_rights
     history = bool(HISTORY.search(text) or amendments or CHANGE_QUERY.search(text))
     comparison = bool(COMPARE.search(text))
     references = len(targets) + len(amendments)
@@ -125,6 +142,13 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
     # Exact references can be missing from the ranked top five. Recover only indexed identities.
     # Keep the retriever's safeguards for topic-based and statutory matches.
     selected = {}
+    guides = tuple(guides_for(text)) if relationships is not None and not (targets or amendments or sections) else ()
+    incomplete_guide = False
+    for guide in guides:
+        available = guide_rows(guide, corpus, getattr)
+        if 0 < len(available) < len(guide.provisions):
+            incomplete_guide = True
+        selected.update((item.id, asdict(item)) for item in available)
     explicit_statute = relationships is not None and sections and not (targets or amendments)
     statutory_ids = set()
     if explicit_statute:
@@ -153,7 +177,8 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
             continue
         if item.verification == "indexed_verified_edition" and (item.version, item.provision) in inactive_units:
             continue
-        if ((item.kind in ARTICLE_TYPES | {"schedule"} and item.provision.casefold() in targets)
+        if ((item.kind in ARTICLE_TYPES | {"schedule"} and item.provision.casefold() in targets
+             and (not broad_rights or rights_explanation(asdict(item), request.language)))
                 or (relationships is None and item.kind == "reviewed_amendment_note" and history
                     and (not amendments or item.amendment in amendments)
                     and (not articles or item.provision.casefold() in articles
@@ -165,6 +190,8 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
 
     for row in rows:
         if row["id"] in selected:
+            continue
+        if guides and row["verification"] == "verified_provision":
             continue
         if explicit_statute:
             continue
@@ -199,6 +226,10 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
     found_articles = {row["provision"].casefold() for row in evidence if row["kind"] in ARTICLE_TYPES}
     found_amendments = {row.get("amendment") for row in evidence}
     gaps = [f"No verified current {description} in this index." for _, description in missing_domains]
+    if incomplete_guide:
+        gaps.append("ಈ ಪ್ರಶ್ನೆಗೆ ಷರತ್ತುಗಳೊಂದಿಗೆ ಉತ್ತರಿಸಲು ಬೇಕಾದ ಎಲ್ಲ ಪರಿಶೀಲಿತ ಶಾಸನ ವಿಧಿಗಳು ಲಭ್ಯವಿಲ್ಲ."
+                    if request.language == "kn" else
+                    "Some verified provisions needed to explain the conditions are unavailable.")
     if explicit_statute:
         found_sections = {re.sub(r"^section\s+", "", row["provision"].casefold())
                           for row in evidence if row["id"] in statutory_ids}
@@ -206,6 +237,9 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
             gaps.append("ಕೇಳಿದ ನಿಖರ ಕಲಂಗೆ ಪರಿಶೀಲಿತ ಶಾಸನ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ." if request.language == "kn" else
                         "No verified statutory text for the requested exact section is available.")
     gaps.extend(f"Article {number.upper()}: indexed wording unavailable." for number in sorted(articles - found_articles))
+    if broad_rights - found_articles:
+        gaps.append("Some provisions for this overview could not be verified." if request.language == "en"
+                    else "ಈ ಅವಲೋಕನಕ್ಕೆ ಬೇಕಾದ ಕೆಲವು ವಿಧಿಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.")
     found_schedules = {row["provision"].casefold() for row in evidence if row["kind"] == "schedule"}
     gaps.extend(f"{schedule.title()}: indexed wording unavailable." for schedule in sorted(schedules - found_schedules))
     gaps.extend(f"Amendment {number}: indexed evidence unavailable." for number in sorted(amendments - found_amendments))

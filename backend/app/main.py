@@ -18,11 +18,12 @@ from .constitution_api import constitution_router
 from .constitution_index import build_constitution_index
 from .contracts import HealthResponse, KnowledgeResponse, ScenarioRequest, ScenarioResponse
 from .discovery_api import discovery_router
-from .database import default_database, initialize, schema_version
+from .database import DATA, default_database, initialize, schema_version
 from .review_admin import admin_router
 from .retrieval_api import RetrievalRuntime, retrieval_router
 from .legal_catalogue import legal_router, seed_legal_catalogue
 from .knowledge import knowledge_catalog, seed_knowledge
+from .statutory_seed import seed_reviewed_statutes
 from .structured_awareness import StructuredAwarenessResponse
 
 
@@ -43,6 +44,7 @@ def create_app(database_path: Path | None = None) -> FastAPI:
             seed_knowledge(path)
             build_constitution_index(path)
             seed_legal_catalogue(path)
+            seed_reviewed_statutes(path, DATA)
         running_app.state.domain_classifier_reason = "model_not_configured"
         model_path = os.getenv("AMENDLENS_MODEL_DIR")
         if model_path:
