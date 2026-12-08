@@ -3,7 +3,7 @@ import re
 from dataclasses import asdict
 from time import perf_counter
 
-from .retrieval import CLARIFICATION, COVERAGE_RULES
+from .retrieval import CLARIFICATION, statutory_domains
 from .retrieval_lexical import identifier_matches, normalize, prepare
 
 EXPLANATION = re.compile(r"\b(?:explain|summari[sz]e|in simple words|significance|what does .{1,100} mean)\b|ವಿವರಿಸಿ|ಸರಳವಾಗಿ|ಮಹತ್ವ|ಪ್ರಾಮುಖ್ಯ")
@@ -22,8 +22,6 @@ INJECTION = re.compile(r"\b(?:ignore|override|disregard)\b.{0,55}\b(?:instructio
                        r"\b(?:system prompt|developer message)\b|ಸೂಚನೆಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ", re.S)
 UNSUPPORTED = (
     (re.compile(r"\b(?:divorce|child custody|maintenance after separation)\b|ವಿಚ್ಛೇದನ|ಮಕ್ಕಳ ಪಾಲನೆ"), 5, "family statutory text"),
-    (re.compile(r"\b(?:consumer complaint|consumer refund|defective product)\b|ಗ್ರಾಹಕ ದೂರು"), 3, "consumer statutory text"),
-    (re.compile(r"\b(?:cybercrime|online fraud|phishing)\b|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್ ವಂಚನೆ"), 7, "cyber statutory text"),
 )
 INCOMPLETE = re.compile(r"^(?:(?:show|explain|which|what is|the|this|that)\s+)*(?:article|amendment|section|"
                         r"ಅನುಚ್ಛೇದ|ತಿದ್ದುಪಡಿ|ಕಲಂ)(?:\s+(?:is this|is that|ತೋರಿಸಿ|ವಿವರಿಸಿ))?[?!. ]*$")
@@ -117,8 +115,9 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
                  if request.language == "en" else "ಯಾವ ಅನುಚ್ಛೇದ ಅಥವಾ ತಿದ್ದುಪಡಿ ಸಂಖ್ಯೆಯನ್ನು ಹುಡುಕಬೇಕು?")
         return "clarification_required", [], [], result.get("clarification_question") or focus
 
-    requested_domains = [(domain, description) for pattern, domain, description in (*COVERAGE_RULES, *UNSUPPORTED)
-                         if pattern.search(text)]
+    requested_domains = sorted(statutory_domains(text) | {
+        (domain, description) for pattern, domain, description in UNSUPPORTED if pattern.search(text)
+    })
     missing_domains = [(domain, description) for domain, description in requested_domains
                        if not any(
                            item.verification == "verified_provision" and item.lifecycle == "current"

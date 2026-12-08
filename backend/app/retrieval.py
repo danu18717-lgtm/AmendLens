@@ -15,8 +15,22 @@ VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 COVERAGE_RULES = (
     (re.compile(r"\b(?:assault|beaten|beat up|punched)\b|ಹೊಡೆದ|ಹಲ್ಲೆ"), 1, "criminal statutory text"),
-    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay|withheld) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
+    (re.compile(r"\b(?:unpaid (?:wages?|salary)|did not pay me|owed wages?|(?:(?:has not|have not|had not|hasn.t|haven.t) paid|did not pay|not paying|withheld) (?:me |my |our |the )?(?:salary|wages?)|salary (?:was |is |has been )?(?:withheld|not paid)|paycheque (?:missing|late)|wages? (?:withheld|not paid))\b|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"), 4, "employment statutory text"),
 )
+SCENARIO_REFERENCES = (
+    (*COVERAGE_RULES[0], {"bharatiya-nyaya-sanhita-2023", "bharatiya-nagarik-suraksha-sanhita-2023"}),
+    (re.compile(r"\b(?:police|officer|official)\b.{0,80}\b(?:bribe|demand(?:s|ed|ing)? money)\b|ಪೊಲೀಸ್.{0,50}(?:ಲಂಚ|ಹಣ)"), 1,
+     "criminal statutory text", {"prevention-of-corruption-act-1988"}),
+    (*COVERAGE_RULES[1], {"code-on-wages-2019"}),
+    (re.compile(r"\b(?:consumer complaint|consumer refund|defective product|(?:shopkeeper|seller|store).{0,60}\brefund)\b|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}ಮರುಪಾವತಿ"),
+     3, "consumer statutory text", {"consumer-protection-act-2019"}),
+    (re.compile(r"\b(?:cybercrime|online fraud|phishing|cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,35}ವಂಚನೆ"),
+     7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
+)
+
+
+def statutory_domains(text):
+    return {(domain, description) for pattern, domain, description, _ in SCENARIO_REFERENCES if pattern.search(text)}
 RIGHTS_OVERVIEW = re.compile(
     r"^(?:(?:what are|explain) (?:the )?)?fundamental rights[?! .]*$|^ಮೂಲಭೂತ ಹಕ್ಕುಗಳು(?: ಯಾವುವು| ವಿವರಿಸಿ)?[?! .]*$"
 )
@@ -59,8 +73,7 @@ class Retrieval:
         reformulation = semantic_reformulation(text, expansions)
         if RIGHTS_OVERVIEW.fullmatch(normalized):
             topics.update(("12", "13"))
-        requested = [(domain, description) for pattern, domain, description in COVERAGE_RULES
-                     if pattern.search(normalized)]
+        requested = sorted(statutory_domains(normalized))
         expected_domains = {domain for domain, _ in requested}
         needs_reference = bool(articles or amendments or sections or topics or amendment_intent)
 
@@ -151,8 +164,11 @@ class Retrieval:
         if missing:
             result["coverage_limitations"].extend(f"No verified current {description} in this index."
                                                   for _, description in missing)
+        related_ids = {key for pattern, _, _, identities in SCENARIO_REFERENCES if pattern.search(" ".join(normalize(text).split()))
+                       for key in identities}
         result["references"] = [dict(ref, status="reference_only") for ref in self.corpus.references
-                                if ref["domain_id"] in expected_domains or ref.get("amendment") in amendments][:5]
+                                if ref.get("id") in related_ids or ref.get("amendment") in amendments
+                                or (not related_ids and ref["domain_id"] in expected_domains)][:5]
 
         predictions = {item["label_id"] for item in result["classifier_predictions"]}
         ranked = []

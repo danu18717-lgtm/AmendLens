@@ -50,6 +50,7 @@ export function App() {
   const field = useRef<HTMLTextAreaElement>(null)
   const thread = useRef<HTMLDivElement>(null)
   const lastReply = useRef<HTMLElement>(null)
+  const selectedTurn = useRef<number | null>(null)
   const scrollMode = useRef<'bottom' | 'answer' | null>(null)
   const wasChat = useRef(false)
   const nextTurn = useRef(0)
@@ -70,11 +71,22 @@ export function App() {
 
   useEffect(() => {
     main.current?.scrollTo(0, 0)
-    if (location.hash) main.current?.focus({ preventScroll: true })
+    if (location.hash && !thread.current?.contains(document.activeElement)) main.current?.focus({ preventScroll: true })
   }, [route.id, route.detail])
 
   useLayoutEffect(() => {
     const log = thread.current
+    if (isChat && log && selectedTurn.current !== null) {
+      const target = log.querySelector<HTMLElement>(`#turn-${selectedTurn.current}`)
+      selectedTurn.current = null
+      if (target) {
+        target.focus({ preventScroll: true })
+        log.scrollTop += target.getBoundingClientRect().top - log.getBoundingClientRect().top - 8
+        wasChat.current = true
+        scrollMode.current = null
+        return
+      }
+    }
     const mode = scrollMode.current ?? (isChat && !wasChat.current ? 'answer' : null)
     wasChat.current = isChat
     if (!log || !mode) return
@@ -231,7 +243,7 @@ export function App() {
                   const latest = index === turns.length - 1
                   const canRetry = latest && (turn.status === 'error' ||
                     turn.status === 'answered' && turn.answer.status === 'retrieval_unavailable')
-                  return <div className="turn" key={turn.id}>
+                  return <div className="turn" key={turn.id} id={`turn-${turn.id}`} tabIndex={-1}>
                     <article className="message user-message" lang={turn.language}>
                       <strong>{mobile[turn.language].you}</strong><p>{turn.text}</p>
                     </article>
@@ -241,6 +253,10 @@ export function App() {
                       {turn.status === 'pending' && <p className="answer-loading">{responseCopy.loading}</p>}
                       {turn.status === 'error' && <p role="alert">{responseCopy[turn.failure]}</p>}
                       {turn.status === 'answered' && <StructuredAnswer answer={turn.answer} />}
+                      {turn.status === 'answered' && latest && <button type="button" className="back-link"
+                        onClick={() => { setDraft(turn.text); field.current?.focus() }}>
+                        {m.reuseQuestion}
+                      </button>}
                       {canRetry && <button type="button" className="answer-retry" disabled={pending}
                         onClick={() => { void ask({ id: turn.id, text: turn.text, language: turn.language }, true) }}>
                         {responseCopy.retry}
@@ -257,7 +273,15 @@ export function App() {
           {isExplorer && route.id !== 'articles' && <DirectoryPage key={route.id} route={route.id} detail={route.detail} language={language} />}
           {route.id === 'history' && <section className="page module">
             <h1>{route[language]}</h1><p>{m.history}</p>
-            {turns.length > 0 && <a className="back-link" href="#ask">{mobile[language].ask}<ArrowRight size={17} /></a>}
+            {!turns.length && <p>{m.emptyHistory}</p>}
+            {!!turns.length && <ul className="explorer-list">
+              {[...turns].reverse().map(turn => <li key={turn.id}>
+                <a className="list-link" href="#ask" onClick={() => { selectedTurn.current = turn.id }}>
+                  <span lang={turn.language}>{turn.text}</span>
+                  <ArrowRight className="tile-arrow" size={17} aria-hidden="true" />
+                </a>
+              </li>)}
+            </ul>}
           </section>}
           {route.id === 'settings' && (
             <section className="page module">
