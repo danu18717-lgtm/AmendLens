@@ -208,3 +208,7 @@ Implemented the opt-in structured awareness response with bilingual section titl
 Desktop acceptance passed. The Windows launcher rejects incompatible running backends and starts successfully with the simplified dependency probe. Identical concurrent requests share in-flight work. All 18 duplicate requests in the controlled run returned verified results, and the frozen bilingual replay matched 24/24 expected outcomes. The [Phase 7.8 report](PHASE_7_8_REPORT.md) records latency, startup, working sets, browser rendering and safety results.
 
 External providers remain disabled. Durable deployment controls, independent review and full claim-level citation validation remain open. The final delivery target remains an installable Capacitor Android APK with a FastAPI HTTPS backend.
+
+## Phase 8.2 · Claim-level evidence verification
+
+The awareness APIs verify reviewed bilingual claims before rendering, then apply the Phase 8.1 citation gate. Unsupported prose falls back to separately verified information or official wording. The frozen bilingual replay preserved required evidence in all 24 cases. See the [Phase 8.2 report](PHASE_8_2_REPORT.md) for measurements and scope limits. External providers remain disabled.

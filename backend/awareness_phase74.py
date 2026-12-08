@@ -67,6 +67,7 @@ async def evaluate(runtime, classifier, cases):
         fallback, disabled_diag = await disabled.deliver(request, result, corpus)
         structured, structured_diag = await disabled.deliver(request, result, corpus, structured=True)
         stages["citation_delivery"] = structured_diag.citation_validation_ms
+        stages["claim_verification"] = structured_diag.claim_verification_ms
         assert disabled_diag.attempts == 0 and disabled_diag.prompt_ms == 0
         assert public.token_usage is None and fallback.token_usage is None
         required = set(case["required_evidence_ids"])
@@ -78,6 +79,7 @@ async def evaluate(runtime, classifier, cases):
             "citation_defects": sorted({defect for diagnostic in (diag, disabled_diag, structured_diag)
                                         for defect in diagnostic.citation_validation.defects}),
             "structured_status": structured.status,
+            "mock_claim_fallback": diag.reason == "claim_verification_fallback",
             "disabled_status": fallback.status, "answer": public.answer_text,
             "claims": [claim.model_dump() for claim in public.claims], "stages_ms": stages,
         })
@@ -109,7 +111,8 @@ def main():
             runtime.service.search(case["query"], case["language"], 5, classifier, mode="hybrid_guided")
         rows = asyncio.run(evaluate(runtime, classifier, cases))
         stages = {stage: timings(samples) for stage in
-                  ("classifier", "retrieval", "retrieval_pipeline", "routing", "prompt", "validation", "citation_delivery", "total")
+                  ("classifier", "retrieval", "retrieval_pipeline", "routing", "prompt", "validation",
+                   "citation_delivery", "claim_verification", "total")
                   if len(samples := [row["stages_ms"][stage] for row in rows
                                      if row["stages_ms"].get(stage, 0) > 0]) > 1}
         result = {"frozen_sha256": digest, "external_provider_calls": 0, "torch_threads": threads,
@@ -130,7 +133,10 @@ def main():
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({key: value for key, value in result.items() if key != "rows"}, indent=2))
         failures = [row["id"] for row in rows if
-                    row["status"] != row["expected"] or not row["required_evidence_preserved"]
+                    (row["status"] != row["expected"] and not (
+                        row["expected"] == "explained" and row["status"] == row["disabled_status"] == "provider_fallback"
+                        and row["mock_claim_fallback"]))
+                    or not row["required_evidence_preserved"]
                     or row["citation_defects"] or row["structured_status"] != row["disabled_status"]]
         print(f"{len(rows) - len(failures)}/{len(rows)} expected outcomes; failures: {failures}")
         if failures:

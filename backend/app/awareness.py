@@ -21,6 +21,7 @@ from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING, reservation_context, route
 from .citation_validation import CitationOutcome, CitationValidation, CitationValidator
+from .claim_verification import ClaimOutcome, ClaimVerifier
 from .citizen_explanation import CitizenPart, citizen_parts
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval_lexical import normalize
@@ -130,6 +131,8 @@ class Diagnostics:
     structure_ms: float = 0
     citation_validation: CitationValidation | None = None
     citation_validation_ms: float = 0
+    claim_verification_ms: float = 0
+    claim_outcomes: tuple[str, ...] = ()
 
 
 class TokenBudget:
@@ -328,7 +331,35 @@ class Awareness:
             state = "verified_lookup" if rows else "insufficient_verified_evidence"
         language = request.language
         format_start = perf_counter()
+        outcomes = []
+        verification_ms = 0.0
+        if validator is not None and claims:
+            verify_start = perf_counter()
+            verifier = ClaimVerifier(validator.records, language)
+            checked = [(claim, verifier.check_generated(claim, generated_sources)) for claim in claims]
+            outcomes.extend(outcome for _, outcome in checked)
+            claims = [claim for claim, outcome in checked if outcome == ClaimOutcome.SUPPORTED]
+            if len(claims) != len(checked):
+                state = "partial_verified_evidence" if claims else "provider_fallback"
+                diag.reason = "claim_verification_fallback"
+                gaps.append(self.claim_limit(language))
+            verification_ms = (perf_counter() - verify_start) * 1000
         parts = [] if claims else citizen_parts(language, request.text, rows, state, COPY[language][state], reservation)
+        if validator is not None and parts:
+            verify_start = perf_counter()
+            verifier = ClaimVerifier(validator.records, language)
+            selected = {row["id"] for row in rows}
+            checked_parts = [verifier.check_part(part, selected) for part in parts]
+            outcomes.extend(outcome for outcome, _ in checked_parts)
+            parts = [part for _, part in checked_parts if part is not None]
+            if any(part is None for _, part in checked_parts):
+                limit = self.claim_limit(language)
+                gaps.append(limit)
+                if not any(part.kind not in {"notice", "source_language"} for part in parts):
+                    parts.insert(0, CitizenPart(limit, "notice"))
+            verification_ms += (perf_counter() - verify_start) * 1000
+        diag.claim_verification_ms = verification_ms
+        diag.claim_outcomes = tuple(outcome.value for outcome in outcomes)
         prepared_at = perf_counter()
         diag.explanation_ms = (prepared_at - format_start) * 1000
         # Structured cards consume the parts and verified sources directly.
@@ -380,6 +411,12 @@ class Awareness:
             if diag.citation_validation.defects:
                 public, projected = self.citation_fallback(language, request.text, started, structured)
         return (projected if structured else public), diag
+
+    @staticmethod
+    def claim_limit(language):
+        return ("ಕೆಲವು ವಿವರಣೆಗಳನ್ನು ಉಲ್ಲೇಖಿತ ಪಠ್ಯದಿಂದ ದೃಢಪಡಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಲಭ್ಯವಿದ್ದಲ್ಲಿ ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಕೆಳಗೆ ನೋಡಿ."
+                if language == "kn" else
+                "Some explanations could not be verified from the cited text. See the official wording where available.")
 
     @staticmethod
     def citation_fallback(language, text, started, structured):

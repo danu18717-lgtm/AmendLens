@@ -52,7 +52,7 @@ RULES = (
 )
 
 
-def plain_provision(row, language):
+def provision_rule(row):
     if row["verification"] != "indexed_verified_edition" or row["document"] != "constitution-en":
         return None
     text = " ".join(normalize(row["excerpt"]).split()).rstrip("]")
@@ -65,9 +65,31 @@ def plain_provision(row, language):
         text = re.sub(r"^(?:\d+\[)?\([a-z0-9]+\)\s*", "", text)
     for pattern, english, kannada in RULES:
         if match := re.fullmatch(pattern, text):
-            return (kannada if language == "kn" else english).format(
-                *(AGES.get(value, value) for value in match.groups()))
+            return english, kannada, tuple(AGES.get(value, value) for value in match.groups())
     return None
+
+
+def plain_provision(row, language):
+    if rule := provision_rule(row):
+        english, kannada, values = rule
+        return (kannada if language == "kn" else english).format(*values)
+    return None
+
+
+def provision_heading(row, language):
+    heading = " ".join(row.get("heading", "").split())
+    if re.fullmatch(r"\([a-z0-9]+\)", heading, re.I):
+        return ""
+    return TERMINOLOGY["headings"].get(heading.casefold(), "") if language == "kn" else heading
+
+
+def source_label(row, language):
+    if row["document"] == "constitution-en" and re.match(r"^\d", row["provision"]):
+        prefix = f"{label('article', language)} {row['provision']}"
+        if heading := provision_heading(row, language):
+            return f"{prefix} — {heading}"
+        return prefix + (". ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ನೋಡಿ." if language == "kn" else ". See the official wording.")
+    return row["title"] if language == "en" else ""
 
 
 def recorded_date(value, language):
@@ -208,21 +230,10 @@ def citizen_parts(language, text, rows, state, summary, reservation):
         elif row["id"] in meanings:
             kind = "explanation"
             words = f"{label('article', language)} {row['provision']}. {meanings[row['id']]}"
-            heading = " ".join(row.get("heading", "").split())
-            heading = TERMINOLOGY["headings"].get(heading.casefold(), "") if language == "kn" else heading
-            if heading and not re.fullmatch(r"\([a-z0-9]+\)", heading, re.I):
+            if heading := provision_heading(row, language):
                 topic = f"{label('article', language)} {row['provision']} — {heading}"
-        elif row["document"] == "constitution-en" and re.match(r"^\d", row["provision"]):
-            heading = " ".join(row.get("heading", "").split())
-            if re.fullmatch(r"\([a-z0-9]+\)", heading, re.I):
-                heading = ""
-            if language == "kn":
-                heading = TERMINOLOGY["headings"].get(heading.casefold(), "")
-            words = f"{label('article', language)} {row['provision']}" + (f" — {heading}" if heading else "")
-            if not heading:
-                words += (". ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ನೋಡಿ." if language == "kn" else ". See the official wording.")
         else:
-            words = row["title"] if language == "en" else ""
+            words = source_label(row, language)
         key = (words, row["id"])
         if words and key not in described:
             parts.append(CitizenPart(words, kind, (row["id"],), topic))
