@@ -8,6 +8,8 @@
 
 The structured route is opt-in. Both awareness routes use the same verified search and policy. The internal server-side provider gate applies to both. Public clients use the same FastAPI base URL and should omit internal pilot credentials. The [versioned JSON Schema](data/metadata/awareness-structured-v1.schema.json) and the FastAPI OpenAPI document describe the structured shape.
 
+Both awareness routes infer the reply language from the question. The request's `language` field supplies the fallback when the question has no detectable English or Kannada script. Clients should use the response's `language` for answer text and each evidence item's `language` for its original quotation.
+
 ## Rendering
 
 1. Resolve `summary_claim_id` in `claims`. Use the ordered `sections` for the full answer, including the first answer section. Render the summary once.

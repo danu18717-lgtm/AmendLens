@@ -6,7 +6,7 @@ import re
 from .awareness_language import label
 from .awareness_routing import article_root
 from .citizen_statutes import GUIDES, guide_rows
-from .rights_overview import rights_explanation
+from .rights_overview import grouped_rights, rights_explanation
 from .citation_validation import dates
 from .citizen_explanation import (
     AGES, CitizenPart, plain_note, plain_provision, provision_heading,
@@ -99,6 +99,8 @@ class ClaimVerifier:
                     return ClaimOutcome.CONTRADICTED, None
             return ClaimOutcome.UNVERIFIABLE, None
         if len(rows) != 1:
+            if part.kind == "explanation" and (part.evidence_ids, part.text) in grouped_rights(rows, self.language):
+                return ClaimOutcome.SUPPORTED, replace(part, topic=None)
             return ClaimOutcome.UNVERIFIABLE, None
         row = rows[0]
         if part.kind == "amendment" and row["verification"] == "reviewed_mapping":

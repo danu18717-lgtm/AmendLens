@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, BookOpen, ChevronDown, Landmark, Languages, MessageSquareMore, Moon, Paperclip, Search, Smartphone, Sparkles, Sun } from 'lucide-react'
 import { askAwareness, AwarenessRequestError, loadKnowledge } from './api'
-import { askCopy, type AwarenessAnswer, type AwarenessFailure } from './awareness'
+import { askCopy, inputLanguage, type AwarenessAnswer, type AwarenessFailure } from './awareness'
 import { StructuredAnswer } from './awareness-answer'
 import { KnowledgePanel, type KnowledgeCatalog } from './knowledge'
 import { Composer } from './composer'
@@ -153,7 +153,7 @@ export function App() {
     let completed: Turn
     try {
       const answer = await askAwareness(question.text, question.language)
-      completed = { ...question, status: 'answered', answer }
+      completed = { ...question, language: answer.language, status: 'answered', answer }
     } catch (error) {
       completed = { ...question, status: 'error',
         failure: error instanceof AwarenessRequestError ? error.failure : 'unexpected' }
@@ -170,12 +170,13 @@ export function App() {
     event.preventDefault()
     const text = draft.trim()
     if (!text || inFlight.current) return
+    const replyLanguage = inputLanguage(text, language)
     const last = turns.at(-1)
     if (last && (last.status === 'error' || last.status === 'answered' && last.answer.status === 'retrieval_unavailable') &&
-      last.text === text && last.language === language) {
-      void ask({ id: last.id, text, language }, true)
+      last.text === text && last.language === replyLanguage) {
+      void ask({ id: last.id, text, language: replyLanguage }, true)
     } else {
-      void ask({ id: nextTurn.current++, text, language })
+      void ask({ id: nextTurn.current++, text, language: replyLanguage })
     }
   }
 
@@ -222,7 +223,7 @@ export function App() {
 
         <main ref={main} id="main" tabIndex={-1} className={isChat ? 'main chat-main' : 'main'}>
           {isStart && <HomeScreen language={language} composer={composer} pending={pending}
-            onSuggestion={text => { void ask({ id: nextTurn.current++, text, language }) }}
+            onSuggestion={text => { void ask({ id: nextTurn.current++, text, language: inputLanguage(text, language) }) }}
             onEvidence={() => openSheet('evidence')} />}
           {isChat && (
             <div className="chat">

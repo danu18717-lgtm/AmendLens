@@ -26,6 +26,7 @@ from .citation_validation import CitationOutcome, CitationValidation, CitationVa
 from .claim_verification import ClaimOutcome, ClaimVerifier, related_qualification
 from .database import ROOT
 from .emergency import emergency_message
+from .input_language import input_language
 from .citizen_explanation import CitizenPart, citizen_parts
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .retrieval import CLARIFICATION
@@ -684,6 +685,7 @@ def awareness_router():
 
     async def respond(params, request, token, *, structured):
         start = perf_counter()
+        params = params.model_copy(update={"language": input_language(params.text, params.language)})
         if notice := emergency_message(params.text, params.language):
             public, projected = Awareness.citation_fallback(params.language, "", start, structured, notice=notice)
             return projected if structured else public

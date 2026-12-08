@@ -51,3 +51,20 @@ def rights_explanation(row, language):
     if (rule and row["document"] == "constitution-en" and row["verification"] == "indexed_verified_edition"
             and rule[0] in " ".join(normalize(row["excerpt"]).split())):
         return rule[2 if language == "kn" else 1]
+
+
+RIGHTS_GROUPS = (
+    (("14", "15(1)", "15(3)"),
+     "The Constitution protects equality in two connected ways. Article 14 gives everyone equality before the law and equal protection of the laws. Article 15(1) bars the State from discriminating against citizens solely on listed grounds, including sex. Article 15(3) allows the State to make special provisions for women and children.",
+     "ಸಂವಿಧಾನವು ಸಮಾನತೆಯನ್ನು ಪರಸ್ಪರ ಸಂಬಂಧಿಸಿದ ಎರಡು ರೀತಿಯಲ್ಲಿ ರಕ್ಷಿಸುತ್ತದೆ. ಅನುಚ್ಛೇದ 14 ಎಲ್ಲರಿಗೂ ಕಾನೂನಿನ ಮುಂದೆ ಸಮಾನತೆ ಮತ್ತು ಕಾನೂನಿನ ಸಮಾನ ರಕ್ಷಣೆ ನೀಡುತ್ತದೆ. ಅನುಚ್ಛೇದ 15(1) ಲಿಂಗ ಸೇರಿದಂತೆ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಕಾರಣಗಳ ಆಧಾರದ ಮೇಲೆ ಮಾತ್ರ ರಾಜ್ಯವು ನಾಗರಿಕರ ವಿರುದ್ಧ ತಾರತಮ್ಯ ಮಾಡುವುದನ್ನು ನಿಷೇಧಿಸುತ್ತದೆ. ಅನುಚ್ಛೇದ 15(3) ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳಿಗಾಗಿ ವಿಶೇಷ ವ್ಯವಸ್ಥೆಗಳನ್ನು ಮಾಡಲು ರಾಜ್ಯಕ್ಕೆ ಅವಕಾಶ ನೀಡುತ್ತದೆ."),
+    (("39(d)", "42"),
+     "The Constitution also sets out goals for the State through Directive Principles. Article 39(d) calls for equal pay for equal work for men and women. Article 42 calls for just and humane working conditions and maternity relief.",
+     "ನಿರ್ದೇಶಕ ತತ್ವಗಳ ಮೂಲಕ ಸಂವಿಧಾನವು ರಾಜ್ಯಕ್ಕೆ ಗುರಿಗಳನ್ನೂ ನೀಡುತ್ತದೆ. ಅನುಚ್ಛೇದ 39(d) ಪುರುಷರು ಮತ್ತು ಮಹಿಳೆಯರಿಗೆ ಸಮಾನ ಕೆಲಸಕ್ಕೆ ಸಮಾನ ವೇತನ ನೀಡಬೇಕೆಂದು ಹೇಳುತ್ತದೆ. ಅನುಚ್ಛೇದ 42 ನ್ಯಾಯಯುತ ಮತ್ತು ಮಾನವೀಯ ಕೆಲಸದ ಪರಿಸ್ಥಿತಿ ಹಾಗೂ ಹೆರಿಗೆ ನೆರವು ಒದಗಿಸಬೇಕೆಂದು ಹೇಳುತ್ತದೆ."),
+)
+
+
+def grouped_rights(rows, language):
+    by_provision = {row["provision"]: row for row in rows if rights_explanation(row, language)}
+    for provisions, en, kn in RIGHTS_GROUPS:
+        if all(provision in by_provision for provision in provisions):
+            yield tuple(by_provision[provision]["id"] for provision in provisions), kn if language == "kn" else en

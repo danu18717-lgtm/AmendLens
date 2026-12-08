@@ -28,7 +28,7 @@ export async function askAwareness(text: string, language: Language): Promise<Aw
       throw new AwarenessRequestError(response.status >= 500 || response.status === 404 ? 'unavailable' : 'unexpected')
     }
     const result: unknown = await response.json()
-    if (!isAwarenessAnswer(result, language)) throw new AwarenessRequestError('unexpected')
+    if (!isAwarenessAnswer(result)) throw new AwarenessRequestError('unexpected')
     return result
   } catch (error) {
     if (controller.signal.aborted) throw new AwarenessRequestError('timeout')

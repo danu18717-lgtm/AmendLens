@@ -35,8 +35,16 @@ const strings = (item: Record<string, unknown>, ...fields: string[]) => fields.e
 const provisions = (value: unknown) => entries(value, item =>
   strings(item, 'document', 'provision') && textList(item.evidence_ids))
 
-export function isAwarenessAnswer(value: unknown, language: Language): value is AwarenessAnswer {
-  if (!isRecord(value) || value.schema_version !== '1.0' || value.language !== language ||
+export function inputLanguage(text: string, fallback: Language): Language {
+  const normalized = text.normalize('NFKC')
+  const kannada = normalized.match(/[\u0C80-\u0CFF]+/g)?.length ?? 0
+  const english = normalized.match(/[A-Za-z]+/g)?.length ?? 0
+  if (kannada && (!english || (kannada >= 2 && 2 * kannada >= english))) return 'kn'
+  return english ? 'en' : fallback
+}
+
+export function isAwarenessAnswer(value: unknown): value is AwarenessAnswer {
+  if (!isRecord(value) || value.schema_version !== '1.0' || (value.language !== 'en' && value.language !== 'kn') ||
       !statuses.some(status => status === value.status) || !strings(value, 'summary_claim_id', 'disclaimer') ||
       !entries(value.sections, item => strings(item, 'kind', 'title') && textList(item.claim_ids) &&
         textList(item.evidence_ids) && Array.isArray(item.reference_indices) &&

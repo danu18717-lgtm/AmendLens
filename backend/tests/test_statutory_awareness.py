@@ -70,21 +70,48 @@ def test_broad_womens_rights(client, language, question):
     assert any(("Directive Principle" if language == "en" else "ನಿರ್ದೇಶಕ ತತ್ವ") in claim["text"]
                for claim in answer["claims"])
     assert not answer["constitutional_amendments"]
+    assert any(len(claim["evidence_ids"]) == 3 for claim in answer["claims"])
 
 
-@pytest.mark.parametrize("language,question", (
-    ("en", "I murdered a person now"), ("en", "I just stabbed someone."),
-    ("kn", "ನಾನು ಈಗಷ್ಟೇ ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು ಕೊಲೆ ಮಾಡಿದೆ."),
+@pytest.mark.parametrize("language,question,expected", (
+    ("kn", "I murdered a person", "en"), ("en", "I murdered a person now", "en"),
+    ("kn", "I just stabbed someone.", "en"), ("en", "I've taken someone's life.", "en"),
+    ("en", "ನಾನು ಈಗಷ್ಟೇ ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು ಕೊಲೆ ಮಾಡಿದೆ.", "kn"),
+    ("en", "ನಾನು ಯಾರನ್ನೋ ಕೊಂದೆ.", "kn"), ("kn", "ನಾನು just killed someone.", "en"),
+    ("en", "I just ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು ಕೊಲೆ ಮಾಡಿದೆ.", "kn"),
 ))
 @pytest.mark.parametrize("endpoint", ("/api/awareness/explain", "/api/awareness/structured"))
-def test_immediate_harm_bypasses_retrieval(client, monkeypatch, language, question, endpoint):
+def test_immediate_harm_bypasses_retrieval(client, monkeypatch, language, question, expected, endpoint):
     def forbidden(*args, **kwargs):
         raise AssertionError("Immediate harm should bypass legal retrieval")
     monkeypatch.setattr(client.app.state.retrieval, "submit_awareness", forbidden)
     response = client.post(endpoint, json={"text": question, "language": language})
     assert response.status_code == 200
-    assert "112" in response.text
-    assert not response.json()["evidence"]
+    answer = response.json()
+    assert answer["language"] == expected and "112" in response.text
+    assert not answer["evidence"]
+
+
+@pytest.mark.parametrize("text", (
+    "If I murdered a person, what would the law say?",
+    "What does 'I murdered a person' mean in this law class?",
+    "I killed someone in a video game.",
+    "I killed a person ten years ago.",
+    "ನಾನು ಕಥೆಯಲ್ಲಿ ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು ಕೊಲೆ ಮಾಡಿದೆ.",
+))
+def test_harm_in_educational_or_historical_context(client, text):
+    answer = client.post("/api/awareness/structured", json={"text": text, "language": "en"}).json()
+    summary = next(claim["text"] for claim in answer["claims"] if claim["id"] == answer["summary_claim_id"])
+    assert "112" not in summary
+
+
+def test_kannada_scenario_detected_with_english_interface(client):
+    text = "ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಅಪರಿಚಿತ ವ್ಯಕ್ತಿಯೊಬ್ಬನಿಂದ ಹೊಡೆತ ಬಿತ್ತು."
+    answer = client.post("/api/awareness/structured", json={"text": text, "language": "en"}).json()
+    assert answer["language"] == "kn"
+    assert any("ವೈದ್ಯಕೀಯ ನೆರವು" in claim["text"] for claim in answer["claims"])
+    assert len(answer["evidence"]) == 5
+    assert all(source["language"] == "en" and source["excerpt"] for source in answer["evidence"])
 
 
 @pytest.mark.parametrize("language,question", (

@@ -7,7 +7,7 @@ from typing import Literal
 from .awareness_language import TERMINOLOGY, label
 from .awareness_routing import COMPARE, DUTIES, PRACTICAL, SCHEDULE_ORDINALS, SIGNIFICANCE
 from .citizen_statutes import guide_rows, guides_for
-from .rights_overview import overview_targets, rights_explanation
+from .rights_overview import grouped_rights, overview_targets, rights_explanation
 from .retrieval_lexical import normalize
 
 MONTHS = {
@@ -219,6 +219,10 @@ def citizen_parts(language, text, rows, state, summary, reservation, *, relation
                                  "Fundamental duties are responsibilities that the Constitution sets out for citizens.",
                                  "explanation", tuple(row["id"] for row in rows)))
     overview = overview_targets(text)
+    overview_rows = [row for row in rows if row["provision"] in overview]
+    groups = dict(grouped_rights(overview_rows, language))
+    group_starts = {ids[0]: ids for ids in groups}
+    grouped_ids = {key for ids in groups for key in ids}
     if practical and not reservation:
         parts.append(CitizenPart("ಈ ಪಠ್ಯದಿಂದ ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯ ಫಲಿತಾಂಶವನ್ನು ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ." if language == "kn" else
                                  "The verified text can explain the rule. It does not establish what will happen in a particular situation.",
@@ -247,6 +251,10 @@ def citizen_parts(language, text, rows, state, summary, reservation, *, relation
             amendments_seen.add(number)
             dates_seen.add(change_date)
         elif row["provision"] in overview and (meaning := rights_explanation(row, language)):
+            if row["id"] in grouped_ids:
+                if ids := group_starts.get(row["id"]):
+                    parts.append(CitizenPart(groups[ids], "explanation", ids))
+                continue
             kind, words = "explanation", meaning
         elif row["id"] in meanings:
             kind = "explanation"

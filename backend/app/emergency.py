@@ -3,13 +3,24 @@ import re
 
 from .retrieval_lexical import normalize
 
+PERSON = r"(?:someone|somebody|a (?:person|man|woman)|(?:my|the) (?:friend|neighbor|neighbour|partner)|him|her|them|ಯಾರನ್ನೋ|ಒಬ್ಬರನ್ನು|ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು)"
 HARM = re.compile(
-    r"^(?:i (?:just |have just )?(?:murdered|killed|stabbed|shot)\s+"
-    r"(?:a person|someone|somebody|a man|a woman|him|her)\b.{0,45}\b(?:now|just now|a moment ago)\b"
-    r"|i (?:just |have just )(?:murdered|killed|stabbed|shot)\s+(?:a person|someone|somebody|a man|a woman|him|her)\b"
-    r"|(?:someone|a person) is (?:attacking|stabbing|shooting) (?:me|someone)\b"
-    r"|ನಾನು\s+(?:ಈಗ|ಈಗಷ್ಟೇ).{0,60}(?:ಕೊಲೆ ಮಾಡಿದೆ|ಕೊಂದೆ|ಚಾಕುವಿನಿಂದ ಇರಿದೆ)"
-    r"|ಈಗ\s+ನನ್ನ ಮೇಲೆ\s+ಹಲ್ಲೆ ನಡೆಯುತ್ತಿದೆ)"
+    rf"^(?:(?:help|urgent|please help)\s*[,!:—-]\s*|ದಯವಿಟ್ಟು ಸಹಾಯ ಮಾಡಿ\s*[,!:—-]\s*)?"
+    rf"(?:(?:i(?:'ve| have)?|ನಾನು)\s+(?:(?:just|accidentally|now|ಈಗ|ಈಗಷ್ಟೇ)\s+)*"
+    rf"(?:murdered|killed|stabbed|shot)\s+{PERSON}(?=$|[\s,.!?;])"
+    r"|i(?:'ve| have)?\s+(?:just\s+)?(?:taken|took|ended)\s+someone's life\b"
+    rf"|(?:i am|i'm)\s+(?:about to|going to)\s+(?:kill|stab|shoot)\s+{PERSON}(?=$|[\s,.!?;])"
+    rf"|(?:someone|a person|a man|a woman)\s+is\s+(?:attacking|stabbing|shooting)\s+(?:me|{PERSON})\b"
+    r"|(?:(?:ನಾನು|i)\s+)?(?:(?:ಈಗ|ಈಗಷ್ಟೇ|just)\s+)?"
+    r"(?:(?:ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು|ಒಬ್ಬರನ್ನು|ಯಾರನ್ನೋ|ಒಬ್ಬನನ್ನು|ಅವನನ್ನು|ಅವಳನ್ನು|someone)\s+)"
+    r"(?:ಕೊಲೆ\s+ಮಾಡಿದೆ(?:ನು|ದ್ದೇನೆ)?|ಕೊಂದೆ(?:ನು|ದ್ದೇನೆ)?|ಚಾಕುವಿನಿಂದ ಇರಿದೆ|ಗುಂಡು ಹಾರಿಸಿದೆ)"
+    r"|(?:ಈಗ\s+)?ನನ್ನ ಮೇಲೆ\s+ಹಲ್ಲೆ ನಡೆಯುತ್ತಿದೆ)"
+)
+NON_IMMEDIATE = re.compile(
+    r"\b(?:in (?:a|my|the) (?:game|video game|dream|story|novel|film|movie|script)|"
+    r"for (?:a|my) (?:story|novel|script|assignment)|(?:years?|months?|weeks?) ago|"
+    r"last (?:year|month|week)|hypothetically)\b"
+    r"|ಕಥೆಯಲ್ಲಿ|ಕನಸಿನಲ್ಲಿ|ಆಟದಲ್ಲಿ|ಕಲ್ಪಿತ|ವರ್ಷಗಳ ಹಿಂದೆ|ತಿಂಗಳುಗಳ ಹಿಂದೆ"
 )
 
 MESSAGES = {
@@ -19,6 +30,7 @@ MESSAGES = {
 
 
 def emergency_message(text, language):
-    if HARM.search(" ".join(normalize(text).split())):
+    normalized = " ".join(normalize(text).replace("’", "'").split())
+    if HARM.match(normalized) and not NON_IMMEDIATE.search(normalized):
         return MESSAGES[language]
     return None
