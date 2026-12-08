@@ -1,6 +1,7 @@
-import { ArrowRight, ArrowUp, Mic, Paperclip } from 'lucide-react'
+import { MessageCircle, Mic, Paperclip, Send } from 'lucide-react'
 import type { FormEvent, RefObject } from 'react'
 import { copy, mobile, type Language } from './content'
+import { homeCopy } from './home'
 
 type ComposerProps = {
   language: Language
@@ -18,33 +19,32 @@ export function Composer({ language, conversation, value, pending, field, onChan
   const t = copy[language]
   const m = mobile[language]
   return (
-    <form className={conversation ? 'composer composer-chat' : 'composer'} onSubmit={onSubmit} aria-busy={pending}>
-      <label className={conversation ? 'sr-only' : 'field-label'} htmlFor="scenario">
-        {conversation ? m.question : t.describe}
+    <form className={conversation ? 'composer composer-chat' : 'composer composer-home'} onSubmit={onSubmit} aria-busy={pending}>
+      <label className="sr-only" htmlFor="scenario">
+        {conversation ? m.question : homeCopy[language].question}
       </label>
       <div className="input-panel">
-        <textarea id="scenario" rows={conversation ? 1 : 2} ref={field} value={value} maxLength={4000}
-          enterKeyHint={conversation ? 'send' : undefined}
+        {!conversation && <MessageCircle className="composer-symbol" size={22} aria-hidden="true" />}
+        <textarea id="scenario" rows={1} ref={field} value={value} maxLength={4000}
+          enterKeyHint="send"
           onKeyDown={event => {
-            if (conversation && event.key === 'Enter' && !event.shiftKey &&
+            if (event.key === 'Enter' && !event.shiftKey &&
               !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
               event.preventDefault()
               if (!pending && value.trim()) event.currentTarget.form?.requestSubmit()
             }
           }}
-          placeholder={conversation ? m.messagePlaceholder : t.placeholder} onChange={event => onChange(event.target.value)}
-          aria-describedby={conversation ? undefined : 'character-count'} />
+          placeholder={conversation ? m.messagePlaceholder : homeCopy[language].placeholder}
+          aria-describedby={conversation ? undefined : 'home-privacy'}
+          onChange={event => onChange(event.target.value)} />
         <div className="composer-tools">
           <button className="icon-button" type="button" aria-label={t.voice} onClick={onVoice}><Mic size={18} /></button>
-          <button className="icon-button" type="button" aria-label={t.upload} onClick={onAttach}><Paperclip size={18} /></button>
-          {conversation ? (
-            <button className="primary send" type="submit" aria-label={m.nextMessage} disabled={!value.trim() || pending}><ArrowUp size={22} /></button>
-          ) : <span id="character-count">{value.length} / 4000</span>}
+          {conversation && <button className="icon-button" type="button" aria-label={t.upload} onClick={onAttach}><Paperclip size={18} /></button>}
+          <button className="primary send" type="submit" aria-label={m.nextMessage} disabled={!value.trim() || pending}>
+            <Send size={19} aria-hidden="true" />
+          </button>
         </div>
       </div>
-      {!conversation && <button className="primary analyze" type="submit" disabled={!value.trim() || pending}>
-        {pending ? t.submitting : t.submit}<ArrowRight size={18} />
-      </button>}
     </form>
   )
 }

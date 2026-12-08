@@ -1,16 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, Compass, Landmark, Languages, Moon, ShieldCheck, Smartphone, Sparkles, Sun } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronDown, Landmark, Languages, MessageSquareMore, Moon, Paperclip, Search, Smartphone, Sparkles, Sun } from 'lucide-react'
 import { askAwareness, AwarenessRequestError, loadKnowledge } from './api'
 import { askCopy, type AwarenessAnswer, type AwarenessFailure } from './awareness'
 import { StructuredAnswer } from './awareness-answer'
-import { knowledgeCopy, KnowledgePanel, type KnowledgeCatalog } from './knowledge'
+import { KnowledgePanel, type KnowledgeCatalog } from './knowledge'
 import { Composer } from './composer'
+import { HomeScreen, homeCopy } from './home'
+import amendLensMark from './amendlens-mark.svg'
 import { ConstitutionExplorer } from './constitution'
 import { DirectoryPage, directoryPages, KnowledgeDirectory } from './discovery'
-import { copy, examples, mobile, navigation, type Language } from './content'
+import { copy, mobile, navigation, type Language } from './content'
 import { Sheet } from './sheet'
 
-const explore = { id: 'explore', icon: Compass, en: mobile.en.explore, kn: mobile.kn.explore } as const
+const explore = { id: 'explore', icon: Search, en: mobile.en.explore, kn: mobile.kn.explore } as const
 const provision = { id: 'provision', icon: BookOpen, en: 'Constitutional provision', kn: 'ಸಂವಿಧಾನದ ನಿಬಂಧನೆ' } as const
 const routes = [...directoryPages, ...navigation, explore, provision]
 const tabs = [navigation[0], explore, navigation[2], navigation[9], navigation[10]]
@@ -55,10 +57,9 @@ export function App() {
   const fileInput = useRef<HTMLInputElement>(null)
   const t = copy[language]
   const m = mobile[language]
-  const registryText = knowledgeCopy[language]
   const pending = turns.at(-1)?.status === 'pending'
-  const isStart = route.id === 'home' || route.id === 'scenario'
-  const isChat = route.id === 'ask'
+  const isStart = route.id === 'home'
+  const isChat = route.id === 'ask' || route.id === 'scenario' || route.id === 'documents'
   const isExplorer = route.id === 'provision' || directoryPages.some(item => item.id === route.id)
 
   useEffect(() => {
@@ -167,7 +168,7 @@ export function App() {
   }
 
   function activeTab(id: Route) {
-    return id === route.id || (id === 'home' && isStart) || (id === 'explore' && isExplorer)
+    return id === route.id || (id === 'ask' && isChat) || (id === 'explore' && isExplorer)
   }
 
   function openSheet(kind: SheetKind) {
@@ -189,10 +190,13 @@ export function App() {
         <a className="skip" href="#main" onClick={event => { event.preventDefault(); main.current?.focus() }}>{t.skip}</a>
         <header className="topbar">
           <div className="topbar-inner">
-            <a className="brand" href="#home"><span className="brand-mark"><Landmark size={21} /></span>AmendLens</a>
+            <a className="brand" href="#home">
+              <span className="brand-mark"><img src={amendLensMark} alt="" width="29" height="29" /></span>
+              <span className="brand-copy"><span className="brand-name" lang="en">Amend<span>Lens</span></span>
+                <span className="brand-subtitle">{homeCopy[language].subtitle}</span></span>
+            </a>
             <div className="preferences">
               <label className="language">
-                <Languages size={17} aria-hidden="true" />
                 <select aria-label={t.language} value={language} onChange={event => setLanguage(event.target.value === 'kn' ? 'kn' : 'en')}>
                   <option value="en" lang="en">EN</option><option value="kn" lang="kn">ಕನ್ನಡ</option>
                 </select>
@@ -205,33 +209,9 @@ export function App() {
         </header>
 
         <main ref={main} id="main" tabIndex={-1} className={isChat ? 'main chat-main' : 'main'}>
-          {isStart && (
-            <div className="page home">
-              <div className="home-content">
-                <section className="intake">
-                  {composer}
-                  <p className="privacy"><ShieldCheck size={15} />{m.privacy}</p>
-                </section>
-                <section className="examples-section">
-                  <h2>{t.examples}</h2>
-                  <div className="examples">
-                    {examples.map(({ icon: Icon, ...sample }) => (
-                      <button type="button" key={sample.en[0]} disabled={pending}
-                        onClick={() => { setDraft(sample[language][1]); field.current?.focus() }}>
-                        <span className="tile-icon"><Icon size={17} /></span>
-                        <span>{sample[language][0]}</span><ArrowUpRight size={15} className="tile-arrow" aria-hidden="true" />
-                      </button>
-                    ))}
-                  </div>
-                </section>
-                <button className="list-link evidence-link" type="button" onClick={() => openSheet('evidence')}>
-                  <span className="tile-icon"><ShieldCheck size={20} /></span>
-                  <span><strong>{t.evidence}</strong><small>{catalog?.documents.length ? `${registryText.count(catalog.documents.length)} · ` : null}{t.neutrality}</small></span><ChevronRight size={18} className="tile-arrow" />
-                </button>
-                <footer>{t.education}</footer>
-              </div>
-            </div>
-          )}
+          {isStart && <HomeScreen language={language} composer={composer} pending={pending}
+            onSuggestion={text => { void ask({ id: nextTurn.current++, text, language }) }}
+            onEvidence={() => openSheet('evidence')} />}
           {isChat && (
             <div className="chat">
               <div className="chat-header">
@@ -241,7 +221,11 @@ export function App() {
                 </button>
               </div>
               <div className="thread" ref={thread} role="log" aria-label={route[language]}>
-                {turns.length === 0 && <div className="chat-empty"><Sparkles size={24} /><p>{m.askIntro}</p></div>}
+                {turns.length === 0 && <div className="chat-empty"><Sparkles size={24} /><p>{m.askIntro}</p><p>{m.privacy}</p></div>}
+                {route.id === 'documents' && <div className="chat-empty">
+                  <p>{m.localFile}</p>
+                  <button className="back-link" type="button" onClick={() => openSheet('attach')}><Paperclip size={16} />{m.choose}</button>
+                </div>}
                 {turns.map((turn, index) => {
                   const responseCopy = askCopy[turn.language]
                   const latest = index === turns.length - 1
@@ -271,11 +255,6 @@ export function App() {
           {route.id === 'explore' && <KnowledgeDirectory language={language} openEvidence={() => openSheet('evidence')} />}
           {route.id === 'articles' && <ConstitutionExplorer language={language} articleNumber={route.detail} returnTo={route.returnTo} />}
           {isExplorer && route.id !== 'articles' && <DirectoryPage key={route.id} route={route.id} detail={route.detail} language={language} />}
-          {route.id === 'documents' && <section className="page module">
-            <a className="back-link" href="#ask"><ArrowLeft size={17} />{m.ask}</a>
-            <h1>{route[language]}</h1><p>{t.planned}</p>
-            <button className="primary module-action" type="button" onClick={() => openSheet('attach')}>{m.choose}</button>
-          </section>}
           {route.id === 'history' && <section className="page module">
             <h1>{route[language]}</h1><p>{m.history}</p>
             {turns.length > 0 && <a className="back-link" href="#ask">{mobile[language].ask}<ArrowRight size={17} /></a>}
@@ -300,11 +279,10 @@ export function App() {
         </main>
 
         <nav className="bottom-nav" aria-label={t.menu}>
-          <span className="nav-indicator" aria-hidden="true" style={{ translate: `${100 * Math.max(0, tabs.findIndex(tab => activeTab(tab.id)))}% 0` }} />
           {tabs.map(({ id, icon: Icon, ...name }) => (
-            <a key={id} href={`#${id}`} title={id === 'ask' ? m.ask : name[language]} aria-current={activeTab(id) ? 'page' : undefined}>
-              <span className="nav-icon">{id === 'ask' ? <Sparkles size={21} /> : <Icon size={20} />}</span>
-              <span className="sr-only">{id === 'ask' ? m.ask : name[language]}</span>
+            <a key={id} href={`#${id}`} className={id === 'ask' ? 'nav-ask' : undefined} aria-current={activeTab(id) ? 'page' : undefined}>
+              <span className="nav-icon" aria-hidden="true">{id === 'ask' ? <MessageSquareMore size={23} /> : <Icon size={21} />}</span>
+              <span className="nav-label">{id === 'ask' ? m.ask : name[language]}</span>
             </a>
           ))}
         </nav>

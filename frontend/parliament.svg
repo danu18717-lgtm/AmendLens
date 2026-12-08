@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 226" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="56" y1="60" x2="397" y2="204" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A77824"/><stop offset=".45" stop-color="#FFE2A0"/><stop offset=".75" stop-color="#F4C35B"/><stop offset="1" stop-color="#A6752B"/>
+    </linearGradient>
+    <pattern id="stone" width="21" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 .5h21M0 6h21M10 1v5M4 6v5M20 6v5" stroke="#F4C35B" stroke-opacity=".16"/>
+    </pattern>
+    <g id="column">
+      <path d="M-4 0h8l-1 4h-6zM-2.5 4h5v53h-5zM-4 57h8v4h-8z" fill="#F4C35B" fill-opacity=".35"/>
+      <path d="M-.7 6v49" stroke="#FFE2A0" stroke-opacity=".8"/>
+    </g>
+  </defs>
+  <g stroke="url(#metal)" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M42 139C48 101 100 71 158 63c61-9 134-6 183 17 28 13 46 32 51 57"/>
+    <path d="M47 128c30-31 110-49 177-49 67 0 134 15 166 46L392 145c-52-27-112-35-168-35-72 0-140 15-184 40z" fill="#102D4B"/>
+    <path d="M46 133c47-29 115-42 179-42 61 0 122 12 165 39M72 107c39-26 96-38 152-38 58 0 115 13 153 39"/>
+    <path d="M41 149c47-26 116-39 183-39 59 0 122 10 168 34v61H41z" fill="#112840"/>
+    <path d="M41 186c52-17 119-23 183-23 61 0 123 7 168 23v28H41z" fill="url(#stone)"/>
+    <path d="M32 200c44-16 123-26 192-26 68 0 131 8 178 24v15H32z" fill="#152D46"/>
+    <path d="M29 211c61-13 128-21 195-21 66 0 132 7 184 19M13 222h407"/>
+    <path d="M208 181v-16a15 15 0 0 1 30 0v15" fill="#0D233B"/>
+    <path d="M224 61V15" stroke="#F4C35B"/>
+    <path d="M224 16c12 1 19 7 31 6v4c-12 1-20-5-31-6z" fill="#F6A641" stroke="none"/>
+    <path d="M224 20c12 1 19 7 31 6v4c-12 1-20-5-31-6z" fill="#FAFAFA" stroke="none"/>
+    <path d="M224 24c12 1 19 7 31 6v4c-12 1-20-5-31-6z" fill="#39765B" stroke="none"/>
+    <circle cx="239" cy="26" r="1.5" stroke="#244A72" stroke-width="1"/>
+    <g stroke-width="1">
+      <use href="#column" transform="translate(49 149) scale(.55 .71)"/><use href="#column" transform="translate(65 141) scale(.63 .73)"/>
+      <use href="#column" transform="translate(84 134) scale(.72 .76)"/><use href="#column" transform="translate(105 128) scale(.79 .78)"/>
+      <use href="#column" transform="translate(129 122) scale(.86 .80)"/><use href="#column" transform="translate(156 117) scale(.94 .82)"/>
+      <use href="#column" transform="translate(185 113) scale(1 .84)"/><use href="#column" transform="translate(223 111) scale(1 .69)"/>
+      <use href="#column" transform="translate(260 112) scale(1 .84)"/><use href="#column" transform="translate(290 116) scale(.94 .82)"/>
+      <use href="#column" transform="translate(318 121) scale(.86 .80)"/><use href="#column" transform="translate(342 127) scale(.79 .78)"/>
+      <use href="#column" transform="translate(363 134) scale(.72 .76)"/><use href="#column" transform="translate(381 141) scale(.60 .72)"/>
+    </g>
+  </g>
+  <path d="M124 224c117-28 228-68 296-68v8c-67 1-181 39-282 60z" fill="#EEA746"/>
+  <path d="M138 224c101-21 215-59 282-60v7c-63 2-179 39-261 53z" fill="#F8F1DE"/>
+  <path d="M159 224c82-14 198-51 261-53v10c-62 4-162 34-231 43z" fill="#347958"/>
+</svg>

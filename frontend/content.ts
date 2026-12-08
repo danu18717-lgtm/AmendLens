@@ -1,4 +1,4 @@
-import { BookOpen, Building2, Clock3, FileText, Gavel, History, House, Landmark, MessageCircle, ScanLine, Settings, Sparkles } from 'lucide-react'
+import { BookOpen, Building2, Clock3, FileText, Gavel, History, House, Landmark, MessageCircle, ScanLine, Settings } from 'lucide-react'
 
 export type Language = 'en' | 'kn'
 export const navigation = [
@@ -15,13 +15,6 @@ export const navigation = [
   { id: 'settings', en: 'Settings', kn: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು', icon: Settings },
 ] as const
 
-export const examples = [
-  { icon: BookOpen, en: ['Access to education', 'My neighbour’s 10-year-old child cannot attend school because the family cannot afford it.'], kn: ['ಶಿಕ್ಷಣ ಪಡೆಯುವುದು', 'ನನ್ನ ನೆರೆಮನೆಯ 10 ವರ್ಷದ ಮಗುವಿಗೆ ಹಣದ ಕೊರತೆಯಿಂದ ಶಾಲೆಗೆ ಹೋಗಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.'] },
-  { icon: Landmark, en: ['Land acquisition', 'The government is planning to acquire my family’s agricultural land. What protections apply?'], kn: ['ಭೂಸ್ವಾಧೀನ', 'ಸರ್ಕಾರ ನಮ್ಮ ಕುಟುಂಬದ ಕೃಷಿ ಭೂಮಿಯನ್ನು ಸ್ವಾಧೀನಪಡಿಸಿಕೊಳ್ಳಲು ಯೋಜಿಸುತ್ತಿದೆ. ಯಾವ ರಕ್ಷಣೆಗಳು ಅನ್ವಯಿಸುತ್ತವೆ?'] },
-  { icon: FileText, en: ['Unpaid wages', 'My employer has not paid my salary for three months.'], kn: ['ಬಾಕಿ ವೇತನ', 'ನನ್ನ ಉದ್ಯೋಗದಾತರು ಮೂರು ತಿಂಗಳಿಂದ ನನಗೆ ವೇತನ ಪಾವತಿಸಿಲ್ಲ.'] },
-  { icon: Sparkles, en: ['Women in politics', 'My sister wants to participate in politics. Are there constitutional provisions supporting women’s representation?'], kn: ['ರಾಜಕೀಯದಲ್ಲಿ ಮಹಿಳೆಯರು', 'ನನ್ನ ಸಹೋದರಿ ರಾಜಕೀಯದಲ್ಲಿ ಭಾಗವಹಿಸಲು ಬಯಸುತ್ತಾರೆ. ಮಹಿಳಾ ಪ್ರಾತಿನಿಧ್ಯಕ್ಕೆ ಬೆಂಬಲ ನೀಡುವ ಸಂವಿಧಾನಿಕ ನಿಬಂಧನೆಗಳಿವೆಯೇ?'] },
-] as const
-
 export const copy = {
   en: {
     describe: 'Describe your situation', placeholder: 'What happened, and what would you like to understand?',
@@ -32,7 +25,7 @@ export const copy = {
     education: 'For legal education and constitutional awareness.', neutrality: 'Nonpartisan by design', theme: 'Appearance', language: 'Language',
     light: 'Light', dark: 'Dark', voice: 'Voice input', upload: 'Attach document', skip: 'Skip to content', menu: 'Navigation',
     privacy: 'Scenario text is not saved by AmendLens.', settingsNote: 'Preferences are saved on this device.',
-    voiceNotice: 'Voice input is planned. Type your scenario to get started.', uploadNotice: 'Document processing is planned. The app currently accepts typed scenarios.',
+    voiceNotice: 'Voice input is not available yet. You can type a question or describe a situation.', uploadNotice: 'Document processing is planned. The app currently accepts typed scenarios.',
   },
   kn: {
     describe: 'ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿ', placeholder: 'ಏನಾಯಿತು? ನೀವು ಏನನ್ನು ತಿಳಿಯಲು ಬಯಸುತ್ತೀರಿ?',
@@ -43,7 +36,7 @@ export const copy = {
     education: 'ಕಾನೂನು ಶಿಕ್ಷಣ ಮತ್ತು ಸಂವಿಧಾನಿಕ ಜಾಗೃತಿಗಾಗಿ.', neutrality: 'ಪಕ್ಷಾತೀತ ವಿನ್ಯಾಸ', theme: 'ನೋಟ', language: 'ಭಾಷೆ',
     light: 'ಬೆಳಕು', dark: 'ಗಾಢ', voice: 'ಧ್ವನಿ ಇನ್‌ಪುಟ್', upload: 'ದಾಖಲೆ ಲಗತ್ತಿಸಿ', skip: 'ವಿಷಯಕ್ಕೆ ಹೋಗಿ', menu: 'ನ್ಯಾವಿಗೇಷನ್',
     privacy: 'AmendLens ಸನ್ನಿವೇಶದ ಪಠ್ಯವನ್ನು ಉಳಿಸುವುದಿಲ್ಲ.', settingsNote: 'ಆದ್ಯತೆಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.',
-    voiceNotice: 'ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ. ಈಗ ನಿಮ್ಮ ಸನ್ನಿವೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ.', uploadNotice: 'ದಾಖಲೆ ಸಂಸ್ಕರಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ. ಸದ್ಯಕ್ಕೆ ಟೈಪ್ ಮಾಡಿದ ಸನ್ನಿವೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.',
+    voiceNotice: 'ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ನೀವು ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಬಹುದು.', uploadNotice: 'ದಾಖಲೆ ಸಂಸ್ಕರಣೆ ಮುಂದಿನ ಹಂತದಲ್ಲಿದೆ. ಸದ್ಯಕ್ಕೆ ಟೈಪ್ ಮಾಡಿದ ಸನ್ನಿವೇಶಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.',
   },
 }
 
