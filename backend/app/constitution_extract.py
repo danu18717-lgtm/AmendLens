@@ -5,8 +5,6 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 
-import pymupdf
-
 FIRST_PAGE, LAST_PAGE = 32, 381
 PRINT_RAISED = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 SUPERSCRIPTS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
@@ -75,6 +73,8 @@ def build_lines(spans: list[dict]) -> list[Line]:
             nearby[-1][1].extend(group)
         else:
             nearby.append((baseline, group.copy()))
+    import pymupdf
+
     result = []
     for baseline, group in nearby:
         group.sort(key=lambda s: s["bbox"][0])

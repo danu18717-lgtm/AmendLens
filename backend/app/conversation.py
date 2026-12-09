@@ -132,13 +132,16 @@ def resolve_question(text, hint, history):
         if explicit == "education" and not EDUCATION_FEES.search(current):
             return f"{ANCHORS[explicit]}. {current}"[:4000], language
         return (current or text) if requested else text, language
+    stripped_current = re.sub(r"^(?:ok|okay|so|then|well|please|ಹಾಗಾದರೆ|ಸರಿ)[,\s]+", "", current)
     if (recent_topic and not NEW_SUBJECT.search(current)
             and not UNRELATED.fullmatch(current) and not NON_LEGAL_UNRELATED.search(current)
-            and (FOLLOW_UP.match(current) or (requested and current in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}))):
+            and (FOLLOW_UP.match(current) or FOLLOW_UP.match(stripped_current)
+                 or (requested and current in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}))):
         language = requested or requested_language or previous_language
         anchor = ANCHORS.get(recent_topic, recent_topic)
+        is_lang_only = bool(requested and stripped_current in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"})
         if recent_topic in {"rights", "employment_equality"} or recent_topic not in ANCHORS:
-            return anchor, language
+            return (anchor if is_lang_only or not current else f"{anchor}. {current}"[:4000]), language
         if recent_topic == "road":
             if injuries := list(INJURY_FACT.finditer(current)):
                 road_damage_only = injuries[-1].group("none") is not None

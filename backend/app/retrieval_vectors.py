@@ -193,3 +193,91 @@ class DenseIndex:
              if index >= 0]
             for row_indexes, row_scores in zip(indexes, scores, strict=True)
         ]
+
+
+class RemoteDenseEncoder:
+    """Serverless BGE-M3 query encoder backed by Cloudflare Workers AI (@cf/baai/bge-m3)."""
+
+    def __init__(self, account_id: str, api_token: str, model_fingerprint: str, *, timeout: float = 8.0):
+        account = account_id.strip()
+        token = api_token.strip()
+        if not account or not token:
+            raise ValueError("Cloudflare account ID and API token are required")
+        self.url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/@cf/baai/bge-m3"
+        self.headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+        self.timeout = timeout
+        self.version = f"{MODEL}@cloudflare-workers-ai"
+        self.fingerprint = model_fingerprint
+        self.lock = Lock()
+
+    def encode(self, texts):
+        import httpx
+        import numpy as np
+
+        if not texts:
+            return np.empty((0, DIMENSION), dtype=np.float32)
+        with self.lock:
+            try:
+                response = httpx.post(
+                    self.url,
+                    headers=self.headers,
+                    json={"text": list(texts), "pooling": "cls"},
+                    timeout=self.timeout,
+                )
+                response.raise_for_status()
+                payload = response.json()
+            except (httpx.HTTPError, ValueError) as error:
+                raise RuntimeError("Remote dense encoding failed") from error
+        data = (payload.get("result") or {}).get("data") if isinstance(payload, dict) else None
+        if not payload.get("success", False) or not isinstance(data, list) or len(data) != len(texts):
+            raise RuntimeError("Invalid remote dense embedding payload")
+        vectors = np.asarray(data, dtype=np.float32)
+        if vectors.shape != (len(texts), DIMENSION) or not np.isfinite(vectors).all():
+            raise RuntimeError("Unexpected remote embedding vector shape")
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        norms = np.where(norms > 0, norms, 1.0)
+        return (vectors / norms).astype(np.float32)
+
+
+class NumpyDenseIndex:
+    """Pure-NumPy exact cosine-similarity index over the verified flat float32 matrix."""
+
+    def __init__(self, corpus, encoder, directory, *, constitution_only=False):
+        import numpy as np
+
+        self.encoder = encoder
+        self.version = encoder.version
+        try:
+            matrix = load_matrix(directory, descriptor(corpus, encoder))
+            self.positions = range(len(corpus.evidence))
+            if constitution_only:
+                selected = [i for i, item in enumerate(corpus.evidence) if item.verification != "verified_provision"]
+                matrix = matrix[selected]
+                self.positions = range(len(selected))
+        except ValueError:
+            base = corpus.constitutional_snapshot()
+            if base is corpus:
+                raise
+            matrix = load_matrix(directory, descriptor(base, encoder))
+            positions = {item.id: index for index, item in enumerate(corpus.evidence)}
+            self.positions = (range(len(base.evidence)) if constitution_only else
+                              tuple(positions[item.id] for item in base.evidence))
+        self.matrix = np.ascontiguousarray(matrix, dtype=np.float32)
+
+    def rank(self, query, limit):
+        return self.rank_batch([query], limit)[0]
+
+    def rank_batch(self, queries, limit):
+        import numpy as np
+
+        vectors = self.encoder.encode(queries)
+        if self.matrix.shape[0] == 0:
+            return [[] for _ in queries]
+        k = min(limit, self.matrix.shape[0])
+        all_scores = vectors @ self.matrix.T
+        results = []
+        for row_scores in all_scores:
+            top_unsorted = np.argpartition(row_scores, -k)[-k:]
+            top_sorted = top_unsorted[np.argsort(-row_scores[top_unsorted], kind="stable")]
+            results.append([(self.positions[int(idx)], float(row_scores[idx])) for idx in top_sorted])
+        return results

@@ -24,7 +24,8 @@ SELF_NAME_KN = re.compile(r"(ನನ್ನ ಹೆಸರು)\s+[^\s,.!?]+(?:\s+[^\
 
 def redact_pii(text: str) -> str:
     """Strip common personal identifiers locally before any external LLM request."""
-    cleaned = UPI_ID.sub("[UPI_ID]", text)
+    cleaned = text.translate(str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789"))
+    cleaned = UPI_ID.sub("[UPI_ID]", cleaned)
     cleaned = EMAIL.sub("[EMAIL]", cleaned)
     cleaned = GROUPED_ID.sub("[ID_NUMBER]", cleaned)
     cleaned = LONG_DIGITS.sub("[ID_NUMBER]", cleaned)

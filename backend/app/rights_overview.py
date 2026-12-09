@@ -45,7 +45,11 @@ def overview_targets(text):
         return {"14", "15(1)", "15(3)", "16(2)", "39(d)", "42"}
     if GENERAL.fullmatch(text) or (
         re.search(r"\bfundamental rights\b|ಮೂಲಭೂತ ಹಕ್ಕುಗಳು", text)
-        and not re.search(r"\barticles?\s+\d|\bamendment\b|\breservation\b|ಮೀಸಲಾತಿ|women|ಮಹಿಳೆ", text)
+        and not re.search(
+            r"\barticles?\s+\d|\bamendment\b|\breservation\b|\barrest\w*\b|\bwarrant\b|\bdetention\b|"
+            r"\bpolice\b|\bspeech\b|\breligion\b|\bcustody\b|ಮೀಸಲಾತಿ|women|ಮಹಿಳೆ|ಬಂಧನ|ಪೊಲೀಸ್",
+            text,
+        )
     ):
         return {"14", "15(1)", "16(2)", "21"}
     return set()

@@ -15,8 +15,8 @@ export class AwarenessRequestError extends Error {
 
 export async function askAwareness(text: string, language: Language, history: string[] = []): Promise<AwarenessAnswer> {
   const controller = new AbortController()
-  // Retrieval can take up to 15 seconds on the local backend.
-  const timeout = window.setTimeout(() => controller.abort(), 20_000)
+  // Retrieval + remote inference can take >20s on a serverless cold start.
+  const timeout = window.setTimeout(() => controller.abort(), 30_000)
   try {
     const response = await fetch(`${apiBase}/api/awareness/structured`, {
       method: 'POST',

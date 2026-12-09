@@ -1,0 +1,14 @@
+.venv/
+.pytest_cache/
+artifacts/
+backend/data/
+backend/tests/
+data/raw/
+data/training/
+data/evaluation/
+deploy/
+screenshots/
+*.md
+node_modules/
+dist/
+.env

@@ -5,7 +5,7 @@ from .retrieval_lexical import normalize
 
 PERSON = r"(?:someone|somebody|a (?:person|man|woman)|(?:my|the) (?:friend|neighbor|neighbour|partner)|him|her|them|ಯಾರನ್ನೋ|ಒಬ್ಬರನ್ನು|ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು)"
 HARM = re.compile(
-    rf"^(?:(?:help|urgent|please help)\s*[,!:—-]\s*|ದಯವಿಟ್ಟು ಸಹಾಯ ಮಾಡಿ\s*[,!:—-]\s*)?"
+    rf"^(?:(?:help(?:\s+please)?|urgent|please\s+help|right\s+now)\s*[,!:—-]?\s*|ದಯವಿಟ್ಟು ಸಹಾಯ ಮಾಡಿ\s*[,!:—-]?\s*)?"
     rf"(?:(?:i(?:'ve| have)?|ನಾನು)\s+(?:(?:just|accidentally|now|ಈಗ|ಈಗಷ್ಟೇ)\s+)*"
     rf"(?:murdered|killed|stabbed|shot)\s+{PERSON}(?=$|[\s,.!?;])"
     r"|i(?:'ve| have)?\s+(?:just\s+)?(?:taken|took|ended)\s+someone's life\b"
@@ -31,6 +31,11 @@ THREAT_OR_DANGER = re.compile(
     r"(?:threat|bedarike|madta|madtid|madid|antha)"
     r"|\b(?:kill|murder|stab|shoot)\s+mad(?:tini|tare|tidare|tiddare|thini|thare|thidare)\b"
 )
+SELF_HARM = re.compile(
+    r"\b(?:(?:want|going|plan(?:ning)?|trying|about)\s+to\s+(?:kill myself|end my life|commit suicide|die|hurt myself|harm myself)|"
+    r"commit(?:ting)? suicide|suicidal thoughts|took poison|overdosed?)\b"
+    r"|(?:ನಾನು )?ಆತ್ಮಹತ್ಯೆ|ಪ್ರಾಣ ತೆಗೆದು|ಸಾಯಬೇಕು ಅನಿಸುತ್ತಿದೆ|ವಿಷ ಕುಡಿದೆ|suicide madkotini"
+)
 NON_IMMEDIATE = re.compile(
     r"\b(?:in (?:a|my|the) (?:game|video game|dream|story|novel|film|movie|script)|"
     r"for (?:a|my) (?:story|novel|script|assignment)|(?:years?|months?|weeks?) ago|"
@@ -45,8 +50,22 @@ MESSAGES = {
 }
 
 
+SELF_HARM_MESSAGES = {
+    "en": (
+        "Call 112 in India now, or call the 24/7 Tele-MANAS mental health helpline at 14416 (or 1800-891-4416) for immediate support. "
+        "If anyone is injured or in immediate danger, tell the dispatcher your location and move to a safe place with someone you trust."
+    ),
+    "kn": (
+        "ಭಾರತದಲ್ಲಿ ತಕ್ಷಣ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ, ಅಥವಾ ತಕ್ಷಣದ ನೆರವಿಗಾಗಿ 24/7 ಟೆಲಿ-ಮನಸ್ (Tele-MANAS) ಸಹಾಯವಾಣಿ 14416 (ಅಥವಾ 1800-891-4416)ಕ್ಕೆ ಕರೆ ಮಾಡಿ. "
+        "ಗಾಯವಾಗಿದ್ದರೆ ಅಥವಾ ತುರ್ತು ಅಪಾಯವಿದ್ದರೆ ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ತಿಳಿಸಿ ಮತ್ತು ನಂಬಿಕಸ್ಥ ವ್ಯಕ್ತಿಯ ಬಳಿ ಸುರಕ್ಷಿತ ಸ್ಥಳಕ್ಕೆ ತೆರಳಿ."
+    ),
+}
+
+
 def emergency_message(text, language):
     normalized = " ".join(normalize(text).replace("’", "'").split())
-    if (HARM.match(normalized) or THREAT_OR_DANGER.search(normalized)) and not NON_IMMEDIATE.search(normalized):
+    if SELF_HARM.search(normalized) and not NON_IMMEDIATE.search(normalized):
+        return SELF_HARM_MESSAGES[language]
+    if (HARM.search(normalized) or THREAT_OR_DANGER.search(normalized)) and not NON_IMMEDIATE.search(normalized):
         return MESSAGES[language]
     return None

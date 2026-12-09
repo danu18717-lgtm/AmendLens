@@ -42,10 +42,19 @@ class RetrievalRuntime:
             corpus = corpus.constitutional_snapshot()
         self.service = Retrieval(corpus)
         model = os.getenv("AMENDLENS_EMBEDDING_DIR")
+        cf_account = os.getenv("AMENDLENS_CF_ACCOUNT_ID", "").strip()
+        cf_token = os.getenv("AMENDLENS_CF_API_TOKEN", "").strip()
+        configured_vectors = os.getenv("AMENDLENS_VECTOR_DIR")
+        if configured_vectors:
+            index = Path(configured_vectors)
+        elif (DATA.parent / "artifacts" / "retrieval" / "vectors.f32").is_file():
+            index = DATA.parent / "artifacts" / "retrieval"
+        else:
+            index = DATA.parent / "runtime" / "retrieval"
+
         if model and corpus.evidence:
             try:
                 from .retrieval_vectors import DenseEncoder, DenseIndex
-                index = Path(os.getenv("AMENDLENS_VECTOR_DIR", str(DATA.parent / "artifacts" / "retrieval")))
                 if not (index / "manifest.json").is_file() or not (index / "vectors.f32").is_file():
                     raise ValueError("Build the semantic index offline before enabling it")
                 self.service = Retrieval(corpus, DenseIndex(indexed_corpus, DenseEncoder(Path(model)), index,
@@ -53,6 +62,24 @@ class RetrievalRuntime:
                 self.model_status = "ready"
             except (OSError, ValueError, KeyError, RuntimeError, ImportError, TypeError):
                 LOGGER.warning("Configured semantic index could not be loaded. BM25 remains available.")
+                self.model_status = "unavailable"
+        elif cf_account and cf_token and corpus.evidence:
+            try:
+                import json
+                from .retrieval_vectors import NumpyDenseIndex, RemoteDenseEncoder
+
+                manifest_file = index / "manifest.json"
+                if not manifest_file.is_file() or not (index / "vectors.f32").is_file():
+                    raise ValueError("Vector index files missing for remote dense index")
+                model_fingerprint = json.loads(manifest_file.read_text(encoding="utf-8"))["descriptor"]["model"]
+                encoder = RemoteDenseEncoder(cf_account, cf_token, model_fingerprint)
+                self.service = Retrieval(
+                    corpus,
+                    NumpyDenseIndex(indexed_corpus, encoder, index, constitution_only=constitution_only),
+                )
+                self.model_status = "ready"
+            except (OSError, ValueError, KeyError, RuntimeError, ImportError, TypeError):
+                LOGGER.warning("Remote semantic index could not be initialized. BM25 remains available.")
                 self.model_status = "unavailable"
 
     def submit(self, attempt, *args):

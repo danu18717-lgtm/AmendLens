@@ -11,11 +11,11 @@ from typing import Annotated, Literal
 from urllib.parse import urljoin, urlsplit
 
 import httpx
-import pymupdf
 from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
 
 from .database import DATA, connect
-from .pdf_ingestion import MAX_PDF_BYTES, extract_pages, has_superscript_candidate, require_intact, validate_pdf
+
+MAX_PDF_BYTES = 50 * 1024 * 1024
 
 Identifier = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9-]{0,79}$")]
 Digest = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
@@ -150,6 +150,9 @@ def archive(source: Path, target: Path, digest: str) -> None:
 
 
 def ingest_pdf(database: Path, root: Path, spec: DocumentSpec, source: Path, registry: dict[str, dict]) -> str:
+    import pymupdf
+    from .pdf_ingestion import extract_pages, require_intact, validate_pdf
+
     owner = registry.get(spec.source_id)
     if not owner or owner["verification"] != "verified":
         raise ValueError("Document needs a verified registry source")
@@ -266,6 +269,8 @@ def knowledge_catalog(database: Path) -> dict:
 
 
 def quality_report(database: Path) -> list[dict]:
+    from .pdf_ingestion import has_superscript_candidate
+
     with closing(connect(database)) as db:
         report = []
         for version_id, key, version, total, extractor in db.execute(

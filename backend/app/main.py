@@ -15,22 +15,24 @@ from .llm_providers import Settings
 from .classifier_api import classifier_router
 from .local_classifier import LocalDomainClassifier
 from .constitution_api import constitution_router
-from .constitution_index import build_constitution_index
 from .contracts import HealthResponse, KnowledgeResponse, ScenarioRequest, ScenarioResponse
 from .discovery_api import discovery_router
-from .database import DATA, default_database, initialize, schema_version
-from .review_admin import admin_router
+from .database import DATA, default_database, initialize, is_readonly_database, schema_version
 from .retrieval_api import RetrievalRuntime, retrieval_router
-from .legal_catalogue import legal_router, seed_legal_catalogue
-from .knowledge import knowledge_catalog, seed_knowledge
+from .legal_catalogue import legal_router
+from .knowledge import knowledge_catalog
 from .public_deployment import PublicAPILimits, PublicDeployment
-from .statutory_seed import seed_reviewed_statutes
 from .structured_awareness import StructuredAwarenessResponse
 
 
 def create_app(database_path: Path | None = None) -> FastAPI:
     path = database_path if database_path is not None else default_database()
     origins = [origin.strip() for origin in os.getenv("AMENDLENS_CORS_ORIGINS", "").split(",") if origin.strip()]
+    if os.getenv("AMENDLENS_PUBLIC_MODE", "false").strip().lower() in {"true", "1"}:
+        for vercel_key in ("VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL", "VERCEL_URL"):
+            host = os.getenv(vercel_key, "").strip().removeprefix("https://").removeprefix("http://").strip("/")
+            if host and f"https://{host}" not in origins:
+                origins.append(f"https://{host}")
     deployment = PublicDeployment.from_env(origins)
 
     @asynccontextmanager
@@ -46,12 +48,18 @@ def create_app(database_path: Path | None = None) -> FastAPI:
         except ValidationError:
             logging.getLogger(__name__).warning("Invalid LLM configuration. Awareness uses deterministic mode.")
             running_app.state.awareness = Awareness(Settings())
-        initialize(path)
-        if database_path is None:
-            seed_knowledge(path)
-            build_constitution_index(path)
-            seed_legal_catalogue(path)
-            seed_reviewed_statutes(path, DATA)
+        if not is_readonly_database(path):
+            initialize(path)
+            if database_path is None:
+                from .constitution_index import build_constitution_index
+                from .knowledge import seed_knowledge
+                from .legal_catalogue import seed_legal_catalogue
+                from .statutory_seed import seed_reviewed_statutes
+
+                seed_knowledge(path)
+                build_constitution_index(path)
+                seed_legal_catalogue(path)
+                seed_reviewed_statutes(path, DATA)
         running_app.state.domain_classifier_reason = "model_not_configured"
         model_path = os.getenv("AMENDLENS_MODEL_DIR")
         if model_path:
@@ -78,6 +86,8 @@ def create_app(database_path: Path | None = None) -> FastAPI:
     if deployment:
         app.add_middleware(PublicAPILimits, deployment=deployment)
     else:
+        from .review_admin import admin_router
+
         app.include_router(classifier_router())
         app.include_router(retrieval_router())
         app.include_router(admin_router(path))

@@ -36,20 +36,29 @@ COVERAGE_RULES = (
 )
 SCENARIO_REFERENCES = (
     (*COVERAGE_RULES[0], {"bharatiya-nyaya-sanhita-2023", "bharatiya-nagarik-suraksha-sanhita-2023"}),
-    (re.compile(r"\b(?:police|cop|constable|inspector|officer|official|traffic)\b.{0,80}\b(?:brib\w*|(?:demand|ask)(?:s|ed|ing)?\s+(?:for\s+)?(?:money|cash|bribe))\b"
+    (re.compile(r"\b(?:police|cop|constable|inspector|si|asi|officer|official|traffic)\b.{0,80}"
+                r"\b(?:brib\w*|(?:demand|ask)(?:s|ed|ing)?\s+(?:me\s+)?(?:for\s+)?(?:₹?\s*\d[\d,]*\s*(?:rupees|rs\.?|cash)?|money|cash|bribe))\b"
                 r"|\bpolice\s+briber?y\b|\bbrib\w*\b"
                 r"|ಪೊಲೀಸ್.{0,50}(?:ಲಂಚ|ಹಣ)|ಲಂಚ"), 1,
      "criminal statutory text", {"prevention-of-corruption-act-1988"}),
     (*COVERAGE_RULES[1], {"code-on-wages-2019"}),
     (re.compile(r"\b(?:consumer (?:complaint|refund|dispute)|defective product|"
-                r"(?:shopkeeper|seller|store|merchant|dealer|vendor).{0,60}\b(?:refund|return\w*|defective|faulty|damaged|broken)\b|"
-                r"(?:defective|faulty|damaged|broken)\s+(?:product|item|goods|phone|laptop|mixer|tv|appliance).{0,60}\b(?:refund|money back|return)\b)"
-                r"|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}(?:ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ದೋಷ.{0,50}(?:ಮರುಪಾವತಿ|ಸರಕು)"),
+                r"(?:shopkeeper|seller|store|merchant|dealer|vendor|website|site|app|ecommerce|e-commerce|platform|company|institute).{0,80}"
+                r"\b(?:refund|return\w*|exchange|defective|faulty|damaged|broken|wrong (?:item|product|size))|"
+                r"(?:defective|faulty|damaged|broken|wrong)\s+(?:product|item|goods|order|size|phone|laptop|mixer|tv|appliance|shoes?).{0,80}"
+                r"\b(?:refund|money back|return|exchange)|"
+                r"\b(?:refus\w*|den(?:y|ied|ies)|not giving|won'?t give).{0,35}\b(?:refund|money back|return))\b"
+                r"|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}(?:ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ದೋಷ.{0,50}(?:ಮರುಪಾವತಿ|ಸರಕು)"
+                r"|(?:ವಸ್ತು|ಸರಕು|ಆರ್ಡರ್).{0,50}(?:ಕೆಟ್ಟು|ಹಾಳಾಗ|ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ಹಣ ವಾಪಸ್ ಕೊಡುತ್ತಿಲ್ಲ"),
      3, "consumer statutory text", {"consumer-protection-act-2019"}),
     (re.compile(r"\b(?:cyber\s*(?:crime|fraud|scam)|online\s+(?:financial\s+)?(?:fraud|scam)|financial\s+fraud|"
-                r"(?:upi|gpay|phonepe|paytm|bank|otp|card|kyc)\s+(?:fraud|scam)|phishing|"
+                r"(?:upi|gpay|phonepe|paytm|bank|otp|kyc|card)\s+(?:fraud|scam)|phishing|"
+                r"(?:otp|kyc|upi|gpay|phonepe|paytm|netbanking|debit card|credit card)\b.{0,80}"
+                r"\b(?:fraud|scam|stole\w*|steal|cheat\w*|loss|lost|deducted|debited|taken|shared|pretend\w*|impersonat\w*)|"
+                r"(?:fake|pretend\w*|impersonat\w*).{0,60}\b(?:bank|kyc|agent|customer care|job|loan|parcel)\b.{0,60}"
+                r"\b(?:money|rupees|rs\.?|paid|stole\w*|lost|scam|fraud|blocked)|"
                 r"cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b"
-                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,40}(?:ವಂಚನೆ|ಮೋಸ)"),
+                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,50}(?:ವಂಚನೆ|ಮೋಸ|ಕಳವು|ಕದ್ದ)|ಬ್ಯಾಂಕ್ ಖಾತೆ.{0,50}(?:ಹಣ ಕದ್ದ|ಕಳವು|ವಂಚನೆ|ಮೋಸ)"),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
     (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
 )
@@ -264,8 +273,13 @@ class Retrieval:
                 and not needs_reference and not missing
                 and any(self.lexical.distinctive(term) for term in heading_matches)
             )
+            strong_semantic = (
+                sem_rank is not None and sem_rank <= 2 and sem_score is not None and sem_score >= 0.56
+                and lex_rank is not None and lex_rank <= 50
+                and not needs_reference and not missing
+            )
             anchored = idx in exact or idx in topic_ids or idx in target_notes or idx in statute_anchors
-            support = anchored or strong_heading or corroborated or distinctive_agreement
+            support = anchored or strong_heading or corroborated or distinctive_agreement or strong_semantic
             fused = sum(1 / (60 + rank) for rank in (lex_rank, sem_rank) if rank)
             if bridge_rank is not None:
                 fused += 0.5 / (60 + bridge_rank)
