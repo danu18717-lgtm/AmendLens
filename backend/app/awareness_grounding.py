@@ -99,12 +99,22 @@ _MONTHS = {
 }
 KANNADA_DATE = re.compile(r"\b\d{1,2}\s+(?:" + "|".join(_MONTHS["kn"]) + r")\s+\d{4}(?!\d)")
 OFFENCE_CLASSIFICATION = re.compile(
-    r"(?:(?:hurt|grievous hurt|assault|rash driving|briber?y|cheating|114|115|116|281|318|"
-    r"ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|ವಂಚನೆ|ಲಂಚ).{0,50}\b(?:is|are|classified as|treated as|counts as|ಆಗಿರುತ್ತದೆ|ಎಂದು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ)\s+(?:a\s+)?(?:non-?)?cognizable|"
-    r"\b(?:non-?)?cognizable\s+offence\b.{0,40}\b(?:such as|like|including|namely)\b.{0,40}"
-    r"(?:hurt|grievous hurt|assault|rash driving|briber?y|cheating|114|115|116|281|318)|"
-    r"(?:ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ).{0,35}(?:ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|114|115|116)|"
-    r"(?:ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|114|115|116).{0,35}(?:ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ))",
+    r"(?:(?:hurt|grievous hurt|beat(?:ing|en)?|assault|rash driving|briber?y|cheating|"
+    r"this (?:incident|offence|case|act|matter)|the (?:incident|offence)|114|115|116|281|318|"
+    r"ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|ಹೊಡೆತ|ವಂಚನೆ|ಲಂಚ).{0,140}?"
+    r"\b(?:is|are|falls? under|classified as|treated as|counts as|report(?:ed)?(?:\s+\w+){0,3}\s+as|"
+    r"ಆಗಿರುತ್ತದೆ|ಎಂದು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ)\s+(?:a\s+)?(?:non-?)?cognizable\b|"
+    r"\b(?:non-?)?cognizable\s+offence\b.{0,50}\b(?:such as|like|including|namely)\b.{0,50}"
+    r"(?:hurt|grievous hurt|beat(?:ing|en)?|assault|rash driving|briber?y|cheating|114|115|116|281|318)|"
+    r"\b(?:this|the|your|such)\s+(?:non-?)?cognizable\s+offence\b|"
+    r"(?:ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ).{0,50}(?:ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|ಹೊಡೆತ|114|115|116)|"
+    r"(?:ಹಲ್ಲೆ|ಗಾಯ|ಗಂಭೀರ ಗಾಯ|ಹೊಡೆತ|114|115|116).{0,50}(?:ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ))",
+    re.I,
+)
+COGNIZABLE_TERM = re.compile(r"\bcognizable\b|ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ", re.I)
+NON_COGNIZABLE_TERM = re.compile(r"\bnon-?cognizable\b|ಅಸಂಜ್ಞೇಯ", re.I)
+CLASSIFICATION_DEPENDS = re.compile(
+    r"\b(?:depend\w*|injur\w*|circumstance\w*|facts?|applicable provisions?)\b|ಅವಲಂಬಿತ|ಗಾಯ|ಸಂದರ್ಭ|ಸಂಗತಿ|ವಿಧಿಗಳ",
     re.I,
 )
 PUNISHMENT_WORD = re.compile(
@@ -279,6 +289,13 @@ def _check_conversational_prose(text: str, sources, language: str, headings=None
         raise ValueError("ungrounded commencement or judgment claim")
     if OFFENCE_CLASSIFICATION.search(prose) and not any(OFFENCE_CLASSIFICATION.search(q) for q in source_quotes):
         raise ValueError("unsupported offence classification")
+    if (len(sources) > 1
+            and any(s.provision == "Section 173" for s in sources)
+            and any(s.provision == "Section 174" for s in sources)):
+        if COGNIZABLE_TERM.search(prose) and not NON_COGNIZABLE_TERM.search(prose):
+            raise ValueError("cognizable summary must also explain non-cognizable procedure")
+        if COGNIZABLE_TERM.search(prose) and not CLASSIFICATION_DEPENDS.search(prose):
+            raise ValueError("summary must state classification depends on injuries and circumstances")
     if all(source.provision in {"Section 114", "Section 116"} for source in sources) and PUNISHMENT_WORD.search(prose):
         raise ValueError("unsupported punishment claim for non-punishment section")
     if GRIEVOUS_PUNISHMENT.search(prose) and not any(GRIEVOUS_PUNISHMENT.search(q) for q in source_quotes):

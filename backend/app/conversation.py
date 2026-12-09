@@ -15,6 +15,9 @@ FOLLOW_UP = re.compile(
     r"what (?:if|about|should|can|do|happens|else|evidence|documents|remedies|"
     r"is (?:the |my )?(?:punishment|penalty|fine|remedy|law|section|article|time limit|deadline|procedure|fee|rule|compensation))|"
     r"how (?:do|can|should|to|long)|(?:which|applicable) (?:provisions|sections|documents|law|act)|"
+    r"where (?:can|do|should|may|must|to) (?:i|we) (?:file|lodge|make|submit|register|report|complain|apply|appeal|claim|go|approach)\b|"
+    r"where (?:to|do i) (?:file|complain|report)\b|"
+    r"who(?:m)? (?:can|do|should|to) (?:i|we) (?:report|complain|contact|approach|file)\b|"
     r"(?:can|do|should|will|would|could|does) (?:i|he|she|they|we) "
     r"(?:file|report|get|claim|ask|pay|appeal|go|complain|apply|withdraw|sue|recover|refuse)\b|"
     r"(?:does|is) (?:this|it|that) (?:apply|valid|legal|illegal|punishable|covered|cognizable)\b|"
@@ -23,7 +26,7 @@ FOLLOW_UP = re.compile(
     r"(?:already|actually|did|is|was|were|paid|demand|file|broke|fractured|has|have|said|wants|denies|refuses)"
     r"|(?:first|second|three|two|[0-9]+) (?:academic |years?|months?|days?)|fractur\w+"
     r"|(?:his|her|my|their) (?:leg|arm) (?:was |is )?(?:fractured|broken)|tell me more|explain (?:more|simply|again)|"
-    r"ಆದರೆ|ಹಾಗಾದರೆ|ಮುಂದೆ|ಏನು|ಯಾವ|ಹೇಗೆ|ಇದಕ್ಕೆ|ಅವನು|ಅವರು|ನಾನು ಈಗಾಗಲೇ|ತಿದ್ದುಪಡಿ|ಕಾಲು ಮುರಿದ|ಕನ್ನಡದಲ್ಲಿ|ಸರಳವಾಗಿ)"
+    r"ಆದರೆ|ಹಾಗಾದರೆ|ಮುಂದೆ|ಏನು|ಯಾವ|ಹೇಗೆ|ಎಲ್ಲಿ ದೂರು|ಯಾರಿಗೆ ದೂರು|ಇದಕ್ಕೆ|ಅವನು|ಅವರು|ನಾನು ಈಗಾಗಲೇ|ತಿದ್ದುಪಡಿ|ಕಾಲು ಮುರಿದ|ಕನ್ನಡದಲ್ಲಿ|ಸರಳವಾಗಿ)"
 )
 EMPLOYMENT_EQUALITY = re.compile(r"employment equality|equal(?:ity)? in (?:public |government )?employment|ಉದ್ಯೋಗದಲ್ಲಿ ಸಮಾನತೆ")
 COLLEGE_EXIT = re.compile(

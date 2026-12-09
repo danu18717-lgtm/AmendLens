@@ -444,16 +444,34 @@ class Awareness:
         if template and (hostile(original.text) or prepare_scenario_context(request.text, request.language).possible_issues):
             template = None
         diag.routing_ms = (perf_counter() - normalized_at) * 1000
+        def _ai_unavailable_notice(lang: str) -> str:
+            return (
+                "ಈ ವಿನಂತಿಗೆ AI ವಿವರಣೆ ಲಭ್ಯವಾಗಲಿಲ್ಲ; ಪರಿಶೀಲಿತ ಕಾನೂನು ಸಾರಾಂಶ ಮತ್ತು ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ತೋರಿಸಲಾಗಿದೆ."
+                if lang == "kn" else
+                "Live AI explanation was unavailable for this request; showing the verified deterministic legal summary and official wording."
+            )
+
+        def _has_verified_deterministic(target_state: str) -> bool:
+            det_parts = citizen_parts(
+                request.language, request.text, rows, target_state,
+                COPY[request.language][target_state], reservation, relationships=relationships,
+            )
+            return any(part.kind in {"explanation", "statute", "amendment", "qualification"} for part in det_parts)
+
+        pre_gen_state = "verified_lookup" if state == "explain" else state
         if eligible_conversational and hostile(original.text):
             diag.reason = "pilot_scope_unsupported"
             if state == "explain":
                 state = "verified_lookup" if rows else "insufficient_verified_evidence"
         elif eligible_conversational and (reason := self.availability(token)):
             diag.reason = reason
-            state = "provider_fallback"
+            if _has_verified_deterministic(pre_gen_state):
+                state = pre_gen_state
+                gaps.append(_ai_unavailable_notice(request.language))
+            else:
+                state = "provider_fallback"
         elif eligible_conversational:
             prompt_start = perf_counter()
-            pre_gen_state = "verified_lookup" if state == "explain" else state
             is_amendment_lookup = any(row["verification"] == "reviewed_mapping" for row in rows) and not COMPARE.search(
                 normalize(request.text)
             )
@@ -577,20 +595,27 @@ class Awareness:
                         )
                     except ValueError:
                         generated_gap = None
-            if (is_amendment_lookup or is_rights_overview or reservation) and (
-                not claims or diag.rejected_claims > 0 or (is_rights_overview and generated_summary is None)
+            is_bnss_assault = (
+                any(s.document == "bharatiya-nagarik-suraksha-sanhita-2023" for s in allowed.values())
+                and any(s.provision in {"Section 114", "Section 115", "Section 116"} for s in allowed.values())
+            )
+            if (is_amendment_lookup or is_rights_overview or reservation or is_bnss_assault) and (
+                not claims or diag.rejected_claims > 0 or generated_summary is None
             ):
-                # Deterministic amendment, reservation, and rights-overview guides are fully
-                # verified; prefer them cleanly without contradictory fallback notices.
+                # Deterministic amendment, reservation, assault, and rights-overview guides are
+                # verified; prefer them cleanly without unsupported prose or contradictory notices.
                 claims = []
                 generated_summary = None
-                state = pre_gen_state
-            elif claims:
+            if claims:
                 if generated_gap:
                     gaps.append(generated_gap)
                 if diag.rejected_claims:
                     gaps.append(self.claim_limit(request.language))
                 state = "partial_verified_evidence" if (gaps or diag.rejected_claims) else "explained"
+            elif _has_verified_deterministic(pre_gen_state):
+                state = pre_gen_state
+                if diag.reason not in {"deterministic", "explained"} or diag.rejected_claims > 0:
+                    gaps.append(_ai_unavailable_notice(request.language))
             else:
                 state = "provider_fallback"
         elif template and (reason := self.availability(token)):

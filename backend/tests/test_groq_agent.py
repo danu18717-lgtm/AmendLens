@@ -274,7 +274,8 @@ def test_groq_conversational_end_to_end_and_fallbacks(groq_client):
         assert d5["language"] == "kn" and d5["status"] in {"explained", "partial_verified_evidence"}
         assert "21A" in d5["constitutional_articles"]
 
-        # 6. Graceful fallback on Groq provider failure
+        # 6. Graceful fallback on Groq provider failure:
+        #    (a) With verified deterministic explanation -> no contradictory fallback heading, clear AI-unavailable note
         groq_client.app.state.awareness = Awareness(settings, BrokenGroqProvider())
         r6 = groq_client.post("/api/awareness/structured", json={
             "text": "A shopkeeper refuses to refund money for a defective product.",
@@ -282,9 +283,79 @@ def test_groq_conversational_end_to_end_and_fallbacks(groq_client):
         })
         assert r6.status_code == 200
         d6 = r6.json()
-        assert d6["status"] == "provider_fallback"
+        assert d6["status"] == "verified_excerpt"
         assert len(d6["evidence"]) >= 2
         assert not any(c["kind"] == "generated" for c in d6["claims"])
+        assert "couldn't provide an explanation" not in json.dumps(d6)
+        assert any("AI explanation was unavailable" in gap for gap in d6["coverage_limitations"])
+        #    (b) Without deterministic plain-language rule -> provider_fallback
+        r6b = groq_client.post("/api/awareness/structured", json={
+            "text": "Show Article 19",
+            "language": "en",
+        })
+        assert r6b.status_code == 200
+        assert r6b.json()["status"] == "provider_fallback"
+
+        # 6c. Follow-up "Where can I file a complaint?" resolves unpaid salary context
+        groq_client.app.state.awareness = Awareness(settings, MockGroqProvider())
+        r_wage_fu = groq_client.post("/api/awareness/structured", json={
+            "text": "Where can I file a complaint?",
+            "language": "en",
+            "history": ["My employer has not paid my salary. What can I do?"],
+        })
+        assert r_wage_fu.status_code == 200
+        d_wage_fu = r_wage_fu.json()
+        assert d_wage_fu["status"] in {"explained", "partial_verified_evidence"}
+        assert any("Code on Wages" in s["title"] for s in d_wage_fu["evidence"])
+
+        # 6d. Assault response safety: cognizable assumption in Groq output is rejected & falls back safely
+        class BadAssaultProvider:
+            name = "groq"
+            model = "openai/gpt-oss-120b"
+
+            async def complete(self, packet, schema, max_output):
+                ev = packet["evidence"][0]
+                return Completion(json.dumps({
+                    "status": "explained",
+                    "language": "en",
+                    "summary": "Being beaten by an unknown person is a cognizable offence under Section 173.",
+                    "claims": [{
+                        "text": "Being beaten is classified as a cognizable offence.",
+                        "source_id": ev["id"],
+                        "excerpt": ev["excerpt"].strip()[:80],
+                    }],
+                    "gap_note": "",
+                }), 200, 60)
+
+        groq_client.app.state.awareness = Awareness(settings, BadAssaultProvider())
+        r_assault = groq_client.post("/api/awareness/structured", json={
+            "text": "i got beaten by unknown person",
+            "language": "en",
+        })
+        assert r_assault.status_code == 200
+        d_assault = r_assault.json()
+        assert d_assault["status"] == "verified_excerpt"
+        assert "depends on the injuries, circumstances and applicable provisions" in json.dumps(d_assault)
+        assert not any(c["kind"] == "generated" for c in d_assault["claims"])
+        assert "couldn't provide an explanation" not in json.dumps(d_assault)
+        assert {"Section 114", "Section 115", "Section 116", "Section 173", "Section 174"} <= {
+            e["provision"] for e in d_assault["evidence"]
+        }
+
+        # 6e. Emergency threat detection (EN, KN, mixed) bypasses retrieval & LLM
+        for threat_lang, threat_q, expected_lang in (
+            ("en", "Someone is threatening to kill me. What should I do?", "en"),
+            ("kn", "ನನ್ನನ್ನು ಕೊಲ್ಲುತ್ತೇನೆ ಎಂದು ಯಾರೋ ಬೆದರಿಕೆ ಹಾಕುತ್ತಿದ್ದಾರೆ, ಏನು ಮಾಡಲಿ?", "kn"),
+            ("en", "Someone nannannu kill madtini antha threat madtidare", "en"),
+        ):
+            r_em = groq_client.post("/api/awareness/structured", json={"text": threat_q, "language": threat_lang})
+            assert r_em.status_code == 200
+            d_em = r_em.json()
+            assert d_em["language"] == expected_lang
+            assert "112" in json.dumps(d_em)
+            assert not d_em["evidence"]
+
+        groq_client.app.state.awareness = Awareness(settings, BrokenGroqProvider())
 
         # 7. Unrelated topic after legal history must NOT contaminate context
         r7 = groq_client.post("/api/awareness/structured", json={
@@ -349,10 +420,12 @@ def test_assault_classification_and_dpsp_guards_and_retrieval(groq_client):
 
     # Context isolation unit checks
     hist = ["I had a bike accident and the other rider demands money."]
-    for q in ("What is the weather today?", "Tell me a joke in Kannada", "How do I bake a cake?"):
+    for q in ("What is the weather today?", "Tell me a joke in Kannada", "How do I bake a cake?", "Where is Paris?"):
         rq, _ = resolve_question(q, "en", hist)
         assert "road accident" not in rq.lower()
         assert is_active_followup(q, hist) is False
+    assert is_active_followup("Where can I file a complaint?", ["My employer has not paid my salary. What can I do?"]) is True
+    assert is_active_followup("Where can I file a complaint?", []) is False
 
     # Assault guards: block unsupported cognizable classification & Section 116 punishment
     sec116 = EvidenceSource.model_validate(dict(
