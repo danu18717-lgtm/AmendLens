@@ -3,7 +3,6 @@
 artifacts/
 backend/data/
 backend/tests/
-data/raw/
 data/training/
 data/evaluation/
 deploy/

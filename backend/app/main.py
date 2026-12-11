@@ -71,6 +71,14 @@ def create_app(database_path: Path | None = None) -> FastAPI:
                 running_app.state.domain_classifier_reason = "model_load_failed"
         try:
             retrieval.initialize()
+            chunks = len(retrieval.service.corpus.evidence) if retrieval.service else 0
+            logging.getLogger(__name__).info(
+                "AmendLens ready: chunks=%d semantic=%s provider=%s public=%s",
+                chunks,
+                retrieval.model_status,
+                running_app.state.awareness.settings.provider,
+                bool(deployment),
+            )
         except (OSError, ValueError, sqlite3.Error):
             logging.getLogger(__name__).exception("Evidence retrieval snapshot could not be initialized")
         try:

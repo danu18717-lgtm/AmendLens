@@ -37,6 +37,13 @@ class RetrievalRuntime:
 
     def initialize(self, *, constitution_only=False):
         corpus = load_corpus(self.database, DATA)
+        if not corpus.evidence:
+            LOGGER.error(
+                "Retrieval corpus loaded 0 evidence chunks (exclusions=%d)",
+                len(corpus.exclusions),
+            )
+            self.service = None
+            return
         indexed_corpus = corpus
         if constitution_only:
             corpus = corpus.constitutional_snapshot()

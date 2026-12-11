@@ -109,6 +109,8 @@ RIGHTS_OVERVIEW = re.compile(
 TOPICS = (
     (re.compile(r"personal liberty|ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ"), "21"),
     (re.compile(r"(?:government|state).*(?:take|deprive|seize).*property|right to property|ಆಸ್ತಿಯ ಹಕ್ಕ[ುಿ]|ಸರ್ಕಾರ.*ಆಸ್ತಿ.*ಕಸಿದು"), "300a"),
+    (re.compile(r"\bfundamental duties\b|ಮೂಲಭೂತ\s+ಕರ್ತವ್ಯ"), "51a"),
+    (re.compile(r"(?:women['’]?s?\s+reservation|reservation\s+(?:for|of seats for)\s+women).{0,35}\b(?:parliament|lok\s*sabha)\b|ಮಹಿಳಾ\s+ಮೀಸಲಾತಿ.{0,35}(?:ಸಂಸತ್|ಲೋಕ\s*ಸಭೆ)"), "334a"),
 )
 
 

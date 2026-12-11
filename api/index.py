@@ -1,4 +1,5 @@
 """Vercel Serverless FastAPI entrypoint for unified AmendLens hosting."""
+import logging
 import os
 from pathlib import Path
 import sys
@@ -6,6 +7,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
 os.environ.setdefault("AMENDLENS_PUBLIC_MODE", "true")
 os.environ.setdefault("AMENDLENS_DB_READONLY", "true")

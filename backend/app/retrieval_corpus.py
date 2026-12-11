@@ -148,7 +148,11 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
     registry_file = data_root / "metadata" / "sources.json"
     aliases = {entry["id"]: set(entry["hosts"]) for entry in
                json.loads(registry_file.read_text(encoding="utf-8"))} if registry_file.is_file() else {}
-    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+    uri = database.resolve().as_uri() + "?mode=ro"
+    from .database import is_readonly_database
+    if is_readonly_database(database):
+        uri += "&immutable=1"
+    with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN")
         versions = db.execute("""

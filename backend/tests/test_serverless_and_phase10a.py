@@ -119,6 +119,22 @@ def test_phase10a_retrieval_safety_language_and_context():
     assert res_bribe["status"] == "verified_evidence"
     assert {"Section 7", "Section 8"} <= {e["provision"] for e in res_bribe["evidence"]}
 
+    res_duties = retrieval.search("What are my fundamental duties as an Indian citizen?", "en", 5)
+    assert res_duties["status"] == "verified_evidence"
+    assert any(e["provision"] == "51A" for e in res_duties["evidence"])
+
+    res_women_res = retrieval.search("Which amendment introduced women's reservation in Parliament?", "en", 5)
+    assert res_women_res["status"] == "verified_evidence"
+    assert any(e["provision"] == "334A" for e in res_women_res["evidence"])
+
+    # Verify vercel.json never strips data/raw PDFs required for cryptographic corpus verification
+    vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    excl = vercel_cfg["functions"]["api/index.py"]["excludeFiles"]
+    assert "data/raw" not in excl
+    assert "runtime/" not in excl
+    assert len(corpus.evidence) == 2400
+    assert not corpus.exclusions
+
     # Specific arrest rights query must not be hijacked by generic rights overview
     assert overview_targets("what are my fundamental rights if police arrest me without warrant?") == set()
 

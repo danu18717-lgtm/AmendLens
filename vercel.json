@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "excludeFiles": "{.venv/**,.git/**,.pytest_cache/**,node_modules/**,dist/**,artifacts/**,data/raw/**,data/training/**,data/evaluation/**,backend/data/**,backend/tests/**,screenshots/**,deploy/**,frontend/**,*.md}"
+      "excludeFiles": "{.venv/**,.git/**,.pytest_cache/**,node_modules/**,dist/**,artifacts/**,data/training/**,data/evaluation/**,backend/data/**,backend/tests/**,screenshots/**,deploy/**,frontend/**,*.md}"
     }
   },
   "rewrites": [
