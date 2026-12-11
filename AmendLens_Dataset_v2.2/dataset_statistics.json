@@ -1,0 +1,33 @@
+{
+  "dataset_version": "2.2",
+  "source_dataset": "AmendLens_Dataset_v2.1/development.jsonl",
+  "scope": "development_only",
+  "scenario_families": 70,
+  "query_records": 700,
+  "categories": {
+    "multilingual": 420,
+    "conversation": 140,
+    "ambiguity": 70,
+    "robustness": 70
+  },
+  "languages": {
+    "en": 490,
+    "kn": 140,
+    "kn-Latn": 70
+  },
+  "reply_languages": {
+    "en": 489,
+    "kn": 211
+  },
+  "reply_review_statuses": {
+    "synthetic_corrected_pending_legal_verification": 244,
+    "synthetic_pending_legal_and_language_review": 456
+  },
+  "legal_evidence_statuses": {
+    "pending_verification": 700
+  },
+  "legally_verified_replies": 0,
+  "correction_ledger_entries": 314,
+  "reply_records_corrected": 244,
+  "behaviour_records_aligned": 70
+}

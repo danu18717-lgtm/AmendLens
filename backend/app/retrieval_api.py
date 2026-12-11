@@ -42,7 +42,7 @@ class RetrievalRuntime:
                 "Retrieval corpus loaded 0 evidence chunks (exclusions=%d)",
                 len(corpus.exclusions),
             )
-            self.service = None
+            self.service = Retrieval(corpus)
             return
         indexed_corpus = corpus
         if constitution_only:

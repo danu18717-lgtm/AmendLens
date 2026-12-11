@@ -76,6 +76,7 @@ class StructuredAwarenessResponse(StrictModel):
     schema_version: Literal["1.0"] = "1.0"
     status: Status
     language: Language
+    response_script: Literal["en", "kn", "kn-Latn"] | None = None
     question_intent: Intent
     summary_claim_id: Nonempty
     sections: list[ResponseSection] = Field(min_length=1)

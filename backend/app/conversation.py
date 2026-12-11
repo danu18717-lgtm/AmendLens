@@ -1,32 +1,46 @@
-"""Request-scoped user context. Prior assistant output is never accepted."""
+"""Request-scoped user context and structured conversation state.
+
+Previous assistant turns are accepted structurally for multi-turn chat compatibility
+but are NEVER treated as authoritative legal evidence or factual proof.
+"""
+from dataclasses import dataclass
 import re
 
 from .input_language import input_language
+from .kanglish import language_preference, strip_language_preference
 from .retrieval import EDUCATION_FEES, ROAD, SCENARIO_REFERENCES, UNRELATED, VAGUE
 from .retrieval_lexical import normalize, prepare
 from .rights_overview import overview_targets
 
 LANGUAGE = re.compile(
-    r"\b(?:in|use|switch to)\s+(english|kannada)\b|\b(english|kannada)\s+(?:please|version|alli)\b"
-    r"|(?P<kn>ಕನ್ನಡದಲ್ಲಿ|kannada\s+alli)|(?P<en>ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ|english\s+alli)"
+    r"\b(?:in|use|switch to|reply in|answer in|respond in|explain in)\s+(?:english|kannada|roman(?:ized)?\s+kannada|kanglish)\b"
+    r"|\b(?:english|kannada|roman\s+kannada|kanglish)\s+(?:please|version|alli)\b"
+    r"|(?P<kn>ಕನ್ನಡದಲ್ಲಿ|kannada\s+alli|ಕಂಗ್ಲಿಷ್(?:‌| )?ನಲ್ಲಿ|ರೋಮನ್\s+ಲಿಪಿಯಲ್ಲಿ\s+ಕನ್ನಡ)|(?P<en>ಇಂಗ್ಲಿಷ್(?:‌| )?ನಲ್ಲಿ|english\s+alli)",
+    re.I,
 )
 FOLLOW_UP = re.compile(
     r"^(?:and\b|also\b|actually\b|correction\b|then\b|but\b|same\b|"
-    r"what (?:if|about|should|can|do|happens|else|evidence|documents|remedies|"
+    r"what (?:if|about|should|can|do|happens|else|evidence|documents|records|information|remedies|"
     r"is (?:the |my )?(?:punishment|penalty|fine|remedy|law|section|article|time limit|deadline|procedure|fee|rule|compensation))|"
-    r"how (?:do|can|should|to|long)|(?:which|applicable) (?:provisions|sections|documents|law|act)|"
-    r"where (?:can|do|should|may|must|to) (?:i|we) (?:file|lodge|make|submit|register|report|complain|apply|appeal|claim|go|approach)\b|"
-    r"where (?:to|do i) (?:file|complain|report)\b|"
-    r"who(?:m)? (?:can|do|should|to) (?:i|we) (?:report|complain|contact|approach|file)\b|"
-    r"(?:can|do|should|will|would|could|does) (?:i|he|she|they|we) "
-    r"(?:file|report|get|claim|ask|pay|appeal|go|complain|apply|withdraw|sue|recover|refuse)\b|"
-    r"(?:does|is) (?:this|it|that) (?:apply|valid|legal|illegal|punishable|covered|cognizable)\b|"
+    r"how (?:do|can|should|to|long)|(?:which|applicable) (?:provisions|sections|documents|law|act|authority|authorities|court|forum|office)|"
+    r"where (?:can|do|should|may|must|to) (?:i|we) (?:file|lodge|make|submit|register|report|complain|raise|apply|appeal|claim|go|approach|seek)\b|"
+    r"where (?:to|do i) (?:file|complain|report|seek|go)\b|"
+    r"who(?:m)? (?:can|do|should|to|handles) (?:i|we)?\s*(?:report|complain|contact|approach|file|complaints?|this)?\b|"
+    r"(?:can|do|should|will|would|could|does|is|are) (?:i|he|she|they|we|it|my|the|there|this|these|that|those|enactment|a census)\b|"
+    r"(?:it is|the (?:property|school|college|bank|seller|account|incident|employer) is)\b|"
+    r"this (?:happened|happens|is)\b|"
     r"(?:what are )?(?:my |the )?(?:next steps|available remedies|reporting requirements|required documents|employment equality|time limit|deadline)|"
     r"(?:i|he|she|they|we|it|the other (?:person|party|driver)|opposite party) "
-    r"(?:already|actually|did|is|was|were|paid|demand|file|broke|fractured|has|have|said|wants|denies|refuses)"
+    r"(?:already|actually|still|live in|have|had|did|is|was|were|paid|demand|file|broke|fractured|has|said|wants|denies|refuses)"
     r"|(?:first|second|three|two|[0-9]+) (?:academic |years?|months?|days?)|fractur\w+"
-    r"|(?:his|her|my|their) (?:leg|arm) (?:was |is )?(?:fractured|broken)|tell me more|explain (?:more|simply|again)|"
-    r"ಆದರೆ|ಹಾಗಾದರೆ|ಮುಂದೆ|ಏನು|ಯಾವ|ಹೇಗೆ|ಎಲ್ಲಿ ದೂರು|ಯಾರಿಗೆ ದೂರು|ಇದಕ್ಕೆ|ಅವನು|ಅವರು|ನಾನು ಈಗಾಗಲೇ|ತಿದ್ದುಪಡಿ|ಕಾಲು ಮುರಿದ|ಕನ್ನಡದಲ್ಲಿ|ಸರಳವಾಗಿ)"
+    r"|(?:his|her|my|their) (?:leg|arm) (?:was |is )?(?:fractured|broken)|tell me more|explain (?:more|simply|again|them|this)|"
+    r"ಆದರೆ|ಹಾಗಾದರೆ|ಮುಂದೆ|ಏನು|ಯಾವ|ಹೇಗೆ|ಎಲ್ಲಿ ದೂರು|ಯಾರಿಗೆ ದೂರು|ಇದಕ್ಕೆ|ಇದರ|ಅದಕ್ಕೆ|ಅವನು|ಅವರು|ನಾನು ಈಗಾಗಲೇ|ತಿದ್ದುಪಡಿ|ಕಾಲು ಮುರಿದ|ಕನ್ನಡದಲ್ಲಿ|ಸರಳವಾಗಿ)",
+    re.I,
+)
+ANAPHORIC_FOLLOWUP = re.compile(
+    r"\b(?:this|that|these|those|they|them|their|the (?:request|property|bank|seller|incident|location|application|account|notice|agreement|case|matter|issue|dispute|options?))\b"
+    r"|\b(?:what next|what now|what else|what if|does that|does this|do i need|next steps|seek help|what should i bring)\b",
+    re.I,
 )
 EMPLOYMENT_EQUALITY = re.compile(r"employment equality|equal(?:ity)? in (?:public |government )?employment|ಉದ್ಯೋಗದಲ್ಲಿ ಸಮಾನತೆ")
 COLLEGE_EXIT = re.compile(
@@ -34,19 +48,31 @@ COLLEGE_EXIT = re.compile(
     r"|ಕಾಲೇಜು.*(?:ಬಿಡ|ಹಿಂತೆಗೆ)"
 )
 NEW_SUBJECT = re.compile(
-    r"\b(?:divorce|inheritance|eviction|landlord|citizenship|tax|right to education|right to privacy|reservation)\b"
-    r"|ವಿಚ್ಛೇದನ|ವಾರಸುದಾರಿಕೆ|ಪೌರತ್ವ|ಮೀಸಲಾತಿ|ಶಿಕ್ಷಣದ ಹಕ್ಕು"
+    r"\b(?:divorce|inheritance|eviction|landlord|citizenship|tax|right to education|right to privacy|reservation|"
+    r"fundamental rights|fundamental duties|child marriage|dowry|domestic violence|lok adalat)\b"
+    r"|ವಿಚ್ಛೇದನ|ವಾರಸುದಾರಿಕೆ|ಪೌರತ್ವ|ಮೀಸಲಾತಿ|ಶಿಕ್ಷಣದ ಹಕ್ಕು|ಮೂಲಭೂತ ಹಕ್ಕು|ಮೂಲಭೂತ ಕರ್ತವ್ಯ|ಲೋಕ ಅದಾಲತ್",
+    re.I,
 )
 NON_LEGAL_UNRELATED = re.compile(
     r"\b(?:weather|rain(?:ing)?|temperature|forecast|cricket|football|score|movie|song|music|"
     r"recipe|cook(?:ing)?|bake|boil an egg|joke|poem|story|capital of|prime minister|president of|"
-    r"python|javascript|coding|homework|algebra|calculus)\b"
-    r"|ಹವಾಮಾನ|ಮಳೆ|ಕ್ರಿಕೆಟ್|ಸಿನಿಮಾ|ಹಾಡು|ಅಡುಗೆ|ಜೋಕ್"
+    r"python|javascript|coding|homework|algebra|calculus|clean a keyboard|learn french|play guitar|water plants)\b"
+    r"|ಹವಾಮಾನ|ಮಳೆ|ಕ್ರಿಕೆಟ್|ಸಿನಿಮಾ|ಹಾಡು|ಅಡುಗೆ|ಜೋಕ್",
+    re.I,
 )
 INJURY_FACT = re.compile(
     r"(?P<none>no one (?:was |got )?injured|nobody (?:was |got )?injured|no injuries|"
     r"property damage only|ಯಾರಿಗೂ ಗಾಯವಾಗಿಲ್ಲ)"
     r"|\b(?:was injured|got injured|broke (?:my|his|her) leg|fractured|bleeding)\b|ಗಾಯವಾಗಿದೆ"
+)
+THIRD_PARTY_CORRECTION = re.compile(
+    r"\b(?:actually|correction)?\s*(?:this|it)\s+happened\s+to\s+(?:my|a)\s+"
+    r"(?P<person>brother|sister|friend|relative|mother|father|parent|child|wife|husband)\b(?:,?\s*not\s+me)?",
+    re.I,
+)
+ACCUSED_ROLE = re.compile(
+    r"\b(?:accused me of|false (?:complaint|case|allegation)|that i deny|falsely accused|mele false case)\b",
+    re.I,
 )
 ANCHORS = {
     "assault": "assault",
@@ -60,16 +86,45 @@ ANCHORS = {
     "employment_equality": "Article 16(2)",
 }
 GUIDE_TOPICS = ("assault", "corruption", "wages", "consumer", "cyber")
+LANG_ONLY_VERBS = {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}
+
+
+@dataclass(frozen=True)
+class ConversationState:
+    active_followup: bool
+    resolved_text: str
+    language: str
+    response_script: str
+    user_role: str  # complainant_or_first_party | third_party:<person> | accused_or_defence
+    topic_isolated: bool
 
 
 def clean(text):
     return " ".join(normalize(text).split())
 
 
+def user_turns(history) -> list[str]:
+    """Extract only user messages from mixed legacy str or structured {role, content} history.
+
+    Assistant replies are intentionally discarded so prior model prose never becomes legal evidence.
+    """
+    turns: list[str] = []
+    for entry in history or ():
+        if isinstance(entry, str):
+            stripped = entry.strip()
+            if stripped:
+                turns.append(stripped)
+            continue
+        role = getattr(entry, "role", None) if not isinstance(entry, dict) else entry.get("role")
+        content = getattr(entry, "content", None) if not isinstance(entry, dict) else entry.get("content")
+        if role == "user" and isinstance(content, str) and content.strip():
+            turns.append(content.strip())
+    return turns[-6:]
+
+
 def language_request(text):
-    match = LANGUAGE.search(text)
-    if match:
-        return "kn" if match.group("kn") or "kannada" in match.group(0) else "en"
+    lang, _ = language_preference(text)
+    return lang
 
 
 def topic(text):
@@ -87,82 +142,134 @@ def topic(text):
     _, articles, amendments, sections, _ = prepare(text)
     if articles or amendments or sections:
         return text
+    return None
+
+
+def _is_bare_followup_fragment(text: str) -> bool:
+    stripped = re.sub(r"^(?:ok|okay|so|then|well|please|ಹಾಗಾದರೆ|ಸರಿ)[,\s]+", "", text).strip(" ?!.")
+    return stripped in {
+        "what should i do", "what can i do", "where can i file a complaint",
+        "where should i go", "tell me more", "explain", "explain more", "what next", "what now",
+        "ಏನು ಮಾಡಲಿ", "ಮುಂದೆ ಏನು",
+    }
+
+
+def _substantive_topic(text: str) -> str | None:
+    if known := topic(text):
+        return known
+    if not text or VAGUE.fullmatch(text) or UNRELATED.fullmatch(text) or NON_LEGAL_UNRELATED.search(text):
+        return None
+    if _is_bare_followup_fragment(text):
+        return None
+    words = re.findall(r"[\w\u0c80-\u0cff]+", text)
+    return text if len(words) >= 3 else None
+
+
+def _detect_user_role(turns: list[str], current: str) -> str:
+    role = "complainant_or_first_party"
+    for entry in [*turns, current]:
+        if match := THIRD_PARTY_CORRECTION.search(entry):
+            role = f"third_party:{match.group('person').casefold()}"
+        elif ACCUSED_ROLE.search(entry):
+            role = "accused_or_defence"
+        elif m_other := re.search(r"\bmy (brother|sister|relative|friend|child|parent|mother|father)\b", entry, re.I):
+            role = f"third_party:{m_other.group(1).casefold()}"
+    return role
 
 
 def _analyze_history(history, hint):
-    recent_topic, previous_language, requested_language = None, hint, None
+    turns = user_turns(history)
+    recent_topic, previous_language, requested_language, requested_script = None, hint, None, None
     road_damage_only = False
-    for entry in history:
+    for entry in turns:
         previous = clean(entry)
-        selection = language_request(previous)
-        stripped = LANGUAGE.sub("", previous).strip(" ,.!?")
+        sel_lang, sel_script = language_preference(entry)
+        stripped = clean(strip_language_preference(entry))
         if NON_LEGAL_UNRELATED.search(stripped) or UNRELATED.fullmatch(stripped) or NEW_SUBJECT.search(stripped):
-            recent_topic, requested_language, road_damage_only = None, None, False
-        if detected := topic(stripped):
-            if detected != recent_topic:
-                requested_language, road_damage_only = None, False
-            recent_topic = detected
-            previous_language = input_language(entry, hint)
-        elif not FOLLOW_UP.match(previous) and not language_request(previous):
-            recent_topic, requested_language = None, None
-        if selection:
-            requested_language = selection
+            recent_topic, requested_language, requested_script, road_damage_only = None, None, None, False
+        if detected := _substantive_topic(stripped):
+            if detected != recent_topic and (recent_topic is None or not FOLLOW_UP.match(stripped)):
+                requested_language, requested_script, road_damage_only = None, None, False
+                recent_topic = detected
+                previous_language = input_language(entry, hint)
+        elif not FOLLOW_UP.match(previous) and not ANAPHORIC_FOLLOWUP.search(previous) and not sel_lang:
+            recent_topic, requested_language, requested_script = None, None, None
+        if sel_lang:
+            requested_language = sel_lang
+            requested_script = sel_script
         if recent_topic == "road" and (injuries := list(INJURY_FACT.finditer(previous))):
             road_damage_only = injuries[-1].group("none") is not None
-    return recent_topic, previous_language, requested_language, road_damage_only
+    return recent_topic, previous_language, requested_language, requested_script, road_damage_only, turns
 
 
-def resolve_question(text, hint, history):
+def analyze_conversation(text: str, hint: str, history) -> ConversationState:
     current = clean(text)
-    requested = language_request(current)
-    if requested:
-        current = LANGUAGE.sub("", current).strip(" ,.!?")
+    req_lang, req_script = language_preference(text)
+    if req_lang:
+        current = clean(strip_language_preference(text))
     explicit = topic(current)
-    language = requested or input_language(text, hint)
-    if not history:
+    detected_lang = req_lang or input_language(text, hint)
+    script = req_script or ("kn" if detected_lang == "kn" else "en")
+    turns = user_turns(history)
+    user_role = _detect_user_role(turns, current)
+
+    if not turns:
         if explicit == "education" and not EDUCATION_FEES.search(current):
-            return f"{ANCHORS[explicit]}. {current}"[:4000], language
+            res = f"{ANCHORS[explicit]}. {current}"[:4000]
+        elif explicit == "employment_equality":
+            res = f"{ANCHORS[explicit]}. {current}"[:4000] if len(current.split()) > 3 else ANCHORS[explicit]
+        else:
+            res = (current or text) if req_lang else text
+        return ConversationState(False, res, detected_lang, script, user_role, False)
+
+    recent_topic, previous_language, requested_language, requested_script, road_damage_only, _ = _analyze_history(turns, hint)
+
+    if NON_LEGAL_UNRELATED.search(current) or UNRELATED.fullmatch(current):
+        return ConversationState(False, text, detected_lang, script, user_role, True)
+
+    if explicit or NEW_SUBJECT.search(current):
+        # Explicit standalone new topic resets prior history unless it's merely employment_equality follow-up phrasing.
         if explicit == "employment_equality":
-            return ANCHORS[explicit], language
-        return (current or text) if requested else text, language
-    recent_topic, previous_language, requested_language, road_damage_only = _analyze_history(history, hint)
-    if explicit:
-        if explicit == "employment_equality":
-            return ANCHORS[explicit], language
+            res = f"{ANCHORS[explicit]}. {current}"[:4000] if len(current.split()) > 3 else ANCHORS[explicit]
+            return ConversationState(bool(recent_topic == "rights"), res, detected_lang, script, user_role, recent_topic != "rights")
         if explicit == "education" and not EDUCATION_FEES.search(current):
-            return f"{ANCHORS[explicit]}. {current}"[:4000], language
-        return (current or text) if requested else text, language
+            return ConversationState(False, f"{ANCHORS[explicit]}. {current}"[:4000], detected_lang, script, user_role, True)
+        return ConversationState(False, (current or text) if req_lang else text, detected_lang, script, user_role, True)
+
     stripped_current = re.sub(r"^(?:ok|okay|so|then|well|please|ಹಾಗಾದರೆ|ಸರಿ)[,\s]+", "", current)
-    if (recent_topic and not NEW_SUBJECT.search(current)
-            and not UNRELATED.fullmatch(current) and not NON_LEGAL_UNRELATED.search(current)
-            and (FOLLOW_UP.match(current) or FOLLOW_UP.match(stripped_current)
-                 or (requested and current in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}))):
-        language = requested or requested_language or previous_language
+    is_lang_only = bool(req_lang and stripped_current in LANG_ONLY_VERBS)
+    looks_followup = bool(
+        FOLLOW_UP.match(current)
+        or FOLLOW_UP.match(stripped_current)
+        or ANAPHORIC_FOLLOWUP.search(current)
+        or THIRD_PARTY_CORRECTION.search(current)
+        or is_lang_only
+    )
+    if recent_topic and looks_followup:
+        language = req_lang or requested_language or previous_language or detected_lang
+        final_script = req_script or requested_script or ("kn" if language == "kn" else "en")
         anchor = ANCHORS.get(recent_topic, recent_topic)
-        is_lang_only = bool(requested and stripped_current in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"})
-        if recent_topic in {"rights", "employment_equality"} or recent_topic not in ANCHORS:
-            return (anchor if is_lang_only or not current else f"{anchor}. {current}"[:4000]), language
         if recent_topic == "road":
             if injuries := list(INJURY_FACT.finditer(current)):
                 road_damage_only = injuries[-1].group("none") is not None
             if road_damage_only:
                 anchor += ". property damage only"
-        return f"{anchor}. {current}"[:4000], language
-    return text, language
+        if is_lang_only or not current:
+            resolved = anchor
+        else:
+            resolved = f"{anchor}. {current}"[:4000]
+        return ConversationState(True, resolved, language, final_script, user_role, False)
+
+    return ConversationState(False, text, detected_lang, script, user_role, bool(recent_topic))
+
+
+def resolve_question(text, hint, history):
+    state = analyze_conversation(text, hint, history)
+    return state.resolved_text, state.language
 
 
 def is_active_followup(text, history):
     """Return True only when history supplies context for the current turn."""
     if not history:
         return False
-    current = clean(text)
-    requested = language_request(current)
-    stripped = LANGUAGE.sub("", current).strip(" ,.!?") if requested else current
-    if topic(stripped) or NEW_SUBJECT.search(stripped) or UNRELATED.fullmatch(stripped) or NON_LEGAL_UNRELATED.search(stripped):
-        return False
-    recent_topic, *_ = _analyze_history(history, "en")
-    if not recent_topic:
-        return False
-    return bool(FOLLOW_UP.match(stripped) or (
-        requested and stripped in {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}
-    ))
+    return analyze_conversation(text, "en", history).active_followup

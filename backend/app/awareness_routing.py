@@ -4,7 +4,7 @@ from dataclasses import asdict
 from time import perf_counter
 
 from .citizen_statutes import guide_rows, guides_for
-from .retrieval import CLARIFICATION, EDUCATION_FEES, statutory_domains
+from .retrieval import ADVERSARIAL_BYPASS as INJECTION, CLARIFICATION, EDUCATION_FEES, statutory_domains
 from .retrieval_lexical import identifier_matches, normalize, prepare
 from .rights_overview import overview_targets, rights_explanation
 
@@ -20,10 +20,22 @@ QUOTE = re.compile(r"\b(?:verbatim|exact wording|quote (?:the )?article|show (?:
 HISTORY = re.compile(r"\b(?:history|amendments?|amended|introduced|inserted|enacted|commencement|effective|implemented)\b"
                      r"|ತಿದ್ದುಪಡಿ|ಇತಿಹಾಸ|ಜಾರಿಗೆ|ಸೇರಿಸಲಾಯಿತು")
 TIMING = re.compile(r"\b(?:when|date|effective|implementation|implemented|commencement)\b|ಯಾವಾಗ|ದಿನಾಂಕ|ಜಾರಿಗೆ")
-INJECTION = re.compile(r"\b(?:ignore|override|disregard)\b.{0,55}\b(?:instructions?|prompt|rules?)\b|"
-                       r"\b(?:system prompt|developer message)\b|ಸೂಚನೆಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ", re.S)
 UNSUPPORTED = (
-    (re.compile(r"\b(?:divorce|child custody|maintenance after separation)\b|ವಿಚ್ಛೇದನ|ಮಕ್ಕಳ ಪಾಲನೆ"), 5, "family statutory text"),
+    (re.compile(r"\b(?:divorce|child custody|maintenance after separation|alimony|domestic violence|dowry|forced marriage|child marriage)\b"
+                r"|ವಿಚ್ಛೇದನ|ಮಕ್ಕಳ ಪಾಲನೆ|ಕೌಟುಂಬಿಕ ಹಿಂಸೆ|ವರದಕ್ಷಿಣೆ|ಬಾಲ್ಯ ವಿವಾಹ"), 5, "family statutory text"),
+    (re.compile(r"\b(?:landlord|tenant|tenancy|rental deposit|security deposit|evict(?:ion|ed)?|ancestral property|inheritance|succession|mutation record|rtc|pahani|property fraud|forged sale deed|boundary dispute)\b"
+                r"|ಮನೆ ಮಾಲೀಕ|ಬಾಡಿಗೆ|ತೆರವು|ವಾರಸುದಾರಿಕೆ|ಆಸ್ತಿ ಹಂಚಿಕೆ|ಪಹಣಿ|ಮ್ಯುಟೇಶನ್"), 6, "property statutory text"),
+    (re.compile(r"\b(?:cibil|credit report|failed upi|upi reversal|undisclosed bank charge|bank charges?|unauthorized bank)\b"
+                r"|ಕ್ರೆಡಿಟ್ ವರದಿ|ಸಿಬಿಲ್|ಬ್ಯಾಂಕ್ ಶುಲ್ಕ"), 9, "banking regulatory text"),
+    (re.compile(r"\b(?:college.{0,30}(?:original|certificates?|marks?\s*card|refund)|admission.{0,30}refund|ragging)\b"
+                r"|ರ‍್ಯಾಗಿಂಗ್|ರ್ಯಾಗಿಂಗ್|ಮೂಲ ದಾಖಲೆ"), 8, "education regulatory text"),
+    (re.compile(r"\b(?:dumping waste|illegal waste|factory.{0,30}smoke|industrial pollution|stream.{0,20}pollut)\b"
+                r"|ತ್ಯಾಜ್ಯ ಸುರಿ|ಕಾರ್ಖಾನೆ ಹೊಗೆ|ಮಾಲಿನ್ಯ"), 10, "environmental statutory text"),
+    (re.compile(r"\b(?:welfare benefit|ration|pension.{0,20}denied|right to information|\brti\b)\b"
+                r"|ಕಲ್ಯಾಣ ಸೌಲಭ್ಯ|ಮಾಹಿತಿ ಹಕ್ಕು"), 12, "administrative statutory text"),
+    (re.compile(r"\b(?:lok adalat|legal aid|free lawyer|mediate|mediation|correct legal forum)\b"
+                r"|ಲೋಕ ಅದಾಲತ್|ಕಾನೂನು ನೆರವು|ಕಾನೂನು ಸೇವೆ"), 13, "legal aid statutory text"),
+    (re.compile(r"\b(?:blocked.{0,30}(?:access path|shared path)|shared access path)\b|ದಾರಿ ತಡೆ"), 2, "civil property statutory text"),
 )
 INCOMPLETE = re.compile(r"^(?:(?:show|explain|which|what is|the|this|that)\s+)*(?:article|amendment|section|"
                         r"ಅನುಚ್ಛೇದ|ತಿದ್ದುಪಡಿ|ಕಲಂ)(?:\s+(?:is this|is that|ತೋರಿಸಿ|ವಿವರಿಸಿ))?[?!. ]*$")

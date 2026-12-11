@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, Validation
 
 from . import structured_awareness
 from .contracts import AwarenessConversationRequest, Language, ScenarioRequest
-from .conversation import clean, is_active_followup, language_request, resolve_question
+from .conversation import analyze_conversation, clean, user_turns
 from .awareness_context import amendment_support, input_estimate, provider_context, verified_rows
 from .awareness_grounding import (hostile, qualification, validate_claim,
                                   validate_conversational_claim, validate_conversational_summary)
@@ -29,10 +29,11 @@ from .claim_verification import ClaimOutcome, ClaimVerifier, related_qualificati
 from .database import ROOT
 from .emergency import emergency_message
 from .input_language import input_language
+from .kanglish import kannada_to_roman, language_preference
 from .citizen_explanation import CitizenPart, citizen_parts, reservation_summary
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .pii_redaction import minimal_history_context, redact_pii
-from .retrieval import CLARIFICATION, UNRELATED, VAGUE, statutory_domains
+from .retrieval import ADVERSARIAL_BYPASS, CLARIFICATION, UNRELATED, VAGUE, statutory_domains
 from .retrieval_lexical import normalize
 from .rights_overview import overview_targets
 from .scenario_context import prepare_scenario_context
@@ -145,6 +146,7 @@ class TokenUsage(BaseModel):
 class AwarenessResponse(BaseModel):
     status: Status
     language: Language
+    response_script: Literal["en", "kn", "kn-Latn"] | None = None
     answer_text: str
     legal_domains: list[str]
     evidence_ids: list[str]
@@ -1017,6 +1019,34 @@ class Awareness:
         return accepted, summary, gap_note
 
 
+def _apply_response_script(public, projected, response_script):
+    if response_script != "kn-Latn":
+        return public, projected
+    updated_public = public.model_copy(update={
+        "response_script": "kn-Latn",
+        "answer_text": kannada_to_roman(public.answer_text),
+        "coverage_limitations": [kannada_to_roman(item) for item in public.coverage_limitations],
+        "clarification_question": (
+            kannada_to_roman(public.clarification_question) if public.clarification_question else None
+        ),
+        "disclaimer": kannada_to_roman(public.disclaimer),
+        "claims": [claim.model_copy(update={"text": kannada_to_roman(claim.text)}) for claim in public.claims],
+    })
+    if projected is None:
+        return updated_public, None
+    updated_projected = projected.model_copy(update={
+        "response_script": "kn-Latn",
+        "sections": [sec.model_copy(update={"title": kannada_to_roman(sec.title)}) for sec in projected.sections],
+        "claims": [claim.model_copy(update={"text": kannada_to_roman(claim.text)}) for claim in projected.claims],
+        "coverage_limitations": [kannada_to_roman(item) for item in projected.coverage_limitations],
+        "clarification_question": (
+            kannada_to_roman(projected.clarification_question) if projected.clarification_question else None
+        ),
+        "disclaimer": kannada_to_roman(projected.disclaimer),
+    })
+    return updated_public, updated_projected
+
+
 def awareness_router():
     router = APIRouter(prefix="/api/awareness", tags=["Legal awareness"])
 
@@ -1024,13 +1054,19 @@ def awareness_router():
         start = perf_counter()
         original_text = params.text
         history = getattr(params, "history", ())
-        language = language_request(clean(original_text)) or input_language(original_text, params.language)
+        pref_lang, explicit_script = language_preference(original_text)
+        language = pref_lang or input_language(original_text, params.language)
         if notice := emergency_message(original_text, language):
+            em_script = explicit_script or ("kn" if language == "kn" else "en")
             public, projected = Awareness.citation_fallback(language, "", start, structured, notice=notice)
+            public, projected = _apply_response_script(public, projected, em_script)
             return projected if structured else public
-        active_followup = is_active_followup(original_text, history)
-        history_context = minimal_history_context(history) if active_followup else ()
-        text, language = resolve_question(original_text, params.language, history)
+        conv_state = analyze_conversation(original_text, params.language, history)
+        text, language, response_script = conv_state.resolved_text, conv_state.language, conv_state.response_script
+        user_only_history = user_turns(history)
+        history_context = minimal_history_context(user_only_history) if conv_state.active_followup else []
+        if conv_state.active_followup and conv_state.user_role != "complainant_or_first_party":
+            history_context = [f"[Speaker role context: {conv_state.user_role}]", *history_context]
         params = ScenarioRequest(text=text, language=language)
         prepared = normalized_request(params)
         normalization_ms = (perf_counter() - start) * 1000
@@ -1038,6 +1074,7 @@ def awareness_router():
         service = runtime.service
         awareness_svc = request.app.state.awareness
         result = {"status": "retrieval_unavailable", "evidence": []}
+        adversarial = bool(hostile(original_text) or ADVERSARIAL_BYPASS.search(normalize(original_text)))
         if service is not None:
             try:
                 future = runtime.submit_awareness(prepared.text, prepared.language, request.app.state.domain_classifier)
@@ -1048,11 +1085,11 @@ def awareness_router():
             if (result.get("status") in {"no_relevant_evidence", "clarification_required"}
                     and not result.get("evidence") and not result.get("coverage_limitations")
                     and not result.get("references") and not statutory_domains(cleaned_original)
-                    and awareness_svc.is_conversational() and not hostile(original_text)
+                    and awareness_svc.is_conversational() and not adversarial
                     and not VAGUE.fullmatch(cleaned_original) and not UNRELATED.fullmatch(cleaned_original)
                     and len(cleaned_original) >= 6):
                 intent_kind, normalized_query = await awareness_svc.normalize_query_with_groq(
-                    original_text, language, history_context, token
+                    original_text, language, tuple(history_context), token
                 )
                 if (intent_kind == "legal_query" and normalized_query
                         and normalized_query.casefold() != prepared.text.casefold()):
@@ -1072,8 +1109,22 @@ def awareness_router():
                     result = {**result, "status": "clarification_required", "evidence": []}
         response, diagnostics = await awareness_svc.deliver(
             params, result, service.corpus if service else None, token, prepared=prepared, structured=structured,
-            raw_question=original_text, history_context=history_context,
+            raw_question=original_text, history_context=tuple(history_context),
         )
+        if response_script == "kn-Latn":
+            if structured:
+                _, response = _apply_response_script(
+                    AwarenessResponse(
+                        status=response.status, language=response.language, answer_text=response.claims[0].text,
+                        legal_domains=[], evidence_ids=[], evidence=[], constitutional_articles=[],
+                        amendment_references=[], coverage_limitations=response.coverage_limitations,
+                        clarification_question=response.clarification_question,
+                        disclaimer=response.disclaimer, processing_ms=response.processing.elapsed_ms,
+                    ),
+                    response, response_script,
+                )
+            else:
+                response, _ = _apply_response_script(response, None, response_script)
         diagnostics.normalization_ms = normalization_ms
         request.state.awareness_diagnostics = diagnostics
         elapsed = round((perf_counter() - start) * 1000, 2)

@@ -14,10 +14,18 @@ class ScenarioRequest(BaseModel):
     language: Language
 
 
+class ConversationTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    role: Literal["user", "assistant"]
+    content: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
+
+
+HistoryEntry = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)] | ConversationTurn
+
+
 class AwarenessConversationRequest(ScenarioRequest):
-    history: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]] = Field(
-        default_factory=list, max_length=6
-    )
+    history: list[HistoryEntry] = Field(default_factory=list, max_length=12)
 
 
 class ScenarioResponse(BaseModel):

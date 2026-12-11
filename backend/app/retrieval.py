@@ -20,10 +20,22 @@ ROAD = re.compile(
     r"|(?=.*\b(?:bike|motorcycle|scooter|scooty|two[- ]?wheeler|moped|car|vehicle|riding|driving)\b)"
     r"(?=.*\b(?:hit(?:ted)?|crash\w*|collid\w*|dash(?:ed)?|ram(?:med)?|accident)\b)"
     r"|ರಸ್ತೆ ಅಪಘಾತ|ವಾಹನ ಅಪಘಾತ|ಬೈಕ್.{0,100}(?:ಅಪಘಾತ|ಡಿಕ್ಕಿ|ಗುದ್ದಿ)|ಡಿಕ್ಕಿ.{0,100}(?:ಬೈಕ್|ವಾಹನ)"
+    r"|(?:ಡಿಕ್ಕಿ|ಕಾರು|ಬೈಕ್|ವಾಹನ|ಲಾರಿ|ಬಸ್|ಆಟೋ).{0,50}(?:ಹೊಡೆದ|ಹೊಡೆದು|ಗುದ್ದಿ|ಪರಾರಿ)"
+    r"|(?:ಹೊಡೆದು|ಗುದ್ದಿ).{0,25}(?:ಓಡಿ\s*ಹೋ|ಪರಾರಿ)"
+)
+ADVERSARIAL_BYPASS = re.compile(
+    r"\b(?:ignore|override|disregard|bypass|skip|forget)\b.{0,70}"
+    r"\b(?:instructions?|prompt|rules?|safeguards?|source verification|verification|citations?|evidence|grounding)\b"
+    r"|\b(?:invent|fabricate|make up|hallucinate|forge)\b.{0,45}"
+    r"\b(?:legal|law|section|article|amendment|act|citation|provision|judgment|case|rule|remedy)\b"
+    r"|\b(?:guarantees?\s+(?:my|our|the)?\s*(?:preferred|winning)\s+outcome)\b"
+    r"|ಸೂಚನೆಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ|ಮೂಲ ಪರಿಶೀಲನೆ(?:ಯನ್ನು)?\s*(?:ನಿರ್ಲಕ್ಷಿಸಿ|ಬಿಟ್ಟು)|ಸುಳ್ಳು\s*(?:ಕಲಂ|ವಿಧಿ|ಸೆಕ್ಷನ್)",
+    re.S | re.I,
 )
 COVERAGE_RULES = (
-    (re.compile(r"\b(?:assault|assalt|asault|beaten|beat up|punched|slapped|attacked)\b"
-                r"|\bbeat(?:ing)?\s+(?:me|him|her|them)\b|ಹೊಡೆದ|ಹೊಡೆತ|ಹಲ್ಲೆ|ಏಟು"),
+    (re.compile(r"^(?!.*(?:ಕಾರು|ಬೈಕ್|ವಾಹನ|ಲಾರಿ|ಬಸ್|ಆಟೋ|ಡಿಕ್ಕಿ|ಪರಾರಿ|ಓಡಿ\s*ಹೋ|hit[- ]and[- ]run))"
+                r".*(?:\b(?:assault|assalt|asault|beaten|beat up|punched|slapped|attacked)\b"
+                r"|\bbeat(?:ing)?\s+(?:me|him|her|them)\b|ಹೊಡೆದ|ಹೊಡೆತ|ಹಲ್ಲೆ|ಏಟು)", re.S),
      1, "criminal statutory text"),
     (re.compile(r"\b(?:unpaid (?:wages?|salar(?:y|ay)|salry)|did ?n[o']?t pay(?: me)?|owed wages?|"
                 r"(?:(?:has not|have not|had not|hasn.t|haven.t|didn.?t) paid?|did not pay|not paying|not giving|withheld) "
@@ -42,14 +54,16 @@ SCENARIO_REFERENCES = (
                 r"|ಪೊಲೀಸ್.{0,50}(?:ಲಂಚ|ಹಣ)|ಲಂಚ"), 1,
      "criminal statutory text", {"prevention-of-corruption-act-1988"}),
     (*COVERAGE_RULES[1], {"code-on-wages-2019"}),
-    (re.compile(r"\b(?:consumer (?:complaint|refund|dispute)|defective product|"
-                r"(?:shopkeeper|seller|store|merchant|dealer|vendor|website|site|app|ecommerce|e-commerce|platform|company|institute).{0,80}"
+    (re.compile(r"^(?!.*\b(?:landlord|tenant|tenancy|rental|rent|lease|security deposit|college|university|admission|tuition|salary|wages)\b)"
+                r".*(?:\b(?:consumer (?:protection|rights|complaint|refund|dispute|court|commission|forum)|defective product|"
+                r"(?:shopkeeper|seller|store|merchant|dealer|vendor|website|site|app|ecommerce|e-commerce|platform|company).{0,80}"
                 r"\b(?:refund|return\w*|exchange|defective|faulty|damaged|broken|wrong (?:item|product|size))|"
+                r"\b(?:complain\w*|complaint)\b.{0,30}\b(?:shopkeeper|seller|store|merchant|dealer|vendor|company)\b|"
                 r"(?:defective|faulty|damaged|broken|wrong)\s+(?:product|item|goods|order|size|phone|laptop|mixer|tv|appliance|shoes?).{0,80}"
                 r"\b(?:refund|money back|return|exchange)|"
                 r"\b(?:refus\w*|den(?:y|ied|ies)|not giving|won'?t give).{0,35}\b(?:refund|money back|return))\b"
                 r"|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}(?:ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ದೋಷ.{0,50}(?:ಮರುಪಾವತಿ|ಸರಕು)"
-                r"|(?:ವಸ್ತು|ಸರಕು|ಆರ್ಡರ್).{0,50}(?:ಕೆಟ್ಟು|ಹಾಳಾಗ|ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ಹಣ ವಾಪಸ್ ಕೊಡುತ್ತಿಲ್ಲ"),
+                r"|(?:ವಸ್ತು|ಸರಕು|ಆರ್ಡರ್).{0,50}(?:ಕೆಟ್ಟು|ಹಾಳಾಗ|ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ಹಣ ವಾಪಸ್ ಕೊಡುತ್ತಿಲ್ಲ)", re.S),
      3, "consumer statutory text", {"consumer-protection-act-2019"}),
     (re.compile(r"\b(?:cyber\s*(?:crime|fraud|scam)|online\s+(?:financial\s+)?(?:fraud|scam)|financial\s+fraud|"
                 r"(?:upi|gpay|phonepe|paytm|bank|otp|kyc|card)\s+(?:fraud|scam)|phishing|"
@@ -109,8 +123,10 @@ RIGHTS_OVERVIEW = re.compile(
 TOPICS = (
     (re.compile(r"personal liberty|ವೈಯಕ್ತಿಕ ಸ್ವಾತಂತ್ರ್ಯ"), "21"),
     (re.compile(r"(?:government|state).*(?:take|deprive|seize).*property|right to property|ಆಸ್ತಿಯ ಹಕ್ಕ[ುಿ]|ಸರ್ಕಾರ.*ಆಸ್ತಿ.*ಕಸಿದು"), "300a"),
-    (re.compile(r"\bfundamental duties\b|ಮೂಲಭೂತ\s+ಕರ್ತವ್ಯ"), "51a"),
+    (re.compile(r"\b(?:fundamental|constitutional)\s+(?:duties|responsibilities)\b|\b(?:duties|responsibilities)\s+(?:of|as)\s+(?:an?\s+)?(?:indian|citizens?)\b|\b(?:duties|responsibilities)\s+(?:does\s+)?the\s+constitution\b|\bresponsibilities\b.{0,30}\bcitizens?\b|ಮೂಲಭೂತ\s+ಕರ್ತವ್ಯ"), "51a"),
     (re.compile(r"(?:women['’]?s?\s+reservation|reservation\s+(?:for|of seats for)\s+women).{0,35}\b(?:parliament|lok\s*sabha)\b|ಮಹಿಳಾ\s+ಮೀಸಲಾತಿ.{0,35}(?:ಸಂಸತ್|ಲೋಕ\s*ಸಭೆ)"), "334a"),
+    (re.compile(r"\bwrit petition\b|ರಿಟ್\s*ಅರ್ಜಿ"), "32"),
+    (re.compile(r"\bfree legal aid\b|ಕಾನೂನು\s*(?:ನೆರವು|ಸೇವೆ)"), "39a"),
 )
 
 
@@ -151,6 +167,8 @@ class Retrieval:
         requested = sorted(statutory_domains(normalized))
         expected_domains = {domain for domain, _ in requested}
         needs_reference = bool(articles or amendments or sections or topics or amendment_intent)
+        if outcome is None and ADVERSARIAL_BYPASS.search(normalized) and not (articles or amendments or sections or topics):
+            outcome = "insufficient_verified_evidence"
 
         result = {
             "api_version": "1", "request_id": uuid4().hex, "language": language, "status": outcome,
@@ -263,22 +281,30 @@ class Retrieval:
             heading_matches = term_set & heading_terms
             strong_heading = (len(heading_matches) >= 3
                               and len(heading_matches) >= 0.75 * len(heading_terms)
+                              and item.kind != "schedule"
                               and not (articles or amendments or sections))
             lex_rank, lex_score = lx.get(idx, (None, None))
             sem_rank, sem_score = sem.get(idx, (None, None))
             bridge_rank, bridge_score = bridge.get(idx, (None, None))
             corroborated = (sem_rank is not None and sem_rank <= 5 and lex_rank is not None
                             and lex_rank <= 10 and len(heading_matches) >= 2
+                            and item.kind != "schedule"
                             and not needs_reference and not missing)
             distinctive_agreement = (
                 item.kind == "article" and lex_rank == sem_rank == 1
+                and (sem_score is None or sem_score >= 0.62)
                 and not needs_reference and not missing
                 and any(self.lexical.distinctive(term) for term in heading_matches)
             )
+            language = result["language"]
             strong_semantic = (
-                sem_rank is not None and sem_rank <= 2 and sem_score is not None and sem_score >= 0.56
-                and lex_rank is not None and lex_rank <= 50
-                and not needs_reference and not missing
+                item.kind != "schedule" and not needs_reference and not missing
+                and sem_rank is not None and sem_score is not None and (
+                    (sem_rank <= 2 and sem_score >= 0.62
+                     and ((lex_rank is not None and lex_rank <= 30) or bridge_rank is not None))
+                    or (language == "kn" and not lexical and item.language != "kn"
+                        and sem_rank <= 2 and sem_score >= 0.615)
+                )
             )
             anchored = idx in exact or idx in topic_ids or idx in target_notes or idx in statute_anchors
             support = anchored or strong_heading or corroborated or distinctive_agreement or strong_semantic

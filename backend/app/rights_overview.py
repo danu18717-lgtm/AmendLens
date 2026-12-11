@@ -6,9 +6,9 @@ from .retrieval_lexical import normalize
 GENERAL = re.compile(r"^(?:(?:what are(?: my| the)?|explain|list|mention|show)\s+)?(?:the\s+)?fundamental rights[?.! ]*$|^ಮೂಲಭೂತ ಹಕ್ಕುಗಳು(?: ಯಾವುವು| ವಿವರಿಸಿ)?[?.! ]*$")
 WOMEN = re.compile(
     r"(?:(?:(?:what are|explain|list|mention|show|tell me about)\s+)?(?:the\s+)?"
-    r"(?:women(?:['’]s)?\s+(?:(?:constitutional|fundamental)\s+)?rights"
-    r"|(?:constitutional |fundamental )?rights (?:of|for) women)"
-    r"|what (?:constitutional |fundamental )?rights do women have)(?: in india)?[?.! ]*"
+    r"(?:women(?:['’]s)?\s+(?:(?:constitutional|fundamental)\s+)?(?:rights|protections)"
+    r"|(?:constitutional |fundamental )?(?:rights|protections) (?:of|for|apply to) women)"
+    r"|what (?:constitutional |fundamental )?(?:rights|protections) (?:do women have|apply to women))(?: in india)?[?.! ]*"
     r"|ಮಹಿಳೆಯರ\s+(?:ಸಾಂವಿಧಾನಿಕ\s+|ಮೂಲಭೂತ\s+)?"
     r"(?:ಹಕ್ಕುಗಳು(?: ಯಾವುವು| ಏನು)?|ಹಕ್ಕುಗಳನ್ನು (?:ತಿಳಿಸಿ|ವಿವರಿಸಿ))[?.! ]*"
     r"|ಮಹಿಳೆಯರಿಗೆ\s+ಯಾವ\s+ಹಕ್ಕುಗಳಿವೆ[?.! ]*"
