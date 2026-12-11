@@ -76,6 +76,132 @@
         "start_offset": 2120,
         "end_offset": 1894,
         "text_sha256": "2ad7907658a40a208f94c3a4a29dba97f56ce5b008021e7be6e0d1fd1240dcd3"
+      },
+      {
+        "reference": "Section 75",
+        "heading": "Sexual harassment and punishment for sexual harassment",
+        "first_page": 40,
+        "last_page": 40,
+        "start_offset": 1670,
+        "end_offset": 2495,
+        "text_sha256": "0ff5645c5d7716c5b4d07b7011eb6aa06a91fb9f522ae53cfbb6e21d529a0df8"
+      },
+      {
+        "reference": "Section 77",
+        "heading": "Voyeurism",
+        "first_page": 40,
+        "last_page": 41,
+        "start_offset": 2884,
+        "end_offset": 458,
+        "text_sha256": "51cc17c9ca2fa507225416e922e9cd7f2768896c10089b5eb0af269927571b27"
+      },
+      {
+        "reference": "Section 79",
+        "heading": "Word, gesture or act intended to insult the modesty of a woman",
+        "first_page": 41,
+        "last_page": 41,
+        "start_offset": 1678,
+        "end_offset": 2180,
+        "text_sha256": "092ebd12b6feb6143647dce7c328de206b85b21a5ab1fc3bbf1af2e432a99921"
+      },
+      {
+        "reference": "Section 80",
+        "heading": "Dowry death",
+        "first_page": 41,
+        "last_page": 41,
+        "start_offset": 2180,
+        "end_offset": 2987,
+        "text_sha256": "18a48888884c4589adebb8d19f5eea735f0589fdcfd8a5963fa5eff8af76a134"
+      },
+      {
+        "reference": "Section 85",
+        "heading": "Husband or relative of husband of a woman subjecting her to cruelty",
+        "first_page": 42,
+        "last_page": 42,
+        "start_offset": 1846,
+        "end_offset": 2136,
+        "text_sha256": "011713787ff966a2399eaaf2cbf1c48e71843f9519e249acd20e511ee00d15c5"
+      },
+      {
+        "reference": "Section 87",
+        "heading": "Kidnapping, abducting or inducing woman to compel her marriage",
+        "first_page": 42,
+        "last_page": 42,
+        "start_offset": 2678,
+        "end_offset": 3603,
+        "text_sha256": "3ec1dc64c2111c48292d2c6602abb16259d6568a79cd9f938dad3e59d26c22a7"
+      },
+      {
+        "reference": "Section 106",
+        "heading": "Causing death by negligence",
+        "first_page": 47,
+        "last_page": 47,
+        "start_offset": 1803,
+        "end_offset": 3008,
+        "text_sha256": "28e45f6d283094ab38aa30ef80ff8727a31e7939aa94dfdbd1f91783855ddec5"
+      },
+      {
+        "reference": "Section 126",
+        "heading": "Wrongful restraint",
+        "first_page": 54,
+        "last_page": 54,
+        "start_offset": 54,
+        "end_offset": 881,
+        "text_sha256": "b0d1bb7f5f371074496e93ab1ef6e0fd6ff2c367dace257a0ef412d2041f69f7"
+      },
+      {
+        "reference": "Section 127",
+        "heading": "Wrongful confinement",
+        "first_page": 54,
+        "last_page": 55,
+        "start_offset": 881,
+        "end_offset": 315,
+        "text_sha256": "3fd5502e4beec1b4cba02ea0052ed26e992dce6bd26a41acb240f3c3f300b425"
+      },
+      {
+        "reference": "Section 303",
+        "heading": "Theft",
+        "first_page": 88,
+        "last_page": 89,
+        "start_offset": 60,
+        "end_offset": 2488,
+        "text_sha256": "48bd2709cc1e6fb3d0a4ffe8a4e7d02ed5ac39577b331230db52231d6a6438cd"
+      },
+      {
+        "reference": "Section 308",
+        "heading": "Extortion",
+        "first_page": 90,
+        "last_page": 91,
+        "start_offset": 1303,
+        "end_offset": 986,
+        "text_sha256": "f5465c6035fc5b8cb62f74a4a2f691d06cff55d3538c060217233443fbbfca6b"
+      },
+      {
+        "reference": "Section 316",
+        "heading": "Criminal breach of trust",
+        "first_page": 93,
+        "last_page": 95,
+        "start_offset": 3522,
+        "end_offset": 167,
+        "text_sha256": "0ba3aa4c4e01f128e8985053962a5b16459e43ed575193bcd4e1922e4e407b40"
+      },
+      {
+        "reference": "Section 336",
+        "heading": "Forgery",
+        "first_page": 103,
+        "last_page": 103,
+        "start_offset": 2455,
+        "end_offset": 3610,
+        "text_sha256": "5a84e870460392d85f6917e9a46468bd2d600ef6d32b99b2769f2804fcd135c9"
+      },
+      {
+        "reference": "Section 351",
+        "heading": "Criminal intimidation",
+        "first_page": 106,
+        "last_page": 107,
+        "start_offset": 2708,
+        "end_offset": 632,
+        "text_sha256": "580970eb185b133e2df6d6a42904a8c5ddba66bf2988ac20bd7594d19e4aa314"
       }
     ]
   },
@@ -120,6 +246,78 @@
         "start_offset": 404,
         "end_offset": 1550,
         "text_sha256": "2f9b46d3d6cb5666f256958bd2f90297b869b6404f309d85c7cff5eb7dc2e1eb"
+      },
+      {
+        "reference": "Section 35",
+        "heading": "When police may arrest without warrant",
+        "first_page": 29,
+        "last_page": 31,
+        "start_offset": 3044,
+        "end_offset": 963,
+        "text_sha256": "4afa049d2615b39513926ebb3adca6ea4d4954d1d36a3ef39932ec6d6d0db86b"
+      },
+      {
+        "reference": "Section 47",
+        "heading": "Person arrested to be informed of grounds of arrest and of right to bail",
+        "first_page": 33,
+        "last_page": 33,
+        "start_offset": 2725,
+        "end_offset": 3261,
+        "text_sha256": "4a38be5edc1a05e2aa2f679d5b55cdaa3672b4931a7561429109fbc8cdb253a7"
+      },
+      {
+        "reference": "Section 51",
+        "heading": "Examination of accused by medical practitioner at the request of police officer",
+        "first_page": 34,
+        "last_page": 34,
+        "start_offset": 1644,
+        "end_offset": 3412,
+        "text_sha256": "800b2ced7eafcd607ee9a79624b93aa3be4ebc5334f7526385d640e430980b68"
+      },
+      {
+        "reference": "Section 58",
+        "heading": "Person arrested not to be detained more than twenty-four hours",
+        "first_page": 36,
+        "last_page": 36,
+        "start_offset": 1120,
+        "end_offset": 1606,
+        "text_sha256": "68fe628393d96a92639dcb2d0ffeb6f28ed5aced0b11ad8d78a82851fe2c3ad9"
+      },
+      {
+        "reference": "Section 144",
+        "heading": "Order for maintenance of wives, children and parents",
+        "first_page": 59,
+        "last_page": 60,
+        "start_offset": 1139,
+        "end_offset": 1680,
+        "text_sha256": "2c9ab8f7fa7d6fb40ea981cc1960737483f76c8272e0daac296b0c7ed6f563c8"
+      },
+      {
+        "reference": "Section 152",
+        "heading": "Conditional order for removal of nuisance",
+        "first_page": 62,
+        "last_page": 63,
+        "start_offset": 3000,
+        "end_offset": 2706,
+        "text_sha256": "dff56ff9c079cecf9423ec7948985e825d8a63f4ee468785257b033c3fa962be"
+      },
+      {
+        "reference": "Section 175",
+        "heading": "Police officer's power to investigate cognizable case",
+        "first_page": 70,
+        "last_page": 70,
+        "start_offset": 1550,
+        "end_offset": 3030,
+        "text_sha256": "304b86b7a9c273bba812f2012831e49a2c1b74dd50289cb38b1e45105313c122"
+      },
+      {
+        "reference": "Section 223",
+        "heading": "Examination of complainant",
+        "first_page": 88,
+        "last_page": 88,
+        "start_offset": 549,
+        "end_offset": 2090,
+        "text_sha256": "b9a79039cb5c358b5ce883949f0957b0c9035ac681c7ad01611a797e0d7b7492"
       }
     ]
   },
@@ -164,6 +362,15 @@
         "start_offset": 5,
         "end_offset": 1844,
         "text_sha256": "ccb36f44c276b1c3648059dbef1a9e28f483a5f59e535ceaa33b6510c920f007"
+      },
+      {
+        "reference": "Section 13",
+        "heading": "Criminal misconduct by a public servant",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 4,
+        "end_offset": 1127,
+        "text_sha256": "edcc41cfadc4b8b205e1685f5e09199d211f0df9efe38175d9ea1d3860724174"
       }
     ]
   },
@@ -217,6 +424,42 @@
         "start_offset": 3565,
         "end_offset": 2128,
         "text_sha256": "c202f4638455fcf374458892a8c1d277afbf036e5d2dfbda925b59f0b74cbc7f"
+      },
+      {
+        "reference": "Section 5",
+        "heading": "Payment of minimum rate of wages",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 605,
+        "end_offset": 764,
+        "text_sha256": "391f6f851c4a0057ada5edd64f0af599f01a1a47f8471eec768682a7ed97795e"
+      },
+      {
+        "reference": "Section 6",
+        "heading": "Fixation of minimum wages",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 764,
+        "end_offset": 2534,
+        "text_sha256": "8a0235ca3672aceadd833cab05c91419e937c9125b5bce793f0f277c40f5f715"
+      },
+      {
+        "reference": "Section 14",
+        "heading": "Wages for overtime work",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 2781,
+        "end_offset": 3254,
+        "text_sha256": "0b4ba9e21be9e6178928b382edb65ed8e8e44bcdbfe96a69cfdc94f9de25a22c"
+      },
+      {
+        "reference": "Section 18",
+        "heading": "Deductions which may be made from wages",
+        "first_page": 12,
+        "last_page": 13,
+        "start_offset": 1524,
+        "end_offset": 3692,
+        "text_sha256": "02ecc7a3c4f2cd16f9ceea847740b33d4b8aaf331c0a08cb4ed22f45412bd3fb"
       }
     ]
   },
@@ -261,6 +504,51 @@
         "start_offset": 620,
         "end_offset": 296,
         "text_sha256": "b749388745c1e540c187f15434ef669654d0b510a5c2560655a2dfa0a83b9cdb"
+      },
+      {
+        "reference": "Section 21",
+        "heading": "Power of Central Authority to issue directions and penalties against false or misleading advertisements",
+        "first_page": 18,
+        "last_page": 18,
+        "start_offset": 4,
+        "end_offset": 2956,
+        "text_sha256": "dabc8e720e3b688abd9ce2c85a49d566eefd88b0f8dcaa368db5abb5da8f128f"
+      },
+      {
+        "reference": "Section 34",
+        "heading": "Jurisdiction of District Commission",
+        "first_page": 20,
+        "last_page": 21,
+        "start_offset": 2324,
+        "end_offset": 340,
+        "text_sha256": "d2deeff5f64d18c731af77542f7ad07258a8fd7485884f4b02ed7458a074e6d6"
+      },
+      {
+        "reference": "Section 69",
+        "heading": "Limitation period",
+        "first_page": 30,
+        "last_page": 30,
+        "start_offset": 3429,
+        "end_offset": 4198,
+        "text_sha256": "fb1a50287e49895343bf1723508857ca83dbd65add83f1c5f043247c8d74a6f2"
+      },
+      {
+        "reference": "Section 84",
+        "heading": "Liability of product manufacturer",
+        "first_page": 33,
+        "last_page": 34,
+        "start_offset": 3404,
+        "end_offset": 394,
+        "text_sha256": "04707d6bdf9a3586096c807943ded266f1473166f8b63c76290ff1e61681957c"
+      },
+      {
+        "reference": "Section 86",
+        "heading": "Liability of product sellers",
+        "first_page": 34,
+        "last_page": 34,
+        "start_offset": 1096,
+        "end_offset": 2389,
+        "text_sha256": "bcf2a7d7a40021271e02315659e67ae96ccb3a2796d139f3120ef05ef9d0888d"
       }
     ]
   },
@@ -296,6 +584,60 @@
         "start_offset": 1785,
         "end_offset": 2122,
         "text_sha256": "dff80d76f1e3f6176b448d34ade4709149750a7a16efbe156bea11269e9fca37"
+      },
+      {
+        "reference": "Section 43",
+        "heading": "Penalty and compensation for damage to computer, computer system, etc.",
+        "first_page": 20,
+        "last_page": 21,
+        "start_offset": 2472,
+        "end_offset": 2955,
+        "text_sha256": "aba36c832b1dd39ab1201852232b317fb1ae7918d3066ec982ae875e57e84ea9"
+      },
+      {
+        "reference": "Section 66",
+        "heading": "Computer related offences",
+        "first_page": 26,
+        "last_page": 26,
+        "start_offset": 206,
+        "end_offset": 764,
+        "text_sha256": "80ab872da5ca6b67e4ab17ade1b2e5443e97d6dbe3c9f08690892dd8e1bda64d"
+      },
+      {
+        "reference": "Section 66C",
+        "heading": "Punishment for identity theft",
+        "first_page": 26,
+        "last_page": 26,
+        "start_offset": 1426,
+        "end_offset": 1785,
+        "text_sha256": "0692ca027e28ff76fa5a486db0950ce7ec431dd882dacbb0bb8691b613c8a5ba"
+      },
+      {
+        "reference": "Section 66E",
+        "heading": "Punishment for violation of privacy",
+        "first_page": 26,
+        "last_page": 27,
+        "start_offset": 2122,
+        "end_offset": 4,
+        "text_sha256": "93dba8ce6037cb2c94ad32ae8087fc9cafc7d88c29dcc9d44d298b2f945c6149"
+      },
+      {
+        "reference": "Section 67",
+        "heading": "Punishment for publishing or transmitting obscene material in electronic form",
+        "first_page": 27,
+        "last_page": 28,
+        "start_offset": 1853,
+        "end_offset": 1149,
+        "text_sha256": "acb6077d134c6171faef71d658c0702a0b5f9021710f609dbb7e8ae7208a248e"
+      },
+      {
+        "reference": "Section 67A",
+        "heading": "Punishment for publishing or transmitting of material containing sexually explicit act, etc., in electronic form",
+        "first_page": 27,
+        "last_page": 28,
+        "start_offset": 2660,
+        "end_offset": 1149,
+        "text_sha256": "905a17534cac70c0f312a985965d8e39527ea23c7690ff0b2c77ba0fdbdce117"
       }
     ]
   },
@@ -350,6 +692,1622 @@
         "start_offset": 1252,
         "end_offset": 1635,
         "text_sha256": "f1d0a57c56aed27a9ae3a083e398b6faaa9315ef36676942a1fdaa4ae95215f8"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "code-of-civil-procedure-1908",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Code of Civil Procedure, 1908",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content",
+      "version": "india-code-1908-act-5",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 5 of 1908, commenced 1909-01-01. Integration review only; no independent legal review.",
+      "sha256": "393b8848fdfc476a21cc3abf4f0d3f510557e2dff6fc6914b1f379bea1730614",
+      "raw_file": "raw/legislation/code-of-civil-procedure-1908.pdf"
+    },
+    "commenced_on": "1909-01-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=38",
+    "provisions": [
+      {
+        "reference": "Section 9",
+        "heading": "Courts to try all civil suits unless barred",
+        "first_page": 38,
+        "last_page": 39,
+        "start_offset": 1118,
+        "end_offset": 2193,
+        "text_sha256": "17a68eadd62b25c45d53b9c95cdb161b050e4e195ff8f7aab8fc2085d9421e94"
+      },
+      {
+        "reference": "Section 89",
+        "heading": "Settlement of disputes outside the Court",
+        "first_page": 65,
+        "last_page": 65,
+        "start_offset": 962,
+        "end_offset": 2591,
+        "text_sha256": "1d708785f335d0ac158422c8b8a7ab68e3c5217e70de2dddc6b3ff04eccf75f1"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "specific-relief-act-1963",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Specific Relief Act, 1963",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/aba411f8-4c8d-4c8e-af29-64d442ae80f0/content",
+      "version": "india-code-1963-act-47",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 47 of 1963, commenced 1964-03-01. Integration review only; no independent legal review.",
+      "sha256": "03660ec172658bab824d345dd7342572589da97315bc5ae560b4c09992849fd6",
+      "raw_file": "raw/legislation/specific-relief-act-1963.pdf"
+    },
+    "commenced_on": "1964-03-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/aba411f8-4c8d-4c8e-af29-64d442ae80f0/content#page=3",
+    "provisions": [
+      {
+        "reference": "Section 36",
+        "heading": "Preventive relief how granted",
+        "first_page": 16,
+        "last_page": 16,
+        "start_offset": 567,
+        "end_offset": 703,
+        "text_sha256": "e48f3ecca1231db715e197e6a51921342ccd67e1f09e921fc9ac333867d3a974"
+      },
+      {
+        "reference": "Section 37",
+        "heading": "Temporary and perpetual injunctions",
+        "first_page": 16,
+        "last_page": 16,
+        "start_offset": 703,
+        "end_offset": 1302,
+        "text_sha256": "a1505afb5bdd347ca528c2fac15ecb1932ca7a21e68b0a6cc89d10e94a6c0956"
+      },
+      {
+        "reference": "Section 38",
+        "heading": "Perpetual injunction when granted",
+        "first_page": 16,
+        "last_page": 16,
+        "start_offset": 1302,
+        "end_offset": 2272,
+        "text_sha256": "5e52a6191947abcd3f61fb87e22eb969736da1b5d6d62d1934bcfb1d9a2eeac7"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "indian-easements-act-1882",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Indian Easements Act, 1882",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/a4b116ba-62b0-4a50-a010-617417512559/content",
+      "version": "india-code-1882-act-5",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 5 of 1882, commenced 1882-07-01. Integration review only; no independent legal review.",
+      "sha256": "5b5d1e024607bffb9e5860d437a26d9a19f5708173e4a23916b8ccf42bc66a61",
+      "raw_file": "raw/legislation/indian-easements-act-1882.pdf"
+    },
+    "commenced_on": "1882-07-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/a4b116ba-62b0-4a50-a010-617417512559/content#page=3",
+    "provisions": [
+      {
+        "reference": "Section 4",
+        "heading": "Easement defined",
+        "first_page": 5,
+        "last_page": 5,
+        "start_offset": 40,
+        "end_offset": 2507,
+        "text_sha256": "f07fe5cbb25edba9d7b139d00df424a810eaad74d5943867ced0e3d6ff678648"
+      },
+      {
+        "reference": "Section 15",
+        "heading": "Acquisition by prescription",
+        "first_page": 9,
+        "last_page": 10,
+        "start_offset": 1286,
+        "end_offset": 1172,
+        "text_sha256": "cbfc2fa6fc0d06b931addb46618d65c0e312ee18a5e3959223a66e537cc46069"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "code-on-social-security-2020",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Code on Social Security, 2020",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/0d5654a4-6119-4ef2-98d5-2a2fecd979dc/content",
+      "version": "india-code-2025-11-21",
+      "edition_as_of": "2025-11-21",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 36 of 2020. S.O. 5319(E) dated 2025-11-21 brought ss. 1-14, 17-141, 144-163 into force, subsuming Maternity Benefit Act, 1961 and EPF & MP Act, 1952. Integration review only; no independent legal review.",
+      "sha256": "3878d95fc1343c62b56288c484a4dd7369dd279bbe601c6a6f522aef892fb605",
+      "raw_file": "raw/legislation/code-on-social-security-2020.pdf"
+    },
+    "commenced_on": "2025-11-21",
+    "official_notice": "https://egazette.gov.in/WriteReadData/2025/267882.pdf",
+    "provisions": [
+      {
+        "reference": "Section 59",
+        "heading": "Employment of, or work by, women prohibited during certain period",
+        "first_page": 49,
+        "last_page": 49,
+        "start_offset": 655,
+        "end_offset": 2083,
+        "text_sha256": "b9a2dfcbaf891d3e90caee3c08e13b2219aa50fddc5c25770eedb6346d88fa2f"
+      },
+      {
+        "reference": "Section 60",
+        "heading": "Right to payment of maternity benefit",
+        "first_page": 49,
+        "last_page": 50,
+        "start_offset": 2083,
+        "end_offset": 1473,
+        "text_sha256": "63b58d205798ec29b542f9ca1567389f81e677bf4f3495bbd773918d911b7f8e"
+      },
+      {
+        "reference": "Section 68",
+        "heading": "Dismissal during absence of pregnancy",
+        "first_page": 51,
+        "last_page": 52,
+        "start_offset": 2931,
+        "end_offset": 4,
+        "text_sha256": "714b55f1b000cd91bad7a7479874a784f165fffef430a833d3083975e5621f67"
+      },
+      {
+        "reference": "Section 125",
+        "heading": "Assessment and determination of dues from employer",
+        "first_page": 75,
+        "last_page": 76,
+        "start_offset": 1732,
+        "end_offset": 2955,
+        "text_sha256": "18b3940fa9121d75c5ddf60b2a1af043418096b359d76483e09afe5eaf1a1694"
+      },
+      {
+        "reference": "Section 133",
+        "heading": "Penalty for failure to pay contributions, etc.",
+        "first_page": 80,
+        "last_page": 81,
+        "start_offset": 2323,
+        "end_offset": 2209,
+        "text_sha256": "0b50bbf7432f3d8caabec43d58d2590ff9f1e482f06fc09d46ef5820ed6f6d93"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "posh-act-2013",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640/content",
+      "version": "india-code-2013-act-14",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 14 of 2013, commenced 2013-12-09. Integration review only; no independent legal review.",
+      "sha256": "e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2",
+      "raw_file": "raw/legislation/posh-act-2013.pdf"
+    },
+    "commenced_on": "2013-12-09",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640/content#page=4",
+    "provisions": [
+      {
+        "reference": "Section 3",
+        "heading": "Prevention of sexual harassment",
+        "first_page": 7,
+        "last_page": 7,
+        "start_offset": 1628,
+        "end_offset": 2420,
+        "text_sha256": "b4d10ea391c4424c867e2bafcb0a869a2b3d40ddc85293debfd0608c96bca926"
+      },
+      {
+        "reference": "Section 4",
+        "heading": "Constitution of Internal Complaints Committee",
+        "first_page": 7,
+        "last_page": 8,
+        "start_offset": 2420,
+        "end_offset": 2352,
+        "text_sha256": "b3eaecbd50eaf21b6ef4b17e6858c08194cd6d57e29fbd2e3d7e092524865185"
+      },
+      {
+        "reference": "Section 6",
+        "heading": "Constitution and jurisdiction of Local Committee",
+        "first_page": 8,
+        "last_page": 9,
+        "start_offset": 2622,
+        "end_offset": 581,
+        "text_sha256": "589732813c10a7ce3ad0133e99dc8bc91296eb6a1ef0adeeca09c5016d0d6e5b"
+      },
+      {
+        "reference": "Section 9",
+        "heading": "Complaint of sexual harassment",
+        "first_page": 10,
+        "last_page": 10,
+        "start_offset": 844,
+        "end_offset": 2084,
+        "text_sha256": "a58fe560de7963fba27d26890f753d8d221ca123e28efb2a73adf7a56756445b"
+      },
+      {
+        "reference": "Section 19",
+        "heading": "Duties of employer",
+        "first_page": 13,
+        "last_page": 14,
+        "start_offset": 2223,
+        "end_offset": 242,
+        "text_sha256": "52856a0a1b4cd29d74105bb182824f6acfdc2ba06788bbc19f5b16953aeafc58"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "protection-of-women-from-domestic-violence-act-2005",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Protection of Women from Domestic Violence Act, 2005",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/6b88d866-050f-4779-a212-6676d85e1519/content",
+      "version": "india-code-2005-act-43",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 43 of 2005, commenced 2006-10-26. Integration review only; no independent legal review.",
+      "sha256": "4a68d6fc010dd293e5cf3f53821bf4abbd835dfd437235b139321aee6e7325ea",
+      "raw_file": "raw/legislation/protection-of-women-from-domestic-violence-act-2005.pdf"
+    },
+    "commenced_on": "2006-10-26",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/6b88d866-050f-4779-a212-6676d85e1519/content#page=3",
+    "provisions": [
+      {
+        "reference": "Section 3",
+        "heading": "Definition of domestic violence",
+        "first_page": 6,
+        "last_page": 7,
+        "start_offset": 1645,
+        "end_offset": 1188,
+        "text_sha256": "2355ec74befb897ce9976ea3fb452fc1749bb403d2b95b28f154a316517eb416"
+      },
+      {
+        "reference": "Section 12",
+        "heading": "Application to Magistrate",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 881,
+        "end_offset": 2634,
+        "text_sha256": "20c483be073055cff4dd0144958170c4f2da3d61ecf0690ca0aeff26fb4632e2"
+      },
+      {
+        "reference": "Section 18",
+        "heading": "Protection orders",
+        "first_page": 10,
+        "last_page": 10,
+        "start_offset": 1043,
+        "end_offset": 2351,
+        "text_sha256": "92413666e672972b118882dbe660f5ffe1de55c404f67262a590d879203d1115"
+      },
+      {
+        "reference": "Section 19",
+        "heading": "Residence orders",
+        "first_page": 10,
+        "last_page": 11,
+        "start_offset": 2351,
+        "end_offset": 1495,
+        "text_sha256": "9e5fed152e265e7fa7638d2b964be16121fa7fbc50511c46449b368960327bb8"
+      },
+      {
+        "reference": "Section 20",
+        "heading": "Monetary reliefs",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 1495,
+        "end_offset": 3502,
+        "text_sha256": "c2c5ee862c85302877d1cdf275020df83d739f88c667d6d518646128db3b307f"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "dowry-prohibition-act-1961",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Dowry Prohibition Act, 1961",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/62b128dc-7764-48dc-a95d-7b137fde39b3/content",
+      "version": "india-code-1961-act-28",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 28 of 1961, commenced 1961-07-01. Integration review only; no independent legal review.",
+      "sha256": "034a4d078ba34e0f4bf5039b46a836a8277ee2260a8a02b5f6d7d0b57e5f999f",
+      "raw_file": "raw/legislation/dowry-prohibition-act-1961.pdf"
+    },
+    "commenced_on": "1961-07-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/62b128dc-7764-48dc-a95d-7b137fde39b3/content#page=3",
+    "provisions": [
+      {
+        "reference": "Section 2",
+        "heading": "Definition of dowry",
+        "first_page": 4,
+        "last_page": 5,
+        "start_offset": 487,
+        "end_offset": 563,
+        "text_sha256": "b42d3384b8c7d92e7a5150e23cc6c8da3dd7f1c8586939a651aea8cc0f539ded"
+      },
+      {
+        "reference": "Section 3",
+        "heading": "Penalty for giving or taking dowry",
+        "first_page": 5,
+        "last_page": 5,
+        "start_offset": 563,
+        "end_offset": 1967,
+        "text_sha256": "34bf5718ab9f3ca8e77d99e5c944215802ba35b264b6906087e387ffb27a414f"
+      },
+      {
+        "reference": "Section 4",
+        "heading": "Penalty for demanding dowry",
+        "first_page": 5,
+        "last_page": 5,
+        "start_offset": 1967,
+        "end_offset": 2507,
+        "text_sha256": "4a4302d7ee58957b80b6a9294b32651adda9fc4a588563c44c4089617e42ad51"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "prohibition-of-child-marriage-act-2006",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Prohibition of Child Marriage Act, 2006",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/cb6cb16e-8ee4-4f24-bc4f-c1084a402fc8/content",
+      "version": "india-code-2006-act-6",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 6 of 2007, commenced 2007-11-01. Integration review only; no independent legal review.",
+      "sha256": "c2b8495708d337dc7bfde83ad4a2ec4b81d8d1dbabe1954f4fbfbe43bcda57be",
+      "raw_file": "raw/legislation/prohibition-of-child-marriage-act-2006.pdf"
+    },
+    "commenced_on": "2007-11-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/cb6cb16e-8ee4-4f24-bc4f-c1084a402fc8/content#page=3",
+    "provisions": [
+      {
+        "reference": "Section 3",
+        "heading": "Child marriages to be voidable at the option of contracting party being a child",
+        "first_page": 4,
+        "last_page": 5,
+        "start_offset": 2301,
+        "end_offset": 1696,
+        "text_sha256": "afa396d0a8938b061dda162ab6184a23557b32ee105d3cb5f92dba6640050d90"
+      },
+      {
+        "reference": "Section 9",
+        "heading": "Punishment for male adult marrying a child",
+        "first_page": 6,
+        "last_page": 6,
+        "start_offset": 910,
+        "end_offset": 1531,
+        "text_sha256": "69337866de002a1f51337013bd5cb05c5de4b3707d55de89960b3ca719f6b978"
+      },
+      {
+        "reference": "Section 10",
+        "heading": "Punishment for solemnising a child marriage",
+        "first_page": 6,
+        "last_page": 6,
+        "start_offset": 1531,
+        "end_offset": 2235,
+        "text_sha256": "61b558f37d0962a7c390c386cc4d98a7c18e60a0948a011279c1694c0becdb5e"
+      },
+      {
+        "reference": "Section 13",
+        "heading": "Power of court to issue injunction prohibiting child marriage",
+        "first_page": 7,
+        "last_page": 8,
+        "start_offset": 484,
+        "end_offset": 3,
+        "text_sha256": "ad01f2b27b619dc132ce956c1d368b983106d18931fbd26443b49d1d827d5e3a"
+      },
+      {
+        "reference": "Section 16",
+        "heading": "Child Marriage Prohibition Officers",
+        "first_page": 8,
+        "last_page": 8,
+        "start_offset": 798,
+        "end_offset": 2948,
+        "text_sha256": "d8227311ec952b06be360494ab36a9cdbb671993f83a33c52e94dc42b9661ead"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "hindu-marriage-act-1955",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Hindu Marriage Act, 1955",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/526166d6-239d-4b6c-8999-c776179dea69/content",
+      "version": "india-code-1955-act-25",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 25 of 1955, commenced 1955-05-18. Integration review only; no independent legal review.",
+      "sha256": "f219e8e6c6e6cf4b2f73b3b7dcbfabcddc3ccd2cc11d98cdf6b2757cb74d9e9e",
+      "raw_file": "raw/legislation/hindu-marriage-act-1955.pdf"
+    },
+    "commenced_on": "1955-05-18",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/526166d6-239d-4b6c-8999-c776179dea69/content#page=3",
+    "provisions": [
+      {
+        "reference": "Section 13",
+        "heading": "Divorce",
+        "first_page": 9,
+        "last_page": 10,
+        "start_offset": 3,
+        "end_offset": 2635,
+        "text_sha256": "13169e14ec2d12ecbf538cb13228855bf7b9946f064a10002814a7bd37f35eb8"
+      },
+      {
+        "reference": "Section 13B",
+        "heading": "Divorce by mutual consent",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 4,
+        "end_offset": 1131,
+        "text_sha256": "8d2405cd1cee8661ecdd8e7c03125585e15b54c034f04ea9cce2ad31b626d392"
+      },
+      {
+        "reference": "Section 19",
+        "heading": "Court to which petition shall be presented",
+        "first_page": 12,
+        "last_page": 12,
+        "start_offset": 1737,
+        "end_offset": 2574,
+        "text_sha256": "9e2cedeba26f607ca1fc476bf317869f00e48423189058ebb10d9115672942a1"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "special-marriage-act-1954",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Special Marriage Act, 1954",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/ec3f21c1-cdda-4c2f-a290-f877dab8b380/content",
+      "version": "india-code-1954-act-43",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 43 of 1954, commenced 1955-01-01. Integration review only; no independent legal review.",
+      "sha256": "2c8b872a83e150d8bf56a830d0a8bb3529c6d7e07e69945dd3921566b19108c5",
+      "raw_file": "raw/legislation/special-marriage-act-1954.pdf"
+    },
+    "commenced_on": "1955-01-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/ec3f21c1-cdda-4c2f-a290-f877dab8b380/content#page=3",
+    "provisions": [
+      {
+        "reference": "Section 27",
+        "heading": "Divorce",
+        "first_page": 12,
+        "last_page": 14,
+        "start_offset": 3018,
+        "end_offset": 779,
+        "text_sha256": "f844c57bcd1b89c934052e5f6a317a7b2bfc313afeaeb0bd0326d23197e7d03d"
+      },
+      {
+        "reference": "Section 28",
+        "heading": "Divorce by mutual consent",
+        "first_page": 14,
+        "last_page": 14,
+        "start_offset": 1192,
+        "end_offset": 2184,
+        "text_sha256": "0771160eba2bd8a91d3e04a72d7c9f29d62e96c1e49faf2a0aaa81397a98d66f"
+      },
+      {
+        "reference": "Section 31",
+        "heading": "Court to which petition should be made",
+        "first_page": 15,
+        "last_page": 15,
+        "start_offset": 429,
+        "end_offset": 1753,
+        "text_sha256": "f88255ac4ed50b986c1ea51228ca25839a21ff1755555190a98caba7e22c5a00"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "transfer-of-property-act-1882",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Transfer of Property Act, 1882",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content",
+      "version": "india-code-1882-act-4",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 4 of 1882, commenced 1882-07-01. Integration review only; no independent legal review.",
+      "sha256": "28f73f2e4ab32913b7bd2c1d46fba41f4dd86ba845502823cc47d77cace3b623",
+      "raw_file": "raw/legislation/transfer-of-property-act-1882.pdf"
+    },
+    "commenced_on": "1882-07-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content#page=8",
+    "provisions": [
+      {
+        "reference": "Section 54",
+        "heading": "Sale how made",
+        "first_page": 20,
+        "last_page": 20,
+        "start_offset": 1550,
+        "end_offset": 2926,
+        "text_sha256": "0bf8a5990826e932a09ef67075c4962cddb40f8f886020db4cfc7b0c364969f8"
+      },
+      {
+        "reference": "Section 105",
+        "heading": "Lease defined",
+        "first_page": 37,
+        "last_page": 38,
+        "start_offset": 3084,
+        "end_offset": 4,
+        "text_sha256": "00e1205b52424426a0dc338d1213151333b8849d7906f50982ef901a297a0ae4"
+      },
+      {
+        "reference": "Section 106",
+        "heading": "Duration of certain leases in absence of written contract or local usage",
+        "first_page": 38,
+        "last_page": 38,
+        "start_offset": 4,
+        "end_offset": 1390,
+        "text_sha256": "1560e1e8d949825b47d2a4b8a901631a26f8d002f7036f2e85ce5b70ce25121d"
+      },
+      {
+        "reference": "Section 108",
+        "heading": "Rights and liabilities of lessor and lessee",
+        "first_page": 38,
+        "last_page": 40,
+        "start_offset": 2315,
+        "end_offset": 250,
+        "text_sha256": "c5c769deba72edd0ab626f42262bd44aa5ab2208e75c607bebf0be1fe16c44ef"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "hindu-succession-act-1956",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Hindu Succession Act, 1956",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/08b1e3ba-8e9d-4022-8cb7-b0b2ac577f3e/content",
+      "version": "india-code-1956-act-30",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 30 of 1956 as amended by Act 39 of 2005. Integration review only; no independent legal review.",
+      "sha256": "d2c8389d14b02be68dbf4d1ff039cc3c0a64378a0748683292583be35b748b34",
+      "raw_file": "raw/legislation/hindu-succession-act-1956.pdf"
+    },
+    "commenced_on": "1956-06-17",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/08b1e3ba-8e9d-4022-8cb7-b0b2ac577f3e/content#page=7",
+    "provisions": [
+      {
+        "reference": "Section 6",
+        "heading": "Devolution of interest in coparcenary property",
+        "first_page": 7,
+        "last_page": 9,
+        "start_offset": 1367,
+        "end_offset": 888,
+        "text_sha256": "f08049254e67cbbf983efcf4f172f4b315e508b4de1e58134305ac7be0b06139"
+      },
+      {
+        "reference": "Section 8",
+        "heading": "General rules of succession in the case of males",
+        "first_page": 10,
+        "last_page": 10,
+        "start_offset": 2348,
+        "end_offset": 2906,
+        "text_sha256": "08598be4a848086f04f2007d23cf2e4d3bf33b2948619632c800baa4363f7168"
+      },
+      {
+        "reference": "Section 15",
+        "heading": "General rules of succession in the case of female Hindus",
+        "first_page": 11,
+        "last_page": 12,
+        "start_offset": 2662,
+        "end_offset": 521,
+        "text_sha256": "3af5542fee895c09168081615b56f23619d47089f1559fc03a86bcff3820bbd2"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "registration-act-1908",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Registration Act, 1908",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/ce87aa66-924e-4f1b-bc7e-56f754ec1e04/content",
+      "version": "india-code-1908-act-16",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 16 of 1908, commenced 1909-01-01. Integration review only; no independent legal review.",
+      "sha256": "736a9560fb7c323874e79d3a4a884f36ca979a30dab73110cdabe2662ae35a22",
+      "raw_file": "raw/legislation/registration-act-1908.pdf"
+    },
+    "commenced_on": "1909-01-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/ce87aa66-924e-4f1b-bc7e-56f754ec1e04/content#page=8",
+    "provisions": [
+      {
+        "reference": "Section 17",
+        "heading": "Documents of which registration is compulsory",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 1533,
+        "end_offset": 3699,
+        "text_sha256": "b27b2fe6c4656a5f2d511f3abd04976dae83a368f3ebbb8651a4e2f54db3a7cf"
+      },
+      {
+        "reference": "Section 49",
+        "heading": "Effect of non-registration of documents required to be registered",
+        "first_page": 27,
+        "last_page": 28,
+        "start_offset": 2521,
+        "end_offset": 1568,
+        "text_sha256": "fd7f62f9dec176e6abb742aeb77e1f6736dedab352488f57075dd702d3096143"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "karnataka-rent-act-1999",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Karnataka Rent Act, 1999",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/42804bcc-e054-46ab-9253-e39fca1a2a25/content",
+      "version": "india-code-ka-2001-act-34",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "Karnataka",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Karnataka Act 34 of 2001, commenced 2001-12-31. Integration review only; no independent legal review.",
+      "sha256": "1c3e3ad5e839e00a0f0959c4cda424c8452359a9b87ef605c42f2ffb55b6b3e8",
+      "raw_file": "raw/legislation/karnataka-rent-act-1999.pdf"
+    },
+    "commenced_on": "2001-12-31",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/42804bcc-e054-46ab-9253-e39fca1a2a25/content#page=7",
+    "provisions": [
+      {
+        "reference": "Section 2",
+        "heading": "Application of the Act",
+        "first_page": 7,
+        "last_page": 9,
+        "start_offset": 1108,
+        "end_offset": 1925,
+        "text_sha256": "f9384b832971ecb20b7fe0cc01b1cc98f086e027fb34f9f91af5142b69a2b3a9"
+      },
+      {
+        "reference": "Section 11",
+        "heading": "Unlawful charges not to be claimed",
+        "first_page": 16,
+        "last_page": 17,
+        "start_offset": 989,
+        "end_offset": 6,
+        "text_sha256": "dde927a42f5a9f25403bc901797e39b7d5a2ab1f6e5b8feeb7d4118e53a32bc0"
+      },
+      {
+        "reference": "Section 27",
+        "heading": "Protection of tenants against eviction",
+        "first_page": 26,
+        "last_page": 26,
+        "start_offset": 43,
+        "end_offset": 2199,
+        "text_sha256": "64a45148122b89a6a3ee9e1f2fe54c2b7b7f1a132641f7e88a1e5e43e32ec78f"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "karnataka-land-revenue-act-1964",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Karnataka Land Revenue Act, 1964",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/2b21d735-b27e-477e-ba6c-e088ba22c07f/content",
+      "version": "india-code-ka-1964-act-12",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "Karnataka",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Karnataka Act 12 of 1964, commenced 1964-04-01. Integration review only; no independent legal review.",
+      "sha256": "1f72fdb9187d425692a33e60fdefdf7e12ba988f543be066142926058b3f9b50",
+      "raw_file": "raw/legislation/karnataka-land-revenue-act-1964.pdf"
+    },
+    "commenced_on": "1964-04-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/2b21d735-b27e-477e-ba6c-e088ba22c07f/content#page=80",
+    "provisions": [
+      {
+        "reference": "Section 128",
+        "heading": "Acquisitions of rights to be reported",
+        "first_page": 87,
+        "last_page": 88,
+        "start_offset": 2418,
+        "end_offset": 2718,
+        "text_sha256": "dda049d4fd682c31e94af391cbeaf96eaa459fb0cd6fdc3de7810b1c6f50d8ba"
+      },
+      {
+        "reference": "Section 129",
+        "heading": "Registration of mutations and register of disputed cases",
+        "first_page": 88,
+        "last_page": 89,
+        "start_offset": 2718,
+        "end_offset": 1067,
+        "text_sha256": "2532d94648638a14882e042aa0ac4a0e8efc5648fc586dd9c1c9b48769617cb0"
+      },
+      {
+        "reference": "Section 136",
+        "heading": "Appeal and Revision",
+        "first_page": 91,
+        "last_page": 91,
+        "start_offset": 1588,
+        "end_offset": 2502,
+        "text_sha256": "7ad818f40c145ba04521d4ec3116b8625d119066f892502900795400f42c56a2"
+      },
+      {
+        "reference": "Section 140",
+        "heading": "Determination of boundaries of fields",
+        "first_page": 92,
+        "last_page": 92,
+        "start_offset": 1677,
+        "end_offset": 2733,
+        "text_sha256": "d607e14d0023feaf6e157b448f4c4326efc5f72529da00c463673432b2fa0aa9"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "right-to-education-act-2009",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Right of Children to Free and Compulsory Education Act, 2009",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/af6cc026-4583-45b2-86db-4d3db5ef1d3f/content",
+      "version": "india-code-2009-act-35",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 35 of 2009, commenced 2010-04-01. Integration review only; no independent legal review.",
+      "sha256": "1c4b9f693279057045dd9ef24daa50d3939f6770110681b9fe3dec428f287fb7",
+      "raw_file": "raw/legislation/right-to-education-act-2009.pdf"
+    },
+    "commenced_on": "2010-04-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/af6cc026-4583-45b2-86db-4d3db5ef1d3f/content#page=6",
+    "provisions": [
+      {
+        "reference": "Section 3",
+        "heading": "Right of child to free and compulsory education",
+        "first_page": 6,
+        "last_page": 7,
+        "start_offset": 2782,
+        "end_offset": 1747,
+        "text_sha256": "60b22283dbd9a5e0f84ce653f73a9277b130d3e7777553c2d9be7721c731bcd6"
+      },
+      {
+        "reference": "Section 12",
+        "heading": "Extent of school's responsibility for free and compulsory education",
+        "first_page": 9,
+        "last_page": 10,
+        "start_offset": 2704,
+        "end_offset": 1891,
+        "text_sha256": "63abecf9c4b1996d1d4da71fcb340b77436d16c74e5bf1e257ab3d0cc95d73a4"
+      },
+      {
+        "reference": "Section 13",
+        "heading": "No capitation fee and screening procedure for admission",
+        "first_page": 10,
+        "last_page": 10,
+        "start_offset": 1891,
+        "end_offset": 2543,
+        "text_sha256": "1a375d98295e074080b4d790f8c0d45d665d35e1c7e22dee0908ab44817b792c"
+      },
+      {
+        "reference": "Section 17",
+        "heading": "Prohibition of physical punishment and mental harassment to child",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 1188,
+        "end_offset": 1488,
+        "text_sha256": "59b6e172670e850dab3820198c44a9b350f32d71265bf9d328a96a173d987b28"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "ugc-anti-ragging-regulations-2009",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "UGC Regulations on Curbing the Menace of Ragging in Higher Educational Institutions, 2009",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/045e8851-e879-4d7b-9aaf-304a25c58600/content",
+      "version": "ugc-2009-gazette",
+      "edition_as_of": "2009-07-04",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified official UGC Gazette notification dated 2009-07-04 via India Code repository. Integration review only; no independent legal review.",
+      "sha256": "ade3661fa987703d880b7db219831489dcf8cdf7f83f60c4dea502e12b515045",
+      "raw_file": "raw/legislation/ugc-anti-ragging-regulations-2009.pdf"
+    },
+    "commenced_on": "2009-07-04",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/045e8851-e879-4d7b-9aaf-304a25c58600/content#page=3",
+    "provisions": [
+      {
+        "reference": "Regulation 3",
+        "heading": "What constitutes Ragging",
+        "first_page": 3,
+        "last_page": 5,
+        "start_offset": 252,
+        "end_offset": 741,
+        "text_sha256": "ea86dac557d7c2ad84ba2f46ba7848cde3bf8a4c2c1d10d9ee76497acfdf5f4e"
+      },
+      {
+        "reference": "Regulation 7",
+        "heading": "Action to be taken by the Head of the institution",
+        "first_page": 16,
+        "last_page": 17,
+        "start_offset": 1577,
+        "end_offset": 1428,
+        "text_sha256": "5047f6cbe27f75f9620e48d6ea8f700581fe7c185025699d8f896c1364ae338b"
+      },
+      {
+        "reference": "Regulation 9",
+        "heading": "Administrative action in the event of ragging",
+        "first_page": 20,
+        "last_page": 22,
+        "start_offset": 213,
+        "end_offset": 1613,
+        "text_sha256": "bcb6955e3070bb542f85c00b6fb38c0346dc8b61b55f802799caf8bf32aaad96"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "ugc-fee-refund-policy-2025-26",
+      "source_id": "ugc",
+      "category": "legislation",
+      "title": "UGC Fee Refund Policy for Academic Session 2025–26",
+      "publisher": "University Grants Commission",
+      "official_url": "https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf",
+      "version": "ugc-2025-10-27",
+      "edition_as_of": "2025-10-27",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified official UGC public notice D.O.No.F.12-5/2024 dated 2025-10-27 plus annexed UGC guidelines. Integration review only; no independent legal review.",
+      "sha256": "0bd29049ba9492bdd64b04b56f4453015d7f2ba72bdfa72d910b79051d629acc",
+      "raw_file": "raw/legislation/ugc-fee-refund-policy-2025-26.pdf"
+    },
+    "commenced_on": "2025-10-27",
+    "official_notice": "https://www.ugc.gov.in/pdfnews/1857727_Fee-Refund-Policy-2025-26.pdf#page=1",
+    "provisions": [
+      {
+        "reference": "Notice 2025-26",
+        "heading": "UGC Fee Refund Policy Notice (October 27, 2025)",
+        "first_page": 1,
+        "last_page": 1,
+        "start_offset": 0,
+        "end_offset": 1459,
+        "text_sha256": "9accbe70ea6fd017f156ab6e95157e68ba086eb24a0687f28d0037e529de25a9"
+      },
+      {
+        "reference": "Refund Guidelines",
+        "heading": "UGC Fee Refund Slabs and Caution Deposit",
+        "first_page": 5,
+        "last_page": 5,
+        "start_offset": 0,
+        "end_offset": 2057,
+        "text_sha256": "52d2ffb83249c2e438fb42560b445b0aa8c0281f3b3ffb231ed5605b3e8753af"
+      },
+      {
+        "reference": "Certificate Non-Retention",
+        "heading": "UGC Direction Against Retention of Original Certificates",
+        "first_page": 10,
+        "last_page": 11,
+        "start_offset": 0,
+        "end_offset": 2264,
+        "text_sha256": "7d911522ae042bcab3f4f16af368e59d2af3ecac5a92df1150496fb33f9504a5"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "environment-protection-act-1986",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Environment (Protection) Act, 1986",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/2eeec562-717d-4070-b70e-a91a4269c9ca/content",
+      "version": "india-code-1986-act-29",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 29 of 1986, commenced 1986-11-19. Integration review only; no independent legal review.",
+      "sha256": "d9712743c39faeb1019c08af3b0b2856ca3c905c4bd6299ee4a928576fdc9169",
+      "raw_file": "raw/legislation/environment-protection-act-1986.pdf"
+    },
+    "commenced_on": "1986-11-19",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/2eeec562-717d-4070-b70e-a91a4269c9ca/content#page=5",
+    "provisions": [
+      {
+        "reference": "Section 5",
+        "heading": "Power to give directions",
+        "first_page": 5,
+        "last_page": 5,
+        "start_offset": 1581,
+        "end_offset": 2293,
+        "text_sha256": "48143910dadd648f84ea1c14ce41813930e1c844f8f5059fd716877433af4297"
+      },
+      {
+        "reference": "Section 7",
+        "heading": "Persons carrying on industry, operation, etc., not to allow emission or discharge of environmental pollutants",
+        "first_page": 5,
+        "last_page": 6,
+        "start_offset": 3763,
+        "end_offset": 158,
+        "text_sha256": "422f97ee2d64f7966684bcd63887fb685faf850bc6c5e1fb4a42c5b72f53fc22"
+      },
+      {
+        "reference": "Section 15",
+        "heading": "Penalty for contravention of the provisions of the Act and the rules, orders and directions",
+        "first_page": 8,
+        "last_page": 8,
+        "start_offset": 1693,
+        "end_offset": 2321,
+        "text_sha256": "93c1164b91e33573c9db91443e3138632043f7289a697bb914fe7934416fb753"
+      },
+      {
+        "reference": "Section 19",
+        "heading": "Cognizance of offences",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 1156,
+        "end_offset": 1702,
+        "text_sha256": "671b3078d3fcb24fbb1200a244b2ca56241419bc90ffd1be245ccd688abda923"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "water-act-1974",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Water (Prevention and Control of Pollution) Act, 1974",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/185a9d3a-b38a-443f-8a76-8b1e8cf0f78b/content",
+      "version": "india-code-1974-act-6",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 6 of 1974, commenced 1974-03-23. Integration review only; no independent legal review.",
+      "sha256": "ebe14e7e1f4a4f1ef29ec41e521f8df053c752be56d168dcd26c286503d87c4c",
+      "raw_file": "raw/legislation/water-act-1974.pdf"
+    },
+    "commenced_on": "1974-03-23",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/185a9d3a-b38a-443f-8a76-8b1e8cf0f78b/content#page=17",
+    "provisions": [
+      {
+        "reference": "Section 24",
+        "heading": "Prohibition on use of stream or well for disposal of polluting matter",
+        "first_page": 17,
+        "last_page": 17,
+        "start_offset": 548,
+        "end_offset": 2609,
+        "text_sha256": "aaba07f3f6403290cba03e1fc370b9791a3be3cc1e9457d6c20d17f8c3dc1d55"
+      },
+      {
+        "reference": "Section 49",
+        "heading": "Cognizance of offences",
+        "first_page": 26,
+        "last_page": 26,
+        "start_offset": 1679,
+        "end_offset": 3065,
+        "text_sha256": "1cd70fd3606216ff9611e3d7e24b84847c79ac54b9d8b77294c423e52a5eda83"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "air-act-1981",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Air (Prevention and Control of Pollution) Act, 1981",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/d3b00589-26b3-4bc9-91b1-9bf57a54aa2c/content",
+      "version": "india-code-1981-act-14",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 14 of 1981, commenced 1981-05-16. Integration review only; no independent legal review.",
+      "sha256": "98584bc72189d73a9d87503f25672110981baa808092796bd8d6acf1b82cc824",
+      "raw_file": "raw/legislation/air-act-1981.pdf"
+    },
+    "commenced_on": "1981-05-16",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/d3b00589-26b3-4bc9-91b1-9bf57a54aa2c/content#page=13",
+    "provisions": [
+      {
+        "reference": "Section 21",
+        "heading": "Restrictions on use of certain industrial plants",
+        "first_page": 13,
+        "last_page": 15,
+        "start_offset": 2682,
+        "end_offset": 549,
+        "text_sha256": "5f2e4d88d47125ed487fd4b2c2d52f3b7e29227d5158a76bb8cfb082609055e6"
+      },
+      {
+        "reference": "Section 22",
+        "heading": "Persons carrying on industry, etc., not to allow emission of air pollutants",
+        "first_page": 15,
+        "last_page": 15,
+        "start_offset": 1271,
+        "end_offset": 3116,
+        "text_sha256": "5020565cb21d5a23002d05ceaa8fd4e804098b304ffb19cf713da4d019d7b9f3"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "national-green-tribunal-act-2010",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The National Green Tribunal Act, 2010",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/16d48533-ab45-40d8-be7b-0cc8177014b6/content",
+      "version": "india-code-2010-act-19",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 19 of 2010, commenced 2010-10-18. Integration review only; no independent legal review.",
+      "sha256": "0ebf12d918b702dbb5656215d7e87b3f2cc6dcec85e7ee580fc00f73e88d6077",
+      "raw_file": "raw/legislation/national-green-tribunal-act-2010.pdf"
+    },
+    "commenced_on": "2010-10-18",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/16d48533-ab45-40d8-be7b-0cc8177014b6/content#page=9",
+    "provisions": [
+      {
+        "reference": "Section 14",
+        "heading": "Tribunal to settle disputes",
+        "first_page": 9,
+        "last_page": 10,
+        "start_offset": 3195,
+        "end_offset": 613,
+        "text_sha256": "6fdc8d715cd377e37869a47bee88a1b932c998356a039a9f5f732ac629ecbd08"
+      },
+      {
+        "reference": "Section 15",
+        "heading": "Relief, compensation and restitution",
+        "first_page": 10,
+        "last_page": 10,
+        "start_offset": 613,
+        "end_offset": 2370,
+        "text_sha256": "4dad556470e377e7f53c164aebeade1cf075a0ecdc3cf42b01eef97569244b2b"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "banking-regulation-act-1949",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Banking Regulation Act, 1949",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/264432b5-2ee6-498b-b41f-4c961bd9738b/content",
+      "version": "india-code-1949-act-10",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 10 of 1949, commenced 1949-03-16. Integration review only; no independent legal review.",
+      "sha256": "603578db1ff28454f17ffbaea0d00bb08504bc936cf1cce8089e6772d828e087",
+      "raw_file": "raw/legislation/banking-regulation-act-1949.pdf"
+    },
+    "commenced_on": "1949-03-16",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/264432b5-2ee6-498b-b41f-4c961bd9738b/content#page=42",
+    "provisions": [
+      {
+        "reference": "Section 35A",
+        "heading": "Power of the Reserve Bank to give directions",
+        "first_page": 42,
+        "last_page": 43,
+        "start_offset": 128,
+        "end_offset": 1888,
+        "text_sha256": "3a31bbaa31730d64b84ac008b71b577cefcad1f236c5a8b79db36786cc87e728"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "credit-information-companies-act-2005",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Credit Information Companies (Regulation) Act, 2005",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/dd11626c-e233-4a81-b72f-f40876afa394/content",
+      "version": "india-code-2005-act-30",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 30 of 2005, commenced 2006-12-14. Integration review only; no independent legal review.",
+      "sha256": "54f0472da92109aef302f21bf90e9a56827218aace5e58f450f1ea80aa6456c8",
+      "raw_file": "raw/legislation/credit-information-companies-act-2005.pdf"
+    },
+    "commenced_on": "2006-12-14",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/dd11626c-e233-4a81-b72f-f40876afa394/content#page=13",
+    "provisions": [
+      {
+        "reference": "Section 18",
+        "heading": "Settlement of dispute",
+        "first_page": 13,
+        "last_page": 13,
+        "start_offset": 1922,
+        "end_offset": 3735,
+        "text_sha256": "c7d5b20f4de6980373fc5f4f4ea6dcdecb903dbf41876af1d83323c62d1e92a2"
+      },
+      {
+        "reference": "Section 21",
+        "heading": "Alteration of credit information files and credit reports",
+        "first_page": 14,
+        "last_page": 15,
+        "start_offset": 2287,
+        "end_offset": 4,
+        "text_sha256": "99563701d00ddd0ca1f64eae9b22a510ccb810ec4d7d6009a963b8bd2298539c"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "payment-and-settlement-systems-act-2007",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Payment and Settlement Systems Act, 2007",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/6d220cca-0252-4de0-855a-f32ad720ab35/content",
+      "version": "india-code-2007-act-51",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 51 of 2007, commenced 2008-08-12. Integration review only; no independent legal review.",
+      "sha256": "1165a8338087191d11abcbf511d47278fdc45e039040c44a4494c94014f72411",
+      "raw_file": "raw/legislation/payment-and-settlement-systems-act-2007.pdf"
+    },
+    "commenced_on": "2008-08-12",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/6d220cca-0252-4de0-855a-f32ad720ab35/content#page=11",
+    "provisions": [
+      {
+        "reference": "Section 18",
+        "heading": "Power of Reserve Bank to give directions generally",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 892,
+        "end_offset": 1678,
+        "text_sha256": "6a01764f59c16d3f375e631ae4bf33551aef1b77b0a5f1df527875cd7a98387f"
+      },
+      {
+        "reference": "Section 25",
+        "heading": "Dishonour of electronic funds transfer for insufficiency, etc., of funds",
+        "first_page": 14,
+        "last_page": 14,
+        "start_offset": 391,
+        "end_offset": 3222,
+        "text_sha256": "8b08172f964cf0b2a6b8f084c78873305d03b631435ca48a6650e563e991fcd8"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "negotiable-instruments-act-1881",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Negotiable Instruments Act, 1881",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content",
+      "version": "india-code-1881-act-26",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 26 of 1881, commenced 1882-03-01. Integration review only; no independent legal review.",
+      "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501",
+      "raw_file": "raw/legislation/negotiable-instruments-act-1881.pdf"
+    },
+    "commenced_on": "1882-03-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
+    "provisions": [
+      {
+        "reference": "Section 138",
+        "heading": "Dishonour of cheque for insufficiency, etc., of funds in the account",
+        "first_page": 28,
+        "last_page": 28,
+        "start_offset": 346,
+        "end_offset": 2109,
+        "text_sha256": "65156e0df515f161df2f7695254c9b4a5005e224e8b56cf52277fef140b32616"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "motor-vehicles-act-1988",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Motor Vehicles Act, 1988",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/a09c9061-bfb4-4e00-8192-3599a940601b/content",
+      "version": "india-code-1988-act-59",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 59 of 1988, commenced 1989-07-01. Sections 146 & 166 indexed alongside MV (Amendment) Act 2019 ss. 159-161(1). Integration review only; no independent legal review.",
+      "sha256": "544243542a17190784d96a10d29788871bde1ab057fc6cf09a975235f929403f",
+      "raw_file": "raw/legislation/motor-vehicles-act-1988.pdf"
+    },
+    "commenced_on": "1989-07-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/a09c9061-bfb4-4e00-8192-3599a940601b/content#page=85",
+    "provisions": [
+      {
+        "reference": "Section 146",
+        "heading": "Necessity for insurance against third party risks",
+        "first_page": 85,
+        "last_page": 86,
+        "start_offset": 2498,
+        "end_offset": 1551,
+        "text_sha256": "19c058d5b816b5d847ab242ce4cf29b03ad05ddbc932fa0d11e2b677482ac863"
+      },
+      {
+        "reference": "Section 166",
+        "heading": "Application for compensation",
+        "first_page": 97,
+        "last_page": 97,
+        "start_offset": 270,
+        "end_offset": 2812,
+        "text_sha256": "ac762e907e0754f5edc8e05d7b65aba51dae19909f88e5a201b7018c58bed12b"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "right-to-information-act-2005",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Right to Information Act, 2005",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content",
+      "version": "india-code-2005-act-22",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 22 of 2005; full provisions commenced 2005-10-12. Integration review only; no independent legal review.",
+      "sha256": "c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5",
+      "raw_file": "raw/legislation/right-to-information-act-2005.pdf"
+    },
+    "commenced_on": "2005-10-12",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content#page=9",
+    "provisions": [
+      {
+        "reference": "Section 6",
+        "heading": "Request for obtaining information",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 3,
+        "end_offset": 1791,
+        "text_sha256": "b61c04ff40f1c3df2591662f2130a082861ac718e9e7b1c996cdbdcbd604557f"
+      },
+      {
+        "reference": "Section 7",
+        "heading": "Disposal of request",
+        "first_page": 9,
+        "last_page": 10,
+        "start_offset": 1791,
+        "end_offset": 1994,
+        "text_sha256": "22ddaf65a62ee1b329722410c5d6fcec35272647ebb8ce9641b319a22d4521e6"
+      },
+      {
+        "reference": "Section 19",
+        "heading": "Appeal",
+        "first_page": 17,
+        "last_page": 18,
+        "start_offset": 2659,
+        "end_offset": 2981,
+        "text_sha256": "37174c61d7f261b11bd58c6f2b46bbf5a20488ddd0f5a327c88014f3d5407520"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "lokpal-and-lokayuktas-act-2013",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Lokpal and Lokayuktas Act, 2013",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/f2ec9d07-99f9-4731-97fa-9635ff559a4a/content",
+      "version": "india-code-2013-act-1",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 1 of 2014, commenced 2014-01-16. Integration review only; no independent legal review.",
+      "sha256": "274fd1c21321b6c114098f861068b489231514d7a9c5dfe3a8a194d3dde8c0a6",
+      "raw_file": "raw/legislation/lokpal-and-lokayuktas-act-2013.pdf"
+    },
+    "commenced_on": "2014-01-16",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/f2ec9d07-99f9-4731-97fa-9635ff559a4a/content#page=7",
+    "provisions": [
+      {
+        "reference": "Section 14",
+        "heading": "Jurisdiction of Lokpal to include Prime Minister, Ministers, Members of Parliament, Groups A, B, C and D officers",
+        "first_page": 7,
+        "last_page": 9,
+        "start_offset": 2487,
+        "end_offset": 1766,
+        "text_sha256": "de303acff1ec25b9e16f4f791ef553c398594eec475af5f69e4f639b542043c7"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "karnataka-lokayukta-act-1984",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Karnataka Lokayukta Act, 1984",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/32c8070f-f002-40d0-bf3f-4eb842e186cb/content",
+      "version": "india-code-ka-1984-act-4",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "Karnataka",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Karnataka Act 4 of 1985, commenced 1986-01-15. Integration review only; no independent legal review.",
+      "sha256": "e9e695268119e1fb462fb2b2fca7189b424b574fc937323a5116004cdeb842d3",
+      "raw_file": "raw/legislation/karnataka-lokayukta-act-1984.pdf"
+    },
+    "commenced_on": "1986-01-15",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/32c8070f-f002-40d0-bf3f-4eb842e186cb/content#page=11",
+    "provisions": [
+      {
+        "reference": "Section 7",
+        "heading": "Matters which may be investigated by the Lokayukta and an Upa-lokayukta",
+        "first_page": 11,
+        "last_page": 12,
+        "start_offset": 1554,
+        "end_offset": 2814,
+        "text_sha256": "4bcf9d2af41d67713cb15297a7f8546dcf9651a6510493851d227f6b8539b392"
+      },
+      {
+        "reference": "Section 9",
+        "heading": "Provisions relating to complaints and investigations",
+        "first_page": 13,
+        "last_page": 14,
+        "start_offset": 815,
+        "end_offset": 1592,
+        "text_sha256": "730438f9f27590f0b51d35e46820ac68d46e8c04e6b5ad37222d0b5459fabe66"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "legal-services-authorities-act-1987",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Legal Services Authorities Act, 1987",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/b411dce1-4e3c-41ce-8d19-3fb1f2e735a3/content",
+      "version": "india-code-1987-act-39",
+      "edition_as_of": "2024-01-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 39 of 1987, commenced 1995-11-09. Integration review only; no independent legal review.",
+      "sha256": "d508b7ae96c5ae6fae4ef20da188dc638774e7be968fe9d0c54e27b6a37519f1",
+      "raw_file": "raw/legislation/legal-services-authorities-act-1987.pdf"
+    },
+    "commenced_on": "1995-11-09",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/b411dce1-4e3c-41ce-8d19-3fb1f2e735a3/content#page=11",
+    "provisions": [
+      {
+        "reference": "Section 12",
+        "heading": "Criteria for giving legal services",
+        "first_page": 11,
+        "last_page": 12,
+        "start_offset": 2140,
+        "end_offset": 807,
+        "text_sha256": "00541bc79e9cf8bc99e8584e3bc6d766bae0e935e6ace85cb2579cde21cf2212"
+      },
+      {
+        "reference": "Section 19",
+        "heading": "Organisation of Lok Adalats",
+        "first_page": 13,
+        "last_page": 14,
+        "start_offset": 3054,
+        "end_offset": 1365,
+        "text_sha256": "872f543817c1d86143823ee2d89b086fc3bb6c252ab9a3d9c0cb51c6561aac92"
+      },
+      {
+        "reference": "Section 20",
+        "heading": "Cognizance of cases by Lok Adalats",
+        "first_page": 14,
+        "last_page": 15,
+        "start_offset": 1365,
+        "end_offset": 479,
+        "text_sha256": "257282b824b38fe2932f6e524b9fae97b0b87dfb2a5ea602fd457f17aeb88e0b"
+      },
+      {
+        "reference": "Section 21",
+        "heading": "Award of Lok Adalat",
+        "first_page": 15,
+        "last_page": 15,
+        "start_offset": 479,
+        "end_offset": 1054,
+        "text_sha256": "23d04b0bad85bb28c28ac96172f94d3b879425ebfd5fe1b40cb54cfbc96ac631"
       }
     ]
   }

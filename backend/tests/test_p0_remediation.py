@@ -141,13 +141,21 @@ def test_adversarial_fabrication_and_kannada_hit_and_run_and_unsupported_domains
         assert "Section 161(1)" in provs or "Section 281" in provs
         assert not ({"Section 114", "Section 115", "Section 116"} & provs)
 
-    # Unindexed domain returns unsupported_legal_domain rather than outside_scope
+    # P1 indexed property/Karnataka rent now retrieves verified excerpts; unindexed child custody stays unsupported_legal_domain
     landlord = client.post("/api/awareness/structured", json={
         "text": "My landlord refuses to refund my rental deposit in Karnataka.",
         "language": "en",
     })
     assert landlord.status_code == 200
-    assert landlord.json()["status"] == "unsupported_legal_domain"
+    assert landlord.json()["status"] == "verified_excerpt"
+    assert any("karnataka-rent-act-1999" in ev["document"] for ev in landlord.json()["evidence"])
+
+    custody = client.post("/api/awareness/structured", json={
+        "text": "How do courts decide child custody after separation?",
+        "language": "en",
+    })
+    assert custody.status_code == 200
+    assert custody.json()["status"] == "unsupported_legal_domain"
 
 
 def test_dataset_v22_adapter_and_integrity():

@@ -75,6 +75,110 @@ SCENARIO_REFERENCES = (
                 r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,50}(?:ವಂಚನೆ|ಮೋಸ|ಕಳವು|ಕದ್ದ)|ಬ್ಯಾಂಕ್ ಖಾತೆ.{0,50}(?:ಹಣ ಕದ್ದ|ಕಳವು|ವಂಚನೆ|ಮೋಸ)"),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
     (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
+    # --- P1 Cross-Domain Statutory Anchors (all 14 approved domains) ---
+    # Domain 1: Criminal & Police procedures (distinct from physical assault)
+    (re.compile(r"\b(?:arrest(?:ed)?\b.{0,50}\b(?:reason|grounds?|warrant|hours?|24\s*hours?|magistrate|bail)|police\s+(?:detained|custody|lockup))\b"
+                r"|(?:ಕಾರಣ|ವಾರಂಟ್).{0,30}ಬಂಧಿಸ|ಬಂಧನ.{0,30}(?:ಕಾರಣ|24\s*ಗಂಟೆ|ಮ್ಯಾಜಿಸ್ಟ್ರೇಟ್)"), 1,
+     "criminal procedure statutory text", {"arrest-custody"}),
+    (re.compile(r"\b(?:police\s+(?:refus\w*|deni\w*|won'?t|not)\s+(?:register\w*|fil\w*|tak\w*).{0,30}\b(?:fir|complaint|report)|refused\s+to\s+register\s+(?:fir|complaint))\b"
+                r"|ಪೊಲೀಸ್.{0,30}(?:ದೂರು|ಎಫ್‌ಐಆರ್).{0,30}(?:ನಿರಾಕರ|ಬರೆದುಕೊಳ್ಳ)"), 1,
+     "criminal procedure statutory text", {"complaint-refusal"}),
+    (re.compile(r"\b(?:police\s+(?:beat|assault|tortur\w*|mistreat\w*|custodial)|lockup\s+violence|false\s+(?:police\s+)?(?:complaint|case|fir|accusation))\b"
+                r"|ಪೊಲೀಸ್.{0,30}(?:ದೌರ್ಜನ್ಯ|ಕಿರುಕುಳ|ಹೊಡೆದ)|ಸುಳ್ಳು\s*(?:ದೂರು|ಪ್ರಕರಣ|ಕೇಸ್)"), 1,
+     "criminal procedure statutory text", {"police-mistreatment-defence"}),
+    (re.compile(r"\b(?:stole(?:n)?|theft|snatch\w*|pickpocket)\b|ಕಳ್ಳತನ|ಕದ್ದ|ಕಳವು"), 1,
+     "criminal statutory text", {"theft-offence"}),
+    (re.compile(r"\b(?:blackmail\w*|extort\w*|sextortion)\b|ಬ್ಲ್ಯಾಕ್‌?ಮೇಲ್|ಸುಲಿಗೆ|ಬೆದರಿಸಿ\s*ಹಣ"), 1,
+     "criminal statutory text", {"extortion-blackmail"}),
+    # Domain 2: Civil law & neighbour/easement injunctions
+    (re.compile(r"\b(?:shared\s+(?:access\s+)?path|blocked\s+(?:access|passage|way)|easement|civil\s+(?:suit|injunction)|encroach\w*)\b"
+                r"|ದಾರಿ\s*ತಡೆ|ಸಾರ್ವಜನಿಕ\s*ದಾರಿ|ಸಿವಿಲ್\s*ದಾವೆ"), 2,
+     "civil statutory text", {"civil-injunction-easement"}),
+    # Domain 3: Consumer misleading advertisement / warranty
+    (re.compile(r"\b(?:misleading\s+ad(?:vertisement)?|false\s+ad(?:vertisement)?)\b|ತಪ್ಪುದಾರಿಗೆಳೆಯುವ\s*ಜಾಹೀರಾತು"), 3,
+     "consumer statutory text", {"misleading-ad-ccpa"}),
+    (re.compile(r"\b(?:warranty\s+(?:period|claim|refus\w*|deni\w*)|refused\s+warranty|product\s+liability)\b|ವಾರಂಟಿ\s*(?:ನಿರಾಕರ|ಅವಧಿ)"), 3,
+     "consumer statutory text", {"warranty-liability"}),
+    # Domain 4: Minimum wage, overtime, POSH, maternity, EPF/social security
+    (re.compile(r"\b(?:minimum\s+wage|below\s+minimum\s+wage|overtime\s+(?:pay|wages?|work|hours?)|extra\s+hours\s+without\s+pay)\b"
+                r"|ಕನಿಷ್ಠ\s*ವೇತನ|ಓವರ್‌?ಟೈಮ್|ಹೆಚ್ಚುವರಿ\s*ಕೆಲಸ.{0,20}ಹಣ"), 4,
+     "employment statutory text", {"minimum-wage-overtime"}),
+    (re.compile(r"\b(?:workplace\s+(?:sexual\s+)?harassment|sexual\s+harassment.{0,30}\b(?:workplace|office|work|job|employer|company|manager|boss)\b|\bposh\s+act\b|internal\s+complaints?\s+committee)\b"
+                r"|ಕೆಲಸದ\s*ಸ್ಥಳ.{0,30}(?:ಲೈಂಗಿಕ\s*)?ಕಿರುಕುಳ"), 4,
+     "employment statutory text", {"workplace-harassment-posh"}),
+    (re.compile(r"\b(?:maternity\s+(?:leave|benefit)|pregnant.{0,30}(?:fired|terminat\w*|dismiss\w*|leave))\b"
+                r"|ಹೆರಿಗೆ\s*ರಜೆ|ಮ್ಯಾಟರ್ನಿಟಿ|ಗರ್ಭಿಣಿ.{0,20}(?:ಕೆಲಸದಿಂದ\s*ತೆಗೆ|ರಜೆ)"), 4,
+     "social security statutory text", {"maternity-social-security"}),
+    (re.compile(r"\b(?:provident\s+fund|\bepf\b|\bepfo\b|\bpf\b\s+(?:deducted|not\s+deposited|missing))\b"
+                r"|ಪಿಎಫ್|ಇಪಿಎಫ್|ಪ್ರಾವಿಡೆಂಟ್\s*ಫಂಡ್"), 4,
+     "social security statutory text", {"pf-social-security"}),
+    (re.compile(r"\b(?:employer|company|hr)\b.{0,50}\b(?:withhold\w*|withheld|refus\w*\s+to\s+return|keeping|kept)\b.{0,40}\b(?:original\s+)?(?:certificate|degree|documents?)\b"
+                r"|ಉದ್ಯೋಗದಾತ.{0,30}ಮೂಲ\s*(?:ಪ್ರಮಾಣಪತ್ರ|ದಾಖಲೆ)"), 4,
+     "employment and criminal breach statutory text", {"employer-certificates-cbt"}),
+    # Domain 5: Family & Marriage
+    (re.compile(r"\b(?:domestic\s+violence|husband\s+(?:hits?|beats?|abus\w*)|in-?laws?\s+abus\w*|protection\s+order)\b"
+                r"|ಕೌಟುಂಬಿಕ\s*ಹಿಂಸೆ|ಗಂಡ.{0,25}(?:ಹೊಡೆಯ|ಕಿರುಕುಳ)"), 5,
+     "family statutory text", {"domestic-violence"}),
+    (re.compile(r"\bdowry\b|ವರದಕ್ಷಿಣೆ"), 5,
+     "family statutory text", {"dowry-harassment"}),
+    (re.compile(r"\b(?:child\s+marriage|underage\s+(?:marriage|wedding|bride|groom)|minor\s+(?:marriage|wedding))\b"
+                r"|ಬಾಲ್ಯ\s*ವಿವಾಹ|ಅಪ್ರಾಪ್ತ\s*ಮದುವೆ"), 5,
+     "family statutory text", {"child-marriage"}),
+    (re.compile(r"\b(?:forced\s+marriage|marry\s+against\s+(?:my|her|consent)|forcing\s+.{0,25}\s+to\s+marry)\b"
+                r"|ಬಲವಂತದ\s*ಮದುವೆ|ಒತ್ತಾಯದ\s*ಮದುವೆ"), 5,
+     "family and criminal statutory text", {"forced-marriage"}),
+    (re.compile(r"\b(?:divorce|mutual\s+consent\s+(?:divorce|separation)|alimony|spousal\s+maintenance)\b"
+                r"|ವಿಚ್ಛೇದನ|ಡೈವೋರ್ಸ್|ಜೀವನಾಂಶ"), 5,
+     "family statutory text", {"divorce-separation"}),
+    # Domain 6: Property, Tenancy, Inheritance & Karnataka Land Revenue
+    (re.compile(r"\b(?:landlord|tenant|tenancy|rental\s+deposit|security\s+deposit|evict\w*)\b"
+                r"|ಮನೆ\s*ಮಾಲೀಕ|ಬಾಡಿಗೆ\s*(?:ಮುಂಗಡ|ಮನೆ|ತೆರವು)|ತೆರವು"), 6,
+     "property and rent statutory text", {"tenancy-deposit-eviction"}),
+    (re.compile(r"\b(?:ancestral\s+property|coparcenary|daughter['’]?s?\s+share|inheritance|intestate|succession)\b"
+                r"|ಪೂರ್ವಜರ\s*ಆಸ್ತಿ|ವಾರಸುದಾರಿಕೆ|ಆಸ್ತಿ\s*ಹಂಚಿಕೆ|ಮಗಳ\s*ಹಕ್ಕು"), 6,
+     "succession statutory text", {"inheritance-succession"}),
+    (re.compile(r"\b(?:forged\s+sale\s+deed|property\s+fraud|fake\s+sale\s+deed|unregistered\s+(?:sale|deed))\b"
+                r"|ನಕಲಿ\s*(?:ಕ್ರಯಪತ್ರ|ದಾಖಲೆ)|ಆಸ್ತಿ\s*ವಂಚನೆ"), 6,
+     "property registration statutory text", {"property-registration-fraud"}),
+    (re.compile(r"\b(?:mutation\s+record|pahani|\brtc\b|land\s+records?|boundary\s+dispute|survey\s+number)\b"
+                r"|ಮ್ಯುಟೇಶನ್|ಪಹಣಿ|ಆರ್‌ಟಿಸಿ|ಭೂ\s*ದಾಖಲೆ|ಗಡಿ\s*ವಿವಾದ"), 6,
+     "karnataka land revenue statutory text", {"karnataka-land-mutation"}),
+    # Domain 7: Cybercrime & Privacy
+    (re.compile(r"\b(?:fake\s+(?:profile|account|instagram|facebook)|impersonat\w*\s+account|private\s+(?:photo|image|video)|intimate\s+image|non-?consensual|cyber\s*bully\w*)\b"
+                r"|ನಕಲಿ\s*(?:ಖಾತೆ|ಪ್ರೊಫೈಲ್)|ಖಾಸಗಿ\s*(?:ಫೋಟೋ|ಚಿತ್ರ|ವಿಡಿಯೋ)|ಸೈಬರ್\s*ಕಿರುಕುಳ"), 7,
+     "cyber statutory text", {"cyber-identity-privacy"}),
+    # Domain 8: Education (RTE, Anti-Ragging, UGC Fee Refund / Certificates)
+    (re.compile(r"\b(?:private\s+school\s+(?:admission|denied|refused)|25%\s*(?:quota|rte)|right\s+to\s+education\s+act|capitation\s+fee)\b"
+                r"|ಖಾಸಗಿ\s*ಶಾಲೆ\s*ಪ್ರವೇಶ|ಆರ್‌ಟಿಇ\s*ಪ್ರವೇಶ"), 8,
+     "education statutory text", {"school-admission-rte"}),
+    (re.compile(r"\bragging\b|ರ‍್ಯಾಗಿಂಗ್|ರ್ಯಾಗಿಂಗ್"), 8,
+     "education regulatory text", {"ugc-ragging"}),
+    (re.compile(r"^(?!.*\bfour\s+years\b)(?!.*\bdrop\s*out\b)"
+                r".*(?:\b(?:college|university)\b.{0,50}\b(?:original\s+)?(?:certificate|degree|marks?\s*card|refund|admission\s+cancel)\b"
+                r"|ಕಾಲೇಜು.{0,40}(?:ಮೂಲ\s*ದಾಖಲೆ|ಪ್ರಮಾಣಪತ್ರ|ಶುಲ್ಕ\s*ಮರುಪಾವತಿ))", re.S), 8,
+     "education regulatory text", {"ugc-fee-refund-policy-2025-26"}),
+    # Domain 9: Environmental Law
+    (re.compile(r"\b(?:dumping\s+(?:\w+\s+){0,2}waste|illegal\s+waste|chemical\s+waste|pollut\w*\s+(?:\w+\s+){0,2}(?:stream|river|water)|factory.{0,35}\b(?:smoke|waste|pollut\w*|effluent)\b|industrial\s+pollution|air\s+pollution|water\s+pollution)\b"
+                r"|ತ್ಯಾಜ್ಯ\s*ಸುರಿ|ಕಾರ್ಖಾನೆ\s*ಹೊಗೆ|ಜಲ\s*ಮಾಲಿನ್ಯ|ವಾಯು\s*ಮಾಲಿನ್ಯ|ಮಾಲಿನ್ಯ"), 9,
+     "environmental statutory text", {"environmental-pollution"}),
+    # Domain 10: Banking & Finance
+    (re.compile(r"\b(?:cibil|credit\s+report|credit\s+score|unknown\s+loan\s+on\s+credit)\b|ಸಿಬಿಲ್|ಕ್ರೆಡಿಟ್\s*ವರದಿ"), 10,
+     "banking statutory text", {"credit-report-dispute"}),
+    (re.compile(r"\b(?:failed\s+upi|upi\s+(?:failed|reversal)|unauthorized\s+(?:bank|debit|transaction)|undisclosed\s+bank\s+charge|bank\s+charges?|cheque\s+bounce|dishonour\w*\s+cheque)\b"
+                r"|ಬ್ಯಾಂಕ್\s*ಶುಲ್ಕ|ಯುಪಿಐ\s*ವಿಫಲ|ಚೆಕ್\s*ಬೌನ್ಸ್|ಅನಧಿಕೃತ\s*ವಹಿವಾಟು"), 10,
+     "banking statutory text", {"banking-upi-charges"}),
+    # Domain 11: Motor Insurance & MACT Compensation (distinct from active road crash)
+    (re.compile(r"\b(?:motor\s+insurance|vehicle\s+insurance|insurance\s+company\s+(?:deni\w*|refus\w*|delay\w*)|accident\s+compensation|mact\b|claims?\s+tribunal)\b"
+                r"|ವಾಹನ\s*ವಿಮೆ|ಅಪಘಾತ\s*ಪರಿಹಾರ"), 11,
+     "motor vehicles statutory text", {"motor-insurance-mact"}),
+    # Domain 12: Administrative Law, RTI, Welfare, Lokpal/Karnataka Lokayukta
+    (re.compile(r"\b(?:right\s+to\s+information|\brti\b|welfare\s+benefit|ration\s+card|pension\s+denied|government\s+(?:office|official)\s+(?:bribe|demanding\s+money|delay\w*)|lokayukta|lokpal)\b"
+                r"|ಮಾಹಿತಿ\s*ಹಕ್ಕು|ಪಡಿತರ|ಪಿಂಚಣಿ|ಕಲ್ಯಾಣ\s*ಸೌಲಭ್ಯ|ಲೋಕಾಯುಕ್ತ|ಸರ್ಕಾರಿ\s*ಅಧಿಕಾರಿ.{0,30}(?:ಲಂಚ|ನಿರಾಕರ)"), 12,
+     "administrative statutory text", {"rti-welfare-lokayukta"}),
+    # Domain 13: Legal Aid & Lok Adalat
+    (re.compile(r"\b(?:free\s+legal\s+aid|legal\s+aid\s+authority|dlsa|nalsa|lok\s+adalat|free\s+lawyer|mediate\s+payment\s+dispute)\b"
+                r"|ಉಚಿತ\s*ಕಾನೂನು\s*(?:ನೆರವು|ಸೇವೆ)|ಲೋಕ\s*ಅದಾಲತ್"), 13,
+     "legal aid statutory text", {"legal-aid-lok-adalat"}),
 )
 SCENARIO_PROVISIONS = {
     "prevention-of-corruption-act-1988": {
@@ -108,6 +212,178 @@ SCENARIO_PROVISIONS = {
         ("motor-vehicles-amendment-act-2019", "Section 159"),
         ("motor-vehicles-amendment-act-2019", "Section 160"),
     },
+    "arrest-custody": {
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 35"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 47"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 58"),
+    },
+    "complaint-refusal": {
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 173"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 174"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 175"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 223"),
+    },
+    "police-mistreatment-defence": {
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 51"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 47"),
+    },
+    "theft-offence": {
+        ("bharatiya-nyaya-sanhita-2023", "Section 303"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 173"),
+    },
+    "extortion-blackmail": {
+        ("bharatiya-nyaya-sanhita-2023", "Section 308"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 351"),
+    },
+    "civil-injunction-easement": {
+        ("specific-relief-act-1963", "Section 36"),
+        ("specific-relief-act-1963", "Section 37"),
+        ("specific-relief-act-1963", "Section 38"),
+        ("indian-easements-act-1882", "Section 4"),
+        ("indian-easements-act-1882", "Section 15"),
+    },
+    "misleading-ad-ccpa": {
+        ("consumer-protection-act-2019", "Section 21"),
+        ("consumer-protection-act-2019", "Section 34"),
+    },
+    "warranty-liability": {
+        ("consumer-protection-act-2019", "Section 34"),
+        ("consumer-protection-act-2019", "Section 84"),
+        ("consumer-protection-act-2019", "Section 86"),
+    },
+    "minimum-wage-overtime": {
+        ("code-on-wages-2019", "Section 5"),
+        ("code-on-wages-2019", "Section 6"),
+        ("code-on-wages-2019", "Section 14"),
+    },
+    "workplace-harassment-posh": {
+        ("posh-act-2013", "Section 3"),
+        ("posh-act-2013", "Section 4"),
+        ("posh-act-2013", "Section 6"),
+        ("posh-act-2013", "Section 9"),
+    },
+    "maternity-social-security": {
+        ("code-on-social-security-2020", "Section 59"),
+        ("code-on-social-security-2020", "Section 60"),
+        ("code-on-social-security-2020", "Section 68"),
+    },
+    "pf-social-security": {
+        ("code-on-social-security-2020", "Section 125"),
+        ("code-on-social-security-2020", "Section 133"),
+        ("code-on-wages-2019", "Section 18"),
+    },
+    "employer-certificates-cbt": {
+        ("bharatiya-nyaya-sanhita-2023", "Section 316"),
+    },
+    "domestic-violence": {
+        ("protection-of-women-from-domestic-violence-act-2005", "Section 3"),
+        ("protection-of-women-from-domestic-violence-act-2005", "Section 12"),
+        ("protection-of-women-from-domestic-violence-act-2005", "Section 18"),
+        ("protection-of-women-from-domestic-violence-act-2005", "Section 19"),
+        ("protection-of-women-from-domestic-violence-act-2005", "Section 20"),
+    },
+    "dowry-harassment": {
+        ("dowry-prohibition-act-1961", "Section 2"),
+        ("dowry-prohibition-act-1961", "Section 3"),
+        ("dowry-prohibition-act-1961", "Section 4"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 85"),
+    },
+    "child-marriage": {
+        ("prohibition-of-child-marriage-act-2006", "Section 3"),
+        ("prohibition-of-child-marriage-act-2006", "Section 9"),
+        ("prohibition-of-child-marriage-act-2006", "Section 10"),
+        ("prohibition-of-child-marriage-act-2006", "Section 13"),
+        ("prohibition-of-child-marriage-act-2006", "Section 16"),
+    },
+    "forced-marriage": {
+        ("bharatiya-nyaya-sanhita-2023", "Section 87"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 126"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 127"),
+    },
+    "divorce-separation": {
+        ("hindu-marriage-act-1955", "Section 13"),
+        ("hindu-marriage-act-1955", "Section 13B"),
+        ("special-marriage-act-1954", "Section 27"),
+        ("special-marriage-act-1954", "Section 28"),
+    },
+    "tenancy-deposit-eviction": {
+        ("transfer-of-property-act-1882", "Section 105"),
+        ("transfer-of-property-act-1882", "Section 106"),
+        ("transfer-of-property-act-1882", "Section 108"),
+        ("karnataka-rent-act-1999", "Section 11"),
+        ("karnataka-rent-act-1999", "Section 27"),
+    },
+    "inheritance-succession": {
+        ("hindu-succession-act-1956", "Section 6"),
+        ("hindu-succession-act-1956", "Section 8"),
+        ("hindu-succession-act-1956", "Section 15"),
+    },
+    "property-registration-fraud": {
+        ("transfer-of-property-act-1882", "Section 54"),
+        ("registration-act-1908", "Section 17"),
+        ("registration-act-1908", "Section 49"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 336"),
+    },
+    "karnataka-land-mutation": {
+        ("karnataka-land-revenue-act-1964", "Section 128"),
+        ("karnataka-land-revenue-act-1964", "Section 129"),
+        ("karnataka-land-revenue-act-1964", "Section 136"),
+        ("karnataka-land-revenue-act-1964", "Section 140"),
+    },
+    "cyber-identity-privacy": {
+        ("information-technology-act-2000", "Section 66C"),
+        ("information-technology-act-2000", "Section 66E"),
+        ("information-technology-act-2000", "Section 67"),
+        ("bharatiya-nyaya-sanhita-2023", "Section 77"),
+    },
+    "school-admission-rte": {
+        ("right-to-education-act-2009", "Section 3"),
+        ("right-to-education-act-2009", "Section 12"),
+        ("right-to-education-act-2009", "Section 13"),
+    },
+    "ugc-ragging": {
+        ("ugc-anti-ragging-regulations-2009", "Regulation 3"),
+        ("ugc-anti-ragging-regulations-2009", "Regulation 7"),
+        ("ugc-anti-ragging-regulations-2009", "Regulation 9"),
+    },
+    "ugc-fee-refund-policy-2025-26": {
+        ("ugc-fee-refund-policy-2025-26", "Notice 2025-26"),
+        ("ugc-fee-refund-policy-2025-26", "Refund Guidelines"),
+        ("ugc-fee-refund-policy-2025-26", "Certificate Non-Retention"),
+    },
+    "environmental-pollution": {
+        ("environment-protection-act-1986", "Section 7"),
+        ("environment-protection-act-1986", "Section 15"),
+        ("water-act-1974", "Section 24"),
+        ("air-act-1981", "Section 22"),
+        ("national-green-tribunal-act-2010", "Section 14"),
+    },
+    "credit-report-dispute": {
+        ("credit-information-companies-act-2005", "Section 18"),
+        ("credit-information-companies-act-2005", "Section 21"),
+    },
+    "banking-upi-charges": {
+        ("payment-and-settlement-systems-act-2007", "Section 18"),
+        ("banking-regulation-act-1949", "Section 35A"),
+        ("negotiable-instruments-act-1881", "Section 138"),
+    },
+    "motor-insurance-mact": {
+        ("motor-vehicles-act-1988", "Section 146"),
+        ("motor-vehicles-act-1988", "Section 166"),
+    },
+    "rti-welfare-lokayukta": {
+        ("right-to-information-act-2005", "Section 6"),
+        ("right-to-information-act-2005", "Section 7"),
+        ("right-to-information-act-2005", "Section 19"),
+        ("lokpal-and-lokayuktas-act-2013", "Section 14"),
+        ("karnataka-lokayukta-act-1984", "Section 7"),
+    },
+    "legal-aid-lok-adalat": {
+        ("legal-services-authorities-act-1987", "Section 12"),
+        ("legal-services-authorities-act-1987", "Section 19"),
+        ("legal-services-authorities-act-1987", "Section 21"),
+        ("code-of-civil-procedure-1908", "Section 89"),
+    },
 }
 EDUCATION_FEES = re.compile(
     r"(?=.*\b(?:college|university|institute)\b)(?=.*\bfees?\b)(?=.*\b(?:drop\s*out|withdraw\w*|leave|discontinu\w*)\b)"
@@ -126,7 +402,13 @@ TOPICS = (
     (re.compile(r"\b(?:fundamental|constitutional)\s+(?:duties|responsibilities)\b|\b(?:duties|responsibilities)\s+(?:of|as)\s+(?:an?\s+)?(?:indian|citizens?)\b|\b(?:duties|responsibilities)\s+(?:does\s+)?the\s+constitution\b|\bresponsibilities\b.{0,30}\bcitizens?\b|ಮೂಲಭೂತ\s+ಕರ್ತವ್ಯ"), "51a"),
     (re.compile(r"(?:women['’]?s?\s+reservation|reservation\s+(?:for|of seats for)\s+women).{0,35}\b(?:parliament|lok\s*sabha)\b|ಮಹಿಳಾ\s+ಮೀಸಲಾತಿ.{0,35}(?:ಸಂಸತ್|ಲೋಕ\s*ಸಭೆ)"), "334a"),
     (re.compile(r"\bwrit petition\b|ರಿಟ್\s*ಅರ್ಜಿ"), "32"),
+    (re.compile(r"\bhigh court\b.{0,30}\b(?:writ|remed\w*)\b|ಹೈಕೋರ್ಟ್.{0,25}ರಿಟ್"), "226"),
     (re.compile(r"\bfree legal aid\b|ಕಾನೂನು\s*(?:ನೆರವು|ಸೇವೆ)"), "39a"),
+    (re.compile(r"\b(?:caste|religion|untouchability)\b.{0,35}\bdiscriminat\w*\b|ಜಾತಿ\s*ತಾರತಮ್ಯ|ಧರ್ಮ.{0,20}ತಾರತಮ್ಯ"), "15(2)"),
+    (re.compile(r"\buntouchability\b|ಅಸ್ಪೃಶ್ಯತೆ"), "17"),
+    (re.compile(r"\b(?:reservation|quota)\b.{0,40}\b(?:jobs?|employment|public|admissions?|sc|st|obc|ews|backward)\b|(?<!women['’]s\s)(?<!ಮಹಿಳಾ\s)(?:ಮೀಸಲಾತಿ)\b"), "16(4)"),
+    (re.compile(r"\b(?:freedom of speech|criticiz\w*\s+(?:the\s+)?government|public\s+policy)\b|ವಾಕ್\s*ಸ್ವಾತಂತ್ರ್ಯ|ಅಭಿವ್ಯಕ್ತಿ\s*ಸ್ವಾತಂತ್ರ್ಯ|ಸರ್ಕಾರ.{0,20}ಟೀಕ"), "19(1)(a)"),
+    (re.compile(r"\b(?:arrest(?:ed)?\b.{0,40}\b(?:reason|grounds?|without\s+warrant)|grounds?\s+of\s+arrest)\b|ಬಂಧನ.{0,25}ಕಾರಣ"), "22(1)"),
 )
 
 
@@ -268,7 +550,7 @@ class Retrieval:
                                 or (not related_ids and ref["domain_id"] in expected_domains)][:5]
         anchored_pairs = {pair for key in matched_instruments for pair in SCENARIO_PROVISIONS.get(key, ())}
         statute_anchors = {idx for idx, row in enumerate(rows)
-                           if anchored_pairs and not needs_reference and not missing
+                           if anchored_pairs and not (articles or amendments or sections) and not missing
                            and row.verification == "verified_provision" and row.lifecycle == "current"
                            and (row.document, row.provision) in anchored_pairs} if anchored_pairs else set()
 

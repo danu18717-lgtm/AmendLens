@@ -15,7 +15,7 @@ def seed_reviewed_statutes(database: Path, root: Path) -> None:
     if not manifest.is_file():
         return
     registry = load_registry(root)
-    hosts = [host for key in ("india-code", "gazette-of-india") for host in registry[key]["hosts"]]
+    hosts = [host for item in registry.values() if item.get("verification") == "verified" for host in item["hosts"]]
     for entry in json.loads(manifest.read_text(encoding="utf-8")):
         spec = DocumentSpec.model_validate(entry["document"])
         instrument = entry.get("instrument", spec.document_key)

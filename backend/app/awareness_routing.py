@@ -232,6 +232,10 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
 
     evidence = list(selected.values())
     if not evidence and not missing_domains and not explicit_statute and state in {"no_relevant_evidence", "partial_verified_evidence"}:
+        if not (articles or amendments):
+            for pattern, _, description in UNSUPPORTED:
+                if pattern.search(text):
+                    return "unsupported_legal_domain", [], [f"No verified current {description} in this index."], None
         return state, [], [], None
     if history and not comparison:
         evidence.sort(key=lambda row: row.get("amendment") is None)
@@ -278,7 +282,10 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
     if gaps:
         if evidence:
             return "partial_verified_evidence", evidence, gaps, None
-        unsupported = missing_domains and all(domain not in {1, 4} for domain, _ in missing_domains)
+        unsupported = (
+            (missing_domains and all(domain not in {1, 4} for domain, _ in missing_domains))
+            or (not rows and any(pattern.search(text) for pattern, _, _ in UNSUPPORTED))
+        )
         return ("unsupported_legal_domain" if unsupported and not (articles or amendments)
                 else "insufficient_verified_evidence"), [], gaps, None
     if not evidence:
