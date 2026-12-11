@@ -5,6 +5,17 @@ from dataclasses import asdict
 from .awareness_routing import article_root
 from .awareness_prompts import conversational_instructions, instructions, normalization_instructions
 from .llm_providers import SYSTEM, wire
+from .retrieval_lexical import normalize, tokens
+
+CLAUSE_SPLIT_RE = re.compile(
+    r"(?=(?:^|\n)\s*(?:\(\d+[a-z]?\)|(?:Provided\s+(?:further\s+|also\s+)?that|Explanation|Exception)\b))",
+    re.I,
+)
+IMPORTANT_CLAUSE_RE = re.compile(
+    r"\b(?:provided\s+(?:further\s+|also\s+)?that|except(?:ion)?|unless|subject to|shall not|"
+    r"explanation|punish\w*|imprison\w*|fine|penalt\w*|refund|appeal|complaint|jurisdiction)\b",
+    re.I,
+)
 
 VERIFIED = {"indexed_verified_edition", "reviewed_mapping", "archived_original_act", "verified_provision"}
 
@@ -41,6 +52,52 @@ def provider_context(sources, corpus):
         and len(other["excerpt"]) > len(row["excerpt"]) and row["excerpt"] in other["excerpt"]
         for other in rows)}
     return kept
+
+
+def extract_clause_excerpt(excerpt: str, query_text: str, max_chars: int = 1200) -> str:
+    """Select verbatim clause/subsection spans preserving conditions, exceptions, and provenance."""
+    if len(excerpt) <= max_chars:
+        return excerpt
+    query_tokens = set(tokens(normalize(query_text)))
+    clauses = [part.strip() for part in CLAUSE_SPLIT_RE.split(excerpt) if part.strip()]
+    if len(clauses) <= 1:
+        sentences = re.split(r"(?<=[.;:])\s+", excerpt)
+        chosen: list[str] = []
+        used = 0
+        for idx, sentence in enumerate(sentences):
+            important = (
+                idx == 0
+                or bool(IMPORTANT_CLAUSE_RE.search(sentence))
+                or bool(query_tokens & set(tokens(normalize(sentence))))
+            )
+            if important and used + len(sentence) + (5 if chosen else 0) <= max_chars:
+                chosen.append(sentence)
+                used += len(sentence) + (5 if chosen else 0)
+        if not chosen:
+            cut = excerpt[:max_chars].rsplit(" ", 1)[0]
+            return cut if len(cut) >= 200 else excerpt[:max_chars]
+        return " ... ".join(chosen) if len(chosen) > 1 else chosen[0]
+
+    scored = []
+    for idx, clause in enumerate(clauses):
+        score = 4 if idx == 0 else 0
+        if IMPORTANT_CLAUSE_RE.search(clause):
+            score += 3
+        score += len(query_tokens & set(tokens(normalize(clause)))) * 2
+        scored.append((score, idx, clause))
+
+    picked: list[tuple[int, str]] = []
+    used = 0
+    for _score, idx, clause in sorted(scored, key=lambda item: (-item[0], item[1])):
+        if len(clause) > max_chars and not picked:
+            cut = clause[:max_chars].rsplit(" ", 1)[0]
+            return cut if len(cut) >= 200 else clause[:max_chars]
+        sep = 5 if picked else 0
+        if used + len(clause) + sep <= max_chars:
+            picked.append((idx, clause))
+            used += len(clause) + sep
+    picked.sort(key=lambda item: item[0])
+    return "\n...\n".join(clause for _, clause in picked)
 
 
 def amendment_support(rows, corpus):

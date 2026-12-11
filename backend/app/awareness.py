@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, Validation
 from . import structured_awareness
 from .contracts import AwarenessConversationRequest, Language, ScenarioRequest
 from .conversation import analyze_conversation, clean, user_turns
-from .awareness_context import amendment_support, input_estimate, provider_context, verified_rows
+from .awareness_context import amendment_support, extract_clause_excerpt, input_estimate, provider_context, verified_rows
 from .awareness_grounding import (hostile, qualification, validate_claim,
                                   validate_conversational_claim, validate_conversational_summary)
 from .awareness_language import normalized_request
@@ -480,12 +480,17 @@ class Awareness:
             is_rights_overview = bool(overview_targets(normalize(request.text)))
             selected_rows = []
             seen_ids = set()
-            max_rows = 10 if (reservation or is_amendment_lookup) else 8
+            max_rows = 8 if (reservation or is_amendment_lookup) else 4
+            has_173_174_pair = (
+                any(r.get("provision") == "Section 173" for r in rows)
+                and any(r.get("provision") == "Section 174" for r in rows)
+            )
             for row in rows:
                 if row["id"] in seen_ids:
                     continue
-                if (len(selected_rows) < 6 or row["verification"] in {"reviewed_mapping", "archived_original_act"}
+                if (len(selected_rows) < 3 or row["verification"] in {"reviewed_mapping", "archived_original_act"}
                         or row["kind"] in {"proviso", "explanation"}
+                        or (has_173_174_pair and row.get("provision") in {"Section 173", "Section 174"})
                         or (reservation and row["document"] == "constitution-en" and row["provision"].startswith("334A("))):
                     selected_rows.append(row)
                     seen_ids.add(row["id"])
@@ -507,12 +512,10 @@ class Awareness:
             )[:5]
             question_text = redact_pii(raw_question or original.text)
 
-            def _outbound_excerpt(src):
-                text_val = src.excerpt
-                if src.verification == "verified_provision" and len(text_val) > 1500:
-                    cut = text_val[:1500].rsplit(" ", 1)[0]
-                    return cut if len(cut) >= 200 else text_val[:1500]
-                return text_val
+            def _outbound_excerpt(src, char_cap: int = 1200):
+                if src.verification == "verified_provision" and len(src.excerpt) > char_cap:
+                    return extract_clause_excerpt(src.excerpt, question_text, max_chars=char_cap)
+                return src.excerpt
 
             def _constitution_part(src):
                 if src.document != "constitution-en":
@@ -553,7 +556,14 @@ class Awareness:
                 packet["required_ids"] = required
             provider_name = self.provider.name if self.provider else self.settings.provider
             diag.full_input_tokens = input_estimate(provider_name, packet, CONVERSATIONAL_SCHEMA)
-            diag.estimated_input_tokens = diag.full_input_tokens
+            if diag.full_input_tokens > 2800 and not (reservation or is_amendment_lookup):
+                packet["evidence"] = [
+                    {**item, "excerpt": _outbound_excerpt(allowed[item["id"]], char_cap=850)}
+                    for item in packet["evidence"]
+                ]
+                diag.estimated_input_tokens = input_estimate(provider_name, packet, CONVERSATIONAL_SCHEMA)
+            else:
+                diag.estimated_input_tokens = diag.full_input_tokens
             diag.prompt_ms = (perf_counter() - prompt_start) * 1000
             if diag.estimated_input_tokens > self.settings.max_input:
                 diag.reason = "input_budget_exceeded"

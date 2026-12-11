@@ -20,7 +20,7 @@ ModelName = Annotated[str, StringConstraints(
     max_length=100,
 )]
 Rate = Annotated[Decimal, Field(ge=0, le=10000, allow_inf_nan=False)]
-DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_PACKET_KEYS = {"language", "template", "required_ids", "evidence", "question", "context",
                     "coverage_limitations", "query_normalization"}
