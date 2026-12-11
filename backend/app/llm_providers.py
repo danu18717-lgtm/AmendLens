@@ -1,9 +1,13 @@
 """Server-only LLM configuration and transport for AmendLens awareness."""
+import asyncio
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from decimal import Decimal
+from email.utils import parsedate_to_datetime
 import json
 import os
-from dataclasses import dataclass
-from decimal import Decimal
 from pathlib import Path
+from time import monotonic
 from typing import Annotated, Literal, Protocol
 
 import httpx
@@ -152,6 +156,47 @@ class HTTPProvider:
         self.key = settings.api_key
         self.timeout = settings.timeout
         self.transport = transport
+        self._client: httpx.AsyncClient | None = None
+        self._client_loop: asyncio.AbstractEventLoop | None = None
+
+    def _get_client(self) -> httpx.AsyncClient:
+        loop = asyncio.get_running_loop()
+        if self._client is None or self._client.is_closed or self._client_loop is not loop:
+            timeout_cfg = httpx.Timeout(connect=min(5.0, self.timeout), read=self.timeout,
+                                        write=min(5.0, self.timeout), pool=min(5.0, self.timeout))
+            limits = httpx.Limits(max_keepalive_connections=10, max_connections=20, keepalive_expiry=30.0)
+            self._client = httpx.AsyncClient(
+                timeout=timeout_cfg, limits=limits, transport=self.transport,
+                trust_env=False, follow_redirects=False,
+            )
+            self._client_loop = loop
+        return self._client
+
+    async def aclose(self) -> None:
+        if self._client is not None and not self._client.is_closed:
+            await self._client.aclose()
+        self._client = None
+        self._client_loop = None
+
+    @staticmethod
+    def _parse_retry_after(header_value: str) -> float | None:
+        raw = (header_value or "").strip()
+        if not raw:
+            return None
+        try:
+            value = float(raw)
+            if 0 <= value <= 3600:
+                return value
+        except ValueError:
+            pass
+        try:
+            dt = parsedate_to_datetime(raw)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            delta = (dt - datetime.now(timezone.utc)).total_seconds()
+            return max(0.0, min(delta, 3600.0))
+        except (TypeError, ValueError, OverflowError):
+            return None
 
     def request(self, packet, schema, max_output):
         key = self.key.get_secret_value()
@@ -266,28 +311,33 @@ class HTTPProvider:
 
     async def complete(self, packet, schema, max_output):
         url, headers, data = self.request(packet, schema, max_output)
+        deadline = monotonic() + self.timeout
+        client = self._get_client()
         try:
-            async with httpx.AsyncClient(timeout=self.timeout, transport=self.transport,
-                                         trust_env=False, follow_redirects=False) as client:
-                for attempt in range(2):
-                    async with client.stream("POST", url, headers=headers, json=data) as response:
-                        if response.status_code == 429:
-                            retry = response.headers.get("Retry-After", "")
-                            raise ProviderError("rate_limited", float(retry) if retry.isascii()
-                                                and retry.isdecimal() and len(retry) <= 3 else None)
-                        if (attempt == 0 and self.name == "groq" and response.status_code == 400
-                                and isinstance(data.get("response_format"), dict)
-                                and data["response_format"].get("type") == "json_schema"):
-                            data = {**data, "response_format": {"type": "json_object"}}
+            for attempt in range(2):
+                async with client.stream("POST", url, headers=headers, json=data) as response:
+                    if response.status_code == 429:
+                        retry_after = self._parse_retry_after(response.headers.get("Retry-After", ""))
+                        if attempt == 0 and retry_after is not None and retry_after <= 1.5 and monotonic() + retry_after + 1.0 < deadline:
+                            await asyncio.sleep(retry_after)
                             continue
-                        if response.status_code != 200:
-                            raise ProviderError("provider_unavailable")
-                        payload = bytearray()
-                        async for chunk in response.aiter_bytes():
-                            payload.extend(chunk)
-                            if len(payload) > 65536:
-                                raise ProviderError("provider_malformed")
-                        break
+                        raise ProviderError("rate_limited", retry_after)
+                    if (attempt == 0 and self.name == "groq" and response.status_code == 400
+                            and isinstance(data.get("response_format"), dict)
+                            and data["response_format"].get("type") == "json_schema"):
+                        data = {**data, "response_format": {"type": "json_object"}}
+                        continue
+                    if response.status_code in {500, 502, 503, 504} and attempt == 0 and monotonic() + 1.5 < deadline:
+                        await asyncio.sleep(0.35)
+                        continue
+                    if response.status_code != 200:
+                        raise ProviderError("provider_unavailable")
+                    payload = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        payload.extend(chunk)
+                        if len(payload) > 65536:
+                            raise ProviderError("provider_malformed")
+                    break
             result = self.parse(json.loads(payload))
             if not result.text.strip():
                 raise ProviderError("provider_malformed")

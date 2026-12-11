@@ -33,7 +33,7 @@ from .kanglish import kannada_to_roman, language_preference
 from .citizen_explanation import CitizenPart, citizen_parts, reservation_summary
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .pii_redaction import minimal_history_context, redact_pii
-from .retrieval import ADVERSARIAL_BYPASS, CLARIFICATION, UNRELATED, VAGUE, statutory_domains
+from .retrieval import ADVERSARIAL_BYPASS, CLARIFICATION, EDUCATION_FEES, UNRELATED, VAGUE, statutory_domains
 from .retrieval_lexical import normalize
 from .rights_overview import overview_targets
 from .scenario_context import prepare_scenario_context
@@ -1087,6 +1087,7 @@ def awareness_router():
                     and not result.get("references") and not statutory_domains(cleaned_original)
                     and awareness_svc.is_conversational() and not adversarial
                     and not VAGUE.fullmatch(cleaned_original) and not UNRELATED.fullmatch(cleaned_original)
+                    and not EDUCATION_FEES.search(cleaned_original)
                     and len(cleaned_original) >= 6):
                 intent_kind, normalized_query = await awareness_svc.normalize_query_with_groq(
                     original_text, language, tuple(history_context), token

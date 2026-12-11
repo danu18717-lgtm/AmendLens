@@ -92,7 +92,21 @@ UNGROUNDED_COMMENCEMENT = re.compile(
 )
 ACT_YEAR_RE = re.compile(r",\s*(\d{4})\b")
 FOUR_DIGIT_YEAR = re.compile(r"(?<!\d)(?:1[789]|20|21)\d{2}(?!\d)")
-LINK_RE = re.compile(r"\b[a-z][a-z0-9+.-]{1,20}\s*://|\bmailto:|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,63}\b", re.I)
+LINK_RE = re.compile(
+    r"\b[a-z][a-z0-9+.-]{1,20}\s*://|\bmailto:|\bwww\.|"
+    r"\b[a-z0-9-]+\.(?:com|org|net|in|gov|edu|io|co|uk|info|biz|me|ai|app|dev|nic)\b",
+    re.I,
+)
+UNGROUNDED_FIR = re.compile(
+    r"\b(?:file|lodge|register)\s+(?:an?\s+)?fir\b|\bfirst information report\b|"
+    r"ಎಫ್[‌\u200c]?ಐಆರ್\s*(?:ದಾಖಲಿಸ|ಮಾಡಿ|ಹಾಕಿ)|ಪೊಲೀಸರು.{0,30}ಎಫ್[‌\u200c]?ಐಆರ್",
+    re.I,
+)
+SUBSECTION_OF_RE = re.compile(
+    r"\b(?:sub-?section|clause)\s*\(([a-z0-9]+)\)\s*of\s*section\s*(\d+[a-z]*)\b",
+    re.I,
+)
+LOCAL_SUBSECTION_RE = re.compile(r"(?:^|\s|\bsub-?section\s*)\(([a-z0-9]+)\)", re.I)
 _MONTHS = {
     "en": "january february march april may june july august september october november december".split(),
     "kn": "ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್ ಅಕ್ಟೋಬರ್ ನವೆಂಬರ್ ಡಿಸೆಂಬರ್".split(),
@@ -145,7 +159,7 @@ CONVERSATIONAL_CONDITION = {
     ),
     "kn": re.compile(
         r"ಹೊರತಾಗಿ|ಹೊರತುಪಡಿಸಿ|ಹೊರತು|ವಿನಾ|ವಿನಾಯಿತಿ|ಲ್ಲದೆ|ಇಲ್ಲದಿದ್ದರೆ|ಇಲ್ಲ|ಬಾರದು|ಸಾಧ್ಯವಿಲ್ಲ|ತಪ್ಪಿದರೆ|ಕಡ್ಡಾಯ|"
-        r"ಷರತ್ತು|ಅನ್ವಯ|ಅನುಸಾರ|ಮೂಲಕ|ಒಳಪಟ್ಟ|ಮಾತ್ರ|ನಂತರ|ನಿಷೇಧ|ಮಿತಿ|ಅಗತ್ಯ|ರೀತಿಯಲ್ಲಿ|ನಿರ್ಧರಿಸ"
+        r"ಷರತ್ತು|ಅನ್ವಯ|ಅನುಸಾರ|ಮೂಲಕ|ಒಳಪಟ್ಟ|ಅಧೀನ|ಮಾತ್ರ|ನಂತರ|ನಿಷೇಧ|ಮಿತಿ|ಅಗತ್ಯ|ರೀತಿಯಲ್ಲಿ|ನಿರ್ಧರಿಸ|ಸಂದರ್ಭ|ನಿಯಮಗಳಿಗೆ|ಕಾನೂನಿನ ಪ್ರಕಾರ"
     ),
 }
 
@@ -224,6 +238,7 @@ def _allowed_years(sources, headings=None) -> set[str]:
                 years.add(match[1])
         if source.effective_date:
             years.add(source.effective_date[:4])
+        years.update(FOUR_DIGIT_YEAR.findall(DATE.sub("", normalize(source.excerpt))))
     return years
 
 
@@ -254,7 +269,13 @@ def _check_conversational_prose(text: str, sources, language: str, headings=None
         amendment_ids.update(int(next(n for n in m if n)) for m in AMENDMENT.findall(quote))
         if source.amendment is not None:
             amendment_ids.add(source.amendment)
-        section_ids.update(SECTION.findall(f"{identity} {quote}"))
+        explicit_sections = set(SECTION.findall(f"{identity} {quote}"))
+        section_ids.update(explicit_sections)
+        for sub, sec in SUBSECTION_OF_RE.findall(quote):
+            section_ids.add(f"{sec}({sub})")
+        for base_sec in SECTION.findall(identity):
+            for sub in LOCAL_SUBSECTION_RE.findall(quote):
+                section_ids.add(f"{base_sec}({sub})")
         date_pool.update(DATE.findall(quote))
         date_pool.update(KANNADA_DATE.findall(quote))
         if source.effective_date:
@@ -300,6 +321,14 @@ def _check_conversational_prose(text: str, sources, language: str, headings=None
         raise ValueError("unsupported punishment claim for non-punishment section")
     if GRIEVOUS_PUNISHMENT.search(prose) and not any(GRIEVOUS_PUNISHMENT.search(q) for q in source_quotes):
         raise ValueError("unsupported grievous hurt punishment claim")
+    if UNGROUNDED_FIR.search(prose):
+        has_fir_support = any(
+            re.search(r"\b(?:fir|first information)\b", q)
+            or (COGNIZABLE_TERM.search(q) and not NON_COGNIZABLE_TERM.search(q))
+            for q in source_quotes
+        )
+        if not has_fir_support:
+            raise ValueError("ungrounded FIR registration claim")
     has_dpsp_source = any(
         source.document == "constitution-en" and source.provision in {"39(d)", "42"} for source in sources
     )

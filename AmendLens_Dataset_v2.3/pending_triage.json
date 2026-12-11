@@ -1,0 +1,122 @@
+{
+  "dataset_version": "2.3",
+  "review_packets_generated": 235,
+  "independently_legally_reviewed": 0,
+  "pending_verification_total": 395,
+  "triage_buckets": {
+    "english_paraphrase_or_subtopic_gap": 157,
+    "followup_or_conversational_turn": 102,
+    "kannada_or_kanglish_lexical_gap": 131,
+    "unindexed_or_blocked_statute_gap": 5
+  },
+  "triage_by_language": {
+    "english_paraphrase_or_subtopic_gap:en": 157,
+    "followup_or_conversational_turn:en": 102,
+    "kannada_or_kanglish_lexical_gap:kn": 82,
+    "kannada_or_kanglish_lexical_gap:kn-Latn": 49,
+    "unindexed_or_blocked_statute_gap:kn": 5
+  },
+  "triage_by_domain": {
+    "administrative_law": {
+      "english_paraphrase_or_subtopic_gap": 4,
+      "followup_or_conversational_turn": 2,
+      "kannada_or_kanglish_lexical_gap": 4
+    },
+    "banking_finance": {
+      "english_paraphrase_or_subtopic_gap": 5,
+      "followup_or_conversational_turn": 6,
+      "kannada_or_kanglish_lexical_gap": 6,
+      "unindexed_or_blocked_statute_gap": 2
+    },
+    "civil_law": {
+      "english_paraphrase_or_subtopic_gap": 3,
+      "kannada_or_kanglish_lexical_gap": 2
+    },
+    "constitutional_rights": {
+      "english_paraphrase_or_subtopic_gap": 27,
+      "followup_or_conversational_turn": 14,
+      "kannada_or_kanglish_lexical_gap": 19
+    },
+    "consumer_protection": {
+      "english_paraphrase_or_subtopic_gap": 17,
+      "followup_or_conversational_turn": 10,
+      "kannada_or_kanglish_lexical_gap": 17
+    },
+    "criminal_law": {
+      "english_paraphrase_or_subtopic_gap": 22,
+      "followup_or_conversational_turn": 10,
+      "kannada_or_kanglish_lexical_gap": 19
+    },
+    "cybercrime_privacy": {
+      "english_paraphrase_or_subtopic_gap": 14,
+      "followup_or_conversational_turn": 12,
+      "kannada_or_kanglish_lexical_gap": 8,
+      "unindexed_or_blocked_statute_gap": 3
+    },
+    "education_law": {
+      "english_paraphrase_or_subtopic_gap": 11,
+      "followup_or_conversational_turn": 6,
+      "kannada_or_kanglish_lexical_gap": 8
+    },
+    "employment_labour": {
+      "english_paraphrase_or_subtopic_gap": 21,
+      "followup_or_conversational_turn": 12,
+      "kannada_or_kanglish_lexical_gap": 14
+    },
+    "environmental_law": {
+      "english_paraphrase_or_subtopic_gap": 3,
+      "followup_or_conversational_turn": 2,
+      "kannada_or_kanglish_lexical_gap": 3
+    },
+    "family_marriage": {
+      "english_paraphrase_or_subtopic_gap": 9,
+      "followup_or_conversational_turn": 10,
+      "kannada_or_kanglish_lexical_gap": 8
+    },
+    "legal_aid": {
+      "english_paraphrase_or_subtopic_gap": 6,
+      "followup_or_conversational_turn": 4,
+      "kannada_or_kanglish_lexical_gap": 4
+    },
+    "motor_vehicles_traffic": {
+      "english_paraphrase_or_subtopic_gap": 4,
+      "followup_or_conversational_turn": 6,
+      "kannada_or_kanglish_lexical_gap": 4
+    },
+    "property_land": {
+      "english_paraphrase_or_subtopic_gap": 11,
+      "followup_or_conversational_turn": 8,
+      "kannada_or_kanglish_lexical_gap": 15
+    }
+  },
+  "sample_query_ids": {
+    "english_paraphrase_or_subtopic_gap": [
+      "002_multilingual_01 (constitutional_rights/en): What remedies exist for caste discrimination?",
+      "002_multilingual_02 (constitutional_rights/en): they treat me differently because of my caste",
+      "002_multilingual_03 (constitutional_rights/en): A public office refused service because of my religion; what protections apply?",
+      "002_ambiguity_01 (constitutional_rights/en): I need help with discrimination. What information do you need from me?",
+      "003_multilingual_01 (constitutional_rights/en): What limits apply to freedom of speech?"
+    ],
+    "kannada_or_kanglish_lexical_gap": [
+      "002_multilingual_04 (constitutional_rights/kn): ಜಾತಿ ತಾರತಮ್ಯದ ವಿರುದ್ಧ ಯಾವ ಹಕ್ಕುಗಳಿವೆ?",
+      "002_multilingual_05 (constitutional_rights/kn): ನನ್ನ ಜಾತಿ ನೋಡಿ ಬೇರೆ ತರ ನಡೆದುಕೊಳ್ಳುತ್ತಾರೆ",
+      "002_multilingual_06 (constitutional_rights/kn-Latn): jati nodi discriminate madtare en madbeku",
+      "003_multilingual_04 (constitutional_rights/kn): ವಾಕ್ ಸ್ವಾತಂತ್ರ್ಯದ ಮಿತಿಗಳು ಯಾವುವು?",
+      "003_multilingual_05 (constitutional_rights/kn): ಸರ್ಕಾರವನ್ನು ಟೀಕಿಸಬಹುದಾ?"
+    ],
+    "followup_or_conversational_turn": [
+      "002_conversation_01 (constitutional_rights/en): What if it happened at a private business?",
+      "002_conversation_02 (constitutional_rights/en): Does the reason for discrimination matter?",
+      "003_conversation_01 (constitutional_rights/en): What if my criticism is posted online?",
+      "003_conversation_02 (constitutional_rights/en): Are there lawful restrictions?",
+      "006_conversation_01 (constitutional_rights/en): What if they demand my consent?"
+    ],
+    "unindexed_or_blocked_statute_gap": [
+      "066_multilingual_04 (cybercrime_privacy/kn): ಯುಪಿಐ ವಂಚನೆಗೆ ಏನು ಮಾಡಬೇಕು?",
+      "066_multilingual_05 (cybercrime_privacy/kn): ಯುಪಿಐನಲ್ಲಿ ಮೋಸ ಆಗಿದೆ",
+      "067_multilingual_04 (cybercrime_privacy/kn): ಆನ್‌ಲೈನ್ ಕಿರುಕುಳವನ್ನು ಹೇಗೆ ವರದಿ ಮಾಡಬೇಕು?",
+      "084_multilingual_04 (banking_finance/kn): ವಿಫಲ ಯುಪಿಐ ಪಾವತಿಯ ಹಣ ಮರಳಿ ಬರದಿದ್ದರೆ ಏನು ಮಾಡಬೇಕು?",
+      "084_multilingual_05 (banking_finance/kn): ಯುಪಿಐ ಫೇಲ್ ಆಯ್ತು ಹಣ ಬಂದಿಲ್ಲ"
+    ]
+  }
+}

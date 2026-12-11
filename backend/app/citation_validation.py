@@ -102,6 +102,7 @@ class CitationValidator:
                 title = record.heading if record.verification == "reviewed_mapping" else record.title
                 if match := ACT_YEAR.search(title):
                     act_years.add(match[1])
+            act_years.update(YEAR.findall(DATE.sub("", quote)))
             if record.effective_date:
                 effective_dates.add(record.effective_date)
                 for language in MONTHS:
