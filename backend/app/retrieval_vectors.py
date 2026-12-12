@@ -213,15 +213,17 @@ class RemoteDenseEncoder:
     def encode(self, texts):
         import httpx
         import numpy as np
+        from .pii_redaction import redact_pii
 
         if not texts:
             return np.empty((0, DIMENSION), dtype=np.float32)
+        sanitized = [redact_pii(text) or text for text in texts]
         with self.lock:
             try:
                 response = httpx.post(
                     self.url,
                     headers=self.headers,
-                    json={"text": list(texts), "pooling": "cls"},
+                    json={"text": sanitized, "pooling": "cls"},
                     timeout=self.timeout,
                 )
                 response.raise_for_status()

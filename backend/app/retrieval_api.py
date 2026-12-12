@@ -48,6 +48,9 @@ class RetrievalRuntime:
         if constitution_only:
             corpus = corpus.constitutional_snapshot()
         self.service = Retrieval(corpus)
+        from .llm_providers import load_local_env
+
+        load_local_env()
         model = os.getenv("AMENDLENS_EMBEDDING_DIR")
         cf_account = os.getenv("AMENDLENS_CF_ACCOUNT_ID", "").strip()
         cf_token = os.getenv("AMENDLENS_CF_API_TOKEN", "").strip()

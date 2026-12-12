@@ -104,6 +104,7 @@ class CitationValidator:
                     act_years.add(match[1])
             act_years.update(YEAR.findall(DATE.sub("", quote)))
             if record.effective_date:
+                act_years.add(record.effective_date[:4])
                 effective_dates.add(record.effective_date)
                 for language in MONTHS:
                     if label := recorded_date(record.effective_date, language):
