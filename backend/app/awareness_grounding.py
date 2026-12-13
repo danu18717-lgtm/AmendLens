@@ -212,10 +212,16 @@ def comparison_has_evidence(text, sources):
     if RIGHTS_LABEL.search(text) and DIRECTIVE_LABEL.search(text):
         return _constitutional_parts(sources) == {3, 4}
     articles = set(ARTICLE.findall(text))
-    for match in re.finditer(r"\barticles?\s+(\d+[a-z]?)(?:\s*(?:,|and|&|vs\.?|versus)\s*(\d+[a-z]?))+", text):
+    for match in re.finditer(
+        r"(?:\barticles?|ಅನುಚ್ಛೇದಗಳು?)\s+(\d+[a-z]?)(?:\s*(?:,|and|&|vs\.?|versus|ಮತ್ತು)\s*(\d+[a-z]?))+",
+        text,
+    ):
         articles.update(re.findall(r"\b\d+[a-z]?\b", match.group(0)))
     sections = set(SECTION.findall(text))
-    for match in re.finditer(r"\bsections?\s+(\d+[a-z]?)(?:\s*(?:,|and|&|vs\.?|versus)\s*(\d+[a-z]?))+", text):
+    for match in re.finditer(
+        r"(?:\bsections?|ಕಲಂಗಳು?|ಸೆಕ್ಷನ್ಗಳು?)\s+(\d+[a-z]?)(?:\s*(?:,|and|&|vs\.?|versus|ಮತ್ತು)\s*(\d+[a-z]?))+",
+        text,
+    ):
         sections.update(re.findall(r"\b\d+[a-z]?\b", match.group(0)))
     amendments = {int(next(n for n in m if n)) for m in AMENDMENT.findall(text)}
     if len(articles) + len(sections) + len(amendments) < 2:
