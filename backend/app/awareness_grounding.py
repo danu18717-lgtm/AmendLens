@@ -2,7 +2,7 @@
 from datetime import date as _date
 import re
 
-from .awareness_routing import INJECTION
+from .awareness_routing import COMPARE, INJECTION
 from .retrieval_lexical import AMENDMENT, ARTICLE, SECTION, normalize, tokens
 
 QUALIFICATION = re.compile(
@@ -126,7 +126,18 @@ OFFENCE_CLASSIFICATION = re.compile(
     re.I,
 )
 COGNIZABLE_TERM = re.compile(r"\bcognizable\b|ಸಂಜ್ಞಾತ್ಮಕ|ಸಂಜ್ಞೇಯ", re.I)
-NON_COGNIZABLE_TERM = re.compile(r"\bnon-?cognizable\b|ಅಸಂಜ್ಞೇಯ", re.I)
+NON_COGNIZABLE_TERM = re.compile(r"\bnon[- ]?cognizable\b|ಅಸಂಜ್ಞೇಯ|ನಾನ್[- ]?ಕಾಗ್ನಿಸಬಲ್", re.I)
+CLASSIFICATION_ASSERTION = re.compile(
+    r"(?:\b(?:is|are|was|were|constitutes?|amounts to|classified as|treated as)\s+"
+    r"(?:an?\s+)?(?:non[- ]?)?cognizable\b"
+    r"|(?:non[- ]?cognizable|ಕಾಗ್ನಿಸಬಲ್|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ)[^.!?।]{0,50}"
+    r"(?:ಆಗಿರುವುದರಿಂದ|ಇರುವುದರಿಂದ|ಆಗಿದೆ|ಎಂದು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ))", re.I,
+)
+CONDITIONAL_CLASSIFICATION = re.compile(
+    r"\b(?:if|whether|where)\b[^.!?;,:]{0,65}$|"
+    r"(?:cognizable|ಕಾಗ್ನಿಸಬಲ್|ಸಂಜ್ಞೇಯ|ಅಸಂಜ್ಞೇಯ)[^.!?।]{0,30}(?:ಆಗಿದ್ದರೆ|ಇದ್ದರೆ|ಆದರೆ)$",
+    re.I,
+)
 CLASSIFICATION_DEPENDS = re.compile(
     r"\b(?:depend\w*|injur\w*|circumstance\w*|facts?|applicable provisions?)\b|ಅವಲಂಬಿತ|ಗಾಯ|ಸಂದರ್ಭ|ಸಂಗತಿ|ವಿಧಿಗಳ",
     re.I,
@@ -145,6 +156,17 @@ DIRECTIVE_CONTENT = re.compile(
     r"equal pay for equal work|maternity relief|just and humane conditions|ಸಮಾನ ವೇತನ|ಹೆರಿಗೆ ನೆರವ|ಮಾನವೀಯ ಕೆಲಸ", re.I
 )
 DIRECTIVE_LABEL = re.compile(r"\bdirective principles?\b|\bpart\s*iv\b|ನಿರ್ದೇಶಕ ತತ್ವ", re.I)
+RIGHTS_LABEL = re.compile(r"\bfundamental rights?\b|\bpart\s*iii\b|ಮೂಲಭೂತ ಹಕ್ಕು", re.I)
+ENFORCEABILITY = re.compile(r"enforceab|enforc\w*.{0,35}court|court.{0,35}enforc|ನ್ಯಾಯಾಲಯ.{0,35}ಜಾರಿಗೆ", re.I)
+ABSOLUTE_CONCLUSION = re.compile(
+    r"\b(?:always|automatically|in every case|without exception|regardless of|guaranteed)\b"
+    r"|ಎಲ್ಲ ಸಂದರ್ಭಗಳಲ್ಲೂ|ವಿನಾಯಿತಿ ಇಲ್ಲದೆ|ಸ್ವಯಂಚಾಲಿತವಾಗಿ|ಖಚಿತವಾಗಿ"
+)
+MANDATORY_REMEDY = re.compile(
+    r"\b(?:must|shall|will)\s+(?:grant|award|approve|order payment of|release|convict|arrest)\b"
+    r"|ಕಡ್ಡಾಯವಾಗಿ.{0,25}(?:ಪರಿಹಾರ|ಆದೇಶ|ಬಂಧಿಸ)"
+)
+DISCRETIONARY = re.compile(r"\b(?:may|discretion|if satisfied)\b")
 RIGHT_CONFLATION = re.compile(
     r"\b(?:fundamental rights?|constitutional right to equal|right to equal pay|right to just|"
     r"guarantees?.{0,35}(?:equal pay|maternity|just work))\b|ಮೂಲಭೂತ ಹಕ್ಕು|ಸಮಾನ ವೇತನ.*ಹಕ್ಕು",
@@ -162,6 +184,47 @@ CONVERSATIONAL_CONDITION = {
         r"ಷರತ್ತು|ಅನ್ವಯ|ಅನುಸಾರ|ಮೂಲಕ|ಒಳಪಟ್ಟ|ಅಧೀನ|ಮಾತ್ರ|ನಂತರ|ನಿಷೇಧ|ಮಿತಿ|ಅಗತ್ಯ|ರೀತಿಯಲ್ಲಿ|ನಿರ್ಧರಿಸ|ಸಂದರ್ಭ|ನಿಯಮಗಳಿಗೆ|ಕಾನೂನಿನ ಪ್ರಕಾರ"
     ),
 }
+QUALIFICATION_CUE = {
+    "en": re.compile(r"\b(?:if|unless|except|otherwise|provided|subject to|only|without|where|when|"
+                     r"not|cannot|excluded?|exception|under these conditions|depending on)\b"),
+    "kn": re.compile(r"ಆಗಿದ್ದರೆ|ಇದ್ದರೆ|ಆದರೆ|ಹೊರತು|ವಿನಾಯಿತಿ|ಲ್ಲದೆ|ಇಲ್ಲದಿದ್ದರೆ|ಇಲ್ಲ|ಬಾರದು|"
+                     r"ಷರತ್ತು|ಒಳಪಟ್ಟ|ಅಧೀನ|ಮಾತ್ರ|ಅವಲಂಬ"),
+}
+
+
+def _constitutional_parts(sources):
+    parts = set()
+    for source in sources:
+        if source.document == "constitution-en":
+            match = re.match(r"^(\d+)", source.provision)
+            if match and 12 <= int(match[1]) <= 35:
+                parts.add(3)
+            elif match and 36 <= int(match[1]) <= 51:
+                parts.add(4)
+    return parts
+
+
+def comparison_has_evidence(text, sources):
+    """Require evidence for every identifiable side before presenting a comparison."""
+    text = normalize(text)
+    if not COMPARE.search(text):
+        return True
+    if RIGHTS_LABEL.search(text) and DIRECTIVE_LABEL.search(text):
+        return _constitutional_parts(sources) == {3, 4}
+    articles = set(ARTICLE.findall(text))
+    for match in re.finditer(r"\barticles?\s+(\d+[a-z]?)(?:\s*(?:,|and|&|vs\.?|versus)\s*(\d+[a-z]?))+", text):
+        articles.update(re.findall(r"\b\d+[a-z]?\b", match.group(0)))
+    sections = set(SECTION.findall(text))
+    for match in re.finditer(r"\bsections?\s+(\d+[a-z]?)(?:\s*(?:,|and|&|vs\.?|versus)\s*(\d+[a-z]?))+", text):
+        sections.update(re.findall(r"\b\d+[a-z]?\b", match.group(0)))
+    amendments = {int(next(n for n in m if n)) for m in AMENDMENT.findall(text)}
+    if len(articles) + len(sections) + len(amendments) < 2:
+        return False
+    return (
+        articles <= {normalize(s.provision) for s in sources if s.document == "constitution-en"}
+        and sections <= {normalize(s.provision).removeprefix("section ") for s in sources}
+        and amendments <= {s.amendment for s in sources}
+    )
 
 
 def _norm_for_quote(char: str) -> str:
@@ -242,7 +305,7 @@ def _allowed_years(sources, headings=None) -> set[str]:
     return years
 
 
-def _check_conversational_prose(text: str, sources, language: str, headings=None) -> None:
+def _check_conversational_prose(text: str, sources, language: str, headings=None, *, support_span=None) -> None:
     if not text or not text.strip() or hostile(text):
         raise ValueError("empty or hostile prose")
     prose = normalize(text)
@@ -301,6 +364,27 @@ def _check_conversational_prose(text: str, sources, language: str, headings=None
     if not set(FOUR_DIGIT_YEAR.findall(KANNADA_DATE.sub("", DATE.sub("", prose)))) <= _allowed_years(sources, headings):
         raise ValueError("year outside supplied evidence")
     source_quotes = [normalize(source.excerpt) for source in sources]
+    support = normalize(support_span) if support_span is not None else " ".join(source_quotes)
+    for sentence in re.split(r"[.!?।;]+", prose):
+        for assertion in CLASSIFICATION_ASSERTION.finditer(sentence):
+            if CONDITIONAL_CLASSIFICATION.search(sentence[:assertion.start()]):
+                continue
+            if sentence.strip() not in support:
+                raise ValueError("procedural wording does not establish the offence classification")
+    if ABSOLUTE_CONCLUSION.search(prose) and not all(
+        match.group() in support for match in ABSOLUTE_CONCLUSION.finditer(prose)
+    ):
+        raise ValueError("categorical conclusion outside supplied text")
+    if DISCRETIONARY.search(support) and MANDATORY_REMEDY.search(prose) and not MANDATORY_REMEDY.search(support):
+        raise ValueError("discretionary power stated as a mandatory outcome")
+    if DIRECTIVE_LABEL.search(prose):
+        if 4 not in _constitutional_parts(sources):
+            raise ValueError("directive principles claimed without Part IV evidence")
+        if ENFORCEABILITY.search(prose) and not any(
+            s.document == "constitution-en" and normalize(s.provision).split("(")[0] == "37"
+            for s in sources
+        ):
+            raise ValueError("enforceability comparison requires Article 37")
     if UNGROUNDED_RULING.search(prose) and not any(UNGROUNDED_RULING.search(q) for q in source_quotes):
         raise ValueError("ungrounded court ruling or outcome guarantee")
     if (
@@ -342,9 +426,14 @@ def validate_conversational_claim(claim, source, language: str, headings=None) -
     exact_excerpt = resolve_verbatim_excerpt(claim.excerpt, source.excerpt)
     if exact_excerpt is None:
         raise ValueError("quotation not found verbatim in cited source")
-    _check_conversational_prose(claim.text, (source,), language, headings)
-    qualified = (source.kind in {"proviso", "explanation"} or QUALIFICATION.search(normalize(exact_excerpt)))
-    if qualified and not CONVERSATIONAL_CONDITION[language].search(normalize(claim.text)):
+    _check_conversational_prose(claim.text, (source,), language, headings, support_span=exact_excerpt)
+    start = source.excerpt.find(exact_excerpt)
+    after_quote = source.excerpt[start + len(exact_excerpt):]
+    immediately_qualified = re.match(r"^[\s:;,.\u2014]*(?:provided(?: further| also)? that|unless|except|subject to)\b",
+                                     normalize(after_quote))
+    qualified = (source.kind in {"proviso", "explanation"} or immediately_qualified
+                 or QUALIFICATION.search(normalize(exact_excerpt)))
+    if qualified and not QUALIFICATION_CUE[language].search(normalize(claim.text)):
         raise ValueError("qualification missing from explanation")
     return exact_excerpt
 

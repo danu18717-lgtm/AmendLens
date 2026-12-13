@@ -18,7 +18,7 @@ ACTION = re.compile(r"\b(?:deadline|remed(?:y|ies)|penalt(?:y|ies)|should i|what
                     r"how (?:can|do) i|which section applies|can i (?:sue|claim)|"
                     r"(?:appl\w+|mean) (?:for|to|in) my (?:case|situation)|legal options)\b"
                     r"|ಗಡುವು|ಪರಿಹಾರ|ಏನು ಮಾಡಲಿ|ನನ್ನ ಪ್ರಕರಣಕ್ಕೆ")
-COMPARE = re.compile(r"\b(?:compar\w+|difference|versus|vs)\b|ಹೋಲಿಸಿ|ವ್ಯತ್ಯಾಸ")
+COMPARE = re.compile(r"\b(?:compar\w+|differ(?:s|ence|ences)?|versus|vs)\b|ಹೋಲಿಸಿ|ವ್ಯತ್ಯಾಸ")
 QUOTE = re.compile(r"\b(?:verbatim|exact wording|quote (?:the )?article|show (?:me )?the text)\b|ಪಠ್ಯ ತೋರಿಸಿ")
 HISTORY = re.compile(r"\b(?:history|amendments?|amended|introduced|inserted|enacted|commencement|effective|implemented)\b"
                      r"|ತಿದ್ದುಪಡಿ|ಇತಿಹಾಸ|ಜಾರಿಗೆ|ಸೇರಿಸಲಾಯಿತು")

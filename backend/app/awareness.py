@@ -18,7 +18,7 @@ from . import structured_awareness
 from .contracts import AwarenessConversationRequest, Language, ScenarioRequest
 from .conversation import analyze_conversation, clean, user_turns
 from .awareness_context import amendment_support, extract_clause_excerpt, input_estimate, provider_context, verified_rows
-from .awareness_grounding import (hostile, qualification, validate_claim,
+from .awareness_grounding import (comparison_has_evidence, hostile, qualification, validate_claim,
                                   validate_conversational_claim, validate_conversational_summary)
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
@@ -444,6 +444,18 @@ class Awareness:
         generated_gap = None
         conversational = self.is_conversational()
         normalized_text = normalize(request.text)
+        comparison_gap = (
+            "Verified evidence is missing for part of this comparison." if request.language == "en"
+            else "ಈ ಹೋಲಿಕೆಯ ಒಂದು ಭಾಗಕ್ಕೆ ಪರಿಶೀಲಿತ ಪಠ್ಯ ಲಭ್ಯವಿಲ್ಲ."
+        )
+        incomplete_comparison = bool(
+            sources and state in {"verified_lookup", "verified_excerpt", "explain", "partial_verified_evidence"}
+            and not comparison_has_evidence(normalized_text, sources)
+        )
+        if incomplete_comparison:
+            if not gaps:
+                gaps.append(comparison_gap)
+            state = "partial_verified_evidence"
         use_context_guide = len(rows) == 1 and any(
             guide.topic in CONTEXT_GUIDE_TOPICS and guide_rows(guide, rows, dict.get)
             for guide in guides_for(normalized_text)
@@ -454,10 +466,12 @@ class Awareness:
                 ("information-technology-act-2000", "Section 66D"),
             } for row in rows
         )
-        eligible_conversational = conversational and not (use_context_guide or only_fraud_provisions) and bool(rows) and state in {
+        eligible_conversational = conversational and not (
+            use_context_guide or only_fraud_provisions or incomplete_comparison
+        ) and bool(rows) and state in {
             "explain", "verified_lookup", "verified_excerpt", "partial_verified_evidence"
         }
-        template = None if conversational else pilot_template(
+        template = None if conversational or incomplete_comparison else pilot_template(
             state, request.text, rows, self.settings.expanded_templates, reservation)
         if template and (hostile(original.text) or prepare_scenario_context(request.text, request.language).possible_issues):
             template = None
@@ -608,6 +622,11 @@ class Awareness:
                         if req_source.kind in {"proviso", "explanation"}:
                             claims = [claim for claim in claims if not related_qualification(
                                 allowed[claim.source_id], req_source)]
+                if claims and not comparison_has_evidence(normalized_text, [allowed[claim.source_id] for claim in claims]):
+                    claims = []
+                    generated_summary = None
+                    generated_gap = None
+                    gaps.append(comparison_gap)
                 if claims and generated_summary:
                     try:
                         validate_conversational_summary(
