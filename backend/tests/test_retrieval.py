@@ -16,6 +16,26 @@ def article():
                     "indexed_verified_edition", "a" * 64, (0,))
 
 
+@pytest.mark.parametrize(("question", "language", "expected"), [
+    ("How do I appeal the decision?", "en", "when and where"),
+    ("Legal notice", "en", "Who issued"),
+    ("I need advice about a delayed refund. What facts do you need from me?", "en", "What happened"),
+    ("ಯಾವ ಮಾಹಿತಿ ಬೇಕು?", "kn", "ಏನಾಯಿತು"),
+])
+def test_material_clarification_without_retrieval(question, language, expected):
+    result = Retrieval(Corpus((article(),), "example", (), ())).search(question, language, 3)
+    assert result["status"] == "clarification_required"
+    assert expected in result["clarification_question"]
+    assert not result["evidence"] and not result["dense_rankings_used"]
+
+
+def test_clear_legal_question_with_procedural_cue_still_retrieves():
+    result = Retrieval(Corpus((article(),), "example", (), ())).search(
+        "Can I rely on Article 21A to appeal my child's exclusion from school?", "en", 3,
+    )
+    assert result["status"] == "verified_evidence"
+
+
 def test_unicode_terms_and_number_identifiers():
     assert tokens("ಶಿಕ್ಷಣದ ಹಕ್ಕು") == ["ಶಿಕ್ಷಣದ", "ಹಕ್ಕು"]
     _, articles, amendments, sections, expansions = prepare("ಅನುಚ್ಛೇದ ೨೧A 86th Amendment Section 23")

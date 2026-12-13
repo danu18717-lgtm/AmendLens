@@ -37,7 +37,7 @@ from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .pii_redaction import minimal_history_context, redact_pii
 from .retrieval import (
     ADVERSARIAL_BYPASS, CLARIFICATION, EBT_LIABILITY, EDUCATION_FEES, UNRELATED, VAGUE,
-    statutory_domains,
+    material_clarification, statutory_domains,
 )
 from .retrieval_lexical import normalize
 from .rights_overview import overview_targets
@@ -387,7 +387,7 @@ class Awareness:
             incoming = trusted_rows
             result = {
                 **result,
-                "clarification_question": (CLARIFICATION[request.language]
+                "clarification_question": ((material_clarification(request.text, request.language) or CLARIFICATION[request.language])
                                            if result.get("status") == "clarification_required" else None),
                 # Retrieval coverage is recalculated by routing and static copy.
                 # Never pass arbitrary diagnostic strings into citizen-facing fields.
@@ -1118,6 +1118,7 @@ def awareness_router():
                     and not result.get("references") and not statutory_domains(cleaned_original)
                     and awareness_svc.is_conversational() and not adversarial
                     and not VAGUE.fullmatch(cleaned_original) and not UNRELATED.fullmatch(cleaned_original)
+                    and not material_clarification(prepared.text, prepared.language)
                     and not EDUCATION_FEES.search(cleaned_original)
                     and len(cleaned_original) >= 6):
                 intent_kind, normalized_query = await awareness_svc.normalize_query_with_groq(

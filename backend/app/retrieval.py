@@ -18,6 +18,38 @@ VAGUE = re.compile(
     r"please help(?: me)?|what (?:should i do|can i do|are my options)|"
     r"ನನಗೆ (?:ಒಂದು )?ಸಮಸ್ಯೆ ಇದೆ|ಏನು ಮಾಡಲಿ)[?!. ]*)+$"
 )
+REQUEST_FOR_DETAILS = re.compile(
+    r"^(?:[^?!.]{1,110}[.!]\s*)?(?:what (?:information|facts|details) do (?:you|i) need"
+    r"(?: (?:from me|to (?:provide|share|know|tell you)))?|what do you need to know"
+    r"|ಯಾವ (?:ಮಾಹಿತಿ|ವಿವರಗಳು) (?:ಬೇಕು|ನೀಡಬೇಕು)|ಯಾವ ವಿವರ ಕೊಡಬೇಕು)[?!. ]*$"
+)
+BARE_PROCEDURE = re.compile(
+    r"^(?:(?:(?:how (?:can|do|should)|can|should|may) (?:i|we) |where (?:can|do|should) (?:i|we) )"
+    r"(?:appeal|sue|file (?:a |the )?complaint|report (?:it|this|them))"
+    r"(?: (?:this|it|the decision|the order))?|(?:how|where) to (?:appeal|sue|file a complaint)"
+    r"|(?:ಎಲ್ಲಿ|ಹೇಗೆ) (?:ದೂರು|ಮೇಲ್ಮನವಿ) (?:ನೀಡಲಿ|ನೀಡಬೇಕು|ಸಲ್ಲಿಸಲಿ|ಸಲ್ಲಿಸಬೇಕು))[?!. ]*$"
+)
+MULTIPLE_MEANINGS = (
+    (re.compile(r"^(?:(?:what about|help with) )?maintenance[?!. ]*$"),
+     "Is this about financial support for a family member or maintenance of property or equipment?",
+     "ಇದು ಕುಟುಂಬದ ಸದಸ್ಯರ ಜೀವನಾಂಶದ ಬಗ್ಗೆನಾ, ಅಥವಾ ಆಸ್ತಿ ಅಥವಾ ಉಪಕರಣದ ನಿರ್ವಹಣೆಯ ಬಗ್ಗೆನಾ?"),
+    (re.compile(r"^(?:(?:what about|help with) )?(?:notice|legal notice)[?!. ]*$"),
+     "Who issued the notice, what does it concern, and does it give a deadline?",
+     "ನೋಟಿಸ್ ಯಾರು ನೀಡಿದ್ದಾರೆ, ಅದು ಯಾವುದಕ್ಕೆ ಸಂಬಂಧಿಸಿದೆ ಮತ್ತು ಅದರಲ್ಲಿ ಗಡುವು ಇದೆಯೇ?"),
+)
+
+
+def material_clarification(text, language):
+    text = " ".join(normalize(text).split())
+    for pattern, english, kannada in MULTIPLE_MEANINGS:
+        if pattern.fullmatch(text):
+            return kannada if language == "kn" else english
+    if BARE_PROCEDURE.fullmatch(text):
+        return ("ಯಾವ ಘಟನೆ ಅಥವಾ ಆದೇಶದ ಬಗ್ಗೆ ಕೇಳುತ್ತಿದ್ದೀರಿ? ಅದು ಯಾವಾಗ ಮತ್ತು ಎಲ್ಲಿ ನಡೆಯಿತು?"
+                if language == "kn" else "What happened or what decision was made, and when and where did it happen?")
+    if REQUEST_FOR_DETAILS.fullmatch(text):
+        return CLARIFICATION[language]
+    return None
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 ROAD = re.compile(
     r"\b(?:road|traffic|motor(?:cycle)?|bike|scooty|two[- ]?wheeler|moped|car|vehicle)\s+(?:accident|collision|crash)\b"
@@ -583,6 +615,9 @@ class Retrieval:
         needs_reference = bool(articles or amendments or sections or topics or amendment_intent)
         if outcome is None and ADVERSARIAL_BYPASS.search(normalized) and not (articles or amendments or sections or topics):
             outcome = "insufficient_verified_evidence"
+        clarification = material_clarification(normalized, language) if outcome is None else None
+        if clarification:
+            outcome = "clarification_required"
 
         result = {
             "api_version": "1", "request_id": uuid4().hex, "language": language, "status": outcome,
@@ -591,7 +626,7 @@ class Retrieval:
                                  "sections": sorted(sections), "terminology_expansions": expansions,
                                  "semantic_reformulation": reformulation, "heading_targets": sorted(topics)},
             "evidence": [], "references": [], "coverage_limitations": list(self.corpus.exclusions),
-            "clarification_question": CLARIFICATION[language] if outcome == "clarification_required" else None,
+            "clarification_question": (clarification or CLARIFICATION[language]) if outcome == "clarification_required" else None,
             "index_version": "evidence-v1:" + self.corpus.fingerprint,
             "embedding_model_version": self.semantic.version if self.semantic else None,
             "retrieval_mode": mode,
