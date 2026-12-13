@@ -28,13 +28,14 @@ def test_official_catalogue_search_and_unreviewed_text(tmp_path):
     with connect(database) as db:
         assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
-        assert db.execute("SELECT count(*) FROM legal_instruments").fetchone() == (40,)
+        assert db.execute("SELECT count(*) FROM legal_instruments").fetchone() == (45,)
     with TestClient(create_app(database)) as client:
         matches = client.get("/api/legal/catalogue", params={"q": "CONSUMER", "domain_id": 3}).json()["items"]
-        assert len(matches) == 1
-        assert matches[0]["lifecycle"] == "unassessed"
-        assert matches[0]["operation"] == "unassessed"
-        assert matches[0]["sha256"] is None
+        cpa = [item for item in matches if item["id"] == "consumer-protection-act-2019"]
+        assert len(cpa) == 1
+        assert cpa[0]["lifecycle"] == "unassessed"
+        assert cpa[0]["operation"] == "unassessed"
+        assert cpa[0]["sha256"] is None
         assert client.get("/api/legal/catalogue", params={"kind": "judgment", "q": "consumer"}).json() == {"items": []}
         detail = client.get("/api/legal/catalogue/consumer-protection-act-2019/official-entry").json()
         assert detail["source_status"] == "official_reference"

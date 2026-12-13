@@ -29,9 +29,10 @@ def seed_legal_catalogue(path: Path) -> None:
         for item in references:
             db.execute(
                 """INSERT OR IGNORE INTO legal_instruments
-                   VALUES (?, ?, ?, ?, ?, ?, NULL, 'unassessed', 'unassessed')""",
+                   VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)""",
                 (item["id"], item["kind"], item["title"], item["domain_id"],
-                 item["jurisdiction"], item.get("enacted_on")),
+                 item["jurisdiction"], item.get("enacted_on"),
+                 item.get("lifecycle", "unassessed"), item.get("operation", "unassessed")),
             )
             db.execute(
                 """INSERT OR IGNORE INTO legal_source_editions

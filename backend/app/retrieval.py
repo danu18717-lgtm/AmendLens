@@ -65,14 +65,15 @@ SCENARIO_REFERENCES = (
                 r"|ಗ್ರಾಹಕ ದೂರು|ಅಂಗಡಿ.{0,50}(?:ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ದೋಷ.{0,50}(?:ಮರುಪಾವತಿ|ಸರಕು)"
                 r"|(?:ವಸ್ತು|ಸರಕು|ಆರ್ಡರ್).{0,50}(?:ಕೆಟ್ಟು|ಹಾಳಾಗ|ಮರುಪಾವತಿ|ಹಣ ವಾಪಸ್)|ಹಣ ವಾಪಸ್ ಕೊಡುತ್ತಿಲ್ಲ)", re.S),
      3, "consumer statutory text", {"consumer-protection-act-2019"}),
-    (re.compile(r"\b(?:cyber\s*(?:crime|fraud|scam)|online\s+(?:financial\s+)?(?:fraud|scam)|financial\s+fraud|"
+    (re.compile(r"^(?!.*\b(?:failed\s+(?:upi|atm|imps|card|payment|transaction)|auto-?reversal)\b)"
+                r".*\b(?:cyber\s*(?:crime|fraud|scam)|online\s+(?:financial\s+)?(?:fraud|scam)|financial\s+fraud|"
                 r"(?:upi|gpay|phonepe|paytm|bank|otp|kyc|card)\s+(?:fraud|scam)|phishing|"
                 r"(?:otp|kyc|upi|gpay|phonepe|paytm|netbanking|debit card|credit card)\b.{0,80}"
                 r"\b(?:fraud|scam|stole\w*|steal|cheat\w*|loss|lost|deducted|debited|taken|shared|pretend\w*|impersonat\w*)|"
                 r"(?:fake|pretend\w*|impersonat\w*).{0,60}\b(?:bank|kyc|agent|customer care|job|loan|parcel)\b.{0,60}"
                 r"\b(?:money|rupees|rs\.?|paid|stole\w*|lost|scam|fraud|blocked)|"
                 r"cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b"
-                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,50}(?:ವಂಚನೆ|ಮೋಸ|ಕಳವು|ಕದ್ದ)|ಬ್ಯಾಂಕ್ ಖಾತೆ.{0,50}(?:ಹಣ ಕದ್ದ|ಕಳವು|ವಂಚನೆ|ಮೋಸ)"),
+                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,50}(?:ವಂಚನೆ|ಮೋಸ|ಕಳವು|ಕದ್ದ)|ಬ್ಯಾಂಕ್ ಖಾತೆ.{0,50}(?:ಹಣ ಕದ್ದ|ಕಳವು|ವಂಚನೆ|ಮೋಸ)", re.S),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
     (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
     # --- P1 Cross-Domain Statutory Anchors (all 14 approved domains) ---
@@ -99,6 +100,9 @@ SCENARIO_REFERENCES = (
      "consumer statutory text", {"misleading-ad-ccpa"}),
     (re.compile(r"\b(?:warranty\s+(?:period|claim|refus\w*|deni\w*)|refused\s+warranty|product\s+liability)\b|ವಾರಂಟಿ\s*(?:ನಿರಾಕರ|ಅವಧಿ)"), 3,
      "consumer statutory text", {"warranty-liability"}),
+    (re.compile(r"\b(?:e-?commerce|online\s+(?:shopping|order\w*|seller|marketplace|product)|marketplace\s+(?:seller|entity)|grievance\s+officer.{0,30}\b(?:48\s*hours?|refund)|damaged\s+(?:item|product|smartphone).{0,40}refund)\b"
+                r"|ಇ-?ಕಾಮರ್ಸ್|ಆನ್‌?ಲೈನ್\s*(?:ಆರ್ಡರ್|ಶಾಪಿಂಗ್|ಉತ್ಪನ್ನ|ಖರೀದಿ|ವಸ್ತು).{0,50}(?:ಮರುಪಾವತಿ|ವಾಪಸ್|ದೂರು)"), 3,
+     "consumer e-commerce rules text", {"ecommerce-refund-grievance"}),
     # Domain 4: Minimum wage, overtime, POSH, maternity, EPF/social security
     (re.compile(r"\b(?:minimum\s+wage|below\s+minimum\s+wage|overtime\s+(?:pay|wages?|work|hours?)|extra\s+hours\s+without\s+pay)\b"
                 r"|ಕನಿಷ್ಠ\s*ವೇತನ|ಓವರ್‌?ಟೈಮ್|ಹೆಚ್ಚುವರಿ\s*ಕೆಲಸ.{0,20}ಹಣ"), 4,
@@ -164,9 +168,12 @@ SCENARIO_REFERENCES = (
     # Domain 10: Banking & Finance
     (re.compile(r"\b(?:cibil|credit\s+report|credit\s+score|unknown\s+loan\s+on\s+credit)\b|ಸಿಬಿಲ್|ಕ್ರೆಡಿಟ್\s*ವರದಿ"), 10,
      "banking statutory text", {"credit-report-dispute"}),
-    (re.compile(r"\b(?:failed\s+upi|upi\s+(?:failed|reversal)|unauthorized\s+(?:bank|debit|transaction)|undisclosed\s+bank\s+charge|bank\s+charges?|cheque\s+bounce|dishonour\w*\s+cheque)\b"
+    (re.compile(r"\b(?:failed\s+upi|upi\s+(?:failed|reversal)|unauthori[sz]ed\s+(?:bank|debit|electronic|transaction)|zero\s+liability.{0,30}(?:bank|3\s+working\s+days)|undisclosed\s+bank\s+charge|bank\s+charges?|cheque\s+bounce|dishonour\w*\s+cheque)\b"
                 r"|ಬ್ಯಾಂಕ್\s*ಶುಲ್ಕ|ಯುಪಿಐ\s*ವಿಫಲ|ಚೆಕ್\s*ಬೌನ್ಸ್|ಅನಧಿಕೃತ\s*ವಹಿವಾಟು"), 10,
      "banking statutory text", {"banking-upi-charges"}),
+    (re.compile(r"\b(?:rbi\s+ombudsman|banking\s+ombudsman|integrated\s+ombudsman|ombudsman\s+scheme|\brb-?ios\b|cms\.rbi\.org\.in)\b"
+                r"|ಆರ್‌?ಬಿಐ\s*ಓಂಬುಡ್ಸ್‌?ಮನ್|ಬ್ಯಾಂಕಿಂಗ್\s*ಓಂಬುಡ್ಸ್‌?ಮನ್"), 10,
+     "banking ombudsman scheme text", {"rbi-ombudsman-complaint"}),
     # Domain 11: Motor Insurance & MACT Compensation (distinct from active road crash)
     (re.compile(r"\b(?:motor\s+insurance|vehicle\s+insurance|insurance\s+company\s+(?:deni\w*|refus\w*|delay\w*)|accident\s+compensation|mact\b|claims?\s+tribunal)\b"
                 r"|ವಾಹನ\s*ವಿಮೆ|ಅಪಘಾತ\s*ಪರಿಹಾರ"), 11,
@@ -250,6 +257,12 @@ SCENARIO_PROVISIONS = {
         ("consumer-protection-act-2019", "Section 34"),
         ("consumer-protection-act-2019", "Section 84"),
         ("consumer-protection-act-2019", "Section 86"),
+    },
+    "ecommerce-refund-grievance": {
+        ("consumer-protection-ecommerce-rules-2020", "Rule 4(2)-(7)"),
+        ("consumer-protection-ecommerce-rules-2020", "Rule 6"),
+        ("consumer-protection-ecommerce-rules-2020", "Rule 7"),
+        ("consumer-protection-act-2019", "Section 35"),
     },
     "minimum-wage-overtime": {
         ("code-on-wages-2019", "Section 5"),
@@ -363,9 +376,20 @@ SCENARIO_PROVISIONS = {
         ("credit-information-companies-act-2005", "Section 21"),
     },
     "banking-upi-charges": {
+        ("rbi-failed-transactions-tat-compensation-2019", "Annex Items 1-4"),
+        ("rbi-failed-transactions-tat-compensation-2019", "Paragraphs 4-7"),
+        ("rbi-unauthorised-electronic-banking-liability-2017", "Paragraphs 5-6"),
+        ("rbi-unauthorised-electronic-banking-liability-2017", "Paragraphs 7-8"),
+        ("rbi-unauthorised-electronic-banking-liability-2017", "Paragraphs 9-10"),
         ("payment-and-settlement-systems-act-2007", "Section 18"),
         ("banking-regulation-act-1949", "Section 35A"),
         ("negotiable-instruments-act-1881", "Section 138"),
+    },
+    "rbi-ombudsman-complaint": {
+        ("rbi-integrated-ombudsman-scheme-2026", "Clause 8"),
+        ("rbi-integrated-ombudsman-scheme-2026", "Clause 10"),
+        ("rbi-integrated-ombudsman-scheme-2026", "Clause 11"),
+        ("rbi-integrated-ombudsman-scheme-2026", "Clause 20"),
     },
     "motor-insurance-mact": {
         ("motor-vehicles-act-1988", "Section 146"),

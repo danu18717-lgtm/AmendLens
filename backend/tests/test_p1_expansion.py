@@ -14,7 +14,7 @@ def test_all_14_domains_represented_and_corpus_intact():
     rt_corpus = load_corpus(rt_path, ROOT / "data")
     assert corpus.fingerprint == rt_corpus.fingerprint
     assert not corpus.exclusions
-    assert len(corpus.evidence) == 2528
+    assert len(corpus.evidence) == 2552
 
     # All 14 domains (0..13) have verified evidence chunks in the corpus
     present_domains = {d for row in corpus.evidence for d in row.domain_ids}
@@ -24,7 +24,7 @@ def test_all_14_domains_represented_and_corpus_intact():
         assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
         prov_count = db.execute("SELECT count(*) FROM legal_provisions WHERE verified_on IS NOT NULL").fetchone()[0]
-        assert prov_count == 147
+        assert prov_count == 171
 
 
 @pytest.mark.parametrize("query,expected_doc,expected_prov", (

@@ -421,5 +421,62 @@
     "source_id": "india-code",
     "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/32c8070f-f002-40d0-bf3f-4eb842e186cb/content",
     "verified_on": "2026-12-11"
+  },
+  {
+    "id": "consumer-protection-ecommerce-rules-2020",
+    "kind": "rule",
+    "title": "The Consumer Protection (E-Commerce) Rules, 2020",
+    "domain_id": 3,
+    "jurisdiction": "India",
+    "enacted_on": "2020-07-23",
+    "source_id": "consumeraffairs",
+    "official_url": "https://consumeraffairs.gov.in/",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "rbi-integrated-ombudsman-scheme-2026",
+    "kind": "regulation",
+    "title": "Reserve Bank – Integrated Ombudsman Scheme, 2026",
+    "domain_id": 10,
+    "jurisdiction": "India",
+    "enacted_on": "2026-01-16",
+    "source_id": "rbi",
+    "official_url": "https://www.rbi.org.in/Scripts/BS_ViewSchemes.aspx",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "rbi-integrated-ombudsman-scheme-2021-amended-2022",
+    "kind": "regulation",
+    "title": "Reserve Bank – Integrated Ombudsman Scheme, 2021 (as amended up to August 5, 2022) [Repealed w.e.f. 2026-07-01]",
+    "domain_id": 10,
+    "jurisdiction": "India",
+    "enacted_on": "2021-11-12",
+    "lifecycle": "repealed",
+    "operation": "unassessed",
+    "source_id": "rbi",
+    "official_url": "https://www.rbi.org.in/Scripts/BS_ViewSchemes.aspx",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "rbi-failed-transactions-tat-compensation-2019",
+    "kind": "regulation",
+    "title": "RBI Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions (2019)",
+    "domain_id": 10,
+    "jurisdiction": "India",
+    "enacted_on": "2019-09-20",
+    "source_id": "rbi",
+    "official_url": "https://www.rbi.org.in/",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "rbi-unauthorised-electronic-banking-liability-2017",
+    "kind": "regulation",
+    "title": "RBI Customer Protection – Limiting Liability of Customers in Unauthorised Electronic Banking Transactions (2017)",
+    "domain_id": 10,
+    "jurisdiction": "India",
+    "enacted_on": "2017-07-06",
+    "source_id": "rbi",
+    "official_url": "https://www.rbi.org.in/",
+    "verified_on": "2026-12-13"
   }
 ]

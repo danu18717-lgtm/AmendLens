@@ -62,5 +62,30 @@
     ],
     "verification": "verified",
     "checked_on": "2026-12-04"
+  },
+  {
+    "id": "rbi",
+    "name": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/",
+    "hosts": [
+      "www.rbi.org.in",
+      "rbi.org.in",
+      "rbidocs.rbi.org.in",
+      "cms.rbi.org.in"
+    ],
+    "verification": "verified",
+    "checked_on": "2026-12-13"
+  },
+  {
+    "id": "consumeraffairs",
+    "name": "Department of Consumer Affairs, Government of India",
+    "url": "https://consumeraffairs.gov.in/",
+    "hosts": [
+      "consumeraffairs.gov.in",
+      "www.consumeraffairs.gov.in",
+      "doca.gov.in"
+    ],
+    "verification": "verified",
+    "checked_on": "2026-12-13"
   }
 ]

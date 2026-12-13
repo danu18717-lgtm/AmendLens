@@ -2310,5 +2310,325 @@
         "text_sha256": "23d04b0bad85bb28c28ac96172f94d3b879425ebfd5fe1b40cb54cfbc96ac631"
       }
     ]
+  },
+  {
+    "document": {
+      "document_key": "rbi-integrated-ombudsman-scheme-2026",
+      "source_id": "rbi",
+      "category": "legislation",
+      "title": "Reserve Bank – Integrated Ombudsman Scheme, 2026",
+      "publisher": "Reserve Bank of India (CEPD)",
+      "official_url": "https://www.rbi.org.in/Scripts/BS_ViewSchemes.aspx",
+      "version": "rbi-2026-07-01",
+      "edition_as_of": "2026-07-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "Reserve Bank – Integrated Ombudsman Scheme, 2026 (effective July 1, 2026; repeals 2021 Scheme per Clause 20 while saving pre-2026-07-01 complaints). Integration review only; no independent legal review.",
+      "sha256": "f46a5305c8cac8b613e333ce6c0f39b4c001b192e50bd12e5be48f46776f1c40",
+      "raw_file": "raw/legislation/rbi-integrated-ombudsman-scheme-2026.pdf"
+    },
+    "commenced_on": "2026-07-01",
+    "official_notice": "https://www.rbi.org.in/Scripts/BS_ViewSchemes.aspx",
+    "provisions": [
+      {
+        "reference": "Clause 1",
+        "heading": "Short Title, Commencement, Extent and Application",
+        "first_page": 1,
+        "last_page": 2,
+        "start_offset": 549,
+        "end_offset": 160,
+        "text_sha256": "7344d8c23a5374af7d7b246a25a7fd320891f49ef7afe871fd8ca9608e549692"
+      },
+      {
+        "reference": "Clause 8",
+        "heading": "Powers and Functions of the RBI Ombudsman (Compensation up to Rs 30 lakh + Rs 3 lakh)",
+        "first_page": 6,
+        "last_page": 6,
+        "start_offset": 86,
+        "end_offset": 1984,
+        "text_sha256": "b42bf073d896f9deffaac70defc9316111a5a99c074d7b3ecff61b876ccc1eac"
+      },
+      {
+        "reference": "Clause 9",
+        "heading": "Grounds of Complaint (Deficiency in Service)",
+        "first_page": 7,
+        "last_page": 7,
+        "start_offset": 74,
+        "end_offset": 326,
+        "text_sha256": "9f4f917628e6fcbd373f308cf09893deef41e9c17fb60b9461cfc3bd9a7daea7"
+      },
+      {
+        "reference": "Clause 10",
+        "heading": "Grounds for Maintainability and Exclusions (30-day RE wait, 90-day Ombudsman limit)",
+        "first_page": 7,
+        "last_page": 9,
+        "start_offset": 326,
+        "end_offset": 378,
+        "text_sha256": "26cf042eb42418854b9f610c53fe9ad29df7dc823796414c707aa7cefd880b7f"
+      },
+      {
+        "reference": "Clause 11",
+        "heading": "Procedure for Filing a Complaint (cms.rbi.org.in / CRPC Chandigarh)",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 378,
+        "end_offset": 891,
+        "text_sha256": "bf530351bafcf3a208f97b2b1001b74ad7aa7e9ed74c9d3315003089c13d480b"
+      },
+      {
+        "reference": "Clause 14",
+        "heading": "Resolution of Complaints (15-day RE response, Settlement and Conciliation)",
+        "first_page": 11,
+        "last_page": 13,
+        "start_offset": 1182,
+        "end_offset": 573,
+        "text_sha256": "4165a8231fb7ec090c82787dcc344820c68a36674f1e262d76e2cec5ee4cb1e7"
+      },
+      {
+        "reference": "Clause 15",
+        "heading": "Award by the RBI Ombudsman (30-day acceptance & compliance)",
+        "first_page": 13,
+        "last_page": 13,
+        "start_offset": 573,
+        "end_offset": 2206,
+        "text_sha256": "d103b14d5da136ace11523878d3358697636ce70776ab919e5e672921b42493e"
+      },
+      {
+        "reference": "Clause 16",
+        "heading": "Rejection of a Complaint",
+        "first_page": 14,
+        "last_page": 14,
+        "start_offset": 8,
+        "end_offset": 1253,
+        "text_sha256": "cf9e6491a94a630e1d8594e3a285bf7792cc17f796932cbe477ece9c7a504e50"
+      },
+      {
+        "reference": "Clause 17",
+        "heading": "Appeal before the Appellate Authority (30-day appeal window)",
+        "first_page": 14,
+        "last_page": 15,
+        "start_offset": 1253,
+        "end_offset": 1229,
+        "text_sha256": "c4eed4242c806ebfb8b739e14501e180731f9ebfa8da96b381b9f11a405c7649"
+      },
+      {
+        "reference": "Clause 20",
+        "heading": "Repeal of RB-IOS 2021 on July 1, 2026 and Application to Pending Proceedings",
+        "first_page": 17,
+        "last_page": 17,
+        "start_offset": 491,
+        "end_offset": 1070,
+        "text_sha256": "ed667cb3509da294956be0ee988ecf802dda0d98f751ec01a0ac7a7fd06036bb"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "rbi-failed-transactions-tat-compensation-2019",
+      "source_id": "rbi",
+      "category": "legislation",
+      "title": "RBI Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions (2019)",
+      "publisher": "Reserve Bank of India (DPSS)",
+      "official_url": "https://www.rbi.org.in/",
+      "version": "rbi-2019-10-15",
+      "edition_as_of": "2019-10-15",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "RBI/2019-20/67 DPSS.CO.PD No.629/02.01.014/2019-20 dated September 20, 2019 (effective October 15, 2019 under PSS Act 2007 s.10(2) r/w s.18). Integration review only; no independent legal review.",
+      "sha256": "ade228d418b746a0a757257421d7ecb2f719425c679207237cb49a1b7a88489e",
+      "raw_file": "raw/legislation/rbi-failed-transactions-tat-compensation-2019.pdf"
+    },
+    "commenced_on": "2019-10-15",
+    "official_notice": "https://www.rbi.org.in/",
+    "provisions": [
+      {
+        "reference": "Paragraphs 4-7",
+        "heading": "Outer Limit TAT, Suo Motu Compensation & Ombudsman Redress",
+        "first_page": 2,
+        "last_page": 2,
+        "start_offset": 0,
+        "end_offset": 786,
+        "text_sha256": "46d1c94729b4b93a11bd705e6faadba8796127f37532871a3d05c303377fb7b4"
+      },
+      {
+        "reference": "Annex General Instructions",
+        "heading": "General Instructions for Failed Transactions, T and R Definitions",
+        "first_page": 3,
+        "last_page": 3,
+        "start_offset": 217,
+        "end_offset": 1872,
+        "text_sha256": "edc3117ff898b4f2dac0383b3f1e643911c4079cdaa74efd35daf205627bc43e"
+      },
+      {
+        "reference": "Annex Items 1-4",
+        "heading": "Auto-Reversal TAT and Rs 100/day Penalty for ATM, Card, IMPS and UPI",
+        "first_page": 4,
+        "last_page": 4,
+        "start_offset": 280,
+        "end_offset": 1935,
+        "text_sha256": "9c01b5a7b228ca599200cd3e120ceee9bb865349002babbb850475738ff538dd"
+      },
+      {
+        "reference": "Annex Items 5-8",
+        "heading": "Auto-Reversal TAT and Rs 100/day Penalty for AePS, APBS, NACH and PPI",
+        "first_page": 5,
+        "last_page": 5,
+        "start_offset": 152,
+        "end_offset": 1563,
+        "text_sha256": "9098b3dceadea2158f15eec65eed83dcefa5cfc53a1d3d7cdd2479f4d30648f0"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "rbi-unauthorised-electronic-banking-liability-2017",
+      "source_id": "rbi",
+      "category": "legislation",
+      "title": "RBI Customer Protection – Limiting Liability of Customers in Unauthorised Electronic Banking Transactions (2017)",
+      "publisher": "Reserve Bank of India (DBR)",
+      "official_url": "https://www.rbi.org.in/",
+      "version": "rbi-2017-07-06",
+      "edition_as_of": "2017-07-06",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "RBI/2017-18/15 DBR.No.Leg.BC.78/09.07.005/2017-18 (July 6, 2017). Consolidated into RBI Responsible Business Conduct Directions 2025; forthcoming June 24, 2026 Fraudulent EBT Amendment Directions take effect January 1, 2027 (Master Direction & 2026 Amendment PDFs not yet archived). Integration review only; no independent legal review.",
+      "sha256": "630f68e6f25a8cdcfe942c1e20b73b0c807b1690b0536b84b1e8b61b23f64b0e",
+      "raw_file": "raw/legislation/rbi-unauthorised-electronic-banking-liability-2017.pdf"
+    },
+    "commenced_on": "2017-07-06",
+    "official_notice": "https://www.rbi.org.in/",
+    "provisions": [
+      {
+        "reference": "Paragraphs 5-6",
+        "heading": "Mandatory Alerts, 24x7 Reporting & Zero Liability (3 working days)",
+        "first_page": 2,
+        "last_page": 3,
+        "start_offset": 915,
+        "end_offset": 1308,
+        "text_sha256": "3bb9ee87de333f5201774c67395ca25a2c24a8f9f8c4f37389222f3c5648e506"
+      },
+      {
+        "reference": "Paragraphs 7-8",
+        "heading": "Limited Liability Tiers (4-7 working days; Rs 5,000 / 10,000 / 25,000 caps)",
+        "first_page": 3,
+        "last_page": 5,
+        "start_offset": 1308,
+        "end_offset": 635,
+        "text_sha256": "9a008d4a46faacce35be6971a68f058b8f9f676ba3f6a2c1f7468dd3239cf18e"
+      },
+      {
+        "reference": "Paragraphs 9-10",
+        "heading": "10 Working Days Shadow Reversal & 90-Day Final Resolution",
+        "first_page": 5,
+        "last_page": 5,
+        "start_offset": 635,
+        "end_offset": 2001,
+        "text_sha256": "e8f3cc412c899a41b307e4e83a872bf4bba405e956a405a18531726914aec743"
+      },
+      {
+        "reference": "Paragraphs 11-12",
+        "heading": "Board-Approved Policy Disclosure & Burden of Proof on Bank",
+        "first_page": 6,
+        "last_page": 6,
+        "start_offset": 79,
+        "end_offset": 1459,
+        "text_sha256": "6f2719af1b1ee0b009049b04f4c8dd33aae7d4cd26c9774c346e725233893cd8"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "consumer-protection-ecommerce-rules-2020",
+      "source_id": "consumeraffairs",
+      "category": "legislation",
+      "title": "The Consumer Protection (E-Commerce) Rules, 2020",
+      "publisher": "Ministry of Consumer Affairs, Food and Public Distribution, Government of India",
+      "official_url": "https://consumeraffairs.gov.in/",
+      "version": "gazette-2020-07-23",
+      "edition_as_of": "2020-07-23",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "G.S.R. 462(E) published July 23, 2020 (English text on pp. 7-11). Subject to Corrigendum G.S.R. 488(E) (Aug 4, 2020) and Amendment G.S.R. 328(E) (May 17, 2021) substituting Rule 4(1); pre-2021 Rule 4(1) is intentionally excluded pending archival of G.S.R. 328(E). Integration review only; no independent legal review.",
+      "sha256": "3012b37f6f6dba2d29523abf10f43fbb3a503768e578ef0fa02e4b9e4593bd0c",
+      "raw_file": "raw/legislation/consumer-protection-ecommerce-rules-2020.pdf"
+    },
+    "commenced_on": "2020-07-23",
+    "official_notice": "https://consumeraffairs.gov.in/",
+    "provisions": [
+      {
+        "reference": "Rule 2",
+        "heading": "Scope and Applicability (Marketplace, Inventory & Cross-Border E-Commerce)",
+        "first_page": 7,
+        "last_page": 7,
+        "start_offset": 2192,
+        "end_offset": 3185,
+        "text_sha256": "fcd30f72c431aab9158074752801ef1319549ff25faa3fa4b9673debb280efd9"
+      },
+      {
+        "reference": "Rule 4(2)-(7)",
+        "heading": "Duties of E-Commerce Entities (Unfair Trade Ban, Grievance Officer, 48h Ack / 1m Redress; Rule 4(1) substituted by G.S.R. 328(E))",
+        "first_page": 8,
+        "last_page": 9,
+        "start_offset": 2975,
+        "end_offset": 2207,
+        "text_sha256": "391b5318b92793908254cd70a90544fa1711fe861c6feec1773fbc03b5fdf2cb"
+      },
+      {
+        "reference": "Rule 5(1)-(3)",
+        "heading": "Liabilities of Marketplace E-Commerce Entities (Seller Undertaking, Ticket Number, Payment Disclosures)",
+        "first_page": 9,
+        "last_page": 9,
+        "start_offset": 2207,
+        "end_offset": 4637,
+        "text_sha256": "75dc04b572cb97eb6392ff2bcb177b34d037a727e865a5c424e27e2b9bb2b0f5"
+      },
+      {
+        "reference": "Rule 6",
+        "heading": "Duties of Sellers on Marketplace (No Refusal of Refund/Return for Defective/Late Goods)",
+        "first_page": 10,
+        "last_page": 11,
+        "start_offset": 1287,
+        "end_offset": 391,
+        "text_sha256": "f1679fde5cf99c7a7c050298afa1e36ff33e2e9bff28a5122c55c3bff2f06e87"
+      },
+      {
+        "reference": "Rule 7",
+        "heading": "Duties and Liabilities of Inventory E-Commerce Entities (Price Breakup, Refund/Return for Defective/Late Goods)",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 391,
+        "end_offset": 2993,
+        "text_sha256": "eea424a070e1afec74d8bac1f26fa146b0d5ac800b63f6f16df8d8be2ac80de1"
+      },
+      {
+        "reference": "Rule 8",
+        "heading": "Contravention of Rules (Consumer Protection Act, 2019 Applies)",
+        "first_page": 11,
+        "last_page": 11,
+        "start_offset": 2993,
+        "end_offset": 3158,
+        "text_sha256": "f2358b46bb6ae7fa43265aaa11fb11a90240cde6ada06d40dcb60995f37d1725"
+      }
+    ]
   }
 ]
