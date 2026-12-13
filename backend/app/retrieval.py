@@ -718,7 +718,9 @@ class Retrieval:
         other_pairs = {pair for key in matched_instruments - contextual
                        for pair in SCENARIO_PROVISIONS.get(key, ())}
         if EBT_LIABILITY.search(normalized):
-            result["coverage_limitations"].append(EBT_EVIDENCE_GAP[result["language"]])
+            result["coverage_limitations"].append(
+                EBT_EVIDENCE_GAP.get(result["language"], EBT_EVIDENCE_GAP["en"])
+            )
             related_ids_for_ebt = {"rbi-commercial-banks-responsible-business-conduct-2025",
                                    "rbi-commercial-banks-responsible-business-conduct-third-amendment-2026"}
         else:

@@ -240,3 +240,16 @@ def test_dense_similarity_alone_does_not_certify_evidence():
     result = index.search("Could I repair my bicycle?", "en", 5, debug=True)
     assert not result["evidence"]
     assert result["diagnostics"]["rejected"][0]["reason"] == "insufficient_relevance_for_authoritative_selection"
+
+
+def test_ebt_evidence_gap_preserves_language_and_handles_kanglish():
+    from backend.app.database import default_database
+    from backend.app.retrieval import EBT_EVIDENCE_GAP, Retrieval
+    from backend.app.retrieval_api import DATA
+    from backend.app.retrieval_corpus import load_corpus
+
+    rt = Retrieval(load_corpus(default_database(), DATA))
+    for lang, expected_lang in (("en", "en"), ("kn", "kn"), ("kn-Latn", "en")):
+        res = rt.search("Unauthorized UPI transaction zero liability", lang, 5)
+        assert res["language"] == lang
+        assert EBT_EVIDENCE_GAP[expected_lang] in res["coverage_limitations"]
