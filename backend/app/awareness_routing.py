@@ -3,8 +3,11 @@ import re
 from dataclasses import asdict
 from time import perf_counter
 
-from .citizen_statutes import guide_rows, guides_for
-from .retrieval import ADVERSARIAL_BYPASS as INJECTION, CLARIFICATION, EDUCATION_FEES, statutory_domains
+from .citizen_statutes import CONTEXT_GUIDE_TOPICS, guide_rows, guides_for
+from .retrieval import (
+    ADVERSARIAL_BYPASS as INJECTION, CLARIFICATION, EBT_EVIDENCE_GAP, EBT_LIABILITY,
+    EDUCATION_FEES, statutory_domains,
+)
 from .retrieval_lexical import identifier_matches, normalize, prepare
 from .rights_overview import overview_targets, rights_explanation
 
@@ -155,6 +158,7 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
     # Keep the retriever's safeguards for topic-based and statutory matches.
     selected = {}
     guides = tuple(guides_for(text)) if relationships is not None and not (targets or amendments or sections) else ()
+    contextual_guide = any(guide.topic in CONTEXT_GUIDE_TOPICS for guide in guides)
     incomplete_guide = False
     for guide in guides:
         available = guide_rows(guide, corpus, getattr)
@@ -203,7 +207,7 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
     for row in rows:
         if row["id"] in selected:
             continue
-        if guides and row["verification"] == "verified_provision":
+        if guides and not contextual_guide and row["verification"] == "verified_provision":
             continue
         if explicit_statute:
             continue
@@ -231,7 +235,10 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
         selected[row["id"]] = row
 
     evidence = list(selected.values())
-    if not evidence and not missing_domains and not explicit_statute and state in {"no_relevant_evidence", "partial_verified_evidence"}:
+    liability_gap = EBT_LIABILITY.search(text)
+    if not evidence and not missing_domains and not explicit_statute and not liability_gap and state in {
+        "no_relevant_evidence", "partial_verified_evidence"
+    }:
         if not (articles or amendments):
             for pattern, _, description in UNSUPPORTED:
                 if pattern.search(text):
@@ -242,6 +249,8 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
     found_articles = {row["provision"].casefold() for row in evidence if row["kind"] in ARTICLE_TYPES}
     found_amendments = {row.get("amendment") for row in evidence}
     gaps = [f"No verified current {description} in this index." for _, description in missing_domains]
+    if liability_gap:
+        gaps.append(EBT_EVIDENCE_GAP[request.language])
     if incomplete_guide:
         gaps.append("ಈ ಪ್ರಶ್ನೆಗೆ ಷರತ್ತುಗಳೊಂದಿಗೆ ಉತ್ತರಿಸಲು ಬೇಕಾದ ಎಲ್ಲ ಪರಿಶೀಲಿತ ಶಾಸನ ವಿಧಿಗಳು ಲಭ್ಯವಿಲ್ಲ."
                     if request.language == "kn" else

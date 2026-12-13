@@ -30,10 +30,15 @@ from .database import ROOT
 from .emergency import emergency_message
 from .input_language import input_language
 from .kanglish import kannada_to_roman, language_preference
+from .citizen_statutes import CONTEXT_GUIDE_TOPICS, guide_rows, guides_for
+from .statute_glossary import normalize_statute_names
 from .citizen_explanation import CitizenPart, citizen_parts, reservation_summary
 from .llm_providers import HTTPProvider, Provider, ProviderError, Settings, wire
 from .pii_redaction import minimal_history_context, redact_pii
-from .retrieval import ADVERSARIAL_BYPASS, CLARIFICATION, EDUCATION_FEES, UNRELATED, VAGUE, statutory_domains
+from .retrieval import (
+    ADVERSARIAL_BYPASS, CLARIFICATION, EBT_LIABILITY, EDUCATION_FEES, UNRELATED, VAGUE,
+    statutory_domains,
+)
 from .retrieval_lexical import normalize
 from .rights_overview import overview_targets
 from .scenario_context import prepare_scenario_context
@@ -438,7 +443,18 @@ class Awareness:
         generated_summary = None
         generated_gap = None
         conversational = self.is_conversational()
-        eligible_conversational = conversational and bool(rows) and state in {
+        normalized_text = normalize(request.text)
+        use_context_guide = len(rows) == 1 and any(
+            guide.topic in CONTEXT_GUIDE_TOPICS and guide_rows(guide, rows, dict.get)
+            for guide in guides_for(normalized_text)
+        )
+        only_fraud_provisions = EBT_LIABILITY.search(normalized_text) and all(
+            (row["document"], row["provision"]) in {
+                ("bharatiya-nyaya-sanhita-2023", "Section 318"),
+                ("information-technology-act-2000", "Section 66D"),
+            } for row in rows
+        )
+        eligible_conversational = conversational and not (use_context_guide or only_fraud_provisions) and bool(rows) and state in {
             "explain", "verified_lookup", "verified_excerpt", "partial_verified_evidence"
         }
         template = None if conversational else pilot_template(
@@ -1011,6 +1027,8 @@ class Awareness:
                 if source is None or any(key in claim.text for key in allowed):
                     diag.rejected_claims += 1
                     continue
+                if packet["language"] == "kn":
+                    claim = claim.model_copy(update={"text": normalize_statute_names(claim.text)})
                 try:
                     exact_excerpt = validate_conversational_claim(claim, source, packet["language"], headings)
                 except ValueError:
@@ -1026,6 +1044,9 @@ class Awareness:
                        "explained" if accepted else "provider_abstained")
         summary = validated.summary.strip() or None
         gap_note = validated.gap_note.strip() or None
+        if packet["language"] == "kn":
+            summary = normalize_statute_names(summary) if summary else None
+            gap_note = normalize_statute_names(gap_note) if gap_note else None
         return accepted, summary, gap_note
 
 

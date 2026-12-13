@@ -7,10 +7,13 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 import httpx
+import pytest
 
 from backend.app.database import ROOT
 from backend.app.retrieval import Retrieval
 from backend.app.retrieval_corpus import load_corpus
+from backend.app.input_language import input_language
+from backend.app.conversation import analyze_conversation
 
 
 def test_final_knowledge_integration_currency_and_retrieval():
@@ -19,7 +22,7 @@ def test_final_knowledge_integration_currency_and_retrieval():
     corpus_dev = load_corpus(dev_db, ROOT / "data")
     corpus_rt = load_corpus(rt_db, ROOT / "data")
     assert corpus_dev.fingerprint == corpus_rt.fingerprint
-    assert len(corpus_rt.evidence) == 2552
+    assert len(corpus_rt.evidence) == 2564
     assert not corpus_rt.exclusions
 
     with sqlite3.connect(rt_db) as con:
@@ -49,10 +52,21 @@ def test_final_knowledge_integration_currency_and_retrieval():
     assert upi_kn["status"] == "verified_evidence"
     assert any(row["document"] == "rbi-failed-transactions-tat-compensation-2019" for row in upi_kn["evidence"])
 
-    # 3. Unauthorised electronic banking transaction (2017 Zero Liability <= 3 working days)
+    # The 2017 liability provisions remain in the archive and outside the current corpus.
+    archived = "rbi-unauthorised-electronic-banking-liability-2017"
+    with sqlite3.connect(rt_db) as con:
+        assert con.execute("SELECT lifecycle FROM legal_instruments WHERE id=?", (archived,)).fetchone() == ("superseded",)
+        assert con.execute("SELECT count(*) FROM legal_provisions WHERE instrument_id=?", (archived,)).fetchone() == (4,)
     unauth = ret.search("Unauthorized electronic bank debit happened, what is my zero liability rule?", "en", 5)
-    assert unauth["status"] == "verified_evidence"
-    assert any(row["document"] == "rbi-unauthorised-electronic-banking-liability-2017" for row in unauth["evidence"])
+    assert all(row.document != archived for row in corpus_rt.evidence)
+    assert any("January 1, 2027" in gap for gap in unauth["coverage_limitations"])
+    otp = ret.search("ಒಟಿಪಿ ವಂಚನೆಯ ನಂತರ ನನ್ನ ಖಾತೆಯಲ್ಲಿ ಅನಧಿಕೃತ ವಹಿವಾಟು ಆಗಿದೆ", "kn", 5)
+    otp_documents = {row["document"] for row in otp["evidence"]}
+    assert "information-technology-act-2000" in otp_documents
+    assert not otp_documents.intersection({
+        "rbi-failed-transactions-tat-compensation-2019", "negotiable-instruments-act-1881",
+        "payment-and-settlement-systems-act-2007", "banking-regulation-act-1949",
+    })
 
     # 4. Consumer Protection (E-Commerce) Rules, 2020
     ecom = ret.search("I ordered a damaged smartphone online and the e-commerce seller refuses a refund.", "en", 5)
@@ -83,7 +97,7 @@ def test_serverless_api_index_startup_and_outage_fallback(monkeypatch):
 
     with TestClient(serverless_entry.app) as client:
         runtime = serverless_entry.app.state.retrieval
-        assert len(runtime.service.corpus.evidence) == 2552
+        assert len(runtime.service.corpus.evidence) == 2564
         assert runtime.model_status == "ready"
         assert client.get("/api/health").status_code == 200
 
@@ -96,3 +110,34 @@ def test_serverless_api_index_startup_and_outage_fallback(monkeypatch):
         body = resp.json()
         assert body["status"] in {"verified_excerpt", "partial_verified_evidence", "provider_fallback"}
         assert any(ev["document"] == "rbi-failed-transactions-tat-compensation-2019" for ev in body["evidence"])
+
+
+@pytest.mark.parametrize(("query", "language", "document", "provision"), [
+    ("Can my wife claim maintenance while we are married?", "en",
+     "bharatiya-nagarik-suraksha-sanhita-2023", "Section 144"),
+    ("ಜೀವನಾಂಶ ಪಡೆಯಲು ಯಾವ ನಿಯಮ ಇದೆ?", "kn", "bharatiya-nagarik-suraksha-sanhita-2023", "Section 144"),
+    ("The next door resident broke my fence. Can I claim damages?", "en",
+     "code-of-civil-procedure-1908", "Section 9"),
+    ("Police sent a traffic challan for my car, how can I contest it?", "en",
+     "central-motor-vehicles-third-amendment-rules-2026", "Rule 167"),
+    ("Someone borrowed money under a written loan and won't repay it.", "en",
+     "code-of-civil-procedure-1908", "Order XXXVII Rule 1"),
+    ("The chit fund foreman stopped paying subscribers.", "en", "chit-funds-act-1982", "Section 64"),
+    ("Can I complain about a loudspeaker after midnight?", "en", "noise-pollution-rules-2000", "Rule 5"),
+])
+def test_contextual_statutes(query, language, document, provision):
+    corpus = load_corpus(ROOT / "runtime" / "amendlens.sqlite3", ROOT / "data")
+    result = Retrieval(corpus).search(query, language, 5)
+    assert any((row["document"], row["provision"]) == (document, provision) for row in result["evidence"])
+    if provision == "Section 9":
+        assert all(row["document"] == document for row in result["evidence"] if row["verification"] == "verified_provision")
+
+
+def test_maintenance_followup_and_explicit_response_language():
+    assert input_language("Notice bandide, penalty jasthi", "en") == "kn"
+    state = analyze_conversation(
+        "What documents should I bring? Answer in English.", "kn",
+        [{"role": "user", "content": "ಜೀವನಾಂಶ ಪಡೆಯಲು ಯಾವ ನಿಯಮ ಇದೆ?"}],
+    )
+    assert state.active_followup and "family maintenance" in state.resolved_text
+    assert state.language == "en" and state.response_script == "en"

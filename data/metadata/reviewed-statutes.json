@@ -704,7 +704,7 @@
       "publisher": "Legislative Department, Government of India",
       "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content",
       "version": "india-code-1908-act-5",
-      "edition_as_of": "2024-01-01",
+      "edition_as_of": "2026-01-10",
       "languages": [
         "en"
       ],
@@ -2082,7 +2082,7 @@
       "publisher": "Legislative Department, Government of India",
       "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/a09c9061-bfb4-4e00-8192-3599a940601b/content",
       "version": "india-code-1988-act-59",
-      "edition_as_of": "2024-01-01",
+      "edition_as_of": "2026-08-15",
       "languages": [
         "en"
       ],
@@ -2628,6 +2628,357 @@
         "start_offset": 2993,
         "end_offset": 3158,
         "text_sha256": "f2358b46bb6ae7fa43265aaa11fb11a90240cde6ada06d40dcb60995f37d1725"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "code-of-civil-procedure-1908",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Code of Civil Procedure, 1908",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content",
+      "version": "india-code-1908-act-5",
+      "edition_as_of": "2026-01-10",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 5 of 1908, commenced 1909-01-01. Integration review only; no independent legal review.",
+      "sha256": "393b8848fdfc476a21cc3abf4f0d3f510557e2dff6fc6914b1f379bea1730614",
+      "raw_file": "raw/legislation/code-of-civil-procedure-1908.pdf"
+    },
+    "commenced_on": "1977-02-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=210",
+    "provisions": [
+      {
+        "reference": "Order XXXVII Rule 1",
+        "heading": "Courts and classes of suits eligible for summary procedure",
+        "first_page": 210,
+        "last_page": 210,
+        "start_offset": 595,
+        "end_offset": 1995,
+        "text_sha256": "0a0c15b31f52c5c017549452a55975ee23d4b9f74910a5a73b01309e8fa783e6"
+      },
+      {
+        "reference": "Order XXXVII Rule 2",
+        "heading": "Institution of summary suits",
+        "first_page": 210,
+        "last_page": 211,
+        "start_offset": 1995,
+        "end_offset": 571,
+        "text_sha256": "808e4d07e93e6ad5557e45e482e3295a4697e1997490d8280c7dc8f7127ed6f2"
+      },
+      {
+        "reference": "Order XXXVII Rule 3",
+        "heading": "Appearance and leave to defend a summary suit",
+        "first_page": 211,
+        "last_page": 211,
+        "start_offset": 571,
+        "end_offset": 3742,
+        "text_sha256": "41d99094efde5b26031bff65f7350ae52355f2a090c522f41daf6b3859155ff4"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "motor-vehicles-act-1988",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Motor Vehicles Act, 1988",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/a09c9061-bfb4-4e00-8192-3599a940601b/content",
+      "version": "india-code-1988-act-59",
+      "edition_as_of": "2026-08-15",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 59 of 1988, commenced 1989-07-01. Sections 146 & 166 indexed alongside MV (Amendment) Act 2019 ss. 159-161(1). Integration review only; no independent legal review.",
+      "sha256": "544243542a17190784d96a10d29788871bde1ab057fc6cf09a975235f929403f",
+      "raw_file": "raw/legislation/motor-vehicles-act-1988.pdf"
+    },
+    "commenced_on": "2021-07-15",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/a09c9061-bfb4-4e00-8192-3599a940601b/content#page=82",
+    "provisions": [
+      {
+        "reference": "Section 136A",
+        "heading": "Electronic monitoring and enforcement of road safety",
+        "first_page": 82,
+        "last_page": 82,
+        "start_offset": 2020,
+        "end_offset": 2831,
+        "text_sha256": "a24f3eed6cfe7dda90769f30b67af67fa03b47a75a9d69f7ef353ac79663289a"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "motor-vehicles-act-1988",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Motor Vehicles Act, 1988",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/a09c9061-bfb4-4e00-8192-3599a940601b/content",
+      "version": "india-code-1988-act-59",
+      "edition_as_of": "2026-08-15",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-11",
+      "verified_on": "2026-12-11",
+      "verification": "verified",
+      "verification_notes": "Verified India Code Act 59 of 1988, commenced 1989-07-01. Sections 146 & 166 indexed alongside MV (Amendment) Act 2019 ss. 159-161(1). Integration review only; no independent legal review.",
+      "sha256": "544243542a17190784d96a10d29788871bde1ab057fc6cf09a975235f929403f",
+      "raw_file": "raw/legislation/motor-vehicles-act-1988.pdf"
+    },
+    "commenced_on": "2026-08-15",
+    "official_notice": "https://morth.gov.in/backend/documents/uploaded/S%20O%204100%20dated%2024072026.pdf",
+    "provisions": [
+      {
+        "reference": "Section 200",
+        "heading": "Composition of certain offences",
+        "first_page": 110,
+        "last_page": 110,
+        "start_offset": 1658,
+        "end_offset": 3323,
+        "text_sha256": "1f0676fc3d052904e54849d1ec494afe2e0c957c1a1cc84213440a6f083a785b"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "chit-funds-act-1982",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Chit Funds Act, 1982",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/0a81e83e-03dc-4031-a200-4af078dda2c6/content",
+      "version": "india-code-2026-07-01",
+      "edition_as_of": "2026-07-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India (Karnataka commencement verified)",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "Official India Code consolidation. Karnataka commencement under S.O. 946(E); the Act commences by notification, with different dates elsewhere. Section 4 includes 2019 changes effective 2020-01-01.",
+      "sha256": "54f0a2c4175a90681488c9590e8f6abb27f85a5b1e5f8c9f79711fa245ebbb55",
+      "raw_file": "raw/legislation/chit-funds-act-1982.pdf"
+    },
+    "commenced_on": "2020-01-01",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/0a81e83e-03dc-4031-a200-4af078dda2c6/content#page=10",
+    "provisions": [
+      {
+        "reference": "Section 4",
+        "heading": "Previous sanction and registration of chits",
+        "first_page": 10,
+        "last_page": 11,
+        "start_offset": 1905,
+        "end_offset": 816,
+        "text_sha256": "32785984ba40c10b993d1f024bcf669607aafda4e95cdce8c8454954388b6510"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "chit-funds-act-1982",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Chit Funds Act, 1982",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/0a81e83e-03dc-4031-a200-4af078dda2c6/content",
+      "version": "india-code-2026-07-01",
+      "edition_as_of": "2026-07-01",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India (Karnataka commencement verified)",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "Official India Code consolidation. Karnataka commencement under S.O. 946(E); the Act commences by notification, with different dates elsewhere. Section 4 includes 2019 changes effective 2020-01-01.",
+      "sha256": "54f0a2c4175a90681488c9590e8f6abb27f85a5b1e5f8c9f79711fa245ebbb55",
+      "raw_file": "raw/legislation/chit-funds-act-1982.pdf"
+    },
+    "commenced_on": "1984-01-02",
+    "official_notice": "https://indiacode.gov.in/server/api/core/bitstreams/0a81e83e-03dc-4031-a200-4af078dda2c6/content#page=8",
+    "provisions": [
+      {
+        "reference": "Section 64",
+        "heading": "Disputes relating to chit business",
+        "first_page": 26,
+        "last_page": 27,
+        "start_offset": 2234,
+        "end_offset": 1157,
+        "text_sha256": "d12ebc56fd46c7eaa238ad45a78d08946e3d089eaeccee61d31fdc4bc8277b6d"
+      },
+      {
+        "reference": "Section 65",
+        "heading": "Period of limitation",
+        "first_page": 27,
+        "last_page": 27,
+        "start_offset": 1157,
+        "end_offset": 2638,
+        "text_sha256": "dc312508f79a8fe3a18fcb8af8ca34681eb405ceca1ede667e2ed550215e27ad"
+      },
+      {
+        "reference": "Section 66",
+        "heading": "Settlement of chit disputes",
+        "first_page": 27,
+        "last_page": 27,
+        "start_offset": 2638,
+        "end_offset": 3307,
+        "text_sha256": "a803b719d7050086a6672f38a1f6ffc1e91cbac579e2ce5ffe564320aa2a705e"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "indian-contract-act-1872",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Indian Contract Act, 1872",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+      "version": "india-code-1872-04-25",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "India Code Act 9 of 1872. Only contract formation and breach provisions reviewed. Formalities and special or local laws may still apply.",
+      "sha256": "d756d45a58c4cd8440e70a0189ea1fda9d7c5dfcdd6ef31a5f2ecd9cb209c59d",
+      "raw_file": "raw/legislation/indian-contract-act-1872-india-code.pdf"
+    },
+    "commenced_on": "1872-09-01",
+    "official_notice": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=8",
+    "provisions": [
+      {
+        "reference": "Section 10",
+        "heading": "What agreements are contracts",
+        "first_page": 13,
+        "last_page": 13,
+        "start_offset": 72,
+        "end_offset": 561,
+        "text_sha256": "cdcf2e9a3e0ba53dee4a557de13886f3cc0c8fa764c77a052dac69ff716355f4"
+      },
+      {
+        "reference": "Section 73",
+        "heading": "Compensation for loss or damage caused by breach of contract",
+        "first_page": 29,
+        "last_page": 31,
+        "start_offset": 1996,
+        "end_offset": 2474,
+        "text_sha256": "fe9f7b35b3ca7273299ee76b85e3b191209e938a1d87cf7828624cdb372ea6da"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "central-motor-vehicles-third-amendment-rules-2026",
+      "source_id": "gazette-of-india",
+      "category": "legislation",
+      "title": "Central Motor Vehicles (Third Amendment) Rules, 2026",
+      "publisher": "Ministry of Road Transport and Highways",
+      "official_url": "https://egazette.gov.in/WriteReadData/2026/269493.pdf",
+      "version": "gazette-of-india-2026-01-21",
+      "edition_as_of": "2026-01-21",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "G.S.R. 48(E), effective on publication. State-authorised officers and authorities and court orders may affect the procedure.",
+      "sha256": "e0a4a28ae849c1ba875d3c95161f1a471b2e402952a8848277e36caec80b0778",
+      "raw_file": "raw/legislation/central-motor-vehicles-third-amendment-rules-2026.pdf"
+    },
+    "commenced_on": "2026-01-21",
+    "official_notice": "https://egazette.gov.in/WriteReadData/2026/269493.pdf#page=4",
+    "provisions": [
+      {
+        "reference": "Rule 167",
+        "heading": "Procedure for issuance, contesting and payment of challans",
+        "first_page": 4,
+        "last_page": 6,
+        "start_offset": 2460,
+        "end_offset": 583,
+        "text_sha256": "c030a7d7889a7455c564079c8116cf33739b828a4951d3448fca8c01c5c97e21"
+      }
+    ]
+  },
+  {
+    "document": {
+      "document_key": "noise-pollution-rules-2000",
+      "source_id": "india-code",
+      "category": "legislation",
+      "title": "The Noise Pollution (Regulation and Control) Rules, 2000",
+      "publisher": "Legislative Department, Government of India",
+      "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/04e7dec3-9372-44ce-bdf8-e5029d7de6b3/content",
+      "version": "india-code-2017-08-10",
+      "edition_as_of": "2017-08-10",
+      "languages": [
+        "en"
+      ],
+      "jurisdiction": "India",
+      "retrieved_on": "2026-12-13",
+      "verified_on": "2026-12-13",
+      "verification": "verified",
+      "verification_notes": "India Code consolidated Rules with S.O. 2555(E). A silence zone requires State Government notification; the general rules and ambient limits remain distinct.",
+      "sha256": "8fbd502fa1251f21e972238cc29d04cf82f4c5e38a56852c7f2233547a23f23f",
+      "raw_file": "raw/legislation/noise-pollution-rules-2000.pdf"
+    },
+    "commenced_on": "2017-08-10",
+    "official_notice": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_16_18_00011_198629_1517807327582&filename=2555+dated+10.08.2017+noise+pollution+.pdf&type=rule",
+    "provisions": [
+      {
+        "reference": "Rule 3",
+        "heading": "Ambient air quality standards and notified silence zones",
+        "first_page": 2,
+        "last_page": 3,
+        "start_offset": 1459,
+        "end_offset": 211,
+        "text_sha256": "faf7a3a79538e88b907c8c704a0fb53868c9359add3caa18c45813b5800251c8"
+      },
+      {
+        "reference": "Rule 5",
+        "heading": "Restrictions on loudspeakers, public address systems and sound-producing instruments",
+        "first_page": 3,
+        "last_page": 4,
+        "start_offset": 912,
+        "end_offset": 1007,
+        "text_sha256": "b465bb3819acf4379e8cc8e155737f8045a1c6624297a90a608bc363f24c5fcc"
+      },
+      {
+        "reference": "Rule 7",
+        "heading": "Complaints to the authority",
+        "first_page": 4,
+        "last_page": 4,
+        "start_offset": 1630,
+        "end_offset": 2132,
+        "text_sha256": "9c085740ca0a63bb4c9587ae4a19a6e4a7db4369b0464b7d04c483af51758508"
+      },
+      {
+        "reference": "Schedule",
+        "heading": "Ambient air quality standards in respect of noise",
+        "first_page": 6,
+        "last_page": 6,
+        "start_offset": 61,
+        "end_offset": 1443,
+        "text_sha256": "37b92bd0951360679683efc6e413c5a389c79cbb36b781a27860fbc8d804fa60"
       }
     ]
   }

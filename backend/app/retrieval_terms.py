@@ -1,6 +1,8 @@
 """Auditable query-only terminology. Labels here never become displayed source text."""
 import re
 
+from .kanglish import is_kanglish
+
 # English search phrases correspond to headings or language in the verified edition.
 # Kannada variants are authored search aids pending independent Kannada review.
 # Neither archive is modified and no rule encodes an Article or amendment number.
@@ -24,6 +26,15 @@ RULES = (
     (r"ಗ್ರಾಹಕ\s*(?:ದೂರು|ಆಯೋಗ|ನ್ಯಾಯಾಲಯ)|ಹಣ\s*ವಾಪಸ್|ಮರುಪಾವತಿ|ಇ-?ಕಾಮರ್ಸ್|ಆನ್‌?ಲೈನ್\s*(?:ಆರ್ಡರ್|ಶಾಪಿಂಗ್|ಮಾರಾಟಗಾರ)",
      "consumer complaint district commission refund defect e-commerce marketplace seller grievance"),
     (r"ಸಂಬಳ|ವೇತನ", "payment of wages salary employer"),
+    (r"\b(?:sambala|vetana|payslips?|wage slips?)\b|ವೇತನ\s*ಚೀಟಿ",
+     "payment of wages salary employer wage slips"),
+    (r"ಜೀವನಾಂಶ|ಭರಣಪೋಷಣೆ|\b(?:jeevanansha|jeevanaamsha|bharana\s?poshane)\b",
+     "maintenance wives children parents"),
+    (r"ಚಿಟ್\s*ಫಂಡ್|ಚೀಟಿ ಹಣ", "chit business disputes registrar foreman subscriber"),
+    (r"ಶಬ್ದ\s*ಮಾಲಿನ್ಯ|ಧ್ವನಿ\s*ಮಾಲಿನ್ಯ|ಧ್ವನಿವರ್ಧಕ|\bsound\s+(?:jasthi|jaasti|jasti)\b",
+     "noise pollution loudspeaker ambient standards complaints authority"),
+    (r"(?:ಟ್ರಾಫಿಕ್|ಸಂಚಾರ).{0,20}(?:ಚಲನ್|ಚಲಾನ್|ದಂಡ)|\btraffic\s+danda\b",
+     "traffic challan issuance contest payment"),
     (r"ಕನಿಷ್ಠ\s*ವೇತನ|ಓವರ್‌?ಟೈಮ್|ಹೆಚ್ಚುವರಿ\s*ಕೆಲಸ|ಮ್ಯಾಟರ್ನಿಟಿ|ಹೆರಿಗೆ\s*ರಜೆ|ಪಿಎಫ್|ಇಪಿಎಫ್|ಪ್ರಾವಿಡೆಂಟ್",
      "minimum wages overtime maternity benefit social security contributions"),
     (r"ಕೆಲಸದ\s*ಸ್ಥಳ.{0,30}ಕಿರುಕುಳ|ಲೈಂಗಿಕ\s*ಕಿರುಕುಳ|\bposh\b",
@@ -69,6 +80,6 @@ def heading_anchors(expansions):
 
 
 def semantic_reformulation(text, expansions):
-    if expansions and re.search(r"[\u0c80-\u0cff]", text):
+    if expansions and (re.search(r"[\u0c80-\u0cff]", text) or is_kanglish(text)):
         return " ".join(expansions)
     return None

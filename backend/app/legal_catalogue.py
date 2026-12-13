@@ -28,8 +28,11 @@ def seed_legal_catalogue(path: Path) -> None:
     with closing(connect(path)) as db, db:
         for item in references:
             db.execute(
-                """INSERT OR IGNORE INTO legal_instruments
-                   VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)""",
+                """INSERT INTO legal_instruments
+                   VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)
+                   ON CONFLICT(id) DO UPDATE SET
+                       lifecycle=excluded.lifecycle, operation=excluded.operation
+                   WHERE excluded.lifecycle IN ('superseded', 'repealed')""",
                 (item["id"], item["kind"], item["title"], item["domain_id"],
                  item["jurisdiction"], item.get("enacted_on"),
                  item.get("lifecycle", "unassessed"), item.get("operation", "unassessed")),

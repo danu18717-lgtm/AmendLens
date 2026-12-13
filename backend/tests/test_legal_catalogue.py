@@ -28,7 +28,7 @@ def test_official_catalogue_search_and_unreviewed_text(tmp_path):
     with connect(database) as db:
         assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
-        assert db.execute("SELECT count(*) FROM legal_instruments").fetchone() == (45,)
+        assert db.execute("SELECT count(*) FROM legal_instruments").fetchone() == (51,)
     with TestClient(create_app(database)) as client:
         matches = client.get("/api/legal/catalogue", params={"q": "CONSUMER", "domain_id": 3}).json()["items"]
         cpa = [item for item in matches if item["id"] == "consumer-protection-act-2019"]

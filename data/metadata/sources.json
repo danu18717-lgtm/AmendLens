@@ -25,10 +25,19 @@
     "hosts": [
       "www.indiacode.nic.in",
       "indiacode.nic.in",
-      "indiacode.gov.in"
+      "indiacode.gov.in",
+      "upload.indiacode.nic.in"
     ],
     "verification": "verified",
     "checked_on": "2026-12-04"
+  },
+  {
+    "id": "morth",
+    "name": "Ministry of Road Transport and Highways",
+    "url": "https://morth.gov.in/",
+    "hosts": ["morth.gov.in"],
+    "verification": "verified",
+    "checked_on": "2026-12-13"
   },
   {
     "id": "supreme-court",

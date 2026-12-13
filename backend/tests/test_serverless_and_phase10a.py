@@ -132,7 +132,7 @@ def test_phase10a_retrieval_safety_language_and_context():
     excl = vercel_cfg["functions"]["api/index.py"]["excludeFiles"]
     assert "data/raw" not in excl
     assert "runtime/" not in excl
-    assert len(corpus.evidence) == 2552
+    assert len(corpus.evidence) == 2564
     assert not corpus.exclusions
 
     # Specific arrest rights query must not be hijacked by generic rights overview

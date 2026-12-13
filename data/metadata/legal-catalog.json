@@ -472,11 +472,78 @@
     "id": "rbi-unauthorised-electronic-banking-liability-2017",
     "kind": "regulation",
     "title": "RBI Customer Protection – Limiting Liability of Customers in Unauthorised Electronic Banking Transactions (2017)",
+    "lifecycle": "superseded",
     "domain_id": 10,
     "jurisdiction": "India",
     "enacted_on": "2017-07-06",
     "source_id": "rbi",
     "official_url": "https://www.rbi.org.in/",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "chit-funds-act-1982",
+    "kind": "act",
+    "title": "The Chit Funds Act, 1982",
+    "domain_id": 10,
+    "jurisdiction": "India (Karnataka commencement verified)",
+    "enacted_on": "1982-08-19",
+    "source_id": "india-code",
+    "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/0a81e83e-03dc-4031-a200-4af078dda2c6/content",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "indian-contract-act-1872",
+    "kind": "act",
+    "title": "The Indian Contract Act, 1872",
+    "domain_id": 2,
+    "jurisdiction": "India",
+    "enacted_on": "1872-04-25",
+    "source_id": "india-code",
+    "official_url": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "central-motor-vehicles-third-amendment-rules-2026",
+    "kind": "regulation",
+    "title": "Central Motor Vehicles (Third Amendment) Rules, 2026",
+    "domain_id": 11,
+    "jurisdiction": "India",
+    "enacted_on": "2026-01-20",
+    "source_id": "gazette-of-india",
+    "official_url": "https://egazette.gov.in/WriteReadData/2026/269493.pdf",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "noise-pollution-rules-2000",
+    "kind": "regulation",
+    "title": "The Noise Pollution (Regulation and Control) Rules, 2000",
+    "domain_id": 9,
+    "jurisdiction": "India",
+    "enacted_on": "2000-02-14",
+    "source_id": "india-code",
+    "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/04e7dec3-9372-44ce-bdf8-e5029d7de6b3/content",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "rbi-commercial-banks-responsible-business-conduct-2025",
+    "kind": "regulation",
+    "title": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Directions, 2025",
+    "domain_id": 10,
+    "jurisdiction": "India",
+    "enacted_on": "2025-11-28",
+    "source_id": "rbi",
+    "official_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "rbi-commercial-banks-responsible-business-conduct-third-amendment-2026",
+    "kind": "regulation",
+    "title": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+    "domain_id": 10,
+    "jurisdiction": "India",
+    "enacted_on": "2026-06-24",
+    "source_id": "rbi",
+    "official_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
     "verified_on": "2026-12-13"
   }
 ]

@@ -1,2 +1,3 @@
 
 *.pdf binary
+data/raw/regulatory-notices/*.txt text eol=lf

@@ -12,6 +12,14 @@ import json
 import sqlite3
 from urllib.parse import urlsplit
 
+# Cross-domain provisions keep their catalogue domain and gain their narrower subject domain.
+ADDITIONAL_PROVISION_DOMAINS = {
+    ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 144"): (5,),
+    ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 152"): (9,),
+    ("chit-funds-act-1982", "Section 64"): (2,),
+    ("chit-funds-act-1982", "Section 65"): (2,),
+    ("chit-funds-act-1982", "Section 66"): (2,),
+}
 
 @dataclass(frozen=True)
 class Evidence:
@@ -249,6 +257,7 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
                 FROM legal_source_editions e JOIN legal_instruments i ON i.id=e.instrument_id
                 JOIN official_sources s ON s.id=e.source_id
                 WHERE e.source_status='official_reference' AND s.verification='verified'
+                  AND i.lifecycle NOT IN ('repealed', 'superseded')
                 ORDER BY i.id,e.edition
             """)]
             has_commencement = db.execute(
@@ -276,15 +285,20 @@ def load_corpus(database: Path, data_root: Path) -> Corpus:
                     continue
                 lifecycle = row["lifecycle"] if row["operation"] == "in_force" else "unassessed"
                 if row["lifecycle"] in {"repealed", "superseded"}:
-                    lifecycle = row["lifecycle"]
-                elif row["commenced_on"] and row["commenced_on"] <= date.today().isoformat():
+                    continue
+                if row["commenced_on"]:
+                    if row["commenced_on"] > date.today().isoformat():
+                        continue
                     lifecycle = "current"
                 evidence.append(make_evidence(
                     source, f"legal:{source['id']}:{row['instrument_id']}:{row['edition']}:{row['reference']}",
                     row["reference"], row["kind"], row["exact_text"], row["parent_reference"],
                     row["heading"] or "", row["first_page"], row["last_page"], languages[0],
                     lifecycle,
-                    "verified_provision", (row["domain_id"],),
+                    "verified_provision", (
+                        row["domain_id"],
+                        *ADDITIONAL_PROVISION_DOMAINS.get((row["instrument_id"], row["reference"]), ()),
+                    ),
                     effective_date=row["commenced_on"],
                 ))
 

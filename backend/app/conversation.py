@@ -8,7 +8,10 @@ import re
 
 from .input_language import input_language
 from .kanglish import language_preference, strip_language_preference
-from .retrieval import EDUCATION_FEES, ROAD, SCENARIO_REFERENCES, UNRELATED, VAGUE
+from .retrieval import (
+    CHIT_DISPUTE, EDUCATION_FEES, FAMILY_MAINTENANCE, NOISE_POLLUTION, PERSONAL_DEBT, ROAD,
+    SCENARIO_REFERENCES, TRAFFIC_CHALLAN, UNRELATED, VAGUE,
+)
 from .retrieval_lexical import normalize, prepare
 from .rights_overview import overview_targets
 
@@ -77,6 +80,11 @@ ACCUSED_ROLE = re.compile(
 ANCHORS = {
     "assault": "assault",
     "wages": "unpaid salary",
+    "maintenance": "family maintenance",
+    "traffic_challan": "traffic challan",
+    "civil_debt": "personal loan repayment",
+    "chit_dispute": "chit fund dispute",
+    "noise_pollution": "noise pollution",
     "corruption": "police demanding money",
     "education": "college withdrawal fees",
     "road": "road accident",
@@ -130,6 +138,12 @@ def language_request(text):
 def topic(text):
     if ROAD.search(text):
         return "road"
+    for pattern, key in (
+        (FAMILY_MAINTENANCE, "maintenance"), (TRAFFIC_CHALLAN, "traffic_challan"),
+        (PERSONAL_DEBT, "civil_debt"), (CHIT_DISPUTE, "chit_dispute"), (NOISE_POLLUTION, "noise_pollution"),
+    ):
+        if pattern.search(text):
+            return key
     if EDUCATION_FEES.search(text) or COLLEGE_EXIT.search(text):
         return "education"
     if EMPLOYMENT_EQUALITY.search(text):

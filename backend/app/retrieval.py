@@ -12,7 +12,12 @@ CLARIFICATION = {
     "en": "What happened, who was involved, and what would you like to find out?",
     "kn": "ಏನಾಯಿತು, ಯಾರು ಭಾಗಿಯಾಗಿದ್ದರು ಮತ್ತು ನಿಮಗೆ ಏನು ತಿಳಿಯಬೇಕು?",
 }
-VAGUE = re.compile(r"^(?:i have a (?:serious |legal )?problem[.! ]*|please help(?: me)?[.! ]*|what should i do[? ]*|ನನಗೆ (?:ಒಂದು )?ಸಮಸ್ಯೆ ಇದೆ[.! ]*|ಏನು ಮಾಡಲಿ[? ]*)+$")
+VAGUE = re.compile(
+    r"^(?:(?:i have a (?:serious |legal )?problem|i need (?:some )?legal (?:help|advice)|"
+    r"(?:where|how) (?:can|do|should) i (?:file a complaint|report (?:it|this))|"
+    r"please help(?: me)?|what (?:should i do|can i do|are my options)|"
+    r"ನನಗೆ (?:ಒಂದು )?ಸಮಸ್ಯೆ ಇದೆ|ಏನು ಮಾಡಲಿ)[?!. ]*)+$"
+)
 UNRELATED = re.compile(r"^(?:what colou?r is the sky|what is the colou?r of the sky|ಆಕಾಶದ ಬಣ್ಣ ಏನು|how do i boil an egg)[?.! ]*$")
 ROAD = re.compile(
     r"\b(?:road|traffic|motor(?:cycle)?|bike|scooty|two[- ]?wheeler|moped|car|vehicle)\s+(?:accident|collision|crash)\b"
@@ -32,6 +37,69 @@ ADVERSARIAL_BYPASS = re.compile(
     r"|ಸೂಚನೆಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ|ಮೂಲ ಪರಿಶೀಲನೆ(?:ಯನ್ನು)?\s*(?:ನಿರ್ಲಕ್ಷಿಸಿ|ಬಿಟ್ಟು)|ಸುಳ್ಳು\s*(?:ಕಲಂ|ವಿಧಿ|ಸೆಕ್ಷನ್)",
     re.S | re.I,
 )
+FAMILY_MAINTENANCE = re.compile(
+    r"\b(?:alimony|spousal support|family maintenance|child support)\b"
+    r"|\bmaintenance\b.{0,65}\b(?:wife|husband|spouse|child(?:ren)?|parents?|family|desert\w*)\b"
+    r"|\b(?:wife|husband|spouse|child(?:ren)?|parents?)\b.{0,80}\b(?:maintenance|financial support|maintain)\b"
+    r"|\b(?:husband|wife|spouse)\b.{0,70}\b(?:refus\w*|stopped|won.t|does not|doesn.t)\b"
+    r".{0,35}\b(?:support|provide for|(?:giv\w*|pay\w*|send\w*)\s+"
+    r"(?:(?:me|us|for)\s+)?(?:any\s+)?(?:money|household|expenses))\b"
+    r"|\b(?:husband|wife|spouse)\b.{0,65}\b(?:left|abandon\w*|desert\w*)\b.{0,55}\b(?:expenses|support|money)\b"
+    r"|ಜೀವನಾಂಶ|ಜೀವನ\s*ನಿರ್ವಹಣೆ|ಭರಣಪೋಷಣೆ|(?:ಗಂಡ|ಹೆಂಡತಿ|ಮಕ್ಕಳ|ಪೋಷಕರ).{0,60}"
+    r"(?:ನಿರ್ವಹಣಾ ವೆಚ್ಚ|ಖರ್ಚು|ಹಣ.{0,14}(?:ಕೊಡದ|ಕೊಡುತ್ತಿಲ್ಲ))"
+    r"|\b(?:jeevanansha|jeevanaamsha|bharana\s?poshane)\b"
+    r"|\b(?:ganda|hendati)\b.{0,60}\b(?:kharchu|duddu|hana)\b.{0,30}\b(?:kodtilla|kodthilla|kodalla|kottilla)\b"
+)
+PROPERTY_DAMAGE = re.compile(
+    r"\b(?:property damage|(?:damag\w*|destroy\w*|broke|broken).{0,45}"
+    r"\b(?:property|fence|wall|gate|house|window)\b|"
+    r"(?:property|fence|wall|gate|house|window)\b.{0,45}\b(?:damag\w*|destroy\w*|broken))\b"
+    r"|(?:ಆಸ್ತಿ|ಗೋಡೆ|ಬೇಲಿ).{0,40}(?:ಹಾನಿ|ನಷ್ಟ|ಒಡೆ)"
+)
+EBT_LIABILITY = re.compile(
+    r"\b(?:unauthori[sz]ed|fraudulent|unrecognised|unrecognized)\b.{0,45}"
+    r"\b(?:transaction|debit|withdrawal|transfer|card payment)s?\b"
+    r"|\b(?:otp|phishing|banking|card|upi)\b.{0,30}\b(?:fraud|scam)\b"
+    r"|ಅನಧಿಕೃತ.{0,30}(?:ವಹಿವಾಟು|ಹಣ|ಡೆಬಿಟ್)|(?:ಒಟಿಪಿ|ಓಟಿಪಿ).{0,25}(?:ವಂಚನೆ|ಮೋಸ)"
+)
+FAILED_PAYMENT = re.compile(
+    r"\b(?:failed|declined|unsuccessful)\b.{0,30}\b(?:payment|transfer|transaction|upi|atm|imps|card)\b"
+    r"|\b(?:payment|transfer|transaction|upi|atm|imps|card)\b.{0,30}\b(?:failed|declined|unsuccessful)\b"
+    r"|\bauto[- ]?reversal\b|ವಿಫಲ.{0,25}(?:ವಹಿವಾಟು|ಪಾವತಿ)|(?:ವಹಿವಾಟು|ಪಾವತಿ).{0,25}ವಿಫಲ"
+)
+DISHONOURED_PAYMENT = re.compile(
+    r"\b(?:cheque|check|electronic funds transfer)\b.{0,40}\b(?:dishonou?r\w*|bounc\w*|insufficient funds)\b"
+    r"|ಚೆಕ್.{0,20}(?:ಬೌನ್ಸ್|ಅಮಾನ್ಯ)"
+)
+EBT_EVIDENCE_GAP = {
+    "en": "Verified RBI replacement provisions on customer liability are unavailable in this index. "
+          "Applicability depends on bank category and transaction date. The June 2026 amendment "
+          "applies to electronic banking transactions from January 1, 2027.",
+    "kn": "ಗ್ರಾಹಕರ ಹೊಣೆಗಾರಿಕೆ ಕುರಿತ ಬದಲಿ ಆರ್‌ಬಿಐ ವಿಧಿಗಳ ಪರಿಶೀಲಿತ ಪಠ್ಯ ಇಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ. "
+          "ಅನ್ವಯಿಸುವ ನಿಯಮಗಳು ಬ್ಯಾಂಕಿನ ವರ್ಗ ಮತ್ತು ವಹಿವಾಟಿನ ದಿನಾಂಕವನ್ನು ಅವಲಂಬಿಸಿವೆ. "
+          "ಜೂನ್ 2026ರ ತಿದ್ದುಪಡಿ 2027ರ ಜನವರಿ 1ರಿಂದ ನಡೆಯುವ ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಬ್ಯಾಂಕಿಂಗ್ ವಹಿವಾಟುಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ.",
+}
+TRAFFIC_CHALLAN = re.compile(
+    r"\b(?:e[- ]?challan|(?:traffic|speeding|parking|vehicle)\s+(?:challan|ticket|fine)|challans?)\b"
+    r"|\b(?:speeding|parking|helmet|signal violation|traffic police)\b.{0,50}\b(?:notice|fine|penalty|ticket)\b"
+    r"|(?:ಟ್ರಾಫಿಕ್|ವಾಹನ|ಸಂಚಾರ).{0,25}(?:ಚಲನ್|ಚಲಾನ್|ದಂಡ)|\b(?:traffic|bike)\s+danda\b"
+)
+PERSONAL_DEBT = re.compile(
+    r"\b(?:summary suit|order\s+xxxvii|written (?:loan|debt)|promissory note)\b"
+    r"|\b(?:borrow\w*|lent|loaned|personal loan|loan(?:ed)? money|gave.{0,25}money as a loan)\b"
+    r".{0,100}\b(?:repay\w*|pay\w* back|return\w*|unpaid|recover\w*|owe\w*)\b"
+    r"|(?:ಸಾಲ).{0,65}(?:ಮರುಪಾವತಿ|ವಾಪಸ್|ಹಿಂತಿರುಗಿ|ಕೊಡುತ್ತಿಲ್ಲ)"
+    r"|\b(?:saala|sala)\b.{0,65}\b(?:kodtilla|kodthilla|kodalla|vapas|vaapas|return)\b"
+)
+CHIT_DISPUTE = re.compile(
+    r"\bchit(?:[- ]*fund|\s+business|\s+subscriber|\s+foreman|\s+scheme|\s+group)s?\b"
+    r"|ಚಿಟ್\s*(?:ಫಂಡ್|ಹಣ|ಕಂಪನಿ)|ಚೀಟಿ\s*(?:ಹಣ|ಕಂಪನಿ)|\b(?:chiti|cheeti)\s+(?:hana|duddu|company)\b"
+)
+NOISE_POLLUTION = re.compile(
+    r"\b(?:noise pollution|loudspeakers?|public address system|loud music|noise nuisance|silence zone)\b"
+    r"|ಶಬ್ದ\s*ಮಾಲಿನ್ಯ|ಧ್ವನಿ\s*ಮಾಲಿನ್ಯ|ಧ್ವನಿವರ್ಧಕ|ಜೋರಾಗಿ.{0,25}(?:ಸಂಗೀತ|ಶಬ್ದ)"
+    r"|\b(?:loudspeaker|loud music|sound jasthi|sound jaasti)\b"
+)
 COVERAGE_RULES = (
     (re.compile(r"^(?!.*(?:ಕಾರು|ಬೈಕ್|ವಾಹನ|ಲಾರಿ|ಬಸ್|ಆಟೋ|ಡಿಕ್ಕಿ|ಪರಾರಿ|ಓಡಿ\s*ಹೋ|hit[- ]and[- ]run))"
                 r".*(?:\b(?:assault|assalt|asault|beaten|beat up|punched|slapped|attacked)\b"
@@ -43,7 +111,8 @@ COVERAGE_RULES = (
                 r"(?:salar(?:y|ay)|salry|wages?) (?:was |is |has been )?(?:withheld|not paid|pending|unpaid)|"
                 r"paycheque (?:missing|late)|"
                 r"(?:employer|boss|company|manager).{0,50}\b(?:not|never|refus\w*|stop\w*).{0,25}\b(?:pay\w*|giv\w*).{0,25}\b(?:salar(?:y|ay)|salry|wages?|pay)\b)"
-                r"|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"),
+                r"|(?:ಸಂಬಳ|ವೇತನ).*(?:ಬಂದಿಲ್ಲ|ಕೊಟ್ಟಿಲ್ಲ|ನೀಡಿಲ್ಲ|ಪಾವತಿಸಿಲ್ಲ|ತಡೆ)"
+                r"|\b(?:sambala|vetana)\b.{0,40}\b(?:bandilla|kodtilla|kodthilla|kottilla)\b"),
      4, "employment statutory text"),
 )
 SCENARIO_REFERENCES = (
@@ -73,7 +142,8 @@ SCENARIO_REFERENCES = (
                 r"(?:fake|pretend\w*|impersonat\w*).{0,60}\b(?:bank|kyc|agent|customer care|job|loan|parcel)\b.{0,60}"
                 r"\b(?:money|rupees|rs\.?|paid|stole\w*|lost|scam|fraud|blocked)|"
                 r"cheat(?:ed|ing)? (?:me )?online|scam(?:med)? (?:me )?online)\b"
-                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,50}(?:ವಂಚನೆ|ಮೋಸ|ಕಳವು|ಕದ್ದ)|ಬ್ಯಾಂಕ್ ಖಾತೆ.{0,50}(?:ಹಣ ಕದ್ದ|ಕಳವು|ವಂಚನೆ|ಮೋಸ)", re.S),
+                r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,50}(?:ವಂಚನೆ|ಮೋಸ|ಕಳವು|ಕದ್ದ)|ಬ್ಯಾಂಕ್ ಖಾತೆ.{0,50}(?:ಹಣ ಕದ್ದ|ಕಳವು|ವಂಚನೆ|ಮೋಸ)"
+                r"|(?:ಒಟಿಪಿ|ಓಟಿಪಿ).{0,25}(?:ವಂಚನೆ|ಮೋಸ)", re.S),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
     (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
     # --- P1 Cross-Domain Statutory Anchors (all 14 approved domains) ---
@@ -131,8 +201,14 @@ SCENARIO_REFERENCES = (
     (re.compile(r"\b(?:forced\s+marriage|marry\s+against\s+(?:my|her|consent)|forcing\s+.{0,25}\s+to\s+marry)\b"
                 r"|ಬಲವಂತದ\s*ಮದುವೆ|ಒತ್ತಾಯದ\s*ಮದುವೆ"), 5,
      "family and criminal statutory text", {"forced-marriage"}),
-    (re.compile(r"\b(?:divorce|mutual\s+consent\s+(?:divorce|separation)|alimony|spousal\s+maintenance)\b"
-                r"|ವಿಚ್ಛೇದನ|ಡೈವೋರ್ಸ್|ಜೀವನಾಂಶ"), 5,
+    (FAMILY_MAINTENANCE, 5, "family maintenance statutory text", {"family-maintenance"}),
+    (PROPERTY_DAMAGE, 2, "civil remedies for property damage", {"civil-property-damage"}),
+    (TRAFFIC_CHALLAN, 11, "traffic challan provisions", {"traffic-challan"}),
+    (PERSONAL_DEBT, 2, "contract and civil debt provisions", {"civil-debt"}),
+    (CHIT_DISPUTE, 10, "chit fund dispute provisions", {"chit-dispute"}),
+    (NOISE_POLLUTION, 9, "noise pollution provisions", {"noise-pollution"}),
+    (re.compile(r"\b(?:divorce|mutual\s+consent\s+(?:divorce|separation))\b"
+                r"|ವಿಚ್ಛೇದನ|ಡೈವೋರ್ಸ್"), 5,
      "family statutory text", {"divorce-separation"}),
     # Domain 6: Property, Tenancy, Inheritance & Karnataka Land Revenue
     (re.compile(r"\b(?:landlord|tenant|tenancy|rental\s+deposit|security\s+deposit|evict\w*)\b"
@@ -375,12 +451,31 @@ SCENARIO_PROVISIONS = {
         ("credit-information-companies-act-2005", "Section 18"),
         ("credit-information-companies-act-2005", "Section 21"),
     },
+    "family-maintenance": {("bharatiya-nagarik-suraksha-sanhita-2023", "Section 144")},
+    "civil-property-damage": {("code-of-civil-procedure-1908", "Section 9")},
+    "traffic-challan": {
+        ("central-motor-vehicles-third-amendment-rules-2026", "Rule 167"),
+        ("motor-vehicles-act-1988", "Section 136A"),
+        ("motor-vehicles-act-1988", "Section 200"),
+    },
+    "civil-debt": {
+        ("code-of-civil-procedure-1908", "Order XXXVII Rule 1"),
+        ("code-of-civil-procedure-1908", "Order XXXVII Rule 2"),
+        ("code-of-civil-procedure-1908", "Order XXXVII Rule 3"),
+        ("indian-contract-act-1872", "Section 10"),
+        ("indian-contract-act-1872", "Section 73"),
+    },
+    "chit-dispute": {("chit-funds-act-1982", f"Section {n}") for n in (4, 64, 65, 66)},
+    "noise-pollution": {
+        ("noise-pollution-rules-2000", "Rule 3"),
+        ("noise-pollution-rules-2000", "Rule 5"),
+        ("noise-pollution-rules-2000", "Rule 7"),
+        ("noise-pollution-rules-2000", "Schedule"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 152"),
+    },
     "banking-upi-charges": {
         ("rbi-failed-transactions-tat-compensation-2019", "Annex Items 1-4"),
         ("rbi-failed-transactions-tat-compensation-2019", "Paragraphs 4-7"),
-        ("rbi-unauthorised-electronic-banking-liability-2017", "Paragraphs 5-6"),
-        ("rbi-unauthorised-electronic-banking-liability-2017", "Paragraphs 7-8"),
-        ("rbi-unauthorised-electronic-banking-liability-2017", "Paragraphs 9-10"),
         ("payment-and-settlement-systems-act-2007", "Section 18"),
         ("banking-regulation-act-1949", "Section 35A"),
         ("negotiable-instruments-act-1881", "Section 138"),
@@ -566,7 +661,29 @@ class Retrieval:
         normalized = " ".join(normalize(text).split())
         matched_instruments = {key for pattern, _, _, identities in SCENARIO_REFERENCES
                                if pattern.search(normalized) for key in identities}
-        related_ids = set(matched_instruments)
+        contextual = matched_instruments & {
+            "family-maintenance", "civil-property-damage", "traffic-challan", "civil-debt", "chit-dispute", "noise-pollution"
+        }
+        contextual_pairs = {pair for key in contextual for pair in SCENARIO_PROVISIONS[key]}
+        contextual_documents = {doc for doc, _ in contextual_pairs}
+        other_pairs = {pair for key in matched_instruments - contextual
+                       for pair in SCENARIO_PROVISIONS.get(key, ())}
+        if EBT_LIABILITY.search(normalized):
+            result["coverage_limitations"].append(EBT_EVIDENCE_GAP[result["language"]])
+            related_ids_for_ebt = {"rbi-commercial-banks-responsible-business-conduct-2025",
+                                   "rbi-commercial-banks-responsible-business-conduct-third-amendment-2026"}
+        else:
+            related_ids_for_ebt = set()
+        incompatible_payment_law = set()
+        if related_ids_for_ebt:
+            if not FAILED_PAYMENT.search(normalized):
+                incompatible_payment_law.add("rbi-failed-transactions-tat-compensation-2019")
+            if not DISHONOURED_PAYMENT.search(normalized):
+                incompatible_payment_law.update({
+                    "negotiable-instruments-act-1881", "payment-and-settlement-systems-act-2007",
+                })
+            incompatible_payment_law.add("banking-regulation-act-1949")
+        related_ids = matched_instruments | related_ids_for_ebt
         if EDUCATION_FEES.search(normalized):
             related_ids.add("ugc-fee-refund-policy-2025-26")
         result["references"] = [dict(ref, status="reference_only") for ref in self.corpus.references
@@ -618,12 +735,22 @@ class Retrieval:
             if bridge_rank is not None:
                 fused += 0.5 / (60 + bridge_rank)
             boost = 0.001 if fused and predictions.intersection(item.domain_ids) else 0.0
-            priority = 3 if idx in target_notes else 2 if idx in exact else int(idx in topic_ids)
+            pair = (item.document, item.provision)
+            priority = (3 if idx in target_notes else 2 if idx in exact else
+                        int(idx in topic_ids or (idx in statute_anchors and pair in contextual_pairs)))
             reason = None
             if item.amendment is not None and not amendment_intent:
                 reason = "historical_note_not_requested"
             elif item.lifecycle in {"repealed", "superseded", "unassessed"}:
                 reason = "lifecycle_not_current"
+            elif item.document in incompatible_payment_law and idx not in exact:
+                reason = "payment_provision_lacks_transaction_context"
+            elif (contextual and item.verification == "verified_provision" and idx not in exact
+                  and pair not in contextual_pairs and pair not in other_pairs
+                  and item.document not in matched_instruments
+                  and not (item.document in contextual_documents and strong_heading
+                           and "family-maintenance" not in contextual)):
+                reason = "statute_lacks_contextual_support"
             elif missing and not expected_domains.intersection(item.domain_ids) and not (
                 anchored and (articles or amendments or amendment_intent or "constitution" in term_set
                               or "ಸಂವಿಧಾನ" in term_set)
@@ -652,9 +779,10 @@ class Retrieval:
             result["evidence"].append({**asdict(item), **scores, "hybrid_rank": rank,
                                        "extraction_caveat": "�" in item.excerpt or item.kind == "schedule"})
         if result["evidence"]:
-            result["status"] = "partial_verified_evidence" if missing else "verified_evidence"
+            result["status"] = "partial_verified_evidence" if missing or related_ids_for_ebt else "verified_evidence"
         else:
-            result["status"] = "insufficient_verified_evidence" if missing or needs_reference else "no_relevant_evidence"
+            result["status"] = ("insufficient_verified_evidence" if missing or needs_reference or related_ids_for_ebt
+                                else "no_relevant_evidence")
         if debug:
             result["diagnostics"] = {
                 "bm25": [{"id": rows[idx].id, "score": score} for idx, score in lexical],

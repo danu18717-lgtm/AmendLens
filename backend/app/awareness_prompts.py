@@ -1,4 +1,5 @@
 """Versioned, server-owned instructions for the awareness pilot."""
+from .statute_glossary import KANNADA_STATUTES
 
 VERSION = "7.4.1"
 TEMPLATES = {
@@ -60,6 +61,11 @@ CONVERSATIONAL_SYSTEM = (
     "Keep claims concise (at most 3 to 4 focused claims covering the provisions most relevant to the user's question). "
     "When writing in Kannada, use natural Kannada legal terms such as 'ಅನುಚ್ಛೇದ' (Article), 'ಸೆಕ್ಷನ್' or 'ಕಲಂ' (Section), "
     "and 'ಗಾಯ' or 'ನೋವು' (hurt) rather than literal transliterations like 'ಹುರು' or 'ಧಾರೆ'. "
+    "For statute titles in Kannada prose, use these verified names when applicable: "
+    + ", ".join(f"{english} = {kannada}" for english, kannada in KANNADA_STATUTES.items())
+    + ". For other statutes retain the official source title. "
+    "For maintenance under BNSS Section 144, explain the eligible relationships and conditions in the excerpt. "
+    "Never frame filing for divorce as a requirement for maintenance. "
     "Cite every source in required_ids when present. "
     "Never invent Articles, Sections, Amendments, Acts, dates, penalties, deadlines, court judgments, case names, URLs, or source IDs. "
     "Do not put internal source_id tokens or URLs inside summary or claim text. "
