@@ -45,6 +45,9 @@ RULES = (
      "lease rent eviction coparcenary succession registration mutation land revenue boundaries"),
     (r"ನಕಲಿ\s*(?:ಖಾತೆ|ಪ್ರೊಫೈಲ್)|ಖಾಸಗಿ\s*ಫೋಟೋ|ಬ್ಲ್ಯಾಕ್‌?ಮೇಲ್|ಸುಲಿಗೆ|ಕಳ್ಳತನ",
      "identity theft privacy extortion theft criminal intimidation"),
+    (r"(?:ಖಾತೆ|ಇಮೇಲ್|ಮಿಂಚಂಚೆ|ಪ್ರೊಫೈಲ್).{0,35}(?:ಹ್ಯಾಕ್|ಅನಧಿಕೃತ ಪ್ರವೇಶ)"
+     r"|\b(?:account|email|khate|khaate)\b.{0,25}\b(?:hack|hyak)\s+(?:agide|madidare|madtiddare)\b",
+     "unauthorised access computer related offences"),
     (r"ರ‍್ಯಾಗಿಂಗ್|ರ್ಯಾಗಿಂಗ್|ಮೂಲ\s*(?:ಪ್ರಮಾಣಪತ್ರ|ದಾಖಲೆ)|ಶಾಲೆ\s*ಪ್ರವೇಶ",
      "ragging free compulsory education capitation certificate retention refund"),
     (r"ತ್ಯಾಜ್ಯ|ಮಾಲಿನ್ಯ|ಕಾರ್ಖಾನೆ\s*ಹೊಗೆ|ನದಿ|ಹಳ್ಳ",

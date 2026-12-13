@@ -230,7 +230,7 @@ def route(request, result, corpus, relationships=None, relationship_timings=None
             ) not in articles
         ):
             continue
-        if missing_domains and not (targets or amendments or row.get("identifier_match")):
+        if missing_domains and not (targets or amendments or row.get("identifier_match") or row.get("scenario_anchor")):
             continue
         selected[row["id"]] = row
 

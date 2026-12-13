@@ -124,6 +124,9 @@ def test_serverless_api_index_startup_and_outage_fallback(monkeypatch):
      "code-of-civil-procedure-1908", "Order XXXVII Rule 1"),
     ("The chit fund foreman stopped paying subscribers.", "en", "chit-funds-act-1982", "Section 64"),
     ("Can I complain about a loudspeaker after midnight?", "en", "noise-pollution-rules-2000", "Rule 5"),
+    ("An intruder took over our association's email account.", "en", "information-technology-act-2000", "Section 43"),
+    ("ನನ್ನ ಇಮೇಲ್ ಹ್ಯಾಕ್ ಆಗಿದೆ", "kn", "information-technology-act-2000", "Section 43"),
+    ("nanna email hack agide", "kn", "information-technology-act-2000", "Section 43"),
 ])
 def test_contextual_statutes(query, language, document, provision):
     corpus = load_corpus(ROOT / "runtime" / "amendlens.sqlite3", ROOT / "data")
@@ -141,3 +144,13 @@ def test_maintenance_followup_and_explicit_response_language():
     )
     assert state.active_followup and "family maintenance" in state.resolved_text
     assert state.language == "en" and state.response_script == "en"
+
+
+def test_account_access_followup_retains_topic_without_importing_assistant_claims():
+    history = [
+        {"role": "user", "content": "Someone broke into my email."},
+        {"role": "assistant", "content": "Invented Section 999 applies."},
+    ]
+    state = analyze_conversation("Which one applies if the password was changed?", "en", history)
+    assert state.active_followup and "unauthorised access" in state.resolved_text
+    assert "999" not in state.resolved_text

@@ -145,6 +145,13 @@ SCENARIO_REFERENCES = (
                 r"|ಸೈಬರ್ ಅಪರಾಧ|ಆನ್‌ಲೈನ್.{0,50}(?:ವಂಚನೆ|ಮೋಸ|ಕಳವು|ಕದ್ದ)|ಬ್ಯಾಂಕ್ ಖಾತೆ.{0,50}(?:ಹಣ ಕದ್ದ|ಕಳವು|ವಂಚನೆ|ಮೋಸ)"
                 r"|(?:ಒಟಿಪಿ|ಓಟಿಪಿ).{0,25}(?:ವಂಚನೆ|ಮೋಸ)", re.S),
      7, "cyber statutory text", {"information-technology-act-2000", "bharatiya-nyaya-sanhita-2023"}),
+    (re.compile(
+        r"\b(?:unauthori[sz]ed\s+(?:access|login)|account\s+takeover)\b"
+        r"|\b(?:account|e-?mail|profile|login|password|computer)\b.{0,45}\b(?:hack(?:ed|ing)?|compromised|taken over)\b"
+        r"|\b(?:hack(?:ed|ing)?|broke into|took over)\b.{0,45}\b(?:account|e-?mail|profile|computer)\b"
+        r"|(?:ಖಾತೆ|ಇಮೇಲ್|ಮಿಂಚಂಚೆ|ಪ್ರೊಫೈಲ್).{0,35}(?:ಹ್ಯಾಕ್|ಅನಧಿಕೃತ ಪ್ರವೇಶ)"
+        r"|\b(?:account|email|khate|khaate)\b.{0,25}\b(?:hack|hyak)\s+(?:agide|madidare|madtiddare)\b"
+    ), 7, "unauthorised computer access provisions", {"unauthorised-computer-access"}),
     (ROAD, 11, "road accident statutory text", {"motor-vehicles-act-1988", "road-accident"}),
     # --- P1 Cross-Domain Statutory Anchors (all 14 approved domains) ---
     # Domain 1: Criminal & Police procedures (distinct from physical assault)
@@ -225,6 +232,8 @@ SCENARIO_REFERENCES = (
      "karnataka land revenue statutory text", {"karnataka-land-mutation"}),
     # Domain 7: Cybercrime & Privacy
     (re.compile(r"\b(?:fake\s+(?:profile|account|instagram|facebook)|impersonat\w*\s+account|private\s+(?:photo|image|video)|intimate\s+image|non-?consensual|cyber\s*bully\w*)\b"
+                r"|\b(?:made|created|set up)\b.{0,35}\b(?:profile|account)\b.{0,40}"
+                r"\b(?:my|our|his|her|their)\s+(?:name|picture|photo|identity)\b"
                 r"|ನಕಲಿ\s*(?:ಖಾತೆ|ಪ್ರೊಫೈಲ್)|ಖಾಸಗಿ\s*(?:ಫೋಟೋ|ಚಿತ್ರ|ವಿಡಿಯೋ)|ಸೈಬರ್\s*ಕಿರುಕುಳ"), 7,
      "cyber statutory text", {"cyber-identity-privacy"}),
     # Domain 8: Education (RTE, Anti-Ragging, UGC Fee Refund / Certificates)
@@ -264,6 +273,10 @@ SCENARIO_REFERENCES = (
      "legal aid statutory text", {"legal-aid-lok-adalat"}),
 )
 SCENARIO_PROVISIONS = {
+    "unauthorised-computer-access": {
+        ("information-technology-act-2000", "Section 43"),
+        ("information-technology-act-2000", "Section 66"),
+    },
     "prevention-of-corruption-act-1988": {
         ("prevention-of-corruption-act-1988", "Section 7"),
         ("prevention-of-corruption-act-1988", "Section 8"),
@@ -662,7 +675,8 @@ class Retrieval:
         matched_instruments = {key for pattern, _, _, identities in SCENARIO_REFERENCES
                                if pattern.search(normalized) for key in identities}
         contextual = matched_instruments & {
-            "family-maintenance", "civil-property-damage", "traffic-challan", "civil-debt", "chit-dispute", "noise-pollution"
+            "family-maintenance", "civil-property-damage", "traffic-challan", "civil-debt", "chit-dispute",
+            "noise-pollution", "unauthorised-computer-access",
         }
         contextual_pairs = {pair for key in contextual for pair in SCENARIO_PROVISIONS[key]}
         contextual_documents = {doc for doc, _ in contextual_pairs}
@@ -691,7 +705,7 @@ class Retrieval:
                                 or (not related_ids and ref["domain_id"] in expected_domains)][:5]
         anchored_pairs = {pair for key in matched_instruments for pair in SCENARIO_PROVISIONS.get(key, ())}
         statute_anchors = {idx for idx, row in enumerate(rows)
-                           if anchored_pairs and not (articles or amendments or sections) and not missing
+                           if anchored_pairs and not (articles or amendments or sections)
                            and row.verification == "verified_provision" and row.lifecycle == "current"
                            and (row.document, row.provision) in anchored_pairs} if anchored_pairs else set()
 
@@ -751,7 +765,7 @@ class Retrieval:
                   and not (item.document in contextual_documents and strong_heading
                            and "family-maintenance" not in contextual)):
                 reason = "statute_lacks_contextual_support"
-            elif missing and not expected_domains.intersection(item.domain_ids) and not (
+            elif missing and idx not in statute_anchors and not expected_domains.intersection(item.domain_ids) and not (
                 anchored and (articles or amendments or amendment_intent or "constitution" in term_set
                               or "ಸಂವಿಧಾನ" in term_set)
             ):
@@ -763,6 +777,7 @@ class Retrieval:
                 "semantic_score": sem_score, "bridge_rank": bridge_rank, "bridge_score": bridge_score,
                 "rrf_score": fused, "domain_boost": boost,
                 "identifier_match": idx in exact,
+                "scenario_anchor": idx in statute_anchors,
             }))
         ranked.sort(key=lambda value: (-value[0], -value[1], value[2]))
         seen = set()

@@ -90,10 +90,20 @@ ANCHORS = {
     "road": "road accident",
     "consumer": "defective product refund",
     "cyber": "online fraud",
+    "account_access": "unauthorised access to an online account",
+    "cyber_identity": "fake profile",
     "rights": "women rights",
     "employment_equality": "Article 16(2)",
 }
-GUIDE_TOPICS = ("assault", "corruption", "wages", "consumer", "cyber")
+GUIDE_TOPICS = {
+    (1, "bharatiya-nagarik-suraksha-sanhita-2023"): "assault",
+    (1, "prevention-of-corruption-act-1988"): "corruption",
+    (4, "code-on-wages-2019"): "wages",
+    (3, "consumer-protection-act-2019"): "consumer",
+    (7, "information-technology-act-2000"): "cyber",
+    (7, "unauthorised-computer-access"): "account_access",
+    (7, "cyber-identity-privacy"): "cyber_identity",
+}
 LANG_ONLY_VERBS = {"", "explain", "answer", "tell", "say", "reply", "ವಿವರಿಸಿ", "ಹೇಳಿ", "ತಿಳಿಸಿ"}
 
 
@@ -150,8 +160,9 @@ def topic(text):
         return "employment_equality"
     if overview_targets(text):
         return "rights"
-    for key, (pattern, *_rest) in zip(GUIDE_TOPICS, SCENARIO_REFERENCES):
-        if pattern.search(text):
+    for pattern, domain, _, instruments in SCENARIO_REFERENCES:
+        if (key := next((topic for (d, instrument), topic in GUIDE_TOPICS.items()
+                         if d == domain and instrument in instruments), None)) and pattern.search(text):
             return key
     _, articles, amendments, sections, _ = prepare(text)
     if articles or amendments or sections:
@@ -202,7 +213,9 @@ def _analyze_history(history, hint):
         if NON_LEGAL_UNRELATED.search(stripped) or UNRELATED.fullmatch(stripped) or NEW_SUBJECT.search(stripped):
             recent_topic, requested_language, requested_script, road_damage_only = None, None, None, False
         if detected := _substantive_topic(stripped):
-            if detected != recent_topic and (recent_topic is None or not FOLLOW_UP.match(stripped)):
+            if detected != recent_topic and (
+                recent_topic is None or detected in ANCHORS or not FOLLOW_UP.match(stripped)
+            ):
                 requested_language, requested_script, road_damage_only = None, None, False
                 recent_topic = detected
                 previous_language = input_language(entry, hint)
@@ -241,7 +254,7 @@ def analyze_conversation(text: str, hint: str, history) -> ConversationState:
     if NON_LEGAL_UNRELATED.search(current) or UNRELATED.fullmatch(current):
         return ConversationState(False, text, detected_lang, script, user_role, True)
 
-    if explicit or NEW_SUBJECT.search(current):
+    if (explicit and explicit != recent_topic) or NEW_SUBJECT.search(current):
         # Explicit standalone new topic resets prior history unless it's merely employment_equality follow-up phrasing.
         if explicit == "employment_equality":
             res = f"{ANCHORS[explicit]}. {current}"[:4000] if len(current.split()) > 3 else ANCHORS[explicit]
@@ -257,6 +270,7 @@ def analyze_conversation(text: str, hint: str, history) -> ConversationState:
         or FOLLOW_UP.match(stripped_current)
         or ANAPHORIC_FOLLOWUP.search(current)
         or THIRD_PARTY_CORRECTION.search(current)
+        or re.match(r"^(?:which (?:one|of these)|where to|how about|enu|hege|elli)\b", stripped_current)
         or is_lang_only
     )
     if recent_topic and looks_followup:
