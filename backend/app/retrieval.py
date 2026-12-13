@@ -159,6 +159,12 @@ SCENARIO_REFERENCES = (
      "constitutional property provisions", {"right-to-property"}),
     (re.compile(r"\b(?:mahileyarige|women.{0,25}constitution.{0,25}rights)\b|ಮಹಿಳೆಯರಿಗೆ.{0,20}ಹಕ್ಕು", re.I), 1,
      "constitutional women's rights provisions", {"women-constitutional-rights"}),
+    (re.compile(r"\b(?:online\s+impersonat\w*|fake\s+(?:profile|account))\b|ನಕಲಿ.{0,25}ಖಾತೆ|ಫೇಕ್\s+ಖಾತೆ", re.I), 1,
+     "cyber impersonation provisions", {"information-technology-act-2000"}),
+    (re.compile(r"\b(?:new\s+(?:laptop|phone|tv|television|appliance|product|item)\s+(?:came|arrived|is)\s+(?:damaged|broken|defective|faulty)|"
+                r"(?:received|got)\s+(?:a|an)\s+(?:damaged|broken|defective|faulty)\s+(?:laptop|phone|tv|television|product|item))\b"
+                r"|ದೋಷಪೂರಿತ\s+ವಸ್ತು|ಹೊಸ\s+ಟಿವಿ\s+ಹಾಳಾಗಿ", re.I), 1,
+     "consumer protection provisions", {"consumer-protection-act-2019"}),
     (*COVERAGE_RULES[0], {"bharatiya-nyaya-sanhita-2023", "bharatiya-nagarik-suraksha-sanhita-2023"}),
     (re.compile(r"\b(?:police|cop|constable|inspector|si|asi|officer|official|traffic)\b.{0,80}"
                 r"\b(?:brib\w*|(?:demand|ask)(?:s|ed|ing)?\s+(?:me\s+)?(?:for\s+)?(?:₹?\s*\d[\d,]*\s*(?:rupees|rs\.?|cash)?|money|cash|bribe))\b"
