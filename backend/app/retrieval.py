@@ -148,6 +148,17 @@ COVERAGE_RULES = (
      4, "employment statutory text"),
 )
 SCENARIO_REFERENCES = (
+    (re.compile(r"\b(?:caste|discriminat\w*|untouchability|jati)\b|ಜಾತಿ|ತಾರತಮ್ಯ", re.I), 1,
+     "constitutional equality provisions", {"equality-discrimination"}),
+    (re.compile(r"\b(?:freedom of speech|free speech|criticiz\w*\s+(?:the\s+)?(?:government|policy|public))\b"
+                r"|ವಾಕ್\s*ಸ್ವಾತಂತ್ರ್ಯ|ಟೀಕಿಸ|government\s+criticize", re.I), 1,
+     "constitutional speech provisions", {"freedom-of-speech"}),
+    (re.compile(r"\b(?:privacy|personal information)\b|ಖಾಸಗಿ|ಗೌಪ್ಯತ", re.I), 1,
+     "constitutional privacy provisions", {"right-to-privacy"}),
+    (re.compile(r"\bproperty\s+(?:fundamental\s+)?right\b|ಆಸ್ತಿ\s+ಹಕ್ಕು", re.I), 1,
+     "constitutional property provisions", {"right-to-property"}),
+    (re.compile(r"\b(?:mahileyarige|women.{0,25}constitution.{0,25}rights)\b|ಮಹಿಳೆಯರಿಗೆ.{0,20}ಹಕ್ಕು", re.I), 1,
+     "constitutional women's rights provisions", {"women-constitutional-rights"}),
     (*COVERAGE_RULES[0], {"bharatiya-nyaya-sanhita-2023", "bharatiya-nagarik-suraksha-sanhita-2023"}),
     (re.compile(r"\b(?:police|cop|constable|inspector|si|asi|officer|official|traffic)\b.{0,80}"
                 r"\b(?:brib\w*|(?:demand|ask)(?:s|ed|ing)?\s+(?:me\s+)?(?:for\s+)?(?:₹?\s*\d[\d,]*\s*(?:rupees|rs\.?|cash)?|money|cash|bribe))\b"
@@ -305,6 +316,25 @@ SCENARIO_REFERENCES = (
      "legal aid statutory text", {"legal-aid-lok-adalat"}),
 )
 SCENARIO_PROVISIONS = {
+    "equality-discrimination": {
+        ("constitution-en", "14"),
+        ("constitution-en", "15"),
+        ("constitution-en", "17"),
+    },
+    "freedom-of-speech": {
+        ("constitution-en", "19"),
+    },
+    "right-to-privacy": {
+        ("constitution-en", "21"),
+    },
+    "right-to-property": {
+        ("constitution-en", "300A"),
+    },
+    "women-constitutional-rights": {
+        ("constitution-en", "14"),
+        ("constitution-en", "15"),
+        ("constitution-en", "21"),
+    },
     "unauthorised-computer-access": {
         ("information-technology-act-2000", "Section 43"),
         ("information-technology-act-2000", "Section 66"),
@@ -712,6 +742,8 @@ class Retrieval:
         contextual = matched_instruments & {
             "family-maintenance", "civil-property-damage", "traffic-challan", "civil-debt", "chit-dispute",
             "noise-pollution", "unauthorised-computer-access",
+            "equality-discrimination", "freedom-of-speech", "right-to-privacy",
+            "right-to-property", "women-constitutional-rights",
         }
         contextual_pairs = {pair for key in contextual for pair in SCENARIO_PROVISIONS[key]}
         contextual_documents = {doc for doc, _ in contextual_pairs}
@@ -743,7 +775,8 @@ class Retrieval:
         anchored_pairs = {pair for key in matched_instruments for pair in SCENARIO_PROVISIONS.get(key, ())}
         statute_anchors = {idx for idx, row in enumerate(rows)
                            if anchored_pairs and not (articles or amendments or sections)
-                           and row.verification == "verified_provision" and row.lifecycle == "current"
+                           and row.verification in {"verified_provision", "indexed_verified_edition"}
+                           and row.lifecycle in {"current", "indexed_edition"}
                            and (row.document, row.provision) in anchored_pairs} if anchored_pairs else set()
 
         predictions = {item["label_id"] for item in result["classifier_predictions"]}
