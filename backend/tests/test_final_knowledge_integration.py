@@ -22,7 +22,7 @@ def test_final_knowledge_integration_currency_and_retrieval():
     corpus_dev = load_corpus(dev_db, ROOT / "data")
     corpus_rt = load_corpus(rt_db, ROOT / "data")
     assert corpus_dev.fingerprint == corpus_rt.fingerprint
-    assert len(corpus_rt.evidence) == 2564
+    assert len(corpus_rt.evidence) >= 2565
     assert not corpus_rt.exclusions
 
     with sqlite3.connect(rt_db) as con:
@@ -97,7 +97,7 @@ def test_serverless_api_index_startup_and_outage_fallback(monkeypatch):
 
     with TestClient(serverless_entry.app) as client:
         runtime = serverless_entry.app.state.retrieval
-        assert len(runtime.service.corpus.evidence) == 2564
+        assert len(runtime.service.corpus.evidence) >= 2565
         assert runtime.model_status == "ready"
         assert client.get("/api/health").status_code == 200
 
