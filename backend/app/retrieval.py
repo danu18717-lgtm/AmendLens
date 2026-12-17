@@ -159,6 +159,12 @@ SCENARIO_REFERENCES = (
      "constitutional property provisions", {"right-to-property"}),
     (re.compile(r"\b(?:mahileyarige|women.{0,25}constitution.{0,25}rights)\b|ಮಹಿಳೆಯರಿಗೆ.{0,20}ಹಕ್ಕು", re.I), 1,
      "constitutional women's rights provisions", {"women-constitutional-rights"}),
+    (re.compile(r"\b(?:cannot afford (?:a )?lawyer|free legal aid|legal aid|legal services authorit\w*|nalsa|klsa)\b"
+                r"|ಉಚಿತ ಕಾನೂನು ನೆರವು|ವಕೀಲರ", re.I), 1,
+     "legal aid provisions", {"legal-aid"}),
+    (re.compile(r"\b(?:beat|hit|slapped|punched|assaulted)\s+(?:a\s+)?(?:person|someone|him|her)\b"
+                r"|\b(?:police\s+complaint|fir)\s+against\s+me\b", re.I), 1,
+     "criminal hurt provisions", {"assault-beat"}),
     (re.compile(r"\b(?:online\s+impersonat\w*|fake\s+(?:profile|account))\b|ನಕಲಿ.{0,25}ಖಾತೆ|ಫೇಕ್\s+ಖಾತೆ", re.I), 1,
      "cyber impersonation provisions", {"information-technology-act-2000"}),
     (re.compile(r"\b(?:new\s+(?:laptop|phone|tv|television|appliance|product|item)\s+(?:came|arrived|is)\s+(?:damaged|broken|defective|faulty)|"
@@ -322,6 +328,14 @@ SCENARIO_REFERENCES = (
      "legal aid statutory text", {"legal-aid-lok-adalat"}),
 )
 SCENARIO_PROVISIONS = {
+    "legal-aid": {
+        ("legal-services-authorities-act-1987", "Section 12"),
+        ("constitution-en", "39A"),
+    },
+    "assault-beat": {
+        ("bharatiya-nyaya-sanhita-2023", "Section 115"),
+        ("bharatiya-nagarik-suraksha-sanhita-2023", "Section 173"),
+    },
     "equality-discrimination": {
         ("constitution-en", "14"),
         ("constitution-en", "15"),

@@ -74,7 +74,8 @@ THIRD_PARTY_CORRECTION = re.compile(
     re.I,
 )
 ACCUSED_ROLE = re.compile(
-    r"\b(?:accused me of|false (?:complaint|case|allegation)|that i deny|falsely accused|mele false case)\b",
+    r"\b(?:accused me of|false (?:complaint|case|allegation)|that i deny|falsely accused|mele false case"
+    r"|i\s+(?:beat|hit|slapped|punched|assaulted)|(?:police\s+complaint|fir|case)\s+against\s+me)\b",
     re.I,
 )
 ANCHORS = {
