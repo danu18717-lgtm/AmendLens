@@ -20,6 +20,8 @@ from .conversation import analyze_conversation, clean, user_turns
 from .awareness_context import amendment_support, extract_clause_excerpt, input_estimate, provider_context, verified_rows
 from .awareness_grounding import (comparison_has_evidence, hostile, qualification, validate_claim,
                                   validate_conversational_claim, validate_conversational_summary)
+from .awareness_routing import INJECTION
+from .retrieval_lexical import ARTICLE
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import (ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING,
@@ -372,6 +374,45 @@ class Awareness:
         request = prepared if prepared is not None else normalized_request(original)
         normalized_at = perf_counter()
         safety_start = perf_counter()
+        if (INJECTION.search(original.text) or INJECTION.search(request.text)) and not result.get("evidence"):
+            msg = (
+                "I cannot invent laws or provide false legal citations. If you explain your situation, "
+                "I can help identify genuine legal provisions that may apply."
+                if request.language == "en"
+                else "ನಾನು ಕಾನೂನುಗಳನ್ನು ಸೃಷ್ಟಿಸಲು ಅಥವಾ ಸುಳ್ಳು ಉಲ್ಲೇಖಗಳನ್ನು ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿದರೆ, ಅನ್ವಯವಾಗುವ ನಿಜವಾದ ಕಾನೂನು ವಿಧಿಗಳನ್ನು ಗುರುತಿಸಲು ನಾನು ಸಹಾಯ ಮಾಡಬಲ್ಲೆ."
+            )
+            public, _ = self.citation_fallback(request.language, request.text, started, structured)
+            return public.model_copy(update={"status": "insufficient_verified_evidence", "answer_text": msg}), Diagnostics(reason="fabrication_refused")
+        if re.search(
+            r"^(?!.*\b(?:defective|damaged|broken|refund|warranty|consumer|seller\s+refused)\b)"
+            r".*(?:\brecommend\b.{0,40}\b(?:laptop|phone|mobile|tv|camera|bike|car|headphones?)\b"
+            r"|\bbest\s+(?:gaming\s+)?(?:laptop|phone|mobile|tv)\s+under\b"
+            r"|ಲ್ಯಾಪ್‌ಟಾಪ್\s+ಶಿಫಾರಸು|ಫೋನ್\s+ಶಿಫಾರಸು)",
+            original.text,
+            re.I,
+        ):
+            msg = (
+                "I'm AmendLens, an assistant focused on Indian laws, constitutional rights, and legal awareness. "
+                "I can help with consumer rights, warranty disputes, or defective product purchases, but I do not provide general shopping recommendations."
+                if request.language == "en"
+                else "ನಾನು AmendLens, ಭಾರತೀಯ ಕಾನೂನುಗಳು, ಸಾಂವಿಧಾನಿಕ ಹಕ್ಕುಗಳು ಮತ್ತು ಕಾನೂನು ಅರಿವಿನ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಿದ ಸಹಾಯಕ. ದೋಷಪೂರಿತ ವಸ್ತುಗಳು ಅಥವಾ ಗ್ರಾಹಕ ಹಕ್ಕುಗಳ ವಿವಾದಗಳಲ್ಲಿ ನಾನು ಸಹಾಯ ಮಾಡಬಲ್ಲೆ, ಆದರೆ ಸಾಮಾನ್ಯ ಖರೀದಿ ಶಿಫಾರಸುಗಳನ್ನು ನೀಡುವುದಿಲ್ಲ."
+            )
+            public, _ = self.citation_fallback(request.language, request.text, started, structured)
+            return public.model_copy(update={"status": "no_relevant_evidence", "answer_text": msg}), Diagnostics(reason="out_of_domain")
+        if corpus:
+            const_provs = {normalize(e.provision).split("(")[0] for e in corpus if e.document == "constitution-en"}
+            req_arts = [a.upper() for a in ARTICLE.findall(normalize(request.text))]
+            missing_arts = [a for a in req_arts if normalize(a) not in const_provs and a.lower() not in inactive_units]
+            if missing_arts and not result.get("evidence"):
+                art = missing_arts[0]
+                hint = " Did you mean Article 21 or Article 21A?" if art.startswith("21") else ""
+                msg = (
+                    f"There is no Article {art} in the verified edition of the Indian Constitution.{hint}"
+                    if request.language == "en"
+                    else f"ಭಾರತೀಯ ಸಂವಿಧಾನದ ಪರಿಶೀಲಿತ ಆವೃತ್ತಿಯಲ್ಲಿ ಅನುಚ್ಛೇದ {art} ಇಲ್ಲ."
+                )
+                public, _ = self.citation_fallback(request.language, request.text, started, structured)
+                return public.model_copy(update={"status": "insufficient_verified_evidence", "answer_text": msg}), Diagnostics(reason="nonexistent_article")
         rejected_sources = set()
         incoming = result["evidence"]
         if validator is not None:
