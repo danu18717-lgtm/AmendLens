@@ -21,7 +21,7 @@ from .awareness_context import amendment_support, extract_clause_excerpt, input_
 from .awareness_grounding import (comparison_has_evidence, hostile, qualification, validate_claim,
                                   validate_conversational_claim, validate_conversational_summary)
 from .awareness_routing import INJECTION
-from .retrieval_lexical import ARTICLE
+from .retrieval_lexical import AMENDMENT, ARTICLE
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import (ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING,
@@ -399,7 +399,7 @@ class Awareness:
             )
             public, _ = self.citation_fallback(request.language, request.text, started, structured)
             return public.model_copy(update={"status": "no_relevant_evidence", "answer_text": msg}), Diagnostics(reason="out_of_domain")
-        if corpus:
+        if corpus and not result.get("references") and not AMENDMENT.search(normalize(request.text)):
             const_provs = {normalize(e.provision).split("(")[0] for e in corpus if e.document == "constitution-en"}
             req_arts = [a.upper() for a in ARTICLE.findall(normalize(request.text))]
             missing_arts = [a for a in req_arts if normalize(a) not in const_provs and a.lower() not in inactive_units]
