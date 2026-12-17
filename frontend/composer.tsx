@@ -1,5 +1,5 @@
-import { MessageCircle, Mic, Paperclip, Send } from 'lucide-react'
-import type { FormEvent, RefObject } from 'react'
+import { MessageCircle, Mic, MicOff, Paperclip, Send } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { copy, mobile, type Language } from './content'
 import { homeCopy } from './home'
 
@@ -18,6 +18,58 @@ type ComposerProps = {
 export function Composer({ language, conversation, value, pending, field, onChange, onSubmit, onVoice, onAttach }: ComposerProps) {
   const t = copy[language]
   const m = mobile[language]
+  const [listening, setListening] = useState(false)
+  const recognitionRef = useRef<{ stop: () => void } | null>(null)
+  const baseValueRef = useRef('')
+
+  useEffect(() => () => { recognitionRef.current?.stop() }, [])
+
+  function toggleVoice() {
+    if (listening) {
+      recognitionRef.current?.stop()
+      setListening(false)
+      return
+    }
+    const w = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string; interimResults: boolean; continuous: boolean
+        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+        onerror: (() => void) | null; onend: (() => void) | null
+        start: () => void; stop: () => void
+      }
+      webkitSpeechRecognition?: new () => {
+        lang: string; interimResults: boolean; continuous: boolean
+        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+        onerror: (() => void) | null; onend: (() => void) | null
+        start: () => void; stop: () => void
+      }
+    }
+    const SpeechRec = w.SpeechRecognition ?? w.webkitSpeechRecognition
+    if (!SpeechRec) {
+      onVoice()
+      return
+    }
+    const rec = new SpeechRec()
+    rec.lang = language === 'kn' ? 'kn-IN' : 'en-IN'
+    rec.interimResults = true
+    rec.continuous = false
+    baseValueRef.current = value.trim()
+    rec.onresult = event => {
+      const parts: string[] = []
+      for (let i = 0; i < event.results.length; i += 1) {
+        parts.push(event.results[i][0]?.transcript ?? '')
+      }
+      const spoken = parts.join(' ').trim()
+      const prefix = baseValueRef.current ? `${baseValueRef.current} ` : ''
+      onChange(`${prefix}${spoken}`.slice(0, 4000))
+    }
+    rec.onerror = () => setListening(false)
+    rec.onend = () => setListening(false)
+    recognitionRef.current = rec
+    setListening(true)
+    rec.start()
+  }
+
   return (
     <form className={conversation ? 'composer composer-chat' : 'composer composer-home'} onSubmit={onSubmit} aria-busy={pending}>
       <label className="sr-only" htmlFor="scenario">
@@ -38,7 +90,10 @@ export function Composer({ language, conversation, value, pending, field, onChan
           aria-describedby={conversation ? undefined : 'home-privacy'}
           onChange={event => onChange(event.target.value)} />
         <div className="composer-tools">
-          <button className="icon-button" type="button" aria-label={t.voice} onClick={onVoice}><Mic size={18} /></button>
+          <button className={listening ? 'icon-button active' : 'icon-button'} type="button"
+            aria-label={t.voice} aria-pressed={listening} onClick={toggleVoice}>
+            {listening ? <MicOff size={18} /> : <Mic size={18} />}
+          </button>
           {conversation && <button className="icon-button" type="button" aria-label={t.upload} onClick={onAttach}><Paperclip size={18} /></button>}
           <button className="primary send" type="submit" aria-label={m.nextMessage} disabled={!value.trim() || pending}>
             <Send size={19} aria-hidden="true" />

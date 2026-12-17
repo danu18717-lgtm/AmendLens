@@ -159,7 +159,7 @@ SCENARIO_REFERENCES = (
      "constitutional property provisions", {"right-to-property"}),
     (re.compile(r"\b(?:mahileyarige|women.{0,25}constitution.{0,25}rights)\b|ಮಹಿಳೆಯರಿಗೆ.{0,20}ಹಕ್ಕು", re.I), 1,
      "constitutional women's rights provisions", {"women-constitutional-rights"}),
-    (re.compile(r"\b(?:cannot afford (?:a )?lawyer|free legal aid|legal aid|legal services authorit\w*|nalsa|klsa)\b"
+    (re.compile(r"\b(?:cannot afford (?:a )?lawyer|don'?t have money (?:to hire |for )?(?:a )?lawyer|free legal aid|legal aid|legal services authorit\w*|nalsa|klsa)\b"
                 r"|ಉಚಿತ ಕಾನೂನು ನೆರವು|ವಕೀಲರ", re.I), 1,
      "legal aid provisions", {"legal-aid"}),
     (re.compile(r"\b(?:beat|hit|slapped|punched|assaulted)\s+(?:a\s+)?(?:person|someone|him|her)\b"
