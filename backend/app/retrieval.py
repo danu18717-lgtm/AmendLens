@@ -155,7 +155,7 @@ SCENARIO_REFERENCES = (
      "constitutional speech provisions", {"freedom-of-speech"}),
     (re.compile(r"\b(?:privacy|personal information)\b|ಖಾಸಗಿ|ಗೌಪ್ಯತ", re.I), 1,
      "constitutional privacy provisions", {"right-to-privacy"}),
-    (re.compile(r"\bproperty\s+(?:fundamental\s+)?right\b|ಆಸ್ತಿ\s+ಹಕ್ಕು", re.I), 1,
+    (re.compile(r"\b(?:property\s+(?:fundamental\s+)?right|acquisition\s+of\s+(?:agricultural\s+|private\s+)?land|land\s+acquisition)\b|ಆಸ್ತಿ\s+ಹಕ್ಕು", re.I), 1,
      "constitutional property provisions", {"right-to-property"}),
     (re.compile(r"\b(?:mahileyarige|women.{0,25}constitution.{0,25}rights)\b|ಮಹಿಳೆಯರಿಗೆ.{0,20}ಹಕ್ಕು", re.I), 1,
      "constitutional women's rights provisions", {"women-constitutional-rights"}),

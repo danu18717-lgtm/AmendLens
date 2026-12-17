@@ -19,6 +19,7 @@ export function Composer({ language, conversation, value, pending, field, onChan
   const t = copy[language]
   const m = mobile[language]
   const [listening, setListening] = useState(false)
+  const [voiceError, setVoiceError] = useState<string | null>(null)
   const recognitionRef = useRef<{ stop: () => void } | null>(null)
   const baseValueRef = useRef('')
 
@@ -46,9 +47,11 @@ export function Composer({ language, conversation, value, pending, field, onChan
     }
     const SpeechRec = w.SpeechRecognition ?? w.webkitSpeechRecognition
     if (!SpeechRec) {
+      setVoiceError(language === 'kn' ? 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ.' : 'Voice input is not supported in this browser.')
       onVoice()
       return
     }
+    setVoiceError(null)
     const rec = new SpeechRec()
     rec.lang = language === 'kn' ? 'kn-IN' : 'en-IN'
     rec.interimResults = true
@@ -63,7 +66,10 @@ export function Composer({ language, conversation, value, pending, field, onChan
       const prefix = baseValueRef.current ? `${baseValueRef.current} ` : ''
       onChange(`${prefix}${spoken}`.slice(0, 4000))
     }
-    rec.onerror = () => setListening(false)
+    rec.onerror = () => {
+      setListening(false)
+      setVoiceError(language === 'kn' ? 'ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' : 'Voice recognition failed or permission denied. Please retry.')
+    }
     rec.onend = () => setListening(false)
     recognitionRef.current = rec
     setListening(true)
@@ -100,6 +106,13 @@ export function Composer({ language, conversation, value, pending, field, onChan
           </button>
         </div>
       </div>
+      {(listening || voiceError) && (
+        <p className="voice-status" role="status" aria-live="polite">
+          {listening
+            ? (language === 'kn' ? 'ಕೇಳುತ್ತಿದೆ (kn-IN)... ಆಡಿಯೋ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ.' : 'Listening (en-IN)... Browser speech service; audio is not stored.')
+            : voiceError}
+        </p>
+      )}
     </form>
   )
 }

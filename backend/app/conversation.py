@@ -198,6 +198,8 @@ def _detect_user_role(turns: list[str], current: str) -> str:
             role = f"third_party:{match.group('person').casefold()}"
         elif ACCUSED_ROLE.search(entry):
             role = "accused_or_defence"
+        elif re.search(r"\b(?:actually,?\s+)?i\s+am\s+(?:the\s+)?employer\b", entry, re.I):
+            role = "employer"
         elif m_other := re.search(r"\bmy (brother|sister|relative|friend|child|parent|mother|father)\b", entry, re.I):
             role = f"third_party:{m_other.group(1).casefold()}"
     return role
