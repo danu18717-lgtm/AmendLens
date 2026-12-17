@@ -148,6 +148,8 @@ COVERAGE_RULES = (
      4, "employment statutory text"),
 )
 SCENARIO_REFERENCES = (
+    (re.compile(r"\b(?:voting\s+age|21\s+to\s+18|61st\s+(?:constitutional\s+)?amendment|sixty[- ]first\s+amendment)\b|ಮತದಾನದ\s+ವಯಸ್ಸು", re.I), 1,
+     "constitutional voting age provisions", {"voting-age-61st"}),
     (re.compile(r"\b(?:caste|discriminat\w*|untouchability|jati)\b|ಜಾತಿ|ತಾರತಮ್ಯ", re.I), 1,
      "constitutional equality provisions", {"equality-discrimination"}),
     (re.compile(r"\b(?:freedom of speech|free speech|criticiz\w*\s+(?:the\s+)?(?:government|policy|public))\b"
@@ -328,6 +330,9 @@ SCENARIO_REFERENCES = (
      "legal aid statutory text", {"legal-aid-lok-adalat"}),
 )
 SCENARIO_PROVISIONS = {
+    "voting-age-61st": {
+        ("constitution-en", "326"),
+    },
     "legal-aid": {
         ("legal-services-authorities-act-1987", "Section 12"),
         ("constitution-en", "39A"),

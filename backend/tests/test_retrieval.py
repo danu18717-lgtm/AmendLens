@@ -253,3 +253,52 @@ def test_ebt_evidence_gap_preserves_language_and_handles_kanglish():
         res = rt.search("Unauthorized UPI transaction zero liability", lang, 5)
         assert res["language"] == lang
         assert EBT_EVIDENCE_GAP[expected_lang] in res["coverage_limitations"]
+
+
+def test_constitutional_61st_amendment_and_land_acquisition_anchors():
+    from backend.app.database import default_database
+    from backend.app.retrieval import Retrieval
+    from backend.app.retrieval_api import DATA
+    from backend.app.retrieval_corpus import load_corpus
+
+    rt = Retrieval(load_corpus(default_database(), DATA))
+    res_61 = rt.search("Which constitutional amendment reduced the voting age from 21 to 18?", "en", 5)
+    assert res_61["status"] == "verified_evidence"
+    assert any(e["provision"] == "326" for e in res_61["evidence"])
+
+    res_land = rt.search("What about government acquisition of agricultural land?", "en", 5)
+    assert res_land["status"] == "verified_evidence"
+    assert any(e["provision"] == "300A" for e in res_land["evidence"])
+
+
+def test_multi_turn_accused_hit_and_run_and_employer_role_correction():
+    from backend.app.conversation import analyze_conversation
+
+    hist_a = []
+    for turn in (
+        "I beat a person yesterday.",
+        "He suffered a fracture.",
+        "He filed a police complaint against me.",
+        "Today is my court hearing.",
+        "I don't have money to hire a lawyer.",
+    ):
+        st = analyze_conversation(turn, "en", hist_a)
+        assert st.user_role == "accused_or_defence"
+        hist_a.append({"role": "user", "content": turn})
+
+    hist_b = []
+    for turn in (
+        "I met with a bike accident yesterday.",
+        "The other person was responsible.",
+        "He escaped from the accident spot.",
+    ):
+        st = analyze_conversation(turn, "en", hist_b)
+        hist_b.append({"role": "user", "content": turn})
+    assert "road accident" in st.resolved_text.lower() or "accident" in st.resolved_text.lower()
+
+    st_c = analyze_conversation(
+        "Actually, I am the employer, not the employee.",
+        "en",
+        [{"role": "user", "content": "My employer has not paid my salary for three months."}],
+    )
+    assert st_c.user_role == "employer"
