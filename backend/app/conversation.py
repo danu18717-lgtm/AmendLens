@@ -42,7 +42,7 @@ FOLLOW_UP = re.compile(
 )
 ANAPHORIC_FOLLOWUP = re.compile(
     r"\b(?:this|that|these|those|they|them|their|the (?:request|property|bank|seller|incident|location|application|account|notice|agreement|case|matter|issue|dispute|options?))\b"
-    r"|\b(?:what next|what now|what else|what if|does that|does this|do i need|next steps|seek help|what should i bring)\b",
+    r"|\b(?:what next|what now|what else|what if|does that|does this|do i need|next steps|seek help|what should i bring|escaped|vehicle number|compensation)\b",
     re.I,
 )
 EMPLOYMENT_EQUALITY = re.compile(r"employment equality|equal(?:ity)? in (?:public |government )?employment|ಉದ್ಯೋಗದಲ್ಲಿ ಸಮಾನತೆ")
