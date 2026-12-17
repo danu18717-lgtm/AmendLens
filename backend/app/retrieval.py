@@ -800,8 +800,8 @@ class Retrieval:
         anchored_pairs = {pair for key in matched_instruments for pair in SCENARIO_PROVISIONS.get(key, ())}
         statute_anchors = {idx for idx, row in enumerate(rows)
                            if anchored_pairs and not (articles or amendments or sections)
-                           and row.verification in {"verified_provision", "indexed_verified_edition"}
-                           and row.lifecycle in {"current", "indexed_edition"}
+                           and row.verification in {"verified_provision", "indexed_verified_edition", "reviewed_mapping"}
+                           and row.lifecycle in {"current", "indexed_edition", "historical_change"}
                            and (row.document, row.provision) in anchored_pairs} if anchored_pairs else set()
 
         predictions = {item["label_id"] for item in result["classifier_predictions"]}
