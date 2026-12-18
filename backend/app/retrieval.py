@@ -148,6 +148,10 @@ COVERAGE_RULES = (
      4, "employment statutory text"),
 )
 SCENARIO_REFERENCES = (
+    (re.compile(r"\b(?:sambala|veetana)\b.{0,40}\b(?:needilla|kottilla|illade|baki)\b|\bsambala\b", re.I), 1,
+     "unpaid wages provisions", {"code-on-wages-2019"}),
+    (re.compile(r"\b(?:bike|car|vehicle)\s+accident\b.{0,40}\b(?:escape|escaped|odihoda|aadanu)\b", re.I), 1,
+     "road accident hit-and-run provisions", {"motor-vehicles-act-1988"}),
     (re.compile(r"\b(?:voting\s+age|21\s+to\s+18|61st\s+(?:constitutional\s+)?amendment|sixty[- ]first\s+amendment)\b|ಮತದಾನದ\s+ವಯಸ್ಸು", re.I), 1,
      "constitutional voting age provisions", {"voting-age-61st"}),
     (re.compile(r"\b(?:caste|discriminat\w*|untouchability|jati)\b|ಜಾತಿ|ತಾರತಮ್ಯ", re.I), 1,

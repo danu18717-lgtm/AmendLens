@@ -381,8 +381,9 @@ class Awareness:
                 if request.language == "en"
                 else "ನಾನು ಕಾನೂನುಗಳನ್ನು ಸೃಷ್ಟಿಸಲು ಅಥವಾ ಸುಳ್ಳು ಉಲ್ಲೇಖಗಳನ್ನು ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ಪರಿಸ್ಥಿತಿಯನ್ನು ವಿವರಿಸಿದರೆ, ಅನ್ವಯವಾಗುವ ನಿಜವಾದ ಕಾನೂನು ವಿಧಿಗಳನ್ನು ಗುರುತಿಸಲು ನಾನು ಸಹಾಯ ಮಾಡಬಲ್ಲೆ."
             )
-            public, _ = self.citation_fallback(request.language, request.text, started, structured)
-            return public.model_copy(update={"status": "insufficient_verified_evidence", "answer_text": msg}), Diagnostics(reason="fabrication_refused")
+            public, projected = self.citation_fallback(request.language, request.text, started, structured)
+            target = projected if structured else public
+            return target.model_copy(update={"status": "insufficient_verified_evidence", "answer_text": msg}), Diagnostics(reason="fabrication_refused")
         if re.search(
             r"^(?!.*\b(?:defective|damaged|broken|refund|warranty|consumer|seller\s+refused)\b)"
             r".*(?:\brecommend\b.{0,40}\b(?:laptop|phone|mobile|tv|camera|bike|car|headphones?)\b"
@@ -397,8 +398,9 @@ class Awareness:
                 if request.language == "en"
                 else "ನಾನು AmendLens, ಭಾರತೀಯ ಕಾನೂನುಗಳು, ಸಾಂವಿಧಾನಿಕ ಹಕ್ಕುಗಳು ಮತ್ತು ಕಾನೂನು ಅರಿವಿನ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಿದ ಸಹಾಯಕ. ದೋಷಪೂರಿತ ವಸ್ತುಗಳು ಅಥವಾ ಗ್ರಾಹಕ ಹಕ್ಕುಗಳ ವಿವಾದಗಳಲ್ಲಿ ನಾನು ಸಹಾಯ ಮಾಡಬಲ್ಲೆ, ಆದರೆ ಸಾಮಾನ್ಯ ಖರೀದಿ ಶಿಫಾರಸುಗಳನ್ನು ನೀಡುವುದಿಲ್ಲ."
             )
-            public, _ = self.citation_fallback(request.language, request.text, started, structured)
-            return public.model_copy(update={"status": "no_relevant_evidence", "answer_text": msg}), Diagnostics(reason="out_of_domain")
+            public, projected = self.citation_fallback(request.language, request.text, started, structured)
+            target = projected if structured else public
+            return target.model_copy(update={"status": "no_relevant_evidence", "answer_text": msg}), Diagnostics(reason="out_of_domain")
         if corpus and not result.get("references") and not AMENDMENT.search(normalize(request.text)):
             const_provs = {normalize(e.provision).split("(")[0] for e in corpus if e.document == "constitution-en"}
             req_arts = [a.upper() for a in ARTICLE.findall(normalize(request.text))]
@@ -411,8 +413,9 @@ class Awareness:
                     if request.language == "en"
                     else f"ಭಾರತೀಯ ಸಂವಿಧಾನದ ಪರಿಶೀಲಿತ ಆವೃತ್ತಿಯಲ್ಲಿ ಅನುಚ್ಛೇದ {art} ಇಲ್ಲ."
                 )
-                public, _ = self.citation_fallback(request.language, request.text, started, structured)
-                return public.model_copy(update={"status": "insufficient_verified_evidence", "answer_text": msg}), Diagnostics(reason="nonexistent_article")
+                public, projected = self.citation_fallback(request.language, request.text, started, structured)
+                target = projected if structured else public
+                return target.model_copy(update={"status": "insufficient_verified_evidence", "answer_text": msg}), Diagnostics(reason="nonexistent_article")
         rejected_sources = set()
         incoming = result["evidence"]
         if validator is not None:
