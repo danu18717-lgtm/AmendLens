@@ -29,6 +29,9 @@ def create_app(database_path: Path | None = None) -> FastAPI:
     path = database_path if database_path is not None else default_database()
     origins = [origin.strip() for origin in os.getenv("AMENDLENS_CORS_ORIGINS", "").split(",") if origin.strip()]
     if os.getenv("AMENDLENS_PUBLIC_MODE", "false").strip().lower() in {"true", "1"}:
+        for cap_origin in ("https://localhost", "http://localhost", "capacitor://localhost"):
+            if cap_origin not in origins:
+                origins.append(cap_origin)
         for vercel_key in ("VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL", "VERCEL_URL"):
             host = os.getenv(vercel_key, "").strip().removeprefix("https://").removeprefix("http://").strip("/")
             if host and f"https://{host}" not in origins:
