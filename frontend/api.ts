@@ -2,7 +2,16 @@ import type { Language } from './content'
 import type { KnowledgeCatalog } from './knowledge'
 import { isAwarenessAnswer, type AwarenessAnswer, type AwarenessFailure } from './awareness'
 
-const apiBase = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
+const isCapacitorNative = Boolean(
+  typeof window !== 'undefined' && (
+    (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() ||
+    window.location.protocol === 'capacitor:' ||
+    (window.location.hostname === 'localhost' && !window.location.port)
+  )
+)
+const apiBase = (import.meta.env.VITE_API_URL ?? (isCapacitorNative ? 'https://amendlens.vercel.app' : ''))
+  .trim()
+  .replace(/\/+$/, '')
 
 export class AwarenessRequestError extends Error {
   readonly failure: AwarenessFailure

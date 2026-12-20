@@ -218,6 +218,26 @@ export function App() {
   const ThemeIcon = dark ? Sun : Moon
   const sheetTitle = sheet === 'evidence' ? t.evidence : sheet === 'attach' ? t.upload : t.voice
 
+  if (!guestMode && !userEmail) {
+    return (
+      <AuthScreen
+        language={language}
+        onGuest={() => {
+          localStorage.setItem('amendlens.guest', '1')
+          setGuestMode(true)
+          setShowWelcome(true)
+        }}
+        onAuthenticated={() => {
+          setShowWelcome(true)
+        }}
+      />
+    )
+  }
+
+  if (showWelcome) {
+    return <WelcomeScreen onDone={() => setShowWelcome(false)} />
+  }
+
   return (
     <div className={preview ? 'stage preview' : 'stage'}>
       <button className="preview-toggle" type="button" aria-pressed={preview} onClick={() => setPreview(!preview)}>
