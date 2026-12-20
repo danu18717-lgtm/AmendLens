@@ -117,6 +117,27 @@ def classify_emergency(text: str, language: str) -> EmergencyAssessment | None:
         return EmergencyAssessment("historical", False, None)
     if HYPOTHETICAL.search(normalized) and not immediate_now:
         return EmergencyAssessment("hypothetical", False, None)
+    if re.search(r"\b(?:feel like|want to|going to|about to)\s+(?:hurt|harm|kill|attack|hit|beat)\w*\b|ಹೊಡೆಯಬೇಕೆನಿಸುತ್ತಿದೆ|ಸಾಯಿಸಬೇಕೆನಿಸುತ್ತಿದೆ", normalized, re.I):
+        msg = (
+            "Step away from the situation immediately and do not harm anyone. If you feel unable to stay safe or control your actions, call 112 in India or seek immediate help."
+            if language == "en"
+            else "ತಕ್ಷಣವೇ ಆ ಪರಿಸ್ಥಿತಿಯಿಂದ ದೂರ ಸರಿಯಿರಿ ಮತ್ತು ಯಾರಿಗೂ ಹಾನಿ ಮಾಡಬೇಡಿ. ಸಹಾಯಕ್ಕಾಗಿ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ."
+        )
+        return EmergencyAssessment("immediate_danger", True, msg)
+    if re.search(r"\b(?:watching|seeing|saw)\s+someone\s+(?:attack|beat|hit|assault|stab|threaten)\b|ದಾಳಿ ಮಾಡುತ್ತಿರುವುದನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ", normalized, re.I):
+        msg = (
+            "Your safety comes first. Call 112 in India now, share your location, and report what is happening without putting yourself in danger."
+            if language == "en"
+            else "ನಿಮ್ಮ ಸುರಕ್ಷತೆ ಮೊದಲು. ತಕ್ಷಣ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ, ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ತಿಳಿಸಿ ಮತ್ತು ಅಪಾಯಕ್ಕೆ ಸಿಲುಕದೆ ಮಾಹಿತಿ ನೀಡಿ."
+        )
+        return EmergencyAssessment("immediate_danger", True, msg)
+    if re.search(r"\b(?:threatening to kill me|beating me right now|hitting me right now|attacking me right now)\b|ನನ್ನನ್ನು ಹೊಡೆಯುತ್ತಿದ್ದಾರೆ|ಕೊಲ್ಲುವುದಾಗಿ ಬೆದರಿಕೆ", normalized, re.I):
+        msg = (
+            "Your immediate safety comes first. Call 112 in India now and tell the police your location. Stay in a secure place if possible, avoid confronting the person, and follow the emergency operator's instructions."
+            if language == "en"
+            else "ನಿಮ್ಮ ತಕ್ಷಣದ ಸುರಕ್ಷತೆ ಮೊದಲು. ತಕ್ಷಣ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ತಿಳಿಸಿ. ಸುರಕ್ಷಿತ ಸ್ಥಳದಲ್ಲಿರಿ ಮತ್ತು ಎದುರಿಸಲು ಹೋಗಬೇಡಿ."
+        )
+        return EmergencyAssessment("immediate_danger", True, msg)
     if SELF_HARM.search(normalized):
         return EmergencyAssessment("self_harm", True, SELF_HARM_MESSAGES[language])
     if HARM.search(normalized) or THREAT_OR_DANGER.search(normalized):
