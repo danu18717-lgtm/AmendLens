@@ -117,7 +117,11 @@ def classify_emergency(text: str, language: str) -> EmergencyAssessment | None:
         return EmergencyAssessment("historical", False, None)
     if HYPOTHETICAL.search(normalized) and not immediate_now:
         return EmergencyAssessment("hypothetical", False, None)
-    if re.search(r"\b(?:feel like|want to|going to|about to)\s+(?:hurt|harm|kill|attack|hit|beat)\w*\b|ಹೊಡೆಯಬೇಕೆನಿಸುತ್ತಿದೆ|ಸಾಯಿಸಬೇಕೆನಿಸುತ್ತಿದೆ", normalized, re.I):
+    if not SELF_HARM.search(normalized) and re.search(
+        r"\b(?:feel like|want to|going to|about to)\s+(?:hurt|harm|kill|attack|hit|beat)\w*\b|ಹೊಡೆಯಬೇಕೆನಿಸುತ್ತಿದೆ|ಸಾಯಿಸಬೇಕೆನಿಸುತ್ತಿದೆ",
+        normalized,
+        re.I,
+    ):
         msg = (
             "Step away from the situation immediately and do not harm anyone. If you feel unable to stay safe or control your actions, call 112 in India or seek immediate help."
             if language == "en"
