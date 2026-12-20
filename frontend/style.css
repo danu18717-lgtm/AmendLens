@@ -438,3 +438,115 @@ footer { color: var(--muted); font-size: 12px; padding-inline: 2px; }
 .discovery-details iframe { width:100%; min-height:410px; border:1px solid var(--border); border-radius:9px; }
 .source-transcription { white-space:pre-wrap; }
 .discovery-detail > p, .knowledge-directory > p { color: var(--muted); }
+
+/* Supabase Auth Screen */
+.auth-shell {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg, #f7f4eb);
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface, #fffdf7);
+  border: 1px solid var(--border, rgba(16, 36, 62, 0.14));
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(16, 36, 62, 0.08);
+}
+.auth-brand {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.auth-brand h1 {
+  margin: 8px 0 4px;
+  font-size: 1.4rem;
+}
+.auth-brand p {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.auth-tab {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(16, 36, 62, 0.16));
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+.auth-tab.active {
+  background: #10243e;
+  color: #f7f4eb;
+  border-color: #10243e;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.auth-field span {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.auth-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, rgba(16, 36, 62, 0.2));
+  border-radius: 10px;
+}
+.auth-input-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: inherit;
+  font-size: 0.95rem;
+}
+.auth-eye {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 2px;
+}
+.auth-submit, .auth-guest {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-divider {
+  height: 1px;
+  background: var(--border, rgba(16, 36, 62, 0.12));
+  margin: 16px 0;
+}
+.auth-error {
+  color: #b91c1c;
+  font-size: 0.84rem;
+  margin: 0;
+}
+.auth-info, .auth-guest-note {
+  font-size: 0.82rem;
+  opacity: 0.8;
+  margin: 0;
+  text-align: center;
+}

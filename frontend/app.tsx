@@ -11,6 +11,9 @@ import { ConstitutionExplorer } from './constitution'
 import { DirectoryPage, directoryPages, KnowledgeDirectory } from './discovery'
 import { copy, mobile, navigation, type Language } from './content'
 import { Sheet } from './sheet'
+import { AuthScreen } from './auth'
+import { supabase } from './supabase'
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js'
 
 const explore = { id: 'explore', icon: Search, en: mobile.en.explore, kn: mobile.kn.explore } as const
 const provision = { id: 'provision', icon: BookOpen, en: 'Constitutional provision', kn: 'ಸಂವಿಧಾನದ ನಿಬಂಧನೆ' } as const
@@ -37,6 +40,19 @@ function activeRoute() {
 export function App() {
   const [language, setLanguage] = useState<Language>(() => localStorage.getItem('amendlens.language') === 'kn' ? 'kn' : 'en')
   const [dark, setDark] = useState(() => localStorage.getItem('amendlens.theme') === 'dark')
+  const [guestMode, setGuestMode] = useState(() => !supabase || localStorage.getItem('amendlens.guest') === '1')
+  const [userEmail, setUserEmail] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!supabase) return
+    supabase.auth.getSession().then(({ data }: { data: { session: Session | null } }) => {
+      setUserEmail(data.session?.user?.email ?? null)
+    })
+    const { data: sub } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
+      setUserEmail(session?.user?.email ?? null)
+    })
+    return () => { sub.subscription.unsubscribe() }
+  }, [])
   const [preview, setPreview] = useState(() => new URLSearchParams(location.search).get('preview') === 'mobile')
   const [route, setRoute] = useState(activeRoute)
   const [draft, setDraft] = useState('')
