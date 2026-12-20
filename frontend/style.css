@@ -550,3 +550,64 @@ footer { color: var(--muted); font-size: 12px; padding-inline: 2px; }
   margin: 0;
   text-align: center;
 }
+
+/* Animated Welcome Screen */
+.welcome-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #153456 0%, #0D233B 75%);
+  color: #f7f4eb;
+  animation: welcomeFade 2.2s ease forwards;
+}
+.welcome-inner {
+  text-align: center;
+  padding: 24px;
+}
+.welcome-ring {
+  stroke-dasharray: 330;
+  stroke-dashoffset: 330;
+  animation: drawStroke 1.1s ease-out forwards;
+}
+.welcome-stroke {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: drawStroke 1.2s ease-out 0.15s forwards;
+}
+.welcome-title {
+  margin: 16px 0 6px;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: #f3e5ab;
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  opacity: 0;
+  animation: riseIn 0.7s ease-out 0.45s forwards;
+}
+.welcome-tagline {
+  margin: 0;
+  font-size: 0.98rem;
+  color: rgba(247, 244, 235, 0.88);
+  opacity: 0;
+  animation: riseIn 0.7s ease-out 0.7s forwards;
+}
+@keyframes drawStroke {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes welcomeFade {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-ring, .welcome-stroke, .welcome-title, .welcome-tagline, .welcome-shell {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

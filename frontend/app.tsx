@@ -12,6 +12,7 @@ import { DirectoryPage, directoryPages, KnowledgeDirectory } from './discovery'
 import { copy, mobile, navigation, type Language } from './content'
 import { Sheet } from './sheet'
 import { AuthScreen } from './auth'
+import { WelcomeScreen } from './welcome'
 import { supabase } from './supabase'
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js'
 
@@ -42,6 +43,7 @@ export function App() {
   const [dark, setDark] = useState(() => localStorage.getItem('amendlens.theme') === 'dark')
   const [guestMode, setGuestMode] = useState(() => !supabase || localStorage.getItem('amendlens.guest') === '1')
   const [userEmail, setUserEmail] = useState<string | null>(null)
+  const [showWelcome, setShowWelcome] = useState(false)
 
   useEffect(() => {
     if (!supabase) return
