@@ -148,6 +148,9 @@ COVERAGE_RULES = (
      4, "employment statutory text"),
 )
 SCENARIO_REFERENCES = (
+    (re.compile(r"\b(?:college|university|institute)\b.{0,60}(?:\b(?:original\s+)?(?:certificates?|marks?\s*cards?|documents?|tc|transfer\s+certificate)\b.{0,40}\b(?:refus\w*|withhold\w*|retain\w*|not\s+returning|kodtilla)\b|\b(?:refus\w*\s+to\s+return|withhold\w*|retain\w*)\b.{0,40}\b(?:original\s+)?(?:certificates?|marks?\s*cards?|documents?)\b)"
+                r"|\b(?:retain|withhold\w*|not\s+returning)\b.{0,40}\b(?:original\s+)?(?:certificates?|marks?\s*cards?|documents?)\b", re.I), 1,
+     "education certificate retention references", {"ugc-fee-refund-policy-2025-26"}),
     (re.compile(r"\b(?:sambala|veetana)\b.{0,40}\b(?:needilla|kottilla|illade|baki)\b|\bsambala\b", re.I), 1,
      "unpaid wages provisions", {"code-on-wages-2019"}),
     (re.compile(r"\b(?:bike|car|vehicle)\s+accident\b.{0,40}\b(?:escape|escaped|odihoda|aadanu)\b", re.I), 1,
