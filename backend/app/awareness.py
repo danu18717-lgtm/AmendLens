@@ -420,12 +420,12 @@ class Awareness:
         if not result.get("evidence") and (amend_num := extract_amendment_number(request.text)) is not None:
             info = lookup_amendment(amend_num)
             msg = format_amendment_answer(info, amend_num, request.language, normative=bool(NORMATIVE_JUDGE.search(request.text)))
-            public, _ = self.citation_fallback(request.language, request.text, started, False)
+            public, projected = self.citation_fallback(request.language, request.text, started, structured)
             st = "verified_lookup" if info is not None else "insufficient_verified_evidence"
-            updated = public.model_copy(update={"status": st, "answer_text": msg})
             if structured:
-                return structured_awareness.build_structure(updated, parts=(msg,), text=request.text, reservation=None), Diagnostics(reason="amendment_agent")
-            return updated, Diagnostics(reason="amendment_agent")
+                claims = [projected.claims[0].model_copy(update={"text": msg}), *projected.claims[1:]] if projected.claims else []
+                return projected.model_copy(update={"status": st, "claims": claims}), Diagnostics(reason="amendment_agent")
+            return public.model_copy(update={"status": st, "answer_text": msg}), Diagnostics(reason="amendment_agent")
         rejected_sources = set()
         incoming = result["evidence"]
         if validator is not None:
