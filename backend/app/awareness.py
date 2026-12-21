@@ -424,7 +424,7 @@ class Awareness:
             st = "verified_lookup" if info is not None else "insufficient_verified_evidence"
             updated = public.model_copy(update={"status": st, "answer_text": msg})
             if structured:
-                return structured_awareness.build_structure(updated, request.text), Diagnostics(reason="amendment_agent")
+                return structured_awareness.build_structure(updated, text=request.text, reservation=None), Diagnostics(reason="amendment_agent")
             return updated, Diagnostics(reason="amendment_agent")
         rejected_sources = set()
         incoming = result["evidence"]
