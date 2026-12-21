@@ -423,7 +423,8 @@ class Awareness:
             public, projected = self.citation_fallback(request.language, request.text, started, structured)
             target = projected if structured else public
             st = "verified_lookup" if info is not None else "insufficient_verified_evidence"
-            return target.model_copy(update={"status": st, "answer_text": msg}), Diagnostics(reason="amendment_agent")
+            field = "summary" if structured else "answer_text"
+            return target.model_copy(update={"status": st, field: msg}), Diagnostics(reason="amendment_agent")
         rejected_sources = set()
         incoming = result["evidence"]
         if validator is not None:
