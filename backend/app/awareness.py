@@ -22,6 +22,7 @@ from .awareness_grounding import (comparison_has_evidence, hostile, qualificatio
                                   validate_conversational_claim, validate_conversational_summary)
 from .awareness_routing import INJECTION
 from .retrieval_lexical import AMENDMENT, ARTICLE
+from .amendment_agent import NORMATIVE_JUDGE, extract_amendment_number, format_amendment_answer, lookup_amendment
 from .awareness_language import normalized_request
 from .awareness_models import EvidenceSource, OfficialReference, Status
 from .awareness_routing import (ACTION, COMPARE, EXPLANATION, PRACTICAL, QUOTE, SIGNIFICANCE, TIMING,
@@ -416,6 +417,13 @@ class Awareness:
                 public, projected = self.citation_fallback(request.language, request.text, started, structured)
                 target = projected if structured else public
                 return target.model_copy(update={"status": "insufficient_verified_evidence", "answer_text": msg}), Diagnostics(reason="nonexistent_article")
+        if not result.get("evidence") and (amend_num := extract_amendment_number(request.text)) is not None:
+            info = lookup_amendment(amend_num)
+            msg = format_amendment_answer(info, amend_num, request.language, normative=bool(NORMATIVE_JUDGE.search(request.text)))
+            public, projected = self.citation_fallback(request.language, request.text, started, structured)
+            target = projected if structured else public
+            st = "verified_lookup" if info is not None else "insufficient_verified_evidence"
+            return target.model_copy(update={"status": st, "answer_text": msg}), Diagnostics(reason="amendment_agent")
         rejected_sources = set()
         incoming = result["evidence"]
         if validator is not None:
